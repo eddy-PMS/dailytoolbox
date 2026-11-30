@@ -1,0 +1,235 @@
+/* /admin 관리자 페이지 — Studio 스펙 2026-11-27-dtb-admin-d1 1단계
+ * 로그인은 Cloudflare Access(이메일 일회용 코드). 이 파일은 토큰을 다루지 않는다.
+ * 그리기 규칙: 서버에서 온 글은 textContent / createTextNode 로만 넣는다(HTML 문자열로 넣는 API 를 쓰지 않음). */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'cls') e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function kst(iso) {   // "11-26 14:03"
+    var t = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
+    return pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()) + ' ' + pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes());
+  }
+  function md(day) { return day ? day.slice(4, 6) + '-' + day.slice(6, 8) : ''; }   // YYYYMMDD → MM-DD
+  var LOAD_FAIL = '불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+
+  function api(path, opt) {
+    opt = opt || {};
+    opt.credentials = 'same-origin';
+    opt.headers = Object.assign({ accept: 'application/json' }, opt.headers || {});
+    return fetch(path, opt).then(function (r) {
+      if (r.status === 403 || r.status === 401) { authMsg('이메일 인증이 필요해요. 새로 고침하면 인증 화면이 떠요.'); throw new Error('auth'); }
+      if (r.status === 503) return r.json().then(function (d) {
+        if (d && d.error === 'no_access_config') authMsg('워커에 Access 설정(ACCESS_TEAM·ACCESS_AUD·ADMIN_EMAIL)이 없어요.');
+        throw new Error(d && d.error || 'db');
+      });
+      return r;
+    }, function (e) { authMsg('인증이 끝났을 수 있어요. 새로 고침해 주세요.'); throw e; });
+  }
+  function authMsg(t) { var m = $('authMsg'); m.textContent = t; m.className = 'msg err'; }
+
+  // ---------- 탭 ----------
+  var TABS = ['traffic', 'tools', 'inbox', 'rank', 'usage', 'ads'];
+  var loaded = {};
+  function show(tab) {
+    if (TABS.indexOf(tab) < 0) tab = 'inbox';   // 2b 전에는 첫 탭이 받은 글
+    TABS.forEach(function (t) {
+      $('p-' + t).hidden = t !== tab;
+      var b = document.querySelector('.tabs button[data-tab="' + t + '"]');
+      b.className = t === tab ? 'on' : '';
+      if (t === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (!loaded[tab]) { loaded[tab] = true; if (LOADERS[tab]) LOADERS[tab](); }
+  }
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tab]'); if (!b) return;
+    history.replaceState(null, '', '#' + b.getAttribute('data-tab'));
+    show(b.getAttribute('data-tab'));
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+  // ---------- 받은 글 ----------
+  var KIND = { opinion: '의견', suggest: '건의', bug: '오류 신고' };
+  var STATUS = [['new', '새로'], ['seen', '봄'], ['fixed', '고침'], ['noreply', '답 안 함']];
+  var inbox = { items: [], next: null };
+  function inboxQuery() {
+    var q = new URLSearchParams();
+    q.set('status', $('fStatus').value);
+    if ($('fKind').value) q.set('kind', $('fKind').value);
+    if ($('fPage').value) q.set('page', $('fPage').value);
+    q.set('days', $('fDays').value);
+    return q;
+  }
+  function setDot(n) { var d = $('newDot'); d.textContent = n > 99 ? '99+' : String(n); d.hidden = !n; }
+  function inboxMsg(t, err) { var m = $('inboxMsg'); m.textContent = t || ''; m.className = err ? 'msg err' : 'msg'; }
+  function loadInbox(more) {
+    var q = inboxQuery();
+    if (more && inbox.next) q.set('before', inbox.next);
+    inboxMsg(more ? '' : '불러오는 중이에요…');
+    return api('/api/admin/inbox?' + q.toString()).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      inboxMsg('');
+      inbox.items = more ? inbox.items.concat(d.items) : d.items;
+      inbox.next = d.next;
+      setDot(d.counts.new);
+      $('inboxSum').textContent = '새로 ' + d.counts.new + '건 · 오늘 ' + d.counts.today + '건 · 7일 ' + d.counts.week + '건';
+      var al = $('alertLine');
+      if (!d.alertAt) { al.textContent = '알림은 2단계부터'; al.className = 'basis'; }
+      else {
+        al.textContent = '알림 마지막으로 돈 날 ' + kst(d.alertAt).slice(0, 5);
+        al.className = Date.now() - new Date(d.alertAt).getTime() > 3 * 86400000 ? 'basis late' : 'basis';
+      }
+      var sel = $('fPage'), cur = sel.value;
+      while (sel.options.length > 1) sel.remove(1);
+      d.pages.forEach(function (p) { sel.appendChild(el('option', { value: p, text: p })); });
+      sel.value = d.pages.indexOf(cur) >= 0 ? cur : '';
+      renderInbox();
+    }).catch(function (e) { if (e.message !== 'auth') inboxMsg(LOAD_FAIL, true); });
+  }
+  function qText(it) {
+    if (!it.qid) return '';
+    var s = /^tf-/.test(it.tool || '') ? Math.floor(it.qid / 100) + '회 ' + (it.qid % 100) + '번' : it.qid + '번';
+    if (it.took === 'yes') s += ' · 응시함'; else if (it.took === 'no') s += ' · 응시 안 함';
+    return s;
+  }
+  function renderInbox() {
+    var box = $('inboxList'); clear(box);
+    if (!inbox.items.length) box.appendChild(el('p', { cls: 'empty', text: '이 조건의 글이 없어요.' }));
+    inbox.items.forEach(function (it) { box.appendChild(card(it)); });
+    $('moreBtn').hidden = !inbox.next;
+  }
+  function card(it) {
+    var top = el('div', { cls: 'top' }, [
+      el('span', { cls: 'tag ' + (KIND[it.kind] ? it.kind : 'opinion'), text: KIND[it.kind] || it.kind || '' }),
+      el('span', { text: it.page || '' }),
+      qText(it) ? el('span', { text: qText(it) }) : null,
+      el('span', { text: kst(it.created_at) })
+    ]);
+    var kids = [top, el('p', { cls: 'txt', text: it.text || '' })];
+    if (it.ctx) kids.push(el('p', { cls: 'ctx', text: '화면 ' + it.ctx.vw + '×' + it.ctx.vh + ' · ' + it.ctx.br + ' · ' + it.ctx.os + ' · ' + it.ctx.lang }));
+    var sts = el('div', { cls: 'sts' });
+    var fail = el('span', { cls: 'fail' });
+    STATUS.forEach(function (s) {
+      var b = el('button', { type: 'button', text: s[1] });
+      if (it.status === s[0]) b.className = 'on';
+      b.addEventListener('click', function () {
+        if (it.status === s[0]) return;
+        var old = it.status; it.status = s[0]; paint(); fail.textContent = '';
+        setStatus([it.id], s[0]).catch(function (e) {
+          it.status = old; paint();
+          fail.textContent = e.message === 'day_full' ? '오늘은 상태를 많이 바꿔서 내일 다시 해 주세요.' : '바꾸지 못했어요';
+        });
+      });
+      sts.appendChild(b);
+    });
+    function paint() { Array.prototype.forEach.call(sts.querySelectorAll('button'), function (b, i) { b.className = STATUS[i][0] === it.status ? 'on' : ''; }); }
+    sts.appendChild(fail);
+    kids.push(sts);
+    return el('div', { cls: 'item' }, kids);
+  }
+  function setStatus(ids, status) {
+    return api('/api/admin/inbox/status', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids: ids, status: status }) })
+      .then(function (r) { return r.json().then(function (d) { if (!d.ok) throw new Error(d.error || 'fail'); return d; }); });
+  }
+  ['fStatus', 'fKind', 'fPage', 'fDays'].forEach(function (id) { $(id).addEventListener('change', function () { loadInbox(false); }); });
+  $('moreBtn').addEventListener('click', function () { loadInbox(true); });
+  $('bulkSeen').addEventListener('click', function () {
+    var ids = inbox.items.filter(function (it) { return it.status !== 'seen'; }).map(function (it) { return it.id; });
+    if (!ids.length) return;
+    var chunks = []; for (var i = 0; i < ids.length; i += 50) chunks.push(ids.slice(i, i + 50));
+    inboxMsg('바꾸는 중이에요…');
+    chunks.reduce(function (p, c) { return p.then(function () { return setStatus(c, 'seen'); }); }, Promise.resolve())
+      .then(function () { loadInbox(false); })
+      .catch(function (e) { inboxMsg(e.message === 'day_full' ? '오늘은 상태를 많이 바꿔서 내일 다시 해 주세요.' : '바꾸지 못했어요', true); loadInbox(false); });
+  });
+  $('csvBtn').addEventListener('click', function () {
+    var q = inboxQuery(); q.set('format', 'csv');
+    api('/api/admin/inbox?' + q.toString()).then(function (r) { if (!r.ok) throw new Error('csv'); return r.blob(); }).then(function (b) {
+      var a = el('a', { href: URL.createObjectURL(b), download: 'inbox.csv' });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }).catch(function (e) { if (e.message !== 'auth') inboxMsg(LOAD_FAIL, true); });
+  });
+
+  // ---------- 내 위치 ----------
+  function loadRank() {
+    var t = $('rankTable'); clear(t);
+    api('/api/admin/rank').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      t.appendChild(el('tr', null, ['학교', '판', '1회', '2회', '3회'].map(function (h, i) { return el('th', { cls: i > 1 ? 'num' : '', text: h }); })));
+      var groups = {}, order = [];
+      d.rows.forEach(function (r) { var k = r.school + '|' + r.ver; if (!groups[k]) { groups[k] = {}; order.push(k); } groups[k][r.round] = r; });
+      if (!order.length) t.appendChild(el('tr', null, [el('td', { colspan: '5', cls: 'thin', text: '아직 응시 기록이 없어요.' })]));
+      order.forEach(function (k) {
+        var p = k.split('|'), tr = el('tr', null, [el('td', { text: p[0] }), el('td', { text: p[1] })]);
+        [1, 2, 3].forEach(function (rd) {
+          var r = groups[k][rd], td = el('td', { cls: 'num' });
+          if (!r) { td.textContent = '-'; td.className = 'num thin'; }
+          else {
+            td.appendChild(document.createTextNode(String(r.n)));
+            if (r.n < d.minN) { td.className = 'num thin'; td.appendChild(el('span', { cls: 'sub', text: '(표본 부족)' })); }
+            td.appendChild(el('span', { cls: 'sub', text: '오늘 ' + r.w }));
+            if (r.w >= d.roundDay) { td.className += ' full'; td.appendChild(el('span', { cls: 'sub', text: '오늘 몫 참' })); }
+          }
+          tr.appendChild(td);
+        });
+        t.appendChild(tr);
+      });
+      var dt = $('rankDays'); clear(dt);
+      dt.appendChild(el('tr', null, [el('th', { text: '날짜(UTC)' }), el('th', { cls: 'num', text: '응시 수' })]));
+      if (!d.days.length) dt.appendChild(el('tr', null, [el('td', { colspan: '2', cls: 'thin', text: '최근 14일 기록이 없어요.' })]));
+      d.days.forEach(function (x) { dt.appendChild(el('tr', null, [el('td', { text: md(x.day) }), el('td', { cls: 'num', text: String(x.n) })])); });
+      $('rankOldest').textContent = d.oldest ? '가장 오래된 날 ' + d.oldest.slice(0, 4) + '-' + d.oldest.slice(4, 6) + '-' + d.oldest.slice(6, 8) : '';
+    }).catch(function (e) { if (e.message !== 'auth') t.appendChild(el('tr', null, [el('td', { cls: 'thin', text: LOAD_FAIL })])); loaded.rank = false; });
+  }
+
+  // ---------- 서버 ----------
+  var QLABEL = { fb: '받은 글 넣기', status: '상태 바꾸기', share: '공유', lb: '랭킹', wc: '투표 줄', ingest: '넣기' };
+  function barRow(name, n, max) {
+    var pct = max ? Math.min(100, n * 100 / max) : 0;
+    var i = el('i'); i.style.width = pct.toFixed(1) + '%';
+    if (pct >= 90) i.className = 'bad'; else if (pct >= 70) i.className = 'warn';
+    var kids = [el('span', { text: name }), el('span', { cls: 'v', text: n.toLocaleString() + ' / ' + max.toLocaleString() + ' (' + Math.round(pct) + '%)' }), el('div', { cls: 'bar' }, [i])];
+    if (n >= max) kids.push(el('span', { cls: 'note', text: '오늘 몫 참 — 내일 09:00(KST) 다시' }));
+    return el('div', { cls: 'bar-row' }, kids);
+  }
+  function loadUsage() {
+    var qr = $('quotaRows'); clear(qr);
+    api('/api/admin/usage').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      var cf = d.usage.filter(function (u) { return /^cf_/.test(u.metric); });
+      var line = $('cfLine'), rows = $('cfRows'); clear(rows);
+      if (!cf.length) line.textContent = 'Cloudflare 숫자 아직 없음 — dailytoolbox 토큰(DTB_CF_TOKEN)이 PC 에 들어가면 하루 2번 들어와요.';
+      d.quotas.forEach(function (q) { qr.appendChild(barRow(QLABEL[q.k] || q.k, q.n, q.max)); });
+      var cl = $('cronLine');
+      if (d.cron.at) {
+        cl.textContent = '마지막 지우기 ' + kst(d.cron.at) + ' · 지운 줄 ' + (d.cron.deleted || 0);
+        cl.className = Date.now() - new Date(d.cron.at).getTime() > 2 * 86400000 ? 'line late' : 'line';
+      } else { cl.textContent = '마지막 지우기 아직 없음'; cl.className = 'line late'; }
+      $('moveLine').textContent = '옛 자료 옮기기: 랭킹 ' + (d.move.lbDone ? '끝' : '전') + ' · 의견 ' + (d.move.fbDone ? '끝(' + d.move.fbMoved + '건)' : d.move.fbMoved + '건 옮김, 남은 것 다음 밤');
+    }).catch(function (e) { if (e.message !== 'auth') qr.appendChild(el('p', { cls: 'msg err', text: LOAD_FAIL })); loaded.usage = false; });
+  }
+
+  // ---------- 광고 ----------
+  function loadAds() {
+    fetch('/api/ads').then(function (r) { return r.json(); }).then(function (d) {
+      var at = d && d.config && d.config.updatedAt;
+      $('adsAt').textContent = at ? '마지막 저장 ' + kst(at) : '저장된 설정이 아직 없어요.';
+    }).catch(function () { $('adsAt').textContent = LOAD_FAIL; });
+  }
+
+  var LOADERS = { inbox: function () { loadInbox(false); }, rank: loadRank, usage: loadUsage, ads: loadAds };
+  var first = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'inbox';
+  show(first);
+  if (first !== 'inbox') { loaded.inbox = true; loadInbox(false); }   // 받은 글 새로 건수 동그라미
+})();

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>관리자 - 데일리 프리 툴박스</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/tool.css">
+<style>
+:root { --accent:#3a3f4a; --accent-deep:#26292f; }
+[hidden] { display:none !important; }
+body { padding-left:20px; padding-right:20px; background:#ffffff; }
+main.adm { max-width:860px; margin:0 auto; padding:20px 0 60px; }
+.adm h1 { font-size:26px; margin:0 0 14px; }
+.tabs { position:sticky; top:0; z-index:5; height:44px; background:#ffffff; border-bottom:1px solid #e3e9f3; display:flex; align-items:center; gap:6px; overflow-x:auto; white-space:nowrap; margin:0 0 14px; }
+.tabs button { flex:0 0 auto; height:32px; padding:0 14px; font-size:14px; border-radius:16px; border:1px solid #e3e9f3; background:#ffffff; color:#5b6472; cursor:pointer; font-family:inherit; position:relative; display:inline-flex; align-items:center; gap:6px; }
+.tabs button.on { background:#3a3f4a; color:#ffffff; border-color:#3a3f4a; }
+.dot { display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; border-radius:9px; padding:0 4px; background:#c0392b; color:#ffffff; font-size:11px; font-weight:700; box-sizing:border-box; }
+.dot[hidden] { display:none; }
+.basis { font-size:12px; color:#5b6472; margin:0 0 10px; }
+.basis.late { color:#b26a00; background:#fff6e5; padding:6px 10px; border-radius:4px; }
+.sum { font-size:14px; margin:0 0 10px; color:#151a23; }
+.filters { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:10px; }
+@media (max-width:599px) { .filters { grid-template-columns:1fr 1fr; } }
+.filters select { min-height:40px; font-size:14px; font-family:inherit; border:1px solid #e3e9f3; border-radius:4px; background:#fff; padding:0 8px; width:100%; }
+.bulk { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+.bulk .btn-ghost { min-height:36px; padding:6px 12px; font-size:13px; }
+.msg { font-size:13px; min-height:18px; color:#5b6472; margin:4px 0 8px; }
+.msg.err { color:#c0392b; }
+.item { border-bottom:1px solid #e3e9f3; padding:12px 0; }
+.item .top { font-size:12px; color:#5b6472; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+.tag { display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:10px; font-size:11px; }
+.tag.opinion { background:#f2f7fe; color:#1e47a8; } .tag.suggest { background:#eef7f1; color:#2f7d4f; } .tag.bug { background:#fdecea; color:#c0392b; }
+.item .txt { font-size:14px; line-height:1.6; color:#151a23; white-space:pre-wrap; word-break:break-word; margin:0 0 6px; }
+.item .ctx { font-size:12px; color:#5b6472; margin:0 0 6px; }
+.sts { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.sts button { height:32px; padding:0 12px; border-radius:16px; font-size:13px; border:1px solid #e3e9f3; background:#ffffff; color:#5b6472; cursor:pointer; font-family:inherit; }
+.sts button.on { background:#3a3f4a; color:#ffffff; border-color:#3a3f4a; }
+.sts .fail { font-size:12px; color:#c0392b; }
+.empty { font-size:14px; color:#5b6472; padding:20px 0; }
+table.t { width:100%; border-collapse:collapse; font-size:13px; }
+table.t th { font-size:12px; color:#5b6472; font-weight:400; text-align:left; border-bottom:1px solid #e3e9f3; padding:8px 6px; }
+table.t td { height:36px; border-bottom:1px solid #e3e9f3; padding:4px 6px; vertical-align:top; }
+table.t .num { text-align:right; font-variant-numeric:tabular-nums; }
+table.t td.full { background:#fdecea; }
+.sub { display:block; font-size:11px; color:#5b6472; }
+.thin { color:#5b6472; }
+.wrap { overflow-x:auto; }
+.bar-row { display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:center; padding:8px 0; border-bottom:1px solid #e3e9f3; font-size:13px; }
+.bar-row .v { font-variant-numeric:tabular-nums; color:#151a23; text-align:right; }
+.bar { grid-column:1 / -1; height:8px; background:#e3e9f3; border-radius:4px; overflow:hidden; }
+.bar i { display:block; height:100%; background:#2b5fd9; }
+.bar i.warn { background:#b26a00; } .bar i.bad { background:#c0392b; }
+.bar-row .note { grid-column:1 / -1; font-size:12px; color:#c0392b; }
+.line { font-size:13px; margin:12px 0 0; color:#151a23; }
+.line.late { color:#b26a00; }
+h2.h { font-size:15px; margin:18px 0 8px; }
+.card .tip { font-size:12px; color:#5b6472; margin-top:8px; }
+</style>
+</head>
+<body>
+<main class="adm">
+  <h1>관리자</h1>
+  <p class="msg" id="authMsg" role="status"></p>
+  <nav class="tabs" id="tabs" aria-label="관리자 탭">
+    <button type="button" data-tab="traffic">유입</button>
+    <button type="button" data-tab="tools">도구</button>
+    <button type="button" data-tab="inbox">받은 글 <span class="dot" id="newDot" hidden></span></button>
+    <button type="button" data-tab="rank">내 위치</button>
+    <button type="button" data-tab="usage">서버</button>
+    <button type="button" data-tab="ads">광고</button>
+  </nav>
+
+  <section id="p-traffic" hidden><p class="empty">유입 숫자는 2단계(12-11)부터 들어와요.</p></section>
+  <section id="p-tools" hidden><p class="empty">도구별 쓰임은 2단계(12-11)부터 들어와요.</p></section>
+
+  <section id="p-inbox" hidden>
+    <p class="basis" id="alertLine"></p>
+    <p class="sum" id="inboxSum"></p>
+    <div class="filters">
+      <select id="fStatus" aria-label="상태"><option value="new">새로</option><option value="seen">봄</option><option value="fixed">고침</option><option value="noreply">답 안 함</option><option value="all">전체</option></select>
+      <select id="fKind" aria-label="종류"><option value="">전체 종류</option><option value="opinion">의견</option><option value="suggest">건의</option><option value="bug">오류 신고</option></select>
+      <select id="fPage" aria-label="쪽"><option value="">전체 쪽</option></select>
+      <select id="fDays" aria-label="기간"><option value="7">7일</option><option value="28">28일</option><option value="0" selected>전체</option></select>
+    </div>
+    <div class="bulk">
+      <button type="button" class="btn-ghost" id="bulkSeen">보이는 글 모두 '봄'으로</button>
+      <button type="button" class="btn-ghost" id="bulkNoreply" hidden>이 쪽·오늘 글 모두 '답 안 함'으로</button>
+      <button type="button" class="btn-ghost" id="csvBtn">CSV 내려받기</button>
+    </div>
+    <p class="msg" id="inboxMsg" role="status"></p>
+    <div id="inboxList"></div>
+    <div class="btn-row"><button type="button" class="btn-ghost" id="moreBtn" hidden>더 보기</button></div>
+  </section>
+
+  <section id="p-rank" hidden>
+    <div class="wrap"><table class="t" id="rankTable"></table></div>
+    <h2 class="h">날짜별 응시 수</h2>
+    <div class="wrap"><table class="t" id="rankDays"></table></div>
+    <p class="line" id="rankOldest"></p>
+  </section>
+
+  <section id="p-usage" hidden>
+    <p class="basis" id="cfLine"></p>
+    <div id="cfRows"></div>
+    <h2 class="h">이 스펙 하루 몫(오늘, UTC)</h2>
+    <div id="quotaRows"></div>
+    <p class="line" id="cronLine"></p>
+    <p class="line" id="moveLine"></p>
+  </section>
+
+  <section id="p-ads" hidden>
+    <div class="card">
+      <p style="margin:0 0 12px">광고 자리 설정은 지금 광고 관리 화면에서 해요.</p>
+      <a class="btn" href="/ads-admin">광고 관리 열기</a>
+      <p class="tip" id="adsAt"></p>
+    </div>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -74,13 +74,166 @@ function better(g, a, b) { return g.lower ? a < b : a > b; }
 // ===== 모의고사 의견 =====
 const FB_TOOLS = { cs2: { maxQid: 200, std: '2027' }, ss2: { maxQid: 240, std: '2027' }, ipe: { maxQid: 300, std: '2027' }, wp: { maxQid: 180, std: '2027' }, acc2: { maxQid: 90, std: '2026' }, cs1: { maxQid: 180, std: '2027' }, acc1: { maxQid: 90, std: '2026' }, 'tf-skku': { maxQid: 399, std: '2026' } };   // 의견을 받는 도구: 문항 번호 범위, 출제기준 판
 const FB_TTL = 60 * 60 * 24 * 400;                         // 400일 뒤 자동 삭제
-const FB_DAILY_MAX = 300;                                  // 하루 저장 상한(랭킹과 KV 쓰기 한도를 함께 쓰므로)
 // 글 안의 이메일·전화번호 꼴은 저장 전에 가린다
 function maskContact(s) {
   return s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '***')
           .replace(/(\+?82[-.\s]?)?0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, '***')
           .replace(/\b0\d{1,2}[-.\s)]\d{3,4}[-.\s]\d{4}\b/g, '***');
 }
+// ===== D1 dtb-main 하루 쓰기 몫 (UTC 날) =====
+// Studio 스펙 2026-11-27-dtb-admin-d1 'dtb-main 하루 쓰기 최악 표'와 같은 숫자. A(tf_rank) 몫 32,400 을 더해 합 49,200 ≤ 5만(무료 10만의 50%).
+// 다음 D1 기능은 그 표에 줄을 더하고 합 5만을 지킨다. 판단은 읽고 → 쓰기라 동시 요청이 몰리면 조금 넘을 수 있다(표 여유 800).
+const D1_DAY_FB_TOOL = 300;      // 모의고사 의견: 도구 하나 하루
+const D1_DAY_FB_MOCK = 300;      // 모의고사 의견: 모든 도구 합 하루
+const D1_DAY_STATUS = 600;       // 받은 글 상태 바꾸기 행 수
+const D1_DAY_SHARE = 1000;       // 밸런스·라인업 공유 만들기 합
+const D1_DAY_LB = 500;           // 랭킹 100위 안 제출 저장
+const D1_DAY_WC = 4000;          // 월드컵 투표 집계 줄 수
+const D1_DAY_INGEST = 1000;      // 숫자 넣기(2b)
+const D1_CRON_DELETE = 2000;     // cron 한 번 지우는 줄 합
+const D1_CRON_FB_MOVE = 500;     // cron 한 번 옛 KV 의견 옮기는 수
+const FB_PAGE = { cs2: '/computer-skills-2', ss2: '/social-survey-2', ipe: '/info-engineer', wp: '/word-processor', acc2: '/accounting-2', cs1: '/computer-skills-1', acc1: '/accounting-1' };
+function fbPageOf(r) { return r.page || FB_PAGE[r.tool] || (/^tf-[a-z]{2,12}$/.test(r.tool || '') ? '/transfer-' + r.tool.slice(3) : ''); }
+function isoDayStart(t = new Date()) { return t.toISOString().slice(0, 10) + 'T00:00:00.000Z'; }
+function utcDayStartMs(t = new Date()) { return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); }
+async function dayCount(env, k, day = utcDay()) {
+  const r = await env.DB.prepare('SELECT n FROM adm_day WHERE day = ?1 AND k = ?2').bind(day, k).first();
+  return r ? r.n : 0;
+}
+function dayAdd(env, k, n, day = utcDay()) {   // batch 에 끼우는 문장
+  return env.DB.prepare('INSERT INTO adm_day (day, k, n) VALUES (?1, ?2, ?3) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n').bind(day, k, n);
+}
+function metaSet(env, k, v) { return env.DB.prepare('INSERT INTO adm_meta (k, v) VALUES (?1, ?2) ON CONFLICT (k) DO UPDATE SET v = excluded.v').bind(k, String(v)); }
+
+// ===== 관리자 인증: Cloudflare Access(이메일 일회용 코드) =====
+// 스펙 변경 이력 (1) 3 — /admin·/api/admin/* 는 Access 앱 하나로 막고, 워커는 Cf-Access-Jwt-Assertion 을 팀 공개 키로 검증해 허용 메일인지 본다.
+// 대시보드 변수(값은 대표가 넣음, 코드·wrangler.jsonc 에 없음): ACCESS_TEAM(예 xxx.cloudflareaccess.com) · ACCESS_AUD(Access 앱 AUD 태그) · ADMIN_EMAIL(허용 메일, 쉼표로 여러 개)
+// ACCESS_JWKS 는 로컬 시험용(운영에는 넣지 않음): 있으면 팀 주소 대신 이 공개 키 JSON 을 쓴다.
+const ADMIN_HOST = 'dailyfreetoolbox.com';   // workers.dev 주소로는 Access 를 건너뛸 수 있어 관리자 API 는 이 호스트에서만
+let accessKeys = null, accessKeysAt = 0;
+function b64urlBytes(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+  const bin = atob(s); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function accessJwks(env) {
+  if (env.ACCESS_JWKS) return JSON.parse(env.ACCESS_JWKS).keys || [];
+  if (accessKeys && Date.now() - accessKeysAt < 3600 * 1000) return accessKeys;
+  const r = await fetch(`https://${env.ACCESS_TEAM}/cdn-cgi/access/certs`, { cf: { cacheTtl: 3600 } });
+  if (!r.ok) throw new Error('certs ' + r.status);
+  accessKeys = (await r.json()).keys || []; accessKeysAt = Date.now();
+  return accessKeys;
+}
+// 통과하면 null, 아니면 오류 응답
+async function adminOk(request, env, host) {
+  if (!env.ACCESS_AUD || !env.ADMIN_EMAIL || (!env.ACCESS_TEAM && !env.ACCESS_JWKS)) return json({ ok: false, error: 'no_access_config' }, 503);
+  if (host !== ADMIN_HOST && !env.ACCESS_JWKS) return json({ ok: false, error: 'forbidden' }, 403);
+  const jwt = request.headers.get('cf-access-jwt-assertion') || '';
+  const parts = jwt.split('.');
+  if (parts.length !== 3) return json({ ok: false, error: 'forbidden' }, 403);
+  try {
+    const head = JSON.parse(new TextDecoder().decode(b64urlBytes(parts[0])));
+    const body = JSON.parse(new TextDecoder().decode(b64urlBytes(parts[1])));
+    if (head.alg !== 'RS256') throw new Error('alg');
+    const jwk = (await accessJwks(env)).find(k => k.kid === head.kid);
+    if (!jwk) throw new Error('kid');
+    const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const good = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64urlBytes(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    if (!good) throw new Error('sig');
+    const now = Math.floor(Date.now() / 1000);
+    if (!body.exp || body.exp < now || (body.nbf && body.nbf > now + 60)) throw new Error('exp');
+    const aud = Array.isArray(body.aud) ? body.aud : [body.aud];
+    if (!aud.includes(env.ACCESS_AUD)) throw new Error('aud');
+    if (env.ACCESS_TEAM && body.iss !== `https://${env.ACCESS_TEAM}`) throw new Error('iss');
+    const allow = String(env.ADMIN_EMAIL).toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+    if (!allow.includes(String(body.email || '').toLowerCase())) throw new Error('email');
+  } catch (e) {
+    console.error('adm_auth', e && e.message);   // 메일·토큰 값은 남기지 않는다
+    return json({ ok: false, error: 'forbidden' }, 403);
+  }
+  return null;
+}
+// CSV 칸: 수식으로 읽히는 첫 글자 앞에 ' , 따옴표로 감쌈
+function csvCell(v) {
+  let s = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function kstStamp(iso) {
+  const t = new Date(new Date(iso).getTime() + 9 * 3600 * 1000).toISOString();
+  return t.slice(0, 10) + ' ' + t.slice(11, 16);
+}
+
+// ===== 공유(밸런스·라인업): D1 먼저, 없으면 옛 KV(4단계에 KV 읽기 뺌) =====
+async function shareGet(env, kind, id) {   // kind 'bg' | 'lu' → 옛 KV 값과 같은 꼴, 없거나 만료면 null
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare(`SELECT body, expires_at FROM ${kind === 'bg' ? 'bg_shares' : 'lu_shares'} WHERE id = ?1`).bind(id).first();
+      if (row) return row.expires_at && row.expires_at < Date.now() / 1000 ? null : JSON.parse(row.body);
+    } catch (e) { console.error('adm_share', e && e.message); }
+  }
+  return env.WORLDCUP_KV ? await env.WORLDCUP_KV.get(kind + ':' + id, 'json') : null;
+}
+async function shareCreate(env, request, kind, rec) {   // 성공하면 null, 아니면 오류 응답
+  if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (!rateOk(kind + 's:' + ip, 20, 60 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
+  try {
+    const since = utcDayStartMs();
+    const c = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM bg_shares WHERE created_at >= ?1) + (SELECT COUNT(*) FROM lu_shares WHERE created_at >= ?1) AS n').bind(since).first();
+    if (c && c.n >= D1_DAY_SHARE) return json({ ok: false, error: 'quota' }, 429);
+    await env.DB.prepare(`INSERT INTO ${kind === 'bg' ? 'bg_shares' : 'lu_shares'} (id, body, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)`)
+      .bind(rec.id, JSON.stringify(rec.body), rec.body.createdAt, rec.body.expiresAt).run();
+  } catch (e) {
+    console.error('adm_share', e && e.message);
+    return json({ ok: false, error: 'quota' }, 429);
+  }
+  return null;
+}
+
+// ===== 랭킹: 옛 전체판(lb_legacy, 옮기기 전엔 KV) · 이번 주 KV 판 + D1 lb_scores 를 합친 목록 =====
+function lbMerge(g, lists) {
+  const seen = new Set(), out = [];
+  for (const e of lists.flat()) {
+    if (!e || typeof e.s !== 'number') continue;
+    const k = JSON.stringify([e.n, e.s, e.m || '', e.d || '']);
+    if (seen.has(k)) continue; seen.add(k); out.push({ n: e.n, s: e.s, m: e.m || '', d: e.d || '' });
+  }
+  out.sort((a, b) => g.lower ? a.s - b.s : b.s - a.s);   // 안정 정렬: 같은 점수는 먼저 넣은 줄(옛 판 → D1 id 순)이 위
+  if (out.length > LB_SIZE) out.length = LB_SIZE;
+  return out;
+}
+async function lbBoards(env, game, g, wk) {
+  const ord = g.lower ? 'score ASC, id ASC' : 'score DESC, id ASC';
+  const [leg, allRows, weekRows, kvWeek] = await Promise.all([
+    env.DB.prepare('SELECT body FROM lb_legacy WHERE game = ?1').bind(game).first(),
+    env.DB.prepare(`SELECT name AS n, score AS s, meta AS m, day AS d FROM lb_scores WHERE game = ?1 ORDER BY ${ord} LIMIT ${LB_SIZE}`).bind(game).all(),
+    env.DB.prepare(`SELECT name AS n, score AS s, meta AS m, day AS d FROM lb_scores WHERE game = ?1 AND week = ?2 ORDER BY ${ord} LIMIT ${LB_SIZE}`).bind(game, wk).all(),
+    env.WORLDCUP_KV ? env.WORLDCUP_KV.get(`lb:${game}:${wk}`, 'json') : null
+  ]);
+  let old = null;
+  if (leg) { try { old = JSON.parse(leg.body); } catch { old = []; } }
+  else if (env.WORLDCUP_KV) old = await env.WORLDCUP_KV.get(`lb:${game}:all`, 'json');   // cron 이 옮기기 전
+  return {
+    all: lbMerge(g, [Array.isArray(old) ? old : [], allRows.results || []]),
+    weekly: lbMerge(g, [Array.isArray(kvWeek) ? kvWeek : [], weekRows.results || []])
+  };
+}
+
+// ===== 월드컵 집계: D1 에 행이 있으면 {total, stats}, 없으면 null(KV 값을 씀) =====
+async function wcStatsOf(env, id) {
+  const [p, rs] = await env.DB.batch([
+    env.DB.prepare('SELECT total FROM wc_plays WHERE wc_id = ?1').bind(id),
+    env.DB.prepare('SELECT idx, played, champion FROM wc_stats WHERE wc_id = ?1').bind(id)
+  ]);
+  const row = p.results && p.results[0];
+  if (!row) return null;
+  const stats = {};
+  for (const r of rs.results || []) stats[r.idx] = { played: r.played, champion: r.champion };
+  return { total: row.total, stats };
+}
+
 // ===== 편입영어 모의고사 '응시자 중 내 위치' =====
 // 이 기능 저장은 D1 dtb-main(바인딩 DB, dailytoolbox 계정) tf_rank_dist·tf_rank_day. 저장 1건 = 한 batch 에 D1 쓰기 2줄, 회차당 하루 TF_RANK_ROUND_DAY(행 81개 합 최대 8,100건 = 16,200줄, 무료 하루 10만 가정), 요청 1건 = 읽기 1~2줄. KV 는 쓰지 않는다. Studio 스펙 2026-11-27-dtb-transfer-rank 변경 이력 (5)
 // 저장은 학교·회차·판·점수 칸(100점 기준 1점 단위) 합계와 날짜별 응시 수뿐. IP·User-Agent·시각은 저장하지 않는다(rateOk 메모리 대조만).
@@ -165,6 +318,183 @@ function json(body, status = 200, extra = {}) {
 
 function isPrivate(ip) {
   return /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|::1$|fc|fd|fe80)/i.test(ip);
+}
+
+// ===== 관리자 API 본문 =====
+const INBOX_STATUS = ['new', 'seen', 'fixed', 'noreply'];
+const INBOX_KIND = ['opinion', 'suggest', 'bug'];
+const KIND_KO = { opinion: '의견', suggest: '건의', bug: '오류 신고' };
+const STATUS_KO = { new: '새로', seen: '봄', fixed: '고침', noreply: '답 안 함' };
+function inboxWhere(url) {   // 고르기 → [조건들, 값들], 목록 밖 값이면 null
+  const w = [], v = [];
+  const st = url.searchParams.get('status') || 'new';
+  if (st !== 'all') { if (!INBOX_STATUS.includes(st)) return null; w.push('status = ?'); v.push(st); }
+  const kind = url.searchParams.get('kind') || '';
+  if (kind) { if (!INBOX_KIND.includes(kind)) return null; w.push('kind = ?'); v.push(kind); }
+  const page = url.searchParams.get('page') || '';
+  if (page) {   // 보내기 글은 page 칸, 모의고사 의견은 tool → 쪽
+    const tools = Object.keys(FB_PAGE).filter(k => FB_PAGE[k] === page);
+    if (/^\/transfer-[a-z]{2,12}$/.test(page)) tools.push('tf-' + page.slice(10));
+    w.push('(page = ? OR (page IS NULL AND tool IN (SELECT value FROM json_each(?))))'); v.push(page, JSON.stringify(tools));
+  }
+  const days = Number(url.searchParams.get('days') || 0);
+  if (days === 7 || days === 28) { w.push('created_at >= ?'); v.push(new Date(Date.now() - days * 86400000).toISOString()); }
+  return [w, v];
+}
+function inboxItem(r) {
+  let ctx = null; if (r.ctx) { try { ctx = JSON.parse(r.ctx); } catch { ctx = null; } }
+  return { id: r.id, kind: r.kind, src: r.src, page: fbPageOf(r), tool: r.tool, qid: r.qid, took: r.took, text: r.text, ctx, status: r.status, created_at: r.created_at };
+}
+async function adminInbox(env, url) {
+  const f = inboxWhere(url);
+  if (!f) return json({ ok: false, error: 'bad_request' }, 400);
+  const [w, v] = f;
+  const csv = url.searchParams.get('format') === 'csv';
+  const before = url.searchParams.get('before') || '';
+  if (!csv && before) { const [bt, bi] = before.split('|'); w.push('(created_at < ? OR (created_at = ? AND id < ?))'); v.push(bt, bt, bi || ''); }
+  const limit = csv ? 5000 : Math.max(1, Math.min(50, Number(url.searchParams.get('limit')) || 50));
+  const sql = `SELECT id, kind, src, page, tool, qid, took, text, ctx, status, created_at FROM fb_inbox ${w.length ? 'WHERE ' + w.join(' AND ') : ''} ORDER BY created_at DESC, id DESC LIMIT ${limit + 1}`;
+  const rows = (await env.DB.prepare(sql).bind(...v).all()).results || [];
+  const more = rows.length > limit; if (more) rows.length = limit;
+  if (csv) {
+    const head = ['시각(KST)', '종류', '상태', '쪽', '문항', '응시 여부', '글', '붙은 정보'];
+    const lines = [head.map(csvCell).join(',')];
+    for (const r of rows) {
+      const it = inboxItem(r);
+      const qn = it.qid ? (/^tf-/.test(it.tool || '') ? `${Math.floor(it.qid / 100)}회 ${it.qid % 100}번` : `${it.qid}번`) : '';
+      const ctxs = it.ctx ? `화면 ${it.ctx.vw}×${it.ctx.vh} · ${it.ctx.br} · ${it.ctx.os} · ${it.ctx.lang}` : '';
+      lines.push([kstStamp(it.created_at), KIND_KO[it.kind] || it.kind, STATUS_KO[it.status] || it.status, it.page, qn, it.took === 'yes' ? '응시함' : it.took === 'no' ? '응시 안 함' : '', it.text, ctxs].map(csvCell).join(','));
+    }
+    return new Response('﻿' + lines.join('\r\n') + '\r\n', { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': `attachment; filename="inbox-${utcDay()}.csv"` } });
+  }
+  const [cnt, pg, al] = await env.DB.batch([
+    env.DB.prepare("SELECT SUM(status = 'new') AS new_n, SUM(created_at >= ?1) AS today_n, SUM(created_at >= ?2) AS week_n FROM fb_inbox").bind(isoDayStart(), new Date(Date.now() - 7 * 86400000).toISOString()),
+    env.DB.prepare('SELECT DISTINCT page, tool FROM fb_inbox'),
+    env.DB.prepare("SELECT v FROM adm_meta WHERE k = 'alert_at'")
+  ]);
+  const c = (cnt.results && cnt.results[0]) || {};
+  const pages = [...new Set((pg.results || []).map(fbPageOf).filter(Boolean))].sort();
+  const last = rows[rows.length - 1];
+  return json({ ok: true, items: rows.map(inboxItem), next: more && last ? last.created_at + '|' + last.id : null,
+    counts: { new: c.new_n || 0, today: c.today_n || 0, week: c.week_n || 0 }, pages, alertAt: (al.results && al.results[0] && al.results[0].v) || null });
+}
+async function adminInboxStatus(env, request) {
+  let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+  const status = b && b.status;
+  if (!INBOX_STATUS.includes(status)) return json({ ok: false, error: 'bad_status' }, 400);
+  const ids = Array.isArray(b.ids) ? b.ids.filter(x => typeof x === 'string' && /^[0-9a-z]{4,24}$/.test(x)) : [];
+  if (!ids.length || ids.length > 50 || ids.length !== b.ids.length) return json({ ok: false, error: 'bad_request' }, 400);
+  if (await dayCount(env, 'status') + ids.length > D1_DAY_STATUS) return json({ ok: false, error: 'day_full' }, 429);
+  const [r] = await env.DB.batch([
+    env.DB.prepare('UPDATE fb_inbox SET status = ?1, status_at = ?2 WHERE id IN (SELECT value FROM json_each(?3)) AND status <> ?1').bind(status, new Date().toISOString(), JSON.stringify(ids)),
+    dayAdd(env, 'status', ids.length)
+  ]);
+  return json({ ok: true, changed: (r.meta && r.meta.changes) || 0 });
+}
+async function adminRank(env) {
+  const since = utcDay(new Date(Date.now() - 13 * 86400000));
+  const [d, days, mn] = await env.DB.batch([
+    env.DB.prepare("SELECT school, round, ver, n, d, w FROM tf_rank_dist WHERE school <> '_check' ORDER BY school, ver, round"),
+    env.DB.prepare("SELECT day, SUM(n) AS n FROM tf_rank_day WHERE school <> '_check' AND day >= ?1 GROUP BY day ORDER BY day DESC").bind(since),
+    env.DB.prepare("SELECT MIN(day) AS d FROM tf_rank_day WHERE school <> '_check'")
+  ]);
+  const today = utcDay();
+  return json({ ok: true, today, roundDay: TF_RANK_ROUND_DAY, minN: TF_RANK_MIN_N,
+    rows: (d.results || []).map(r => ({ school: r.school, round: r.round, ver: r.ver, n: r.n, w: r.d === today ? r.w : 0 })),
+    days: days.results || [], oldest: (mn.results && mn.results[0] && mn.results[0].d) || null });
+}
+async function adminUsage(env) {
+  const today = utcDay(), since = utcDay(new Date(Date.now() - 86400000));
+  const [u, dd, fb, sh, meta] = await env.DB.batch([
+    env.DB.prepare('SELECT day, metric, value, at FROM adm_usage_daily WHERE day >= ?1 ORDER BY day DESC, metric').bind(since),
+    env.DB.prepare('SELECT k, n FROM adm_day WHERE day = ?1').bind(today),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM fb_inbox WHERE src = 'mock' AND created_at >= ?1").bind(isoDayStart()),
+    env.DB.prepare('SELECT (SELECT COUNT(*) FROM bg_shares WHERE created_at >= ?1) + (SELECT COUNT(*) FROM lu_shares WHERE created_at >= ?1) AS n').bind(utcDayStartMs()),
+    env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('cron_at', 'cron_deleted', 'lb_legacy_done', 'fb_done', 'fb_moved')")
+  ]);
+  const day = {}; for (const r of dd.results || []) day[r.k] = r.n;
+  const m = {}; for (const r of meta.results || []) m[r.k] = r.v;
+  return json({ ok: true, today,
+    quotas: [
+      { k: 'fb', n: (fb.results[0] || {}).n || 0, max: D1_DAY_FB_MOCK },
+      { k: 'status', n: day.status || 0, max: D1_DAY_STATUS },
+      { k: 'share', n: (sh.results[0] || {}).n || 0, max: D1_DAY_SHARE },
+      { k: 'lb', n: day.lb || 0, max: D1_DAY_LB },
+      { k: 'wc', n: day.wc || 0, max: D1_DAY_WC },
+      { k: 'ingest', n: day.ingest || 0, max: D1_DAY_INGEST }
+    ],
+    usage: u.results || [],
+    cron: { at: m.cron_at || null, deleted: m.cron_deleted != null ? Number(m.cron_deleted) : null },
+    move: { lbDone: m.lb_legacy_done === '1', fbDone: m.fb_done === '1', fbMoved: Number(m.fb_moved || 0) } });
+}
+
+// ===== 밤 cron: 이 스펙 몫(A 의 tf_rank 지우기 뒤). 단계마다 따로 try/catch =====
+async function admCron(env, now) {
+  const nowMs = now.getTime();
+  let left = D1_CRON_DELETE, deleted = 0;
+  const del = async (name, stmt) => {   // stmt(남은 몫) → 지운 줄 수를 몫에서 뺀다
+    if (left <= 0) return;
+    try { const r = await stmt(left).run(); const c = (r.meta && r.meta.changes) || 0; left -= c; deleted += c; }
+    catch (e) { console.error('adm_cron', name, e && e.message); }
+  };
+  // ① 지우기
+  const nowS = Math.floor(nowMs / 1000);
+  await del('bg', n => env.DB.prepare('DELETE FROM bg_shares WHERE id IN (SELECT id FROM bg_shares WHERE expires_at < ?1 LIMIT ?2)').bind(nowS, n));
+  await del('lu', n => env.DB.prepare('DELETE FROM lu_shares WHERE id IN (SELECT id FROM lu_shares WHERE expires_at < ?1 LIMIT ?2)').bind(nowS, n));
+  await del('fb', n => env.DB.prepare('DELETE FROM fb_inbox WHERE id IN (SELECT id FROM fb_inbox WHERE created_at < ?1 LIMIT ?2)').bind(new Date(nowMs - FB_TTL * 1000).toISOString(), n));
+  // 랭킹: D1 전체 100위 밖이면서 (주가 21일 지났거나 그 주 100위 밖). 옛 전체판과 합치면 순위는 더 밀릴 수만 있어, D1 순위 기준은 덜 지우는 쪽
+  const lowerGames = JSON.stringify(Object.keys(SCORE_GAMES).filter(k => SCORE_GAMES[k].lower));
+  await del('lb', n => env.DB.prepare(`DELETE FROM lb_scores WHERE id IN (SELECT id FROM (
+      SELECT id, week,
+        ROW_NUMBER() OVER (PARTITION BY game ORDER BY CASE WHEN game IN (SELECT value FROM json_each(?1)) THEN score ELSE -score END, id) AS ra,
+        ROW_NUMBER() OVER (PARTITION BY game, week ORDER BY CASE WHEN game IN (SELECT value FROM json_each(?1)) THEN score ELSE -score END, id) AS rw
+      FROM lb_scores) WHERE ra > ?2 AND (week < ?3 OR rw > ?2) LIMIT ?4)`).bind(lowerGames, LB_SIZE, weekKey(new Date(nowMs - 21 * 86400000)), n));
+  const wcCut = nowMs - SHARE_TTL * 1000;   // 월드컵 내용(KV)이 만든 날 + 30일에 사라지므로 집계도 함께
+  await del('wc_stats', n => env.DB.prepare('DELETE FROM wc_stats WHERE (wc_id, idx) IN (SELECT s.wc_id, s.idx FROM wc_stats s JOIN wc_plays p ON p.wc_id = s.wc_id WHERE p.created_at < ?1 LIMIT ?2)').bind(wcCut, n));
+  await del('wc_plays', n => env.DB.prepare('DELETE FROM wc_plays WHERE wc_id IN (SELECT wc_id FROM wc_plays p WHERE created_at < ?1 AND NOT EXISTS (SELECT 1 FROM wc_stats s WHERE s.wc_id = p.wc_id) LIMIT ?2)').bind(wcCut, n));
+  // ② 옛 KV 자료 옮기기(한때). KV 키는 지우지 않는다
+  let meta = {};
+  try { for (const r of (await env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('lb_legacy_done', 'fb_done', 'fb_cursor', 'fb_moved')").all()).results || []) meta[r.k] = r.v; }
+  catch (e) { console.error('adm_cron', 'meta', e && e.message); meta = null; }
+  if (meta && env.WORLDCUP_KV && meta.lb_legacy_done !== '1') {
+    try {
+      const games = Object.keys(SCORE_GAMES);
+      const vals = await Promise.all(games.map(g => env.WORLDCUP_KV.get(`lb:${g}:all`, 'json')));
+      const rows = games.map((g, i) => [g, JSON.stringify(Array.isArray(vals[i]) ? vals[i] : [])]);
+      await env.DB.batch([
+        env.DB.prepare("INSERT OR REPLACE INTO lb_legacy (game, body, at) SELECT j.value->>'$[0]', j.value->>'$[1]', ?2 FROM json_each(?1) j").bind(JSON.stringify(rows), now.toISOString()),
+        metaSet(env, 'lb_legacy_done', '1')
+      ]);
+    } catch (e) { console.error('adm_cron', 'lb_legacy', e && e.message); }
+  }
+  if (meta && env.WORLDCUP_KV && meta.fb_done !== '1') {
+    try {
+      const opt = { prefix: 'fb:', limit: D1_CRON_FB_MOVE }; if (meta.fb_cursor) opt.cursor = meta.fb_cursor;
+      const lst = await env.WORLDCUP_KV.list(opt);
+      const vals = await Promise.all(lst.keys.map(k => env.WORLDCUP_KV.get(k.name, 'json')));
+      const rows = [];
+      lst.keys.forEach((k, i) => {
+        const v = vals[i]; if (!v || !v.t) return;
+        rows.push({ id: k.name.split(':').pop(), tool: v.tool || k.name.split(':')[1] || null, qid: Number.isInteger(v.qid) ? v.qid : null, took: v.took === 'yes' || v.took === 'no' ? v.took : null, text: String(v.text || ''), std: v.std || null, t: v.t });
+      });
+      const done = lst.list_complete || !lst.cursor;
+      await env.DB.batch([
+        env.DB.prepare("INSERT OR IGNORE INTO fb_inbox (id, kind, src, page, tool, qid, took, text, std, status, created_at) SELECT j.value->>'$.id', 'opinion', 'mock', NULL, j.value->>'$.tool', j.value->>'$.qid', j.value->>'$.took', j.value->>'$.text', j.value->>'$.std', 'new', j.value->>'$.t' FROM json_each(?1) j").bind(JSON.stringify(rows)),
+        // 옮긴 수 = 바로 앞 문장이 실제로 넣은 줄(이미 있던 id 는 세지 않음)
+        env.DB.prepare("INSERT INTO adm_meta (k, v) VALUES ('fb_moved', CAST(changes() AS TEXT)) ON CONFLICT (k) DO UPDATE SET v = CAST(CAST(v AS INTEGER) + changes() AS TEXT)"),
+        metaSet(env, 'fb_cursor', done ? '' : lst.cursor),
+        metaSet(env, 'fb_done', done ? '1' : '0')
+      ]);
+    } catch (e) { console.error('adm_cron', 'fb_move', e && e.message); }
+  }
+  // ③ 남김
+  try {
+    await env.DB.batch([
+      metaSet(env, 'cron_at', now.toISOString()),
+      metaSet(env, 'cron_deleted', deleted),
+      env.DB.prepare('INSERT INTO adm_usage_daily (day, metric, value, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (day, metric) DO UPDATE SET value = excluded.value, at = excluded.at').bind(utcDay(now), 'cron_deleted', deleted, now.toISOString())
+    ]);
+  } catch (e) { console.error('adm_cron', 'meta_save', e && e.message); }
 }
 
 export default {
@@ -294,10 +624,10 @@ export default {
       return json({ ok: true, n: row ? row.n : 0, today: row && row.d === utcDay() ? row.w : 0 }, 200, { 'cache-control': 'public, max-age=60' });
     }
 
-    // ---- 모의고사 의견: 글·문항 번호·응시 여부만 KV 에 400일 저장. IP·기기 정보는 저장하지 않는다 ----
+    // ---- 모의고사 의견: 글·문항 번호·응시 여부만 D1 fb_inbox 에 400일 저장(scheduled 가 지움). IP·기기 정보는 저장하지 않는다 ----
     if (url.pathname === '/api/feedback' && request.method === 'POST') {
       if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       let body;
       try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
       const tool = FB_TOOLS[body.tool] || (/^tf-[a-z]{2,12}$/.test(String(body.tool)) ? { maxQid: 399, std: '2026' } : null);   // 편입영어 모의고사는 학교마다 tf-<학교>, qid = 회차×100+문항
@@ -309,17 +639,14 @@ export default {
       const took = body.took === 'yes' || body.took === 'no' ? body.took : null;
       const ip = request.headers.get('CF-Connecting-IP') || '';
       if (!rateOk('fbh:' + ip, 5, 60 * 60 * 1000) || !rateOk('fbd:' + ip, 20, 24 * 60 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
-      const now = new Date(), kst = new Date(now.getTime() + 9 * 3600 * 1000);
-      const day = kst.toISOString().slice(0, 10).replace(/-/g, '');
-      const cntKey = `fbc:${body.tool}:${day}`;                          // 하루 상한 세는 키(이틀 뒤 삭제). 목록 앞머리 fb: 와 겹치지 않게 따로 둔다
-      const cnt = Number(await env.WORLDCUP_KV.get(cntKey)) || 0;
-      if (cnt >= FB_DAILY_MAX) return json({ ok: false, error: 'daily_full' }, 429);
-      const key = `fb:${body.tool}:${day}:${wcGenId()}`;
-      const exp = Math.floor(now.getTime() / 1000) + FB_TTL;
-      try {
-        await env.WORLDCUP_KV.put(key, JSON.stringify({ t: now.toISOString(), tool: body.tool, qid, took, text, std: tool.std }), { expiration: exp });
-        await env.WORLDCUP_KV.put(cntKey, String(cnt + 1), { expirationTtl: 2 * 24 * 3600 });
+      const now = new Date();
+      try {   // 하루 상한(UTC 날): 그 도구 D1_DAY_FB_TOOL · 모의고사 전체 D1_DAY_FB_MOCK
+        const c = await env.DB.prepare("SELECT COUNT(*) AS all_n, SUM(tool = ?1) AS tool_n FROM fb_inbox WHERE src = 'mock' AND created_at >= ?2").bind(String(body.tool), isoDayStart(now)).first();
+        if ((c.tool_n || 0) >= D1_DAY_FB_TOOL || (c.all_n || 0) >= D1_DAY_FB_MOCK) return json({ ok: false, error: 'daily_full' }, 429);
+        await env.DB.prepare("INSERT INTO fb_inbox (id, kind, src, page, tool, qid, took, text, std, status, created_at) VALUES (?1, 'opinion', 'mock', NULL, ?2, ?3, ?4, ?5, ?6, 'new', ?7)")
+          .bind(wcGenId() + wcGenId().slice(0, 4), String(body.tool), qid, took, text, tool.std, now.toISOString()).run();
       } catch (e) {
+        console.error('adm_fb', e && e.message);
         return json({ ok: false, error: 'quota' }, 429);
       }
       return json({ ok: true });
@@ -328,7 +655,7 @@ export default {
     // ---- 밸런스 게임: 짧은 공유 링크 (제목 + A/B 질문 목록을 KV 에 30일 저장) ----
     if (url.pathname === '/api/balance' && request.method === 'POST') {
       if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       let body;
       try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
       const title = String(body.title || '밸런스 게임').slice(0, 60);
@@ -338,18 +665,15 @@ export default {
       if (pairs.length < 1) return json({ ok: false, error: 'need_more_items' }, 400);
       const id = wcGenId();
       const createdAt = Date.now(), expiresAt = expiresAtOf(createdAt);
-      try {
-        await env.WORLDCUP_KV.put('bg:' + id, JSON.stringify({ title, pairs, createdAt, expiresAt }), { expiration: expiresAt });
-      } catch (e) {
-        return json({ ok: false, error: 'quota' }, 429);
-      }
+      const bad = await shareCreate(env, request, 'bg', { id, body: { title, pairs, createdAt, expiresAt } });
+      if (bad) return bad;
       return json({ ok: true, id, expiresAt });
     }
     if (url.pathname === '/api/balance' && request.method === 'GET') {
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB && !env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
       const id = (url.searchParams.get('id') || '').trim();
       if (!/^[0-9a-z]{4,16}$/.test(id)) return json({ ok: false, error: 'invalid_id' }, 400);
-      const data = await env.WORLDCUP_KV.get('bg:' + id, 'json');
+      const data = await shareGet(env, 'bg', id);
       if (!data) return json({ ok: false, error: 'not_found' }, 404);
       return json({ ok: true, title: data.title, pairs: data.pairs, expiresAt: data.expiresAt || expiresAtOf(data.createdAt || Date.now()) }, 200, { 'cache-control': 'public, max-age=3600' });
     }
@@ -357,7 +681,7 @@ export default {
     // ---- 축구 라인업: 짧은 공유 링크 (경기 정보·명단·배치·메모를 KV 에 30일 저장) ----
     if (url.pathname === '/api/lineup' && request.method === 'POST') {
       if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       let b;
       try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
       const str = (v, n) => String(v || '').slice(0, n);
@@ -371,18 +695,15 @@ export default {
       const data = { team: str(b.team, 30), vs: str(b.vs, 30), when: str(b.when, 30), place: str(b.place, 30), size, formation: str(b.formation, 12), color: Math.max(0, Math.min(7, +b.color || 0)), players, slots, memo: str(b.memo, 1000) };
       const id = wcGenId();
       const createdAt = Date.now(), expiresAt = expiresAtOf(createdAt);
-      try {
-        await env.WORLDCUP_KV.put('lu:' + id, JSON.stringify({ data, createdAt, expiresAt }), { expiration: expiresAt });
-      } catch (e) {
-        return json({ ok: false, error: 'quota' }, 429);
-      }
+      const bad = await shareCreate(env, request, 'lu', { id, body: { data, createdAt, expiresAt } });
+      if (bad) return bad;
       return json({ ok: true, id, expiresAt });
     }
     if (url.pathname === '/api/lineup' && request.method === 'GET') {
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB && !env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
       const id = (url.searchParams.get('id') || '').trim();
       if (!/^[0-9a-z]{4,16}$/.test(id)) return json({ ok: false, error: 'invalid_id' }, 400);
-      const rec = await env.WORLDCUP_KV.get('lu:' + id, 'json');
+      const rec = await shareGet(env, 'lu', id);
       if (!rec) return json({ ok: false, error: 'not_found' }, 404);
       return json({ ok: true, data: rec.data, expiresAt: rec.expiresAt }, 200, { 'cache-control': 'public, max-age=3600' });
     }
@@ -467,19 +788,26 @@ export default {
       }
     }
 
-    // ---- 게임 랭킹: 조회 ----
+    // ---- 게임 랭킹: 조회 (옛 전체판·이번 주 KV 판 + D1 합친 목록, 엣지 30초) ----
     if (url.pathname === '/api/score' && request.method === 'GET') {
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       const game = url.searchParams.get('game') || '';
-      if (!SCORE_GAMES[game]) return json({ ok: false, error: 'unknown_game' }, 400);
+      const g = SCORE_GAMES[game];
+      if (!g) return json({ ok: false, error: 'unknown_game' }, 400);
       const wk = weekKey();
-      const [all, week] = await Promise.all([env.WORLDCUP_KV.get(`lb:${game}:all`, 'json'), env.WORLDCUP_KV.get(`lb:${game}:${wk}`, 'json')]);
-      return json({ ok: true, week: wk, all: all || [], weekly: week || [] }, 200, { 'cache-control': 'public, max-age=30' });
+      const ck = new Request(`https://${host}/api/score/cache/${encodeURIComponent(game)}/${wk}`);
+      const hit = await caches.default.match(ck); if (hit) return hit;
+      let bd;
+      try { bd = await lbBoards(env, game, g, wk); }
+      catch (e) { console.error('adm_lb', e && e.message); return json({ ok: false, error: 'db' }, 503); }
+      const res = json({ ok: true, week: wk, all: bd.all, weekly: bd.weekly }, 200, { 'cache-control': 'public, max-age=30' });
+      ctx.waitUntil(caches.default.put(ck, res.clone()));
+      return res;
     }
-    // ---- 게임 랭킹: 등록 (100위 안에 들 때만 KV 에 씀) ----
+    // ---- 게임 랭킹: 등록 (합친 목록 100위 안이고 하루 몫 안이면 D1 lb_scores 1행) ----
     if (url.pathname === '/api/score' && request.method === 'POST') {
       if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       const ip = request.headers.get('cf-connecting-ip') || '0';
       if (!rateOk(ip, 5, 60000)) return json({ ok: false, error: 'rate' }, 429);
       let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
@@ -499,20 +827,28 @@ export default {
       const meta = String(b.meta || '').slice(0, 20);
       const entry = { n: name, s: score, m: meta, d: new Date().toISOString().slice(0, 10) };
       const wk = weekKey();
-      const keys = [`lb:${game}:all`, `lb:${game}:${wk}`];
-      const boards = await Promise.all(keys.map(k => env.WORLDCUP_KV.get(k, 'json')));
-      const ranks = [], writes = [];
-      const lists = boards.map(bd => Array.isArray(bd) ? bd : []);
-      lists.forEach((list, i) => {
+      let lists;
+      try { const bd = await lbBoards(env, game, g, wk); lists = [bd.all, bd.weekly]; }
+      catch (e) { console.error('adm_lb', e && e.message); return json({ ok: true, saved: false, rankAll: null, rankWeek: null, week: wk, all: [], weekly: [] }); }
+      const ranks = lists.map(list => {
         let pos = list.findIndex(e => better(g, score, e.s)); if (pos < 0) pos = list.length;
-        if (pos >= LB_SIZE) { ranks.push(null); return; }
+        if (pos >= LB_SIZE) return null;
         list.splice(pos, 0, entry); if (list.length > LB_SIZE) list.length = LB_SIZE;
-        ranks.push(pos + 1);
-        const opts = i === 1 ? { expirationTtl: 60 * 60 * 24 * 21 } : {};  // 주간 보드는 3주 뒤 자동 삭제
-        writes.push(env.WORLDCUP_KV.put(keys[i], JSON.stringify(list), opts));
+        return pos + 1;
       });
       let saved = true;
-      try { await Promise.all(writes); } catch (e) { saved = false; }
+      if (ranks[0] || ranks[1]) {
+        try {
+          if (await dayCount(env, 'lb') >= D1_DAY_LB) saved = false;
+          else {
+            await env.DB.batch([
+              env.DB.prepare('INSERT INTO lb_scores (game, week, name, score, meta, day) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(game, wk, name, score, meta, entry.d),
+              dayAdd(env, 'lb', 1)
+            ]);
+            try { await caches.default.delete(new Request(`https://${host}/api/score/cache/${encodeURIComponent(game)}/${wk}`)); } catch (e) { }
+          }
+        } catch (e) { console.error('adm_lb', e && e.message); saved = false; }
+      }
       return json({ ok: true, saved, rankAll: ranks[0], rankWeek: ranks[1], week: wk, all: lists[0], weekly: lists[1] });
     }
 
@@ -549,49 +885,74 @@ export default {
       if (!/^[0-9a-z]{4,16}$/.test(id)) return json({ ok: false, error: 'invalid_id' }, 400);
       const data = await env.WORLDCUP_KV.get('wc:' + id, 'json');
       if (!data) return json({ ok: false, error: 'not_found' }, 404);
-      return json({ ok: true, title: data.title, items: data.items, stats: data.stats || {}, totalPlays: data.totalPlays || 0, expiresAt: data.expiresAt || expiresAtOf(data.createdAt || Date.now()) });
+      let st = null;   // 집계는 D1 에 행이 있으면 D1, 없으면(또는 D1 오류) KV
+      try { if (env.DB) st = await wcStatsOf(env, id); } catch (e) { console.error('adm_wc', e && e.message); }
+      return json({ ok: true, title: data.title, items: data.items, stats: st ? st.stats : (data.stats || {}), totalPlays: st ? st.total : (data.totalPlays || 0), expiresAt: data.expiresAt || expiresAtOf(data.createdAt || Date.now()) });
     }
 
-    // ---- 이상형 월드컵: 결과 반영(승률 집계) ----
+    // ---- 이상형 월드컵: 결과 반영(승률 집계) — 집계는 D1 wc_plays·wc_stats, KV 쓰기 0 ----
     if (url.pathname === '/api/worldcup/vote' && request.method === 'POST') {
       if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
-      if (!env.WORLDCUP_KV) return json({ ok: false, error: 'not_configured' }, 500);
+      if (!env.WORLDCUP_KV || !env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!rateOk('wcv:' + ip, 10, 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
       let body;
       try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
       const id = String(body.id || '').trim();
-      const playedIdx = Array.isArray(body.playedIdx) ? body.playedIdx.filter(n => Number.isInteger(n)) : [];
       const championIdx = Number.isInteger(body.championIdx) ? body.championIdx : null;
       if (!/^[0-9a-z]{4,16}$/.test(id) || championIdx === null) return json({ ok: false, error: 'bad_request' }, 400);
-      const key = 'wc:' + id;
-      const data = await env.WORLDCUP_KV.get(key, 'json');
+      const data = await env.WORLDCUP_KV.get('wc:' + id, 'json');
       if (!data) return json({ ok: false, error: 'not_found' }, 404);
-      data.stats = data.stats || {};
-      data.totalPlays = data.totalPlays || 0;
-      // KV 쓰기 한도(무료: 하루 1,000회, 같은 키 초당 1회) 보호용 표본 집계:
-      // 참여 100회까지는 전부 기록하고, 그 뒤로는 5회 중 1회만 기록하되 5배 가중치로 더한다(비율은 그대로, 쓰기 횟수는 1/5).
-      const weight = data.totalPlays >= VOTE_SAMPLE_AFTER ? VOTE_SAMPLE_RATE : 1;
-      if (weight > 1 && Math.random() * weight >= 1) {
-        return json({ ok: true, stats: data.stats, totalPlays: data.totalPlays, sampled: true });
-      }
-      for (const i of playedIdx) {
-        if (i < 0 || i >= data.items.length) continue;
-        data.stats[i] = data.stats[i] || { played: 0, champion: 0 };
-        data.stats[i].played += weight;
-      }
-      if (championIdx >= 0 && championIdx < data.items.length) {
-        data.stats[championIdx] = data.stats[championIdx] || { played: 0, champion: 0 };
-        data.stats[championIdx].champion += weight;
-      }
-      data.totalPlays += weight;
-      // 만료 시각은 만들 때 정한 값 그대로 (투표해도 연장되지 않음). 예전 데이터에 expiresAt 이 없으면 생성 시각 기준으로 계산
-      if (!data.expiresAt) data.expiresAt = expiresAtOf(data.createdAt || Date.now());
+      const nItems = Array.isArray(data.items) ? data.items.length : 0;
+      const played = new Set((Array.isArray(body.playedIdx) ? body.playedIdx : []).filter(n => Number.isInteger(n) && n >= 0 && n < nItems));   // 같은 번호는 한 번만
+      const champOk = championIdx >= 0 && championIdx < nItems;
+      if (champOk) played.add(championIdx);
+      let st;
+      try { st = await wcStatsOf(env, id); }
+      catch (e) { console.error('adm_wc', e && e.message); return json({ ok: true, stats: data.stats || {}, totalPlays: data.totalPlays || 0, sampled: true, saved: false }); }
+      const first = !st;
+      const curStats = st ? st.stats : (data.stats || {}), curTotal = st ? st.total : (data.totalPlays || 0);
+      // 표본 집계(옛 규칙 그대로): 참여 100회까지는 전부, 그 뒤로는 5회 중 1회만 5배 가중치로
+      const weight = curTotal >= VOTE_SAMPLE_AFTER ? VOTE_SAMPLE_RATE : 1;
+      if (weight > 1 && Math.random() * weight >= 1) return json({ ok: true, stats: curStats, totalPlays: curTotal, sampled: true });
+      const rows = [...played].map(i => ({ i, p: weight, c: champOk && i === championIdx ? weight : 0 }));
+      const kvStats = data.stats && typeof data.stats === 'object' ? data.stats : {};
+      const c = rows.length + (first ? Object.keys(kvStats).length + 1 : 0);
       try {
-        await env.WORLDCUP_KV.put(key, JSON.stringify(data), { expiration: data.expiresAt });
+        if (await dayCount(env, 'wc') + c > D1_DAY_WC) return json({ ok: true, stats: curStats, totalPlays: curTotal, sampled: true, saved: false });
+        const stmts = [];
+        if (first) {   // 첫 투표 두 건이 동시에 와도 KV 값은 한 번만 들어간다(INSERT OR IGNORE)
+          stmts.push(env.DB.prepare('INSERT OR IGNORE INTO wc_plays (wc_id, total, created_at) VALUES (?1, ?2, ?3)').bind(id, data.totalPlays || 0, data.createdAt || Date.now()));
+          stmts.push(env.DB.prepare("INSERT OR IGNORE INTO wc_stats (wc_id, idx, played, champion) SELECT ?1, CAST(j.key AS INTEGER), COALESCE(j.value->>'$.played', 0), COALESCE(j.value->>'$.champion', 0) FROM json_each(?2) j").bind(id, JSON.stringify(kvStats)));
+        }
+        stmts.push(env.DB.prepare("INSERT INTO wc_stats (wc_id, idx, played, champion) SELECT ?1, j.value->>'$.i', j.value->>'$.p', j.value->>'$.c' FROM json_each(?2) j WHERE true ON CONFLICT (wc_id, idx) DO UPDATE SET played = played + excluded.played, champion = champion + excluded.champion").bind(id, JSON.stringify(rows)));
+        stmts.push(env.DB.prepare('UPDATE wc_plays SET total = total + ?1 WHERE wc_id = ?2').bind(weight, id));
+        stmts.push(dayAdd(env, 'wc', c));
+        await env.DB.batch(stmts);
+        const after = await wcStatsOf(env, id);
+        return json({ ok: true, stats: after ? after.stats : curStats, totalPlays: after ? after.total : curTotal });
       } catch (e) {
-        // 쓰기 한도 초과 시에도 플레이는 정상 종료되도록 현재 통계를 그대로 돌려준다
-        return json({ ok: true, stats: data.stats, totalPlays: data.totalPlays, sampled: true, saved: false });
+        console.error('adm_wc', e && e.message);
+        // 쓰기 실패 시에도 플레이는 정상 종료되도록 현재 통계를 그대로 돌려준다
+        return json({ ok: true, stats: curStats, totalPlays: curTotal, sampled: true, saved: false });
       }
-      return json({ ok: true, stats: data.stats, totalPlays: data.totalPlays });
+    }
+
+    // ---- 관리자 API (/admin 화면용). 모두 Cloudflare Access 검증(adminOk), 응답 no-store, D1 오류는 그 API 만 503 db ----
+    if (url.pathname.startsWith('/api/admin/')) {
+      const deny = await adminOk(request, env, host);
+      if (deny) return deny;
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      try {
+        if (url.pathname === '/api/admin/inbox' && request.method === 'GET') return await adminInbox(env, url);
+        if (url.pathname === '/api/admin/inbox/status' && request.method === 'POST') return await adminInboxStatus(env, request);
+        if (url.pathname === '/api/admin/rank' && request.method === 'GET') return await adminRank(env);
+        if (url.pathname === '/api/admin/usage' && request.method === 'GET') return await adminUsage(env);
+      } catch (e) {
+        console.error('adm_api', url.pathname, e && e.message);
+        return json({ ok: false, error: 'db' }, 503);
+      }
+      return json({ ok: false, error: 'not_found' }, 404);
     }
 
     // ---- 이상형 월드컵 페이지: 공유된 월드컵이면 카카오톡 등 미리보기용 제목/설명/이미지를 실제 내용으로 바꿔치기 ----
@@ -617,10 +978,10 @@ export default {
     }
 
     // ---- 밸런스 게임 공유 페이지: 제목·설명을 게임 내용으로 치환 ----
-    if ((url.pathname === '/balance-game.html' || url.pathname === '/balance-game') && url.searchParams.has('id') && env.WORLDCUP_KV) {
+    if ((url.pathname === '/balance-game.html' || url.pathname === '/balance-game') && url.searchParams.has('id') && (env.DB || env.WORLDCUP_KV)) {
       const id = url.searchParams.get('id');
       if (/^[0-9a-z]{4,16}$/.test(id)) {
-        const data = await env.WORLDCUP_KV.get('bg:' + id, 'json');
+        const data = await shareGet(env, 'bg', id);
         if (data && Array.isArray(data.pairs) && data.pairs.length >= 1) {
           const assetRes = await env.ASSETS.fetch(request);
           const bgTitle = data.title || '밸런스 게임';
@@ -637,10 +998,10 @@ export default {
     }
 
     // ---- 라인업 공유 페이지: 제목·설명을 경기 정보로 치환 ----
-    if ((url.pathname === '/lineup.html' || url.pathname === '/lineup') && url.searchParams.has('id') && env.WORLDCUP_KV) {
+    if ((url.pathname === '/lineup.html' || url.pathname === '/lineup') && url.searchParams.has('id') && (env.DB || env.WORLDCUP_KV)) {
       const id = url.searchParams.get('id');
       if (/^[0-9a-z]{4,16}$/.test(id)) {
-        const rec = await env.WORLDCUP_KV.get('lu:' + id, 'json');
+        const rec = await shareGet(env, 'lu', id);
         if (rec && rec.data) {
           const d = rec.data;
           const assetRes = await env.ASSETS.fetch(request);
@@ -671,5 +1032,7 @@ export default {
         env.DB.prepare('DELETE FROM tf_rank_dist WHERE d < ?1').bind(cut)
       ]);
     } catch (e) { console.error('tf_rank_db', e && e.message); }
+    // 이 뒤는 스펙 2026-11-27-dtb-admin-d1 몫(공유·받은 글·랭킹·월드컵 집계 지우기, 옛 KV 옮기기). 위 A 지우기와 따로 돈다
+    try { await admCron(env, new Date(event && event.scheduledTime ? event.scheduledTime : Date.now())); } catch (e) { console.error('adm_cron', 'all', e && e.message); }
   }
 };

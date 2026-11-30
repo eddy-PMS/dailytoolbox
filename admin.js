@@ -162,6 +162,7 @@
   });
 
   // ---------- 내 위치 ----------
+  var SCHOOL = {"ajou":"아주대","catholic":"가톨릭대","cau":"중앙대","dankook":"단국대","duksung":"덕성여대","ewha":"이화여대","gachon":"가천대","hanyang":"한양대","hongik":"홍익대","hufs":"한국외대","inha":"인하대","kau":"한국항공대","khu":"경희대","konkuk":"건국대","kw":"광운대","kyonggi":"경기대","mju":"명지대","police":"경찰대","sejong":"세종대","skku":"성균관대","sogang":"서강대","sookmyung":"숙명여대","ssu":"숭실대","swu":"서울여대","tukorea":"한국공학대","uos":"서울시립대"};   // 편입 모의고사 학교 코드 → 한글 이름(transfer-<코드>.html title 앞말)
   function loadRank() {
     var t = $('rankTable'); clear(t);
     api('/api/admin/rank').then(function (r) { return r.json(); }).then(function (d) {
@@ -171,7 +172,7 @@
       d.rows.forEach(function (r) { var k = r.school + '|' + r.ver; if (!groups[k]) { groups[k] = {}; order.push(k); } groups[k][r.round] = r; });
       if (!order.length) t.appendChild(el('tr', null, [el('td', { colspan: '5', cls: 'thin', text: '아직 응시 기록이 없어요.' })]));
       order.forEach(function (k) {
-        var p = k.split('|'), tr = el('tr', null, [el('td', { text: p[0] }), el('td', { text: p[1] })]);
+        var p = k.split('|'), tr = el('tr', null, [el('td', { text: SCHOOL[p[0]] || p[0] }), el('td', { text: p[1] })]);
         [1, 2, 3].forEach(function (rd) {
           var r = groups[k][rd], td = el('td', { cls: 'num' });
           if (!r) { td.textContent = '-'; td.className = 'num thin'; }

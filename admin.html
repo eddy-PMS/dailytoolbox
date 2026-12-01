@@ -26,6 +26,7 @@ main.adm { max-width:860px; margin:0 auto; padding:20px 0 60px; }
 .filters select { min-height:40px; font-size:14px; font-family:inherit; border:1px solid #e3e9f3; border-radius:4px; background:#fff; padding:0 8px; width:100%; }
 .bulk { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
 .bulk .btn-ghost { min-height:36px; padding:6px 12px; font-size:13px; }
+.bulk .btn-ghost:disabled { opacity:.45; cursor:default; }
 .msg { font-size:13px; min-height:18px; color:#5b6472; margin:4px 0 8px; }
 .msg.err { color:#c0392b; }
 .item { border-bottom:1px solid #e3e9f3; padding:12px 0; }
@@ -86,7 +87,7 @@ h2.h { font-size:15px; margin:18px 0 8px; }
     </div>
     <div class="bulk">
       <button type="button" class="btn-ghost" id="bulkSeen">보이는 글 모두 '봄'으로</button>
-      <button type="button" class="btn-ghost" id="bulkNoreply" hidden>이 쪽·오늘 글 모두 '답 안 함'으로</button>
+      <button type="button" class="btn-ghost" id="bulkNoreply" disabled title="쪽을 고르면 쓸 수 있어요">이 쪽·오늘 글 모두 '답 안 함'으로</button>
       <button type="button" class="btn-ghost" id="csvBtn">CSV 내려받기</button>
     </div>
     <p class="msg" id="inboxMsg" role="status"></p>

@@ -66,6 +66,9 @@
     + '#site-footer-links a{color:rgba(0,0,0,.5);text-decoration:none;margin:0 6px}'
     + '#site-footer-links a:hover{color:rgba(0,0,0,.85)}'
     + '#site-footer-links a.active{color:var(--nav-accent);font-weight:700}'
+    + '#site-footer-links .rp-row{margin:0 0 12px}'
+    + '#site-footer-links .rp-btn{height:32px;padding:0 14px;border:1px solid #e3e9f3;border-radius:16px;background:#ffffff;color:#5b6472;font-size:13px;font-family:inherit;line-height:30px;cursor:pointer}'
+    + '#site-footer-links .rp-btn:hover{color:#151a23}'
     // 본문(main)은 680px 가운데 정렬이라 좌우 끝이 50%∓340px. 레일은 양쪽 모두 그 바깥 24px 자리.
     // 왼쪽 — 세로로 긴 광고 하나. 화면에 고정해 스크롤해도 계속 보인다.
     //        300px 를 쓰면 왼쪽 끝이 50%-664px 이라 창이 1345px 이상이어야 안 잘리므로,
@@ -189,6 +192,19 @@
       var box = document.createElement('div'); box.id = 'site-footer-links'; box.style.setProperty('--nav-accent', accent);
       var g = GROUPS.map(function (x) { return '<a href="/#' + encodeURIComponent(x.label) + '">' + esc(x.label) + '</a>'; }).join('');
       box.innerHTML = '<div>' + g + '</div><div><a href="/">홈</a><a href="/guide/"' + (location.pathname.indexOf('/guide/') === 0 ? ' class="active"' : '') + '>생활 가이드</a><a href="/about.html"' + (path === 'about.html' ? ' class="active"' : '') + '>사이트 소개</a><a href="/privacy.html"' + (path === 'privacy.html' ? ' class="active"' : '') + '>개인정보처리방침</a></div>';
+      if (path !== 'ads-admin.html' && path !== 'admin.html') {   // 관리자에게 보내기(스펙 2026-11-27-dtb-admin-d1 2a): 처음 누를 때 /report.js 를 불러옴
+        var rpRow = document.createElement('div'); rpRow.className = 'rp-row';
+        var rpBtn = document.createElement('button'); rpBtn.type = 'button'; rpBtn.className = 'rp-btn'; rpBtn.textContent = '의견·오류 신고 보내기';
+        rpBtn.addEventListener('click', function () {
+          if (window.DTBReport) { window.DTBReport.open(); return; }
+          if (rpBtn.disabled) return; rpBtn.disabled = true;
+          var sc = document.createElement('script'); sc.src = '/report.js';
+          sc.onload = function () { rpBtn.disabled = false; if (window.DTBReport) window.DTBReport.open(); };
+          sc.onerror = function () { rpBtn.disabled = false; sc.remove(); };
+          document.head.appendChild(sc);
+        });
+        rpRow.appendChild(rpBtn); box.insertBefore(rpRow, box.firstChild);
+      }
       var main = document.querySelector('main');
       if (main && main.parentNode) main.parentNode.insertBefore(box, main.nextSibling); else document.body.appendChild(box);
     }

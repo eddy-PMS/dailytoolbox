@@ -74,9 +74,12 @@ function better(g, a, b) { return g.lower ? a < b : a > b; }
 // ===== 모의고사 의견 =====
 const FB_TOOLS = { cs2: { maxQid: 200, std: '2027' }, ss2: { maxQid: 240, std: '2027' }, ipe: { maxQid: 300, std: '2027' }, wp: { maxQid: 180, std: '2027' }, acc2: { maxQid: 90, std: '2026' }, cs1: { maxQid: 180, std: '2027' }, acc1: { maxQid: 90, std: '2026' }, 'tf-skku': { maxQid: 399, std: '2026' } };   // 의견을 받는 도구: 문항 번호 범위, 출제기준 판
 const FB_TTL = 60 * 60 * 24 * 400;                         // 400일 뒤 자동 삭제
-// 글 안의 이메일·전화번호 꼴은 저장 전에 가린다
+// 글 안의 이메일·전화번호·주민등록번호·계좌번호 꼴은 저장 전에 가린다(의견·관리자에게 보내기 둘 다, 스펙 2a)
 function maskContact(s) {
   return s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '***')
+          .replace(/\d{2,}(?:-\d{2,}){2,}/g, m => m.replace(/-/g, '').length >= 10 ? '***' : m)   // 계좌: - 로 이은 숫자 묶음 3개 이상, 합 10자리 이상
+          .replace(/(?<![\d-])\d{6}[-\s]?[1-4]\d{6}(?![\d-])/g, '***')                                   // 주민등록번호
+          .replace(/\d{10,}/g, '***')                                                  // 계좌: 숫자 10자리 이상 붙음
           .replace(/(\+?82[-.\s]?)?0?1[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, '***')
           .replace(/\b0\d{1,2}[-.\s)]\d{3,4}[-.\s]\d{4}\b/g, '***');
 }
@@ -90,6 +93,8 @@ const D1_DAY_SHARE = 1000;       // 밸런스·라인업 공유 만들기 합
 const D1_DAY_LB = 500;           // 랭킹 100위 안 제출 저장
 const D1_DAY_WC = 4000;          // 월드컵 투표 집계 줄 수
 const D1_DAY_INGEST = 1000;      // 숫자 넣기(2b)
+const D1_DAY_REPORT = 300;      // 관리자에게 보내기: 사이트 전체 하루(2a)
+const D1_DAY_REPORT_PAGE = 30;  // 관리자에게 보내기: 쪽 하나 하루(2a)
 const D1_CRON_DELETE = 2000;     // cron 한 번 지우는 줄 합
 const D1_CRON_FB_MOVE = 500;     // cron 한 번 옛 KV 의견 옮기는 수
 const FB_PAGE = { cs2: '/computer-skills-2', ss2: '/social-survey-2', ipe: '/info-engineer', wp: '/word-processor', acc2: '/accounting-2', cs1: '/computer-skills-1', acc1: '/accounting-1' };
@@ -426,6 +431,91 @@ async function adminUsage(env) {
     usage: u.results || [],
     cron: { at: m.cron_at || null, deleted: m.cron_deleted != null ? Number(m.cron_deleted) : null },
     move: { lbDone: m.lb_legacy_done === '1', fbDone: m.fb_done === '1', fbMoved: Number(m.fb_moved || 0) } });
+}
+
+// ===== 넣기 토큰(INGEST_TOKEN): PC 스크립트용. SHA-256 뒤 상수 시간 비교 =====
+async function sha256(s) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); }
+async function ingestOk(request, env) {   // 통과하면 null
+  if (!env.INGEST_TOKEN) return json({ ok: false, error: 'no_ingest_token' }, 503);
+  const got = request.headers.get('x-ingest-token') || '';
+  const [a, b] = await Promise.all([sha256(got), sha256(String(env.INGEST_TOKEN))]);
+  if (!got || !crypto.subtle.timingSafeEqual(a, b)) return json({ ok: false, error: 'unauthorized' }, 401);
+  return null;
+}
+// 새 글 숫자만(글 내용 없음). capHit = 오늘 보내기 전체 300 또는 한 쪽 30 상한에 닿음
+async function inboxCount(env) {
+  const day0 = isoDayStart();
+  const [c, cap] = await env.DB.batch([
+    env.DB.prepare("SELECT SUM(status = 'new') AS n, SUM(status = 'new' AND kind = 'bug') AS b, SUM(created_at >= ?1) AS t FROM fb_inbox").bind(day0),
+    env.DB.prepare("SELECT SUM(c) AS all_n, MAX(c) AS page_max FROM (SELECT COUNT(*) AS c FROM fb_inbox WHERE src = 'report' AND created_at >= ?1 GROUP BY page)").bind(day0)
+  ]);
+  const r = (c.results && c.results[0]) || {}, k = (cap.results && cap.results[0]) || {};
+  return { new: r.n || 0, newBug: r.b || 0, today: r.t || 0, capHit: (k.all_n || 0) >= D1_DAY_REPORT || (k.page_max || 0) >= D1_DAY_REPORT_PAGE };
+}
+// 그 쪽·그 날(UTC YYYY-MM-DD) 새로·봄 글을 '답 안 함'으로. 상태 몫(D1_DAY_STATUS) 안에서 50개씩
+async function adminBulkNoreply(env, request) {
+  let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+  const page = String((b && b.page) || ''), day = String((b && b.day) || '');
+  if (!/^\/[^\s?#]{0,199}$/.test(page) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ ok: false, error: 'bad_request' }, 400);
+  const tools = Object.keys(FB_PAGE).filter(k => FB_PAGE[k] === page);
+  if (/^\/transfer-[a-z]{2,12}$/.test(page)) tools.push('tf-' + page.slice(10));
+  const from = day + 'T00:00:00.000Z', to = new Date(Date.parse(from) + 86400000).toISOString();
+  let changed = 0;
+  for (let i = 0; i < 20; i++) {
+    const ids = ((await env.DB.prepare("SELECT id FROM fb_inbox WHERE status IN ('new', 'seen') AND created_at >= ?1 AND created_at < ?2 AND (page = ?3 OR (page IS NULL AND tool IN (SELECT value FROM json_each(?4)))) LIMIT 50")
+      .bind(from, to, page, JSON.stringify(tools)).all()).results || []).map(r => r.id);
+    if (!ids.length) break;
+    if (await dayCount(env, 'status') + ids.length > D1_DAY_STATUS) return json({ ok: false, error: 'day_full', changed }, 429);
+    const [r] = await env.DB.batch([
+      env.DB.prepare("UPDATE fb_inbox SET status = 'noreply', status_at = ?1 WHERE id IN (SELECT value FROM json_each(?2)) AND status IN ('new', 'seen')").bind(new Date().toISOString(), JSON.stringify(ids)),
+      dayAdd(env, 'status', ids.length)
+    ]);
+    changed += (r.meta && r.meta.changes) || 0;
+    if (ids.length < 50) break;
+  }
+  return json({ ok: true, changed });
+}
+// 관리자에게 보내기: 오류 신고에 붙는 정보는 이 다섯 키뿐(창 미리보기·방침 2항과 같음)
+const REPORT_OS = ['Windows', 'macOS', 'iOS', 'iPadOS', 'Android', 'Linux', 'ChromeOS', '기타'];
+function reportCtx(c) {
+  if (!c || typeof c !== 'object') return null;
+  const vw = Number(c.vw), vh = Number(c.vh), br = String(c.br || ''), os = String(c.os || ''), lang = String(c.lang || '');
+  if (!Number.isInteger(vw) || !Number.isInteger(vh) || vw < 1 || vh < 1 || vw > 20000 || vh > 20000) return null;
+  if (!/^[A-Za-z][A-Za-z ]{0,19}( \d{1,4})?$/.test(br) || !REPORT_OS.includes(os) || !/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(lang)) return null;
+  return { vw, vh, br, os, lang };
+}
+async function reportPost(env, request, host) {
+  if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);                  // ① 같은 출처
+  let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (!b || typeof b !== 'object' || b.website) return json({ ok: false, error: 'bad_request' }, 400);   // ② 숨은 칸
+  const kind = INBOX_KIND.includes(b.kind) ? b.kind : null;
+  const page = String(b.page || '').split(/[?#]/)[0].slice(0, 200);
+  if (!kind || !/^\/[^\s]*$/.test(page)) return json({ ok: false, error: 'bad_request' }, 400);
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (!rateOk('rph:' + ip, 5, 60 * 60 * 1000) || !rateOk('rpd:' + ip, 20, 24 * 60 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);   // ③
+  let text = String(b.text || '').replace(/\r\n?/g, '\n').replace(/[ \t ]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (text.length < 10 || text.length > 1000) return json({ ok: false, error: 'length' }, 400);           // ④
+  if ((text.match(/https?:\/\/|www\./gi) || []).length >= 3) return json({ ok: false, error: 'links' }, 400);
+  text = maskContact(text);                                                                                 // ⑤
+  const norm = text.toLowerCase().replace(/[\s\d\p{P}\p{S}]/gu, '');                                        // ⑥ 같은 글 거르기
+  const thash = [...(await sha256(norm))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  const ctx = kind === 'bug' ? reportCtx(b.ctx) : null;
+  const now = new Date(), day0 = isoDayStart(now);
+  try {
+    const [dup, cnt] = await env.DB.batch([
+      env.DB.prepare("SELECT 1 AS x FROM fb_inbox WHERE src = 'report' AND created_at >= ?1 AND page = ?2 AND thash = ?3 LIMIT 1").bind(day0, page, thash),
+      env.DB.prepare("SELECT COUNT(*) AS all_n, SUM(page = ?2) AS page_n FROM fb_inbox WHERE src = 'report' AND created_at >= ?1").bind(day0, page)
+    ]);
+    if (dup.results && dup.results.length) return json({ ok: true });
+    const c = (cnt.results && cnt.results[0]) || {};
+    if ((c.all_n || 0) >= D1_DAY_REPORT || (c.page_n || 0) >= D1_DAY_REPORT_PAGE) return json({ ok: false, error: 'daily_full' }, 429);   // ⑦
+    await env.DB.prepare("INSERT INTO fb_inbox (id, kind, src, page, text, ctx, thash, status, created_at) VALUES (?1, ?2, 'report', ?3, ?4, ?5, ?6, 'new', ?7)")
+      .bind(wcGenId() + wcGenId().slice(0, 4), kind, page, text, ctx ? JSON.stringify(ctx) : null, thash, now.toISOString()).run();
+  } catch (e) {
+    console.error('adm_report', e && e.message);   // IP·User-Agent 는 남기지 않는다
+    return json({ ok: false, error: 'db' }, 503);
+  }
+  return json({ ok: true });
 }
 
 // ===== 밤 cron: 이 스펙 몫(A 의 tf_rank 지우기 뒤). 단계마다 따로 try/catch =====
@@ -938,6 +1028,23 @@ export default {
       }
     }
 
+    // ---- 관리자에게 보내기(모든 도구 쪽 푸터 단추 → report.js). fb_inbox 에 src 'report' 로 400일 ----
+    if (url.pathname === '/api/report' && request.method === 'POST') {
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      return reportPost(env, request, host);
+    }
+    // ---- PC 스크립트(tools/inbox_count.py)용 새 글 숫자. Access 밖 경로라 INGEST_TOKEN 으로만 연다. 부를 때 alert_at 남김 ----
+    if (url.pathname === '/api/ingest/inbox-count' && request.method === 'GET') {
+      const deny = await ingestOk(request, env);
+      if (deny) return deny;
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      try {
+        const c = await inboxCount(env);
+        await metaSet(env, 'alert_at', new Date().toISOString()).run();
+        return json({ ok: true, ...c });
+      } catch (e) { console.error('adm_api', url.pathname, e && e.message); return json({ ok: false, error: 'db' }, 503); }
+    }
+
     // ---- 관리자 API (/admin 화면용). 모두 Cloudflare Access 검증(adminOk), 응답 no-store, D1 오류는 그 API 만 503 db ----
     if (url.pathname.startsWith('/api/admin/')) {
       const deny = await adminOk(request, env, host);
@@ -948,6 +1055,8 @@ export default {
         if (url.pathname === '/api/admin/inbox/status' && request.method === 'POST') return await adminInboxStatus(env, request);
         if (url.pathname === '/api/admin/rank' && request.method === 'GET') return await adminRank(env);
         if (url.pathname === '/api/admin/usage' && request.method === 'GET') return await adminUsage(env);
+        if (url.pathname === '/api/admin/inbox/bulk-noreply' && request.method === 'POST') return await adminBulkNoreply(env, request);
+        if (url.pathname === '/api/admin/inbox-count' && request.method === 'GET') return json({ ok: true, ...(await inboxCount(env)) });
       } catch (e) {
         console.error('adm_api', url.pathname, e && e.message);
         return json({ ok: false, error: 'db' }, 503);

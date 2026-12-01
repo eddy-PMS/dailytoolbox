@@ -84,7 +84,7 @@
       setDot(d.counts.new);
       $('inboxSum').textContent = '새로 ' + d.counts.new + '건 · 오늘 ' + d.counts.today + '건 · 7일 ' + d.counts.week + '건';
       var al = $('alertLine');
-      if (!d.alertAt) { al.textContent = '알림은 2단계부터'; al.className = 'basis'; }
+      if (!d.alertAt) { al.textContent = '알림 아직 안 돎 — INGEST_TOKEN 을 넣은 다음 날 아침부터'; al.className = 'basis late'; }
       else {
         al.textContent = '알림 마지막으로 돈 날 ' + kst(d.alertAt).slice(0, 5);
         al.className = Date.now() - new Date(d.alertAt).getTime() > 3 * 86400000 ? 'basis late' : 'basis';
@@ -93,6 +93,7 @@
       while (sel.options.length > 1) sel.remove(1);
       d.pages.forEach(function (p) { sel.appendChild(el('option', { value: p, text: p })); });
       sel.value = d.pages.indexOf(cur) >= 0 ? cur : '';
+      $('bulkNoreply').disabled = !sel.value;
       renderInbox();
     }).catch(function (e) { if (e.message !== 'auth') inboxMsg(LOAD_FAIL, true); });
   }
@@ -151,6 +152,18 @@
     chunks.reduce(function (p, c) { return p.then(function () { return setStatus(c, 'seen'); }); }, Promise.resolve())
       .then(function () { loadInbox(false); })
       .catch(function (e) { inboxMsg(e.message === 'day_full' ? '오늘은 상태를 많이 바꿔서 내일 다시 해 주세요.' : '바꾸지 못했어요', true); loadInbox(false); });
+  });
+  // 스팸 날 정리: 고른 쪽·오늘(UTC 날, 서버 하루 상한과 같은 기준)의 새로·봄 글만 '답 안 함'으로. 쪽이 '전체'면 잠김
+  $('bulkNoreply').addEventListener('click', function () {
+    var page = $('fPage').value; if (!page) return;
+    inboxMsg('바꾸는 중이에요…');
+    api('/api/admin/inbox/bulk-noreply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: page, day: new Date().toISOString().slice(0, 10) }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error || 'fail');
+        loadInbox(false);
+      })
+      .catch(function (e) { if (e.message !== 'auth') { inboxMsg(e.message === 'day_full' ? '오늘은 상태를 많이 바꿔서 내일 다시 해 주세요.' : '바꾸지 못했어요', true); loadInbox(false); } });
   });
   $('csvBtn').addEventListener('click', function () {
     var q = inboxQuery(); q.set('format', 'csv');

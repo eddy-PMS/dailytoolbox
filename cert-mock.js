@@ -9,9 +9,20 @@ const STD=C.std||'';
 const ev=(name,p)=>{ if(typeof gtag==='function') gtag('event',C.key+'_'+name,p); };
 const answerEv=(q,ok,m)=>({qid:q[0],subject:q[1],item:q[2],result:ok?'correct':'wrong',std:STD,mode:m});
 let BANK=null, SUBJ={}, SUBS=[], PER={}, LIMIT=0, NEW=new Set(), NEW_FROM=null;
-let mode='exam', set=[], idx=0, ans={}, checked=false, right=0, wrong=[], timer=null, left=0;
+let t0=0, mode='exam', set=[], idx=0, ans={}, checked=false, right=0, wrong=[], timer=null, left=0;
 const show=(id,on)=>{ const e=$(id); if(e) e.classList.toggle('hidden',!on); };
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+// 이 브라우저에서 이미 낸 문제는 뒤로 미룬다(안 낸 문제부터). 한 목록을 다 돌면 그 목록만 새로 시작
+const SEEN_KEY='cert-seen-'+(C.key||'');
+function pickFresh(list,n){
+  let seen; try{ seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||'[]')); }catch(e){ seen=new Set(); }
+  const fresh=shuffle(list.filter(q=>!seen.has(q[0]))), old=shuffle(list.filter(q=>seen.has(q[0])));
+  const out=fresh.slice(0,n).concat(old.slice(0,Math.max(0,n-fresh.length)));
+  if(fresh.length<=n) list.forEach(q=>seen.delete(q[0]));
+  out.forEach(q=>seen.add(q[0]));
+  try{ localStorage.setItem(SEEN_KEY,JSON.stringify([...seen])); }catch(e){}
+  return shuffle(out.slice());
+}
 const isNew=q=>NEW.has(q[0]);
 const short=s=>{ const m=String(SUBJ[s]||'').match(/^\S+/); return m? m[0] : ''; };
 const totalQ=()=>SUBS.reduce((a,s)=>a+PER[s],0);
@@ -40,14 +51,14 @@ function qPlain(q){ const i=q[3].indexOf('<table>'); return i<0? q[3] : q[3].sli
 function startExam(){
   const now=new Date();
   const pool=BANK.filter(q=>!isNew(q) || (NEW_FROM && now>=NEW_FROM));
-  set=SUBS.flatMap(s=>shuffle(pool.filter(q=>q[1]===s)).slice(0,PER[s]));
-  mode='exam'; idx=0; ans={}; begin();
+  set=SUBS.flatMap(s=>pickFresh(pool.filter(q=>q[1]===s),PER[s]));
+  mode='exam'; idx=0; ans={}; t0=Date.now(); begin();
   left=LIMIT; tick(); clearInterval(timer); timer=setInterval(()=>{ left--; tick(); if(left<=0){ clearInterval(timer); finishExam(true); } },1000);
   ev('started',{mode:'exam'});
 }
 function startPrac(list){
   const s=+$('psub').value||SUBS[0]; mode='prac';
-  set= list || shuffle(BANK.filter(q=>q[1]===s)).slice(0,Math.max(PER[s],10));
+  set= list || pickFresh(BANK.filter(q=>q[1]===s),Math.max(PER[s],10));
   idx=0; right=0; wrong=[]; ans={}; begin();
   if(!list) ev('started',{mode:'practice'});
 }
@@ -133,7 +144,9 @@ function finishExam(timeout){
   t.appendChild(tb);
   const v=document.createElement('p'); v.className='verdict '+(j.pass===null?'':(j.pass?'pass':'fail')); v.textContent=j.msg;
   const note=document.createElement('p'); note.className='note'; note.textContent=(C.judge==='theory'? `이론 문항당 ${C.theory.per}점으로 셌어요.` : '과목마다 100점 만점으로 환산한 점수예요.')+' 새로 만든 연습 문제라 실제 시험 점수와 같지는 않아요.';
-  r.appendChild(t); r.appendChild(v); r.appendChild(note); r.appendChild(buttons(wl.map(x=>x.q)));
+  r.appendChild(t); r.appendChild(v); r.appendChild(note);
+  r.appendChild(rankBox({pct:j.avg, total:set.length, answered:set.filter((q,i)=>ans[i]!=null).length, dur:Date.now()-t0, qs:set.map((q,i)=>[q[0], ans[i]===q[5][0]?1:0])}));
+  r.appendChild(histBlock(j)); r.appendChild(buttons(wl.map(x=>x.q)));
   reviewList(wl, r); r.appendChild(fbForm(wl.map(x=>x.q), set)); r.scrollIntoView({block:'start'});
   const p={avg:j.avg,std:STD}; SUBS.forEach(s=>{ p['score'+s]=sc[s]; }); if(j.pass!==null) p.pass=j.pass?1:0;
   ev('result',p);
@@ -147,6 +160,55 @@ function finishPrac(){
   r.appendChild(big); r.appendChild(buttons(wrong.slice())); reviewList(wrong.map(q=>({q,mine:null})), r);
   r.querySelectorAll('.review p').forEach(p=>{ if(p.textContent==='내 답: 고르지 않음') p.remove(); });
   r.appendChild(fbForm(wrong.slice(), set.slice(0,n))); r.scrollIntoView({block:'start'});
+}
+// 응시자 중 내 위치(스펙 2026-12-02-cert-mock-score-record): 실전 결과를 이름 없이 보내 상위 % 를 받는다.
+// 이 결과 화면에서 처음 보낼 때만 집계(count:true), [다시 불러오기]부터는 위치만 본다
+function rankBox(p){
+  let count=true;
+  const w=document.createElement('div'); w.className='tf-rank';
+  const h=document.createElement('p'); h.className='tf-rank-h'; h.textContent='응시자 중 내 위치'; w.appendChild(h);
+  const v=document.createElement('p'); v.className='tf-rank-v'; v.setAttribute('role','status'); w.appendChild(v);
+  const row=document.createElement('div'); row.className='btn-row hidden'; const again=document.createElement('button'); again.type='button'; again.className='btn-ghost'; again.textContent='다시 불러오기'; row.appendChild(again); w.appendChild(row);
+  const skip=document.createElement('p'); skip.className='note hidden'; skip.textContent='이번 점수는 집계에 넣지 않았어요.'; w.appendChild(skip);
+  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 시험·점수와 문항별 정답 여부만 이름 없이 모여요. 모인 점수는 응시자 위치와 문제 난이도를 고치는 데만 써요. 실제 시험 합격률과는 달라요.'; w.appendChild(nt);
+  const fmt=n=>Number(n||0).toLocaleString('ko-KR');
+  const send=async()=>{
+    const c=count; count=false;
+    v.className='tf-rank-v'; v.textContent='불러오는 중이에요…'; row.classList.add('hidden'); again.disabled=true;
+    try{
+      const r=await fetch('/api/cert-rank',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:C.key,std:STD,pct:p.pct,total:p.total,answered:p.answered,dur:p.dur,qs:p.qs,count:c,website:''})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.ok||!Number.isInteger(j.n)) throw new Error(r.status);
+      v.textContent='';
+      if(j.top==null){ v.textContent=`아직 ${fmt(j.n)}명이 모였어요. 20명이 모이면 위치를 알려 드려요.`; }
+      else { v.classList.add('ok'); const b=document.createElement('b'); b.textContent=`상위 ${j.top}%`; v.appendChild(document.createTextNode(`지금까지 이 시험을 본 ${fmt(j.n)}명 중 `)); v.appendChild(b); v.appendChild(document.createTextNode('예요')); }
+      skip.classList.toggle('hidden',j.saved===true);
+      ev('rank',{counted:j.saved?1:0, top:j.top||0, n:j.n});
+    }catch(e){ v.className='tf-rank-v'; v.textContent='지금은 위치를 불러오지 못했어요.'; row.classList.remove('hidden'); again.disabled=false; }
+  };
+  again.addEventListener('click',send);
+  setTimeout(send,0);   // 보내기는 비동기라 나머지 결과 화면을 막지 않는다
+  v.textContent='불러오는 중이에요…';
+  return w;
+}
+// 내 실전 기록: 이 브라우저에만 최근 20회(서버로 보내지 않음)
+const HIST_KEY='cert-hist-'+(C.key||'');
+function histBlock(j){
+  let h; try{ h=JSON.parse(localStorage.getItem(HIST_KEY)||'[]'); if(!Array.isArray(h)) h=[]; }catch(e){ h=[]; }
+  h.unshift({t:Date.now(), a:j.avg, g:C.judge==='theory'?j.got:null, p:j.pass}); h=h.slice(0,20);
+  try{ localStorage.setItem(HIST_KEY,JSON.stringify(h)); }catch(e){}
+  const fmt=x=> x.g!=null? `${x.g}점 / ${C.theory.total}점` : `평균 ${x.a}점`;
+  const d=document.createElement('details'); d.className='fb'; if(h.length>1) d.open=true;
+  const s=document.createElement('summary'); const best=h.reduce((m,x)=>x.a>m.a?x:m,h[0]);
+  s.textContent=`내 실전 기록 ${h.length}회 · 최고 ${fmt(best)}`; d.appendChild(s);
+  const t=document.createElement('table'); t.innerHTML='<thead><tr><th>날짜</th><th class="r">점수</th>'+(C.judge==='theory'?'':'<th class="r">판정</th>')+'</tr></thead>';
+  const tb=document.createElement('tbody');
+  h.forEach((x,i)=>{ const tr=document.createElement('tr'); const dt=new Date(x.t);
+    [`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`+(i===0?' (이번)':''), fmt(x)].concat(C.judge==='theory'?[]:[x.p?'합격선':'미달'])
+      .forEach((v,k)=>{ const td=document.createElement('td'); if(k) td.className='r'; td.textContent=v; tr.appendChild(td); }); tb.appendChild(tr); });
+  t.appendChild(tb); d.appendChild(t);
+  const n=document.createElement('p'); n.className='note'; n.textContent='기록은 이 브라우저에만 최근 20회까지 남아요. 다른 기기나 방문 기록 삭제 뒤에는 보이지 않아요.'; d.appendChild(n);
+  return d;
 }
 function buttons(wl){
   const row=document.createElement('div'); row.className='btn-row';

@@ -72,7 +72,7 @@ function cleanName(v) {
 }
 function better(g, a, b) { return g.lower ? a < b : a > b; }
 // ===== 모의고사 의견 =====
-const FB_TOOLS = { cs2: { maxQid: 200, std: '2027' }, ss2: { maxQid: 240, std: '2027' }, ipe: { maxQid: 300, std: '2027' }, wp: { maxQid: 180, std: '2027' }, acc2: { maxQid: 90, std: '2026' }, cs1: { maxQid: 180, std: '2027' }, acc1: { maxQid: 90, std: '2026' }, 'tf-skku': { maxQid: 399, std: '2026' } };   // 의견을 받는 도구: 문항 번호 범위, 출제기준 판
+const FB_TOOLS = { cs2: { maxQid: 200, std: '2027' }, ss2: { maxQid: 240, std: '2027' }, ipe: { maxQid: 300, std: '2027' }, wp: { maxQid: 180, std: '2027' }, acc2: { maxQid: 90, std: '2026' }, cs1: { maxQid: 180, std: '2027' }, acc1: { maxQid: 150, std: '2026' }, 'tf-skku': { maxQid: 399, std: '2026' } };   // 의견을 받는 도구: 문항 번호 범위, 출제기준 판
 const FB_TTL = 60 * 60 * 24 * 400;                         // 400일 뒤 자동 삭제
 // 글 안의 이메일·전화번호·주민등록번호·계좌번호 꼴은 저장 전에 가린다(의견·관리자에게 보내기 둘 다, 스펙 2a)
 function maskContact(s) {
@@ -84,7 +84,8 @@ function maskContact(s) {
           .replace(/\b0\d{1,2}[-.\s)]\d{3,4}[-.\s]\d{4}\b/g, '***');
 }
 // ===== D1 dtb-main 하루 쓰기 몫 (UTC 날) =====
-// Studio 스펙 2026-11-27-dtb-admin-d1 'dtb-main 하루 쓰기 최악 표'와 같은 숫자. A(tf_rank) 몫 32,400 을 더해 합 49,200 ≤ 5만(무료 10만의 50%).
+// Studio 스펙 2026-11-27-dtb-admin-d1 'dtb-main 하루 쓰기 최악 표'와 같은 숫자. A(tf_rank) 몫 32,400 을 더해 합 49,040 ≤ 5만(무료 10만의 50%).
+// 변경 이력 (4): '옛 자료 옮기기(한때) 1,600'(12-01 끝남, 0) 을 빼고 자격증 cert_* 1,440(CERT_RANK_DAY 80 × 6시험 × 3줄)을 넣음.
 // 다음 D1 기능은 그 표에 줄을 더하고 합 5만을 지킨다. 판단은 읽고 → 쓰기라 동시 요청이 몰리면 조금 넘을 수 있다(표 여유 800).
 const D1_DAY_FB_TOOL = 300;      // 모의고사 의견: 도구 하나 하루
 const D1_DAY_FB_MOCK = 300;      // 모의고사 의견: 모든 도구 합 하루
@@ -96,7 +97,7 @@ const D1_DAY_INGEST = 1000;      // 숫자 넣기(2b)
 const D1_DAY_REPORT = 300;      // 관리자에게 보내기: 사이트 전체 하루(2a)
 const D1_DAY_REPORT_PAGE = 30;  // 관리자에게 보내기: 쪽 하나 하루(2a)
 const D1_CRON_DELETE = 2000;     // cron 한 번 지우는 줄 합
-const D1_CRON_FB_MOVE = 500;     // cron 한 번 옛 KV 의견 옮기는 수
+const D1_CRON_FB_MOVE = 0;       // 옛 KV 의견 옮기기 — 12-01 끝남(0). 0 이면 cron 이 옮기기를 돌지 않는다
 const FB_PAGE = { cs2: '/computer-skills-2', ss2: '/social-survey-2', ipe: '/info-engineer', wp: '/word-processor', acc2: '/accounting-2', cs1: '/computer-skills-1', acc1: '/accounting-1' };
 function fbPageOf(r) { return r.page || FB_PAGE[r.tool] || (/^tf-[a-z]{2,12}$/.test(r.tool || '') ? '/transfer-' + r.tool.slice(3) : ''); }
 function isoDayStart(t = new Date()) { return t.toISOString().slice(0, 10) + 'T00:00:00.000Z'; }
@@ -293,6 +294,73 @@ function tfRankTop(b, n, bin) {
   let higher = 0; for (let i = bin + 1; i < 101; i++) higher += b[i];
   return Math.max(1, Math.ceil((higher + 1) * 100 / n));
 }
+// ===== 자격증 필기 모의고사 6종 '응시자 중 내 위치'·문항 통계 (Studio 스펙 2026-12-02-cert-mock-score-record) =====
+// 편입 tf_rank 꼴. 저장 1건 = 한 batch 에 D1 쓰기 최대 3줄(cert_rank_dist·cert_rank_day·cert_q). 시험별 하루 CERT_RANK_DAY 건.
+// 저장은 시험·판·점수 칸 합계, 날짜별 응시 수, 문항별 [맞음, 응시] 합계뿐. IP·User-Agent·시각은 저장하지 않는다(rateOk 메모리 대조만).
+// 환경 변수 CERT_RANK_PAUSE === '1' 이면 저장만 멈춘다('0'·없음은 정상). 값은 대시보드에서 대표가 넣는다.
+// std = 페이지 window.CERT.std, total = 문제 파일 exam.per 합, maxQid = 문제 파일 qid 최댓값(2027-01-01 섞이는 sinceNext 문항 포함)
+const CERT_EXAMS = {
+  acc1: { std: '2026', total: 15, maxQid: 150 }, acc2: { std: '2026', total: 15, maxQid: 90 },
+  cs1: { std: '2027', total: 60, maxQid: 180 }, ipe: { std: '2027', total: 80, maxQid: 300 },
+  ss2: { std: '2027', total: 80, maxQid: 240 }, wp: { std: '2027', total: 60, maxQid: 180 }
+};
+const CERT_RANK_DAY = 80;   // 시험별 하루(UTC) 저장 몫. 행의 d·w 로 같은 upsert 안에서 판단(판단에 쓰기 0)
+// ?1 key ?2 std ?3 처음 b ?4 오늘 ?5 '$[칸]' ?6 하루 몫 — 편입 TF_RANK_UPSERT 와 같은 식
+const CERT_UPSERT = `INSERT INTO cert_rank_dist (key, std, b, n, d, w) VALUES (?1, ?2, ?3, 1, ?4, 1)
+ON CONFLICT (key, std) DO UPDATE SET
+  b = json_set(b, ?5, json_extract(b, ?5) + 1),
+  n = n + 1,
+  w = CASE WHEN d = ?4 THEN w + 1 ELSE 1 END,
+  d = ?4
+WHERE d <> ?4 OR w < ?6
+RETURNING b, n, w`;
+const CERT_DAY_UPSERT = `INSERT INTO cert_rank_day (day, key, std, n) SELECT ?1, ?2, ?3, 1 WHERE changes() = 1
+ON CONFLICT (day, key, std) DO UPDATE SET n = n + 1`;
+// ①이 저장된 때만(②의 changes() = 1) 문항별 [맞음, 응시] 에 이번 qs 를 더한다. ?5 = [[qid, 0|1], …]
+const CERT_Q_UPSERT = `INSERT INTO cert_q (key, std, s, d) SELECT ?1, ?2, ?3, ?4 WHERE changes() = 1
+ON CONFLICT (key, std) DO UPDATE SET d = ?4, s = (SELECT json_group_object(k, json_array(c, t)) FROM (
+  SELECT k, SUM(c) AS c, SUM(t) AS t FROM (
+    SELECT key AS k, json_extract(value, '$[0]') AS c, json_extract(value, '$[1]') AS t FROM json_each(cert_q.s)
+    UNION ALL
+    SELECT CAST(json_extract(value, '$[0]') AS TEXT), json_extract(value, '$[1]'), 1 FROM json_each(?5)
+  ) GROUP BY k))`;
+// 본문 검사. 통과하면 {key, std, ex, qs}, 아니면 {error}
+function certCheck(b) {
+  const key = String(b.key || ''), ex = Object.prototype.hasOwnProperty.call(CERT_EXAMS, key) ? CERT_EXAMS[key] : null;
+  if (!ex) return { error: 'bad_request' };
+  if (b.std !== ex.std) return { error: 'bad_ver' };
+  const { pct, total, answered, dur, qs } = b;
+  if (typeof pct !== 'number' || !Number.isFinite(pct) || pct < 0 || pct > 100) return { error: 'bad_request' };
+  if (total !== ex.total) return { error: 'bad_request' };
+  if (!Number.isInteger(answered) || answered < Math.ceil(total / 2) || answered > total) return { error: 'bad_request' };
+  if (typeof dur !== 'number' || !Number.isFinite(dur) || dur < answered * 8000) return { error: 'bad_request' };
+  if (!Array.isArray(qs) || qs.length !== total) return { error: 'bad_request' };
+  const seen = new Set();
+  for (const x of qs) {
+    if (!Array.isArray(x) || x.length !== 2 || !Number.isInteger(x[0]) || x[0] < 1 || x[0] > ex.maxQid || seen.has(x[0]) || (x[1] !== 0 && x[1] !== 1)) return { error: 'bad_request' };
+    seen.add(x[0]);
+  }
+  return { key, std: ex.std, ex, qs };
+}
+// 관리자 '시험' 탭: 시험별 분포 + 응시 20 이상 문항 중 정답률 낮은 10개 + 최근 14일
+async function adminCert(env) {
+  const since = utcDay(new Date(Date.now() - 13 * 86400000));
+  const [d, q, days] = await env.DB.batch([
+    env.DB.prepare('SELECT key, std, b, n, d, w FROM cert_rank_dist ORDER BY key, std'),
+    env.DB.prepare('SELECT key, std, s FROM cert_q'),
+    env.DB.prepare('SELECT day, SUM(n) AS n FROM cert_rank_day WHERE day >= ?1 GROUP BY day ORDER BY day DESC').bind(since)
+  ]);
+  const today = utcDay();
+  const low = {};
+  for (const r of q.results || []) {
+    let s; try { s = JSON.parse(r.s); } catch { s = {}; }
+    low[r.key + '|' + r.std] = Object.keys(s).map(k => ({ qid: Number(k), c: Number(s[k][0]) || 0, t: Number(s[k][1]) || 0 }))
+      .filter(x => x.t >= TF_RANK_MIN_N).sort((a, b) => a.c / a.t - b.c / b.t || b.t - a.t || a.qid - b.qid).slice(0, 10);
+  }
+  return json({ ok: true, today, dayMax: CERT_RANK_DAY, minN: TF_RANK_MIN_N,
+    rows: (d.results || []).map(r => ({ key: r.key, std: r.std, n: r.n, w: r.d === today ? r.w : 0, b: tfRankParse(r.b) })),
+    low, days: days.results || [] });
+}
 const VOTE_SAMPLE_AFTER = 100; // 이 참여 수부터 표본 집계
 const VOTE_SAMPLE_RATE = 5;    // 5회 중 1회만 KV 에 기록
 function wcGenId() {
@@ -410,12 +478,13 @@ async function adminRank(env) {
 }
 async function adminUsage(env) {
   const today = utcDay(), since = utcDay(new Date(Date.now() - 86400000));
-  const [u, dd, fb, sh, meta] = await env.DB.batch([
+  const [u, dd, fb, sh, meta, cr] = await env.DB.batch([
     env.DB.prepare('SELECT day, metric, value, at FROM adm_usage_daily WHERE day >= ?1 ORDER BY day DESC, metric').bind(since),
     env.DB.prepare('SELECT k, n FROM adm_day WHERE day = ?1').bind(today),
     env.DB.prepare("SELECT COUNT(*) AS n FROM fb_inbox WHERE src = 'mock' AND created_at >= ?1").bind(isoDayStart()),
     env.DB.prepare('SELECT (SELECT COUNT(*) FROM bg_shares WHERE created_at >= ?1) + (SELECT COUNT(*) FROM lu_shares WHERE created_at >= ?1) AS n').bind(utcDayStartMs()),
-    env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('cron_at', 'cron_deleted', 'lb_legacy_done', 'fb_done', 'fb_moved')")
+    env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('cron_at', 'cron_deleted', 'lb_legacy_done', 'fb_done', 'fb_moved')"),
+    env.DB.prepare('SELECT SUM(n) AS n FROM cert_rank_day WHERE day = ?1').bind(today)
   ]);
   const day = {}; for (const r of dd.results || []) day[r.k] = r.n;
   const m = {}; for (const r of meta.results || []) m[r.k] = r.v;
@@ -426,7 +495,8 @@ async function adminUsage(env) {
       { k: 'share', n: (sh.results[0] || {}).n || 0, max: D1_DAY_SHARE },
       { k: 'lb', n: day.lb || 0, max: D1_DAY_LB },
       { k: 'wc', n: day.wc || 0, max: D1_DAY_WC },
-      { k: 'ingest', n: day.ingest || 0, max: D1_DAY_INGEST }
+      { k: 'ingest', n: day.ingest || 0, max: D1_DAY_INGEST },
+      { k: 'cert', n: ((cr.results[0] || {}).n || 0) * 3, max: CERT_RANK_DAY * Object.keys(CERT_EXAMS).length * 3 }   // 자격증: 저장 1건 = 3줄
     ],
     usage: u.results || [],
     cron: { at: m.cron_at || null, deleted: m.cron_deleted != null ? Number(m.cron_deleted) : null },
@@ -542,7 +612,12 @@ async function admCron(env, now) {
   const wcCut = nowMs - SHARE_TTL * 1000;   // 월드컵 내용(KV)이 만든 날 + 30일에 사라지므로 집계도 함께
   await del('wc_stats', n => env.DB.prepare('DELETE FROM wc_stats WHERE (wc_id, idx) IN (SELECT s.wc_id, s.idx FROM wc_stats s JOIN wc_plays p ON p.wc_id = s.wc_id WHERE p.created_at < ?1 LIMIT ?2)').bind(wcCut, n));
   await del('wc_plays', n => env.DB.prepare('DELETE FROM wc_plays WHERE wc_id IN (SELECT wc_id FROM wc_plays p WHERE created_at < ?1 AND NOT EXISTS (SELECT 1 FROM wc_stats s WHERE s.wc_id = p.wc_id) LIMIT ?2)').bind(wcCut, n));
-  // ② 옛 KV 자료 옮기기(한때). KV 키는 지우지 않는다
+  // 자격증 내 위치·문항 통계(스펙 2026-12-02-cert-mock-score-record): 마지막 저장일(d·day)로부터 400일
+  const certCut = utcDay(new Date(nowMs - TF_RANK_KEEP_DAYS * 86400000));
+  await del('cert_day', n => env.DB.prepare('DELETE FROM cert_rank_day WHERE (day, key, std) IN (SELECT day, key, std FROM cert_rank_day WHERE day < ?1 LIMIT ?2)').bind(certCut, n));
+  await del('cert_dist', n => env.DB.prepare('DELETE FROM cert_rank_dist WHERE (key, std) IN (SELECT key, std FROM cert_rank_dist WHERE d < ?1 LIMIT ?2)').bind(certCut, n));
+  await del('cert_q', n => env.DB.prepare('DELETE FROM cert_q WHERE (key, std) IN (SELECT key, std FROM cert_q WHERE d < ?1 LIMIT ?2)').bind(certCut, n));
+  // ② 옛 KV 자료 옮기기(한때, 12-01 끝남). KV 키는 지우지 않는다
   let meta = {};
   try { for (const r of (await env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('lb_legacy_done', 'fb_done', 'fb_cursor', 'fb_moved')").all()).results || []) meta[r.k] = r.v; }
   catch (e) { console.error('adm_cron', 'meta', e && e.message); meta = null; }
@@ -557,7 +632,7 @@ async function admCron(env, now) {
       ]);
     } catch (e) { console.error('adm_cron', 'lb_legacy', e && e.message); }
   }
-  if (meta && env.WORLDCUP_KV && meta.fb_done !== '1') {
+  if (meta && env.WORLDCUP_KV && meta.fb_done !== '1' && D1_CRON_FB_MOVE > 0) {
     try {
       const opt = { prefix: 'fb:', limit: D1_CRON_FB_MOVE }; if (meta.fb_cursor) opt.cursor = meta.fb_cursor;
       const lst = await env.WORLDCUP_KV.list(opt);
@@ -697,7 +772,11 @@ export default {
         } catch (e) { console.error('tf_rank_db', e && e.message); return json({ ok: false, error: 'db' }, 503); }
         if (use) { dist[bin] += 1; n += 1; }         // 멈춤·몫 찼음·저장 실패도 저장됐을 때와 같은 식
       }
-      const out = { ok: true, n, top: tfRankTop(dist, n, bin), saved };
+      // 집계에 넣지 않은 점수(count:false)는 분포에 내가 없어 상위 % 가 100 을 넘을 수 있다 → 나를 더한 분포로 위치만 계산(보이는 n 은 그대로). 스펙 변경 이력 (6)
+      let top;
+      if (use) top = tfRankTop(dist, n, bin);
+      else { const d2 = dist.slice(); d2[bin] += 1; top = tfRankTop(d2, n + 1, bin); }
+      const out = { ok: true, n, top, saved };
       if (use && paused) out.paused = true;
       if (use && full) out.full = true;
       return json(out);
@@ -712,6 +791,55 @@ export default {
       try { row = await env.DB.prepare('SELECT n, d, w FROM tf_rank_dist WHERE school = ?1 AND round = ?2 AND ver = ?3').bind(k.school, k.round, k.ver).first(); }
       catch (e) { console.error('tf_rank_db', e && e.message); return json({ ok: false, error: 'db' }, 503); }
       return json({ ok: true, n: row ? row.n : 0, today: row && row.d === utcDay() ? row.w : 0 }, 200, { 'cache-control': 'public, max-age=60' });
+    }
+
+    // ---- 자격증 필기 모의고사 '응시자 중 내 위치'·문항 통계: 실전 모드를 끝내면 점수 칸·문항 정답 합계에 더하고 상위 % 를 돌려준다 ----
+    if (url.pathname === '/api/cert-rank' && request.method === 'POST') {
+      if (!isSameOrigin(request, host)) return json({ ok: false, error: 'forbidden' }, 403);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!rateOk('crx:' + ip, 60, 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      let b;
+      try { b = await request.json(); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+      if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' }, 400);
+      if (b.website) return json({ ok: false, error: 'bad_request' }, 400);         // 숨은 칸이 채워졌으면 봇
+      const k = certCheck(b);
+      if (k.error) return json({ ok: false, error: k.error }, 400);
+      const bin = tfRankBin(b.pct);
+      if (!Number.isInteger(bin) || bin < 0 || bin > 100) return json({ ok: false, error: 'bad_request' }, 400);
+      // 집계 여부: 같은 IP 1시간 10건, 같은 IP·같은 시험 하루 5건까지. 넘쳐도 오류 없이 위치만 보여 준다
+      const use = b.count === true && rateOk('crh:' + ip, 10, 60 * 60 * 1000) && rateOk('cr1:' + ip + ':' + k.key, 5, 24 * 60 * 60 * 1000);
+      const today = utcDay(), paused = env.CERT_RANK_PAUSE === '1';
+      let saved = false, full = false, dist = null, n = 0;
+      if (use && !paused) {
+        const mine = new Array(101).fill(0); mine[bin] = 1;
+        const first = {}; for (const [qid, ok] of k.qs) first[qid] = [ok, 1];
+        try {
+          const r = await env.DB.batch([
+            env.DB.prepare(CERT_UPSERT).bind(k.key, k.std, JSON.stringify(mine), today, '$[' + bin + ']', CERT_RANK_DAY),
+            env.DB.prepare(CERT_DAY_UPSERT).bind(today, k.key, k.std),
+            env.DB.prepare(CERT_Q_UPSERT).bind(k.key, k.std, JSON.stringify(first), today, JSON.stringify(k.qs))
+          ]);
+          const row = r[0] && r[0].results && r[0].results[0];
+          if (row) { saved = true; dist = tfRankParse(row.b); n = row.n; }
+          else full = true;                           // 시험별 하루 몫 찼음: 쓰기 0
+        } catch (e) { console.error('cert_rank_db', e && e.message); }   // IP·User-Agent 는 남기지 않는다
+      }
+      if (!saved) {
+        try {
+          const row = await env.DB.prepare('SELECT b, n FROM cert_rank_dist WHERE key = ?1 AND std = ?2').bind(k.key, k.std).first();
+          dist = row ? tfRankParse(row.b) : new Array(101).fill(0); n = row ? row.n : 0;
+        } catch (e) { console.error('cert_rank_db', e && e.message); return json({ ok: false, error: 'db' }, 503); }
+        if (use) { dist[bin] += 1; n += 1; }         // 멈춤·몫 찼음·저장 실패도 저장됐을 때와 같은 식
+      }
+      // 집계에 넣지 않은 점수(count:false)는 분포에 내가 없어 상위 % 가 100 을 넘을 수 있다 → 나를 더한 분포로 위치만 계산(보이는 n 은 그대로)
+      let top;
+      if (use) top = tfRankTop(dist, n, bin);
+      else { const d2 = dist.slice(); d2[bin] += 1; top = tfRankTop(d2, n + 1, bin); }
+      const out = { ok: true, n, top, saved };
+      if (use && paused) out.paused = true;
+      if (use && full) out.full = true;
+      return json(out);
     }
 
     // ---- 모의고사 의견: 글·문항 번호·응시 여부만 D1 fb_inbox 에 400일 저장(scheduled 가 지움). IP·기기 정보는 저장하지 않는다 ----
@@ -1054,6 +1182,7 @@ export default {
         if (url.pathname === '/api/admin/inbox' && request.method === 'GET') return await adminInbox(env, url);
         if (url.pathname === '/api/admin/inbox/status' && request.method === 'POST') return await adminInboxStatus(env, request);
         if (url.pathname === '/api/admin/rank' && request.method === 'GET') return await adminRank(env);
+        if (url.pathname === '/api/admin/cert' && request.method === 'GET') return await adminCert(env);
         if (url.pathname === '/api/admin/usage' && request.method === 'GET') return await adminUsage(env);
         if (url.pathname === '/api/admin/inbox/bulk-noreply' && request.method === 'POST') return await adminBulkNoreply(env, request);
         if (url.pathname === '/api/admin/inbox-count' && request.method === 'GET') return json({ ok: true, ...(await inboxCount(env)) });

@@ -52,6 +52,7 @@ table.t td.full { background:#fdecea; }
 .bar-row .v { font-variant-numeric:tabular-nums; color:#151a23; text-align:right; }
 .bar { grid-column:1 / -1; height:8px; background:#e3e9f3; border-radius:4px; overflow:hidden; }
 .bar i { display:block; height:100%; background:#2b5fd9; }
+.spark { display:flex; align-items:flex-end; gap:2px; height:24px; min-width:80px; } .spark i { flex:1; display:block; min-height:1px; background:#2b5fd9; }   /* 시험 탭 점수 분포 10칸 */
 .bar i.warn { background:#b26a00; } .bar i.bad { background:#c0392b; }
 .bar-row .note { grid-column:1 / -1; font-size:12px; color:#c0392b; }
 .line { font-size:13px; margin:12px 0 0; color:#151a23; }
@@ -69,6 +70,7 @@ h2.h { font-size:15px; margin:18px 0 8px; }
     <button type="button" data-tab="tools">도구</button>
     <button type="button" data-tab="inbox">받은 글 <span class="dot" id="newDot" hidden></span></button>
     <button type="button" data-tab="rank">내 위치</button>
+    <button type="button" data-tab="cert">시험</button>
     <button type="button" data-tab="usage">서버</button>
     <button type="button" data-tab="ads">광고</button>
   </nav>
@@ -100,6 +102,14 @@ h2.h { font-size:15px; margin:18px 0 8px; }
     <h2 class="h">날짜별 응시 수</h2>
     <div class="wrap"><table class="t" id="rankDays"></table></div>
     <p class="line" id="rankOldest"></p>
+  </section>
+
+  <section id="p-cert" hidden>
+    <h2 class="h">시험별 응시</h2>
+    <div class="wrap"><table class="t" id="certTable"></table></div>
+    <h2 class="h">정답률 낮은 문항</h2>
+    <div class="filters"><select id="certPick" aria-label="시험 고르기"></select></div>
+    <div class="wrap"><table class="t" id="certLow"></table></div>
   </section>
 
   <section id="p-usage" hidden>

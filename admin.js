@@ -39,7 +39,7 @@
   function authMsg(t) { var m = $('authMsg'); m.textContent = t; m.className = 'msg err'; }
 
   // ---------- 탭 ----------
-  var TABS = ['traffic', 'tools', 'inbox', 'rank', 'usage', 'ads'];
+  var TABS = ['traffic', 'tools', 'inbox', 'rank', 'cert', 'usage', 'ads'];
   var loaded = {};
   function show(tab) {
     if (TABS.indexOf(tab) < 0) tab = 'inbox';   // 2b 전에는 첫 탭이 받은 글
@@ -207,8 +207,55 @@
     }).catch(function (e) { if (e.message !== 'auth') t.appendChild(el('tr', null, [el('td', { cls: 'thin', text: LOAD_FAIL })])); loaded.rank = false; });
   }
 
+  // ---------- 시험(자격증 모의고사 6종, 스펙 2026-12-02-cert-mock-score-record) ----------
+  var CERT = { acc1: ['전산회계 1급', '/accounting-1-bank.json'], acc2: ['전산회계 2급', '/accounting-2-bank.json'], cs1: ['컴활 1급', '/computer-skills-1-bank.json'],
+    ipe: ['정보처리기사', '/info-engineer-bank.json'], ss2: ['사회조사분석사 2급', '/social-survey-2-bank.json'], wp: ['워드프로세서', '/word-processor-bank.json'] };
+  var certData = null, banks = {};
+  function loadCert() {
+    var t = $('certTable'); clear(t);
+    api('/api/admin/cert').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      certData = d;
+      t.appendChild(el('tr', null, ['시험', '판', '응시 수', '오늘', '평균', '60점 이상', '점수 분포'].map(function (h, i) { return el('th', { cls: i > 1 && i < 6 ? 'num' : '', text: h }); })));
+      if (!d.rows.length) t.appendChild(el('tr', null, [el('td', { colspan: '7', cls: 'thin', text: '아직 응시 기록이 없어요.' })]));
+      d.rows.forEach(function (r) {
+        var sum = 0, hi = 0, bk = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        r.b.forEach(function (c, i) { sum += c * i; if (i >= 60) hi += c; bk[Math.min(9, Math.floor(i / 10))] += c; });
+        var n = el('td', { cls: 'num', text: r.n.toLocaleString('ko-KR') });
+        if (r.n < d.minN) { n.className = 'num thin'; n.appendChild(el('span', { cls: 'sub', text: '(표본 부족)' })); }
+        var w = el('td', { cls: 'num', text: String(r.w) });
+        if (r.w >= d.dayMax) { w.className += ' full'; w.appendChild(el('span', { cls: 'sub', text: '오늘 몫 참' })); }
+        var mx = Math.max.apply(null, bk) || 1, sp = el('div', { cls: 'spark' });
+        bk.forEach(function (c, i) { var b = el('i', { title: (i * 10) + '~' + (i === 9 ? 100 : i * 10 + 9) + '점 ' + c.toLocaleString('ko-KR') + '명' }); b.style.height = (c * 100 / mx).toFixed(0) + '%'; sp.appendChild(b); });
+        t.appendChild(el('tr', null, [el('td', { text: (CERT[r.key] || [r.key])[0] }), el('td', { text: r.std }), n, w,
+          el('td', { cls: 'num', text: r.n ? (sum / r.n).toFixed(1) : '-' }), el('td', { cls: 'num', text: r.n ? Math.round(hi * 100 / r.n) + '%' : '-' }), el('td', null, [sp])]));
+      });
+      var pick = $('certPick'); clear(pick);
+      Object.keys(CERT).forEach(function (k) { pick.appendChild(el('option', { value: k, text: CERT[k][0] })); });
+      pick.onchange = drawLow; drawLow();
+    }).catch(function (e) { if (e.message !== 'auth') t.appendChild(el('tr', null, [el('td', { cls: 'thin', text: LOAD_FAIL })])); loaded.cert = false; });
+  }
+  function drawLow() {
+    var k = $('certPick').value, lt = $('certLow'); clear(lt);
+    var list = [];
+    Object.keys(certData.low).forEach(function (x) { if (x.split('|')[0] === k) list = list.concat(certData.low[x]); });
+    lt.appendChild(el('tr', null, ['번호', '과목', '정답률', '응시', '문제'].map(function (h, i) { return el('th', { cls: i === 2 || i === 3 ? 'num' : '', text: h }); })));
+    if (!list.length) { lt.appendChild(el('tr', null, [el('td', { colspan: '5', cls: 'thin', text: '응시 20회가 넘은 문항이 아직 없어요.' })])); return; }
+    var draw = function (bank) {
+      var byId = {}; ((bank && bank.q) || []).forEach(function (q) { byId[q[0]] = q; });
+      list.forEach(function (x) {
+        var q = byId[x.qid], txt = q ? String(q[3]).split('<table>')[0] : '';
+        lt.appendChild(el('tr', null, [el('td', { text: String(x.qid) }), el('td', { text: q && bank.subjects ? String(bank.subjects[q[1]] || '—') : '—' }),
+          el('td', { cls: 'num', text: Math.round(x.c * 100 / x.t) + '%' }), el('td', { cls: 'num', text: x.t.toLocaleString('ko-KR') }),
+          el('td', { text: txt ? (txt.length > 40 ? txt.slice(0, 40) + '…' : txt) : '—' })]));
+      });
+    };
+    if (banks[k]) return draw(banks[k]);
+    fetch(CERT[k][1]).then(function (r) { return r.json(); }).then(function (b) { banks[k] = b; if ($('certPick').value === k) { clear(lt); drawLow(); } }, function () { banks[k] = {}; drawLow(); });
+  }
+
   // ---------- 서버 ----------
-  var QLABEL = { fb: '받은 글 넣기', status: '상태 바꾸기', share: '공유', lb: '랭킹', wc: '투표 줄', ingest: '넣기' };
+  var QLABEL = { fb: '받은 글 넣기', status: '상태 바꾸기', share: '공유', lb: '랭킹', wc: '투표 줄', ingest: '넣기', cert: '자격증' };
   function barRow(name, n, max) {
     var pct = max ? Math.min(100, n * 100 / max) : 0;
     var i = el('i'); i.style.width = pct.toFixed(1) + '%';
@@ -242,7 +289,7 @@
     }).catch(function () { $('adsAt').textContent = LOAD_FAIL; });
   }
 
-  var LOADERS = { inbox: function () { loadInbox(false); }, rank: loadRank, usage: loadUsage, ads: loadAds };
+  var LOADERS = { inbox: function () { loadInbox(false); }, rank: loadRank, cert: loadCert, usage: loadUsage, ads: loadAds };
   var first = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'inbox';
   show(first);
   if (first !== 'inbox') { loaded.inbox = true; loadInbox(false); }   // 받은 글 새로 건수 동그라미

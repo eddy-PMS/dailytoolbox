@@ -33,3 +33,8 @@
 .fb textarea { min-height:110px; margin-top:4px; }
 .fb-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; } @media(max-width:520px){ .fb-row { grid-template-columns:1fr; } }
 .fb-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+/* 응시자 중 내 위치(스펙 2026-12-02-cert-mock-score-record) — transfer-mock.css .tf-rank 와 같은 값 */
+.tf-rank { margin:12px 0 4px; padding:12px 14px; border-radius:8px; background:var(--paper-deep); border:1px solid var(--line); word-break:keep-all; }
+.tf-rank-h { margin:0; font-size:15px; font-weight:700; color:var(--ink); }
+.tf-rank-v { margin:6px 0 0; font-size:15px; line-height:1.5; } .tf-rank-v.ok { font-size:18px; font-weight:700; color:var(--accent); } .tf-rank-v.ok b { font-size:22px; }
+.tf-rank .btn-row { margin-top:8px; } .tf-rank .note { margin:8px 0 0; }

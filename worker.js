@@ -508,13 +508,14 @@ async function adminRank(env) {
 }
 async function adminUsage(env) {
   const today = utcDay(), since = utcDay(new Date(Date.now() - 86400000));
-  const [u, dd, fb, sh, meta, cr] = await env.DB.batch([
+  const [u, dd, fb, sh, meta, cr, cf] = await env.DB.batch([
     env.DB.prepare('SELECT day, metric, value, at FROM adm_usage_daily WHERE day >= ?1 ORDER BY day DESC, metric').bind(since),
     env.DB.prepare('SELECT k, n FROM adm_day WHERE day = ?1').bind(today),
     env.DB.prepare("SELECT COUNT(*) AS n FROM fb_inbox WHERE src = 'mock' AND created_at >= ?1").bind(isoDayStart()),
     env.DB.prepare('SELECT (SELECT COUNT(*) FROM bg_shares WHERE created_at >= ?1) + (SELECT COUNT(*) FROM lu_shares WHERE created_at >= ?1) AS n').bind(utcDayStartMs()),
     env.DB.prepare("SELECT k, v FROM adm_meta WHERE k IN ('cron_at', 'cron_deleted', 'lb_legacy_done', 'fb_done', 'fb_moved')"),
-    env.DB.prepare('SELECT SUM(n) AS n FROM cert_rank_day WHERE day = ?1').bind(today)
+    env.DB.prepare('SELECT SUM(n) AS n FROM cert_rank_day WHERE day = ?1').bind(today),
+    env.DB.prepare("SELECT day, kind, value FROM adm_stats_daily WHERE kind IN ('cf_req', 'cf_d1_read', 'cf_d1_write', 'cf_kv_write', 'cf_pv') AND key = 'all' AND day >= ?1 ORDER BY day DESC").bind(new Date(Date.now() - 8 * 86400000).toISOString().slice(0, 10))
   ]);
   const day = {}; for (const r of dd.results || []) day[r.k] = r.n;
   const m = {}; for (const r of meta.results || []) m[r.k] = r.v;
@@ -529,8 +530,83 @@ async function adminUsage(env) {
       { k: 'cert', n: ((cr.results[0] || {}).n || 0) * 3, max: CERT_RANK_DAY * Object.keys(CERT_EXAMS).length * 3 }   // 자격증: 저장 1건 = 3줄
     ],
     usage: u.results || [],
+    cf: cf.results || [],   // 2b: PC tools/cf_usage_push.py 가 넣는 Cloudflare 하루 숫자(UTC 날)
     cron: { at: m.cron_at || null, deleted: m.cron_deleted != null ? Number(m.cron_deleted) : null },
     move: { lbDone: m.lb_legacy_done === '1', fbDone: m.fb_done === '1', fbMoved: Number(m.fb_moved || 0) } });
+}
+
+// ===== 2b 유입·도구 (스펙 2026-11-27-dtb-admin-d1 변경 이력 (5)(6)) =====
+// 숫자는 PC 스크립트가 POST /api/ingest/stats 로 넣는다: Growth dtb_admin_push.py(GA4·GSC) · tools/cf_usage_push.py(Cloudflare·쪽 열림 cf_*)
+const STATS_KINDS = ['sessions', 'users', 'gsc_clicks', 'gsc_impr', 'banner_view', 'banner_click', 'page_views'];
+const STATS_TOP_KINDS = ['src_top', 'landing_top'];
+function statsKindOk(k, top) { return typeof k === 'string' && (top ? STATS_TOP_KINDS.includes(k) : (STATS_KINDS.includes(k) || /^cf_[a-z0-9_]{1,30}$/.test(k))); }
+// 랭킹 game → 쪽 (leaderboard.js 를 부르는 html 에서 찾음)
+const LB_PAGE = { order: '/order', '2048': '/game2048', reaction: '/reaction', 'typing-ko': '/typing', 'typing-en': '/typing', 'phone-ko': '/phone-typing', 'phone-en': '/phone-typing',
+  color: '/color-find', math: '/math-speed', 'vocab-mid': '/vocab-quiz', 'vocab-high': '/vocab-quiz', 'vocab-toeic': '/vocab-quiz', digit: '/digit-span', 'digit-rev': '/digit-span',
+  periph: '/periph', mot: '/mot', reverse: '/reverse', gonogo: '/gonogo', nono: '/nonogram', water: '/water-sort', block: '/block-fill',
+  'mine-easy': '/minesweeper', 'mine-mid': '/minesweeper', 'mine-hard': '/minesweeper', cps: '/cps-test', aim: '/aim-test' };
+// 쪽 열림 비콘의 경로: '/', '/a-b', '/guide/x' 꼴만. .html·끝 / 떼고 200자
+function pvPath(p) {
+  if (typeof p !== 'string' || p.length > 200 || !/^\/[A-Za-z0-9._~%\-\/]*$/.test(p)) return null;
+  p = p.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+  if (p === '/index') p = '/';
+  return /^\/admin/.test(p) ? null : p;
+}
+async function ingestStats(env, request) {
+  const raw = await request.text();
+  if (raw.length > 256 * 1024) return json({ ok: false, error: 'too_large' }, 413);
+  let b; try { b = JSON.parse(raw); } catch { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' }, 400);
+  const daily = Array.isArray(b.daily) ? b.daily : [], top = Array.isArray(b.top) ? b.top : [];
+  const asof = typeof b.asof === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z?$/.test(b.asof) ? b.asof : new Date().toISOString();
+  const keyOk = k => typeof k === 'string' && k.length >= 1 && k.length <= 200, valOk = v => Number.isSafeInteger(v) && v >= 0;
+  for (const r of daily) if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.day) || !statsKindOk(r.kind, false) || !keyOk(r.key) || !valOk(r.value)) return json({ ok: false, error: 'bad_row' }, 400);
+  for (const r of top) if (!r || !statsKindOk(r.kind, true) || !Number.isInteger(r.rank) || r.rank < 1 || r.rank > 50 || !keyOk(r.key) || !valOk(r.value)) return json({ ok: false, error: 'bad_row' }, 400);
+  const rows = daily.length + top.length;
+  if (rows && await dayCount(env, 'ingest') + rows > D1_DAY_INGEST) return json({ ok: false, error: 'day_full' }, 429);
+  if (rows) {
+    const st = daily.map(r => env.DB.prepare('INSERT INTO adm_stats_daily (day, kind, key, value) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (day, kind, key) DO UPDATE SET value = excluded.value').bind(r.day, r.kind, r.key, r.value));
+    for (const k of new Set(top.map(r => r.kind))) st.push(env.DB.prepare('DELETE FROM adm_stats_top WHERE kind = ?1').bind(k));   // 같은 kind 는 통째 바꿈
+    for (const r of top) st.push(env.DB.prepare('INSERT OR REPLACE INTO adm_stats_top (kind, rank, key, value, asof) VALUES (?1, ?2, ?3, ?4, ?5)').bind(r.kind, r.rank, r.key, r.value, asof));
+    st.push(dayAdd(env, 'ingest', rows));
+    await env.DB.batch(st);
+  }
+  return json({ ok: true, rows, inbox: await inboxCount(env) });
+}
+async function adminTraffic(env, url) {
+  const days = Math.min(90, Math.max(14, parseInt(url.searchParams.get('days'), 10) || 28));
+  const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const [d, pv, t] = await env.DB.batch([
+    env.DB.prepare("SELECT day, kind, value FROM adm_stats_daily WHERE day >= ?1 AND key = 'all' ORDER BY day").bind(since),
+    env.DB.prepare("SELECT day, SUM(value) AS v FROM adm_stats_daily WHERE day >= ?1 AND kind = 'page_views' GROUP BY day").bind(since),
+    env.DB.prepare('SELECT kind, rank, key, value, asof FROM adm_stats_top ORDER BY kind, rank')
+  ]);
+  const by = {};
+  for (const r of d.results || []) (by[r.day] = by[r.day] || {})[r.kind] = r.value;
+  for (const r of pv.results || []) (by[r.day] = by[r.day] || {}).ga_pv = r.v;
+  return json({ ok: true, days, since, daily: Object.keys(by).sort().map(k => ({ day: k, ...by[k] })), top: t.results || [] });
+}
+async function adminTools(env, url) {
+  const days = url.searchParams.get('days') === '28' ? 28 : 7;
+  const sinceDay = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10), sinceIso = sinceDay + 'T00:00:00.000Z', sinceMs = Date.parse(sinceIso);
+  const [ga, site, lb, fb, bg, lu] = await env.DB.batch([
+    env.DB.prepare("SELECT key, SUM(value) AS v FROM adm_stats_daily WHERE kind = 'page_views' AND day >= ?1 GROUP BY key").bind(sinceDay),
+    env.DB.prepare("SELECT key, SUM(value) AS v FROM adm_stats_daily WHERE kind = 'cf_pv_page' AND day >= ?1 GROUP BY key").bind(sinceDay),
+    env.DB.prepare('SELECT game, COUNT(*) AS n FROM lb_scores WHERE day >= ?1 GROUP BY game').bind(sinceDay),
+    env.DB.prepare('SELECT page, tool, COUNT(*) AS n FROM fb_inbox WHERE created_at >= ?1 GROUP BY page, tool').bind(sinceIso),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM bg_shares WHERE created_at >= ?1').bind(sinceMs),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM lu_shares WHERE created_at >= ?1').bind(sinceMs)
+  ]);
+  const m = {}, at = p => (m[p] = m[p] || { path: p, ga: 0, site: 0, lb: 0, fb: 0, share: 0 });
+  for (const r of ga.results || []) at(pvPath(r.key) || r.key).ga += r.v;
+  for (const r of site.results || []) at(r.key).site += r.v;
+  for (const r of lb.results || []) if (LB_PAGE[r.game]) at(LB_PAGE[r.game]).lb += r.n;
+  for (const r of fb.results || []) { const p = fbPageOf(r); if (p) at(p).fb += r.n; }
+  const n0 = x => ((x.results || [])[0] || {}).n || 0;
+  if (n0(bg)) at('/balance-game').share += n0(bg);
+  if (n0(lu)) at('/lineup').share += n0(lu);
+  const rows = Object.values(m).sort((a, b) => b.ga - a.ga || b.site - a.site || a.path.localeCompare(b.path));
+  return json({ ok: true, days, since: sinceDay, rows });
 }
 
 // ===== 넣기 토큰(INGEST_TOKEN): PC 스크립트용. SHA-256 뒤 상수 시간 비교 =====
@@ -1192,6 +1268,21 @@ export default {
       if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       return reportPost(env, request, host);
     }
+    // ---- 쪽 열림 비콘(common.js, 2b 자체 집계): Analytics Engine 에만 한 점(D1 쓰기 0). 쪽 경로만, IP·User-Agent 는 넣지 않는다 ----
+    if (url.pathname === '/api/pv' && request.method === 'POST') {
+      if (env.PV && isSameOrigin(request, host)) {
+        try { const b = JSON.parse((await request.text()).slice(0, 1000)); const p = pvPath(b && b.p); if (p) env.PV.writeDataPoint({ blobs: [p], indexes: [p.slice(0, 96)] }); } catch (e) {}
+      }
+      return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+    }
+    // ---- PC 스크립트(Growth dtb_admin_push.py · tools/cf_usage_push.py)가 숫자 넣기. Access 밖 경로라 INGEST_TOKEN 으로만 연다 ----
+    if (url.pathname === '/api/ingest/stats' && request.method === 'POST') {
+      const deny = await ingestOk(request, env);
+      if (deny) return deny;
+      if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
+      try { return await ingestStats(env, request); }
+      catch (e) { console.error('adm_api', url.pathname, e && e.message); return json({ ok: false, error: 'db' }, 503); }
+    }
     // ---- PC 스크립트(tools/inbox_count.py)용 새 글 숫자. Access 밖 경로라 INGEST_TOKEN 으로만 연다. 부를 때 alert_at 남김 ----
     if (url.pathname === '/api/ingest/inbox-count' && request.method === 'GET') {
       const deny = await ingestOk(request, env);
@@ -1215,6 +1306,8 @@ export default {
         if (url.pathname === '/api/admin/rank' && request.method === 'GET') return await adminRank(env);
         if (url.pathname === '/api/admin/cert' && request.method === 'GET') return await adminCert(env);
         if (url.pathname === '/api/admin/usage' && request.method === 'GET') return await adminUsage(env);
+        if (url.pathname === '/api/admin/traffic' && request.method === 'GET') return await adminTraffic(env, url);
+        if (url.pathname === '/api/admin/tools' && request.method === 'GET') return await adminTools(env, url);
         if (url.pathname === '/api/admin/inbox/bulk-noreply' && request.method === 'POST') return await adminBulkNoreply(env, request);
         if (url.pathname === '/api/admin/inbox-count' && request.method === 'GET') return json({ ok: true, ...(await inboxCount(env)) });
       } catch (e) {

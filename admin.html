@@ -59,6 +59,12 @@ table.t td.full { background:#fdecea; }
 .line.late { color:#b26a00; }
 h2.h { font-size:15px; margin:18px 0 8px; }
 .card .tip { font-size:12px; color:#5b6472; margin-top:8px; }
+.kpis { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; } @media (min-width:600px) { .kpis { grid-template-columns:repeat(4, 1fr); } }
+.kpi { border:1px solid #e3e9f3; border-radius:4px; padding:12px 14px; } .kpi .n { font-size:12px; color:#5b6472; } .kpi .v { font-size:24px; font-weight:700; color:#151a23; font-variant-numeric:tabular-nums; } .kpi .c { font-size:12px; color:#5b6472; } .kpi .c.up { color:#2f7d4f; } .kpi .c.down { color:#c0392b; }
+.cols { display:flex; align-items:flex-end; gap:2px; height:120px; } .cols i { flex:1; display:block; min-height:1px; background:#2b5fd9; cursor:pointer; } .cols i:last-child { background:#1e47a8; }
+.coldates { display:flex; justify-content:space-between; font-size:11px; color:#5b6472; margin-top:4px; }
+.tip { font-size:12px; color:#5b6472; margin:6px 0 0; }
+table.t tr.diff td { background:#fff6e5; }
 </style>
 </head>
 <body>
@@ -75,8 +81,27 @@ h2.h { font-size:15px; margin:18px 0 8px; }
     <button type="button" data-tab="ads">광고</button>
   </nav>
 
-  <section id="p-traffic" hidden><p class="empty">유입 숫자는 2단계(12-11)부터 들어와요.</p></section>
-  <section id="p-tools" hidden><p class="empty">도구별 쓰임은 2단계(12-11)부터 들어와요.</p></section>
+  <section id="p-traffic" hidden>
+    <p class="basis" id="trBasis"></p>
+    <div class="kpis" id="trKpis"></div>
+    <h2 class="h">하루 세션 (28일)</h2>
+    <div class="cols" id="trBars"></div><div class="coldates" id="trDates"></div><p class="tip" id="trBarVal">막대를 누르면 그날 값이 보여요.</p>
+    <h2 class="h">쪽 열림 — 사이트 집계 · GA4 · 차이</h2>
+    <div class="wrap"><table class="t" id="trCmp"></table></div>
+    <p class="tip">사이트 집계 = 쪽이 열릴 때 사이트가 직접 센 수(광고 차단·자바스크립트 꺼짐이면 안 셈). 차이 20% 넘는 날은 노란 줄.</p>
+    <h2 class="h">유입 경로 상위 10 (7일)</h2>
+    <div class="wrap"><table class="t" id="trSrc"></table></div>
+    <h2 class="h">첫 페이지 상위 10 (7일)</h2>
+    <div class="wrap"><table class="t" id="trLand"></table></div>
+    <p class="line" id="trGsc"></p>
+  </section>
+  <section id="p-tools" hidden>
+    <div class="filters"><select id="toolDays" aria-label="기간"><option value="7">7일</option><option value="28">28일</option></select></div>
+    <p class="basis" id="toolBasis"></p>
+    <div class="wrap"><table class="t" id="toolTable"></table></div>
+    <div class="bulk"><button type="button" class="btn-ghost" id="toolMore" hidden>더 보기</button></div>
+    <p class="tip">조회수 = GA4 · 사이트 집계 = 쪽 열림 직접 셈 · 서버 기록 = 랭킹 등록(100위 안)·공유 만들기·받은 글 수</p>
+  </section>
 
   <section id="p-inbox" hidden>
     <p class="basis" id="alertLine"></p>
@@ -116,6 +141,7 @@ h2.h { font-size:15px; margin:18px 0 8px; }
   </section>
 
   <section id="p-usage" hidden>
+    <h2 class="h">Cloudflare 무료 한도</h2>
     <p class="basis" id="cfLine"></p>
     <div id="cfRows"></div>
     <h2 class="h">이 스펙 하루 몫(오늘, UTC)</h2>

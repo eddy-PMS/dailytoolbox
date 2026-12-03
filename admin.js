@@ -297,9 +297,15 @@
     var qr = $('quotaRows'); clear(qr);
     api('/api/admin/usage').then(function (r) { return r.json(); }).then(function (d) {
       if (!d.ok) throw new Error(d.error);
-      var cf = d.usage.filter(function (u) { return /^cf_/.test(u.metric); });
       var line = $('cfLine'), rows = $('cfRows'); clear(rows);
-      if (!cf.length) line.textContent = 'Cloudflare 숫자 아직 없음 — dailytoolbox 토큰(DTB_CF_TOKEN)이 PC 에 들어가면 하루 2번 들어와요.';
+      var cfDay = (d.cf || [])[0] && d.cf[0].day, cfv = {};
+      (d.cf || []).forEach(function (r) { if (r.day === cfDay) cfv[r.kind] = r.value; });
+      if (!cfDay) line.textContent = 'Cloudflare 숫자 아직 없음 — PC 의 tools/cf_usage_push.py 가 하루 1번 넣어요.';
+      else {
+        line.textContent = cfDay.slice(5) + ' 하루(UTC 기준, 한국 09시~다음 날 09시) 사용량';
+        CF_LIMITS.forEach(function (c) { if (cfv[c[0]] != null) rows.appendChild(barRow(c[1], cfv[c[0]], c[2])); });
+        if (cfv.cf_pv != null) rows.appendChild(el('p', { cls: 'line', text: '그중 쪽 열림 비콘 ' + cfv.cf_pv.toLocaleString() + '번' }));
+      }
       d.quotas.forEach(function (q) { qr.appendChild(barRow(QLABEL[q.k] || q.k, q.n, q.max)); });
       var cl = $('cronLine');
       if (d.cron.at) {
@@ -310,6 +316,100 @@
     }).catch(function (e) { if (e.message !== 'auth') qr.appendChild(el('p', { cls: 'msg err', text: LOAD_FAIL })); loaded.usage = false; });
   }
 
+  // ---------- 유입 (2b) ----------
+  // 숫자는 PC 스크립트가 넣는다: GA4·GSC = Growth dtb_admin_push.py, 사이트 집계·Cloudflare = tools/cf_usage_push.py
+  var CF_LIMITS = [['cf_req', 'Workers 요청', 100000], ['cf_d1_read', 'D1 읽은 행', 5000000], ['cf_d1_write', 'D1 쓴 행', 100000], ['cf_kv_write', 'KV 쓰기', 1000]];
+  function isoDay(ms) { return new Date(ms).toISOString().slice(0, 10); }
+  function fmt(n) { return n == null ? '—' : Math.round(n).toLocaleString(); }
+  function tableOf(t, head, rows) {
+    clear(t);
+    t.appendChild(el('thead', null, [el('tr', null, head.map(function (h, i) { return el('th', { cls: i ? 'num' : '', text: h }); }))]));
+    t.appendChild(el('tbody', null, rows));
+  }
+  function loadTraffic() {
+    var basis = $('trBasis');
+    basis.textContent = '불러오는 중이에요…';
+    api('/api/admin/traffic?days=28').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      var by = {}; d.daily.forEach(function (r) { by[r.day] = r; });
+      var now = Date.now(), DAY = 86400000;
+      function sum(k, from, to) {   // 오늘에서 from~to 일 전(어제 = 1)
+        var s = 0, has = false;
+        for (var i = from; i <= to; i++) { var r = by[isoDay(now - i * DAY)]; if (r && r[k] != null) { s += r[k]; has = true; } }
+        return has ? s : null;
+      }
+      var last = d.daily.length ? d.daily[d.daily.length - 1].day : null;
+      basis.textContent = last ? '최근 7일(어제까지) · 직전 7일 대비 · 마지막 숫자 ' + last.slice(5) : '아직 숫자가 없어요. PC 스크립트가 하루 1번 넣기 시작하면 다음 날부터 보여요.';
+      var k = $('trKpis'); clear(k);
+      function kpi(name, cur, prev, unit) {
+        var c = el('div', { cls: 'c', text: '직전 7일 ' + (prev == null ? '없음' : fmt(prev) + (unit || '')) });
+        if (cur != null && prev) { var p = (cur - prev) / prev * 100; c.textContent = (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p).toFixed(1) + '% (직전 ' + fmt(prev) + (unit || '') + ')'; c.className = 'c ' + (p >= 0 ? 'up' : 'down'); }
+        k.appendChild(el('div', { cls: 'kpi' }, [el('div', { cls: 'n', text: name }), el('div', { cls: 'v', text: cur == null ? '—' : fmt(cur) + (unit || '') }), c]));
+      }
+      kpi('세션', sum('sessions', 1, 7), sum('sessions', 8, 14));
+      kpi('활성 사용자(일별 합)', sum('users', 1, 7), sum('users', 8, 14));
+      kpi('구글 검색 클릭', sum('gsc_clicks', 1, 7), sum('gsc_clicks', 8, 14));
+      var ctr = function (a, b) { var v = sum('banner_view', a, b), c = sum('banner_click', a, b); return v ? Math.round(c / v * 1000) / 10 : null; };
+      var bc = ctr(1, 7), bp = ctr(8, 14);
+      k.appendChild(el('div', { cls: 'kpi' }, [el('div', { cls: 'n', text: '배너 클릭률' }), el('div', { cls: 'v', text: bc == null ? '—' : bc.toFixed(1) + '%' }), el('div', { cls: 'c', text: '직전 7일 ' + (bp == null ? '없음' : bp.toFixed(1) + '%') })]));
+      // 하루 세션 막대 28개
+      var bars = $('trBars'), dates = $('trDates'); clear(bars); clear(dates);
+      var days = []; for (var i = 28; i >= 1; i--) days.push(isoDay(now - i * DAY));
+      var mx = Math.max.apply(null, days.map(function (x) { return (by[x] && by[x].sessions) || 0; }).concat([1]));
+      days.forEach(function (x) {
+        var v = (by[x] && by[x].sessions) || 0, b = el('i', { title: x.slice(5) + ' ' + v });
+        b.style.height = Math.max(1, v / mx * 100) + '%';
+        b.addEventListener('click', function () { $('trBarVal').textContent = x.slice(5) + ' 세션 ' + v.toLocaleString(); });
+        bars.appendChild(b);
+      });
+      [days[0], days[13], days[27]].forEach(function (x) { dates.appendChild(el('span', { text: x.slice(5) })); });
+      // 쪽 열림: 사이트 집계 · GA4 · 차이 (최근 14일, 둘 중 하나라도 있는 날)
+      var cmp = [];
+      for (var j = 14; j >= 1; j--) {
+        var x = isoDay(now - j * DAY), r = by[x] || {};
+        if (r.cf_pv == null && r.ga_pv == null) continue;
+        var diff = r.cf_pv != null && r.ga_pv ? (r.cf_pv - r.ga_pv) / r.ga_pv * 100 : null;
+        var tr = el('tr', diff != null && Math.abs(diff) > 20 ? { cls: 'diff' } : null, [el('td', { text: x.slice(5) }), el('td', { cls: 'num', text: fmt(r.cf_pv) }), el('td', { cls: 'num', text: fmt(r.ga_pv) }), el('td', { cls: 'num', text: diff == null ? '—' : (diff >= 0 ? '+' : '') + diff.toFixed(1) + '%' })]);
+        cmp.unshift(tr);
+      }
+      tableOf($('trCmp'), ['날짜', '사이트 집계', 'GA4', '차이'], cmp.length ? cmp : [el('tr', null, [el('td', { colspan: '4', cls: 'thin', text: '아직 없음' })])]);
+      // 상위 10
+      [['src_top', 'trSrc', '유입 경로'], ['landing_top', 'trLand', '첫 페이지']].forEach(function (c) {
+        var rs = d.top.filter(function (t) { return t.kind === c[0]; }).map(function (t) { return el('tr', null, [el('td', { text: t.rank + '. ' + t.key }), el('td', { cls: 'num', text: fmt(t.value) })]); });
+        tableOf($(c[1]), [c[2], '세션'], rs.length ? rs : [el('tr', null, [el('td', { colspan: '2', cls: 'thin', text: '아직 없음' })])]);
+      });
+      var gi = sum('gsc_impr', 1, 28), gc = sum('gsc_clicks', 1, 28);
+      $('trGsc').textContent = '구글 검색 28일: 노출 ' + fmt(gi) + ' · 클릭 ' + fmt(gc) + ' · CTR ' + (gi ? (gc / gi * 100).toFixed(2) + '%' : '—') + ' (GSC 는 2~3일 늦어요)';
+    }).catch(function (e) { if (e.message !== 'auth') basis.textContent = LOAD_FAIL; loaded.traffic = false; });
+  }
+
+  // ---------- 도구별 쓰임 (2b) ----------
+  var tools = { rows: [], shown: 0 };
+  function toolRow(r) {
+    var srv = [];
+    if (r.lb) srv.push('랭킹 ' + r.lb); if (r.share) srv.push('공유 ' + r.share); if (r.fb) srv.push('받은 글 ' + r.fb);
+    return el('tr', null, [el('td', { text: r.path }), el('td', { cls: 'num', text: fmt(r.ga) }), el('td', { cls: 'num', text: fmt(r.site) }), el('td', { cls: 'num', text: srv.join(' · ') || '—' })]);
+  }
+  function drawTools(more) {
+    var t = $('toolTable');
+    if (!more) { tools.shown = 0; tableOf(t, ['쪽', '조회수', '사이트 집계', '서버 기록'], []); }
+    var body = t.querySelector('tbody');
+    tools.rows.slice(tools.shown, tools.shown + 50).forEach(function (r) { body.appendChild(toolRow(r)); });
+    tools.shown = Math.min(tools.rows.length, tools.shown + 50);
+    $('toolMore').hidden = tools.shown >= tools.rows.length;
+  }
+  function loadTools() {
+    var b = $('toolBasis'); b.textContent = '불러오는 중이에요…';
+    api('/api/admin/tools?days=' + $('toolDays').value).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      tools.rows = d.rows;
+      b.textContent = d.since.slice(5) + ' 부터 ' + d.days + '일 · 쪽 ' + d.rows.length + '개' + (d.rows.length ? '' : ' — 아직 숫자가 없어요');
+      drawTools(false);
+    }).catch(function (e) { if (e.message !== 'auth') b.textContent = LOAD_FAIL; loaded.tools = false; });
+  }
+  $('toolDays').addEventListener('change', loadTools);
+  $('toolMore').addEventListener('click', function () { drawTools(true); });
+
   // ---------- 광고 ----------
   function loadAds() {
     fetch('/api/ads').then(function (r) { return r.json(); }).then(function (d) {
@@ -318,7 +418,7 @@
     }).catch(function () { $('adsAt').textContent = LOAD_FAIL; });
   }
 
-  var LOADERS = { inbox: function () { loadInbox(false); }, rank: loadRank, cert: loadCert, usage: loadUsage, ads: loadAds };
+  var LOADERS = { traffic: loadTraffic, tools: loadTools, inbox: function () { loadInbox(false); }, rank: loadRank, cert: loadCert, usage: loadUsage, ads: loadAds };
   var first = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'inbox';
   show(first);
   if (first !== 'inbox') { loaded.inbox = true; loadInbox(false); }   // 받은 글 새로 건수 동그라미

@@ -71,3 +71,12 @@
   na.onload = initNaver;
   document.head.appendChild(na);
 })();
+
+// ---- 쪽 열림 세기(관리자 페이지 '유입' 탭의 사이트 집계) ----
+// 쪽 경로만 보낸다. 이름·IP·기기 정보는 저장하지 않는다(개인정보처리방침).
+(function () {
+  try {
+    if (location.hostname !== 'dailyfreetoolbox.com' || /^\/admin/.test(location.pathname) || !navigator.sendBeacon) return;
+    navigator.sendBeacon('/api/pv', JSON.stringify({ p: location.pathname }));
+  } catch (e) {}
+})();

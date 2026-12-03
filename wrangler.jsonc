@@ -24,11 +24,5 @@
       "migrations_dir": "migrations"
     }
   ],
-  "analytics_engine_datasets": [
-    {
-      "binding": "PV",
-      "dataset": "dtb_pageviews"
-    }
-  ],
   "triggers": { "crons": ["41 15 * * *"] }
 }

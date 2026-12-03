@@ -19,6 +19,8 @@ const show=(id,on)=>{ const e=$(id); if(e) e.classList.toggle('hidden',!on); };
 // 문항 글: 밑줄 <u>…</u> 만 살리고 나머지는 글자 그대로
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const rich=s=>esc(s).replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/g,'<u>$1</u>');
+// 첫 줄 = 지시문(굵게), 둘째 줄부터 = 지문 상자(.qbody)
+const qhtml=s=>{ const L=s.split('\n'); if(L.length<2) return rich(s); const b=L.slice(1).filter(x=>x.trim()).map(x=>'<p>'+rich(x)+'</p>').join(''); return '<span class="qstem">'+rich(L[0])+'</span>'+(b?'<div class="qbody">'+b+'</div>':''); };
 const plain=s=>String(s).replace(/<\/?u>/g,'');
 // 낱말 상자(보기 20개): 번호 대신 (A)~(T), 지문 id 가 -box 로 끝나면 상자를 격자로 그린다
 const lab=(q,i)=> q[5].length>5? String.fromCharCode(65+i) : C.labels==='abcd'? '('+'abcd'[i]+')' : CIRC[i];
@@ -94,7 +96,7 @@ function render(){
     $('psglb').textContent= isBox? `${rng} 아래 상자에서 빈칸에 알맞은 낱말을 고르세요.` : `${rng} 다음 글을 읽고 물음에 답하세요.`;
     $('psgtx').innerHTML= isBox? boxHtml(PSG[pid]) : paras(PSG[pid]); ps.classList.remove('hidden'); $('qwrap').classList.toggle('two',!isBox);
   } else { ps.classList.add('hidden'); $('qwrap').classList.remove('two'); }
-  $('qtext').innerHTML=rich(q[4]);
+  $('qtext').innerHTML=qhtml(q[4]);
   const box=$('opts'); box.textContent=''; box.classList.toggle('many',q[5].length>5);
   q[5].forEach((t,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.i=i+1;

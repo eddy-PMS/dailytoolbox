@@ -25,3 +25,5 @@
 .tf-rank-h { margin:0; font-size:15px; font-weight:700; color:var(--ink); }
 .tf-rank-v { margin:6px 0 0; font-size:15px; line-height:1.5; } .tf-rank-v.ok { font-size:18px; font-weight:700; color:var(--accent); } .tf-rank-v.ok b { font-size:22px; }
 .tf-rank .btn-row { margin-top:8px; } .tf-rank .note { margin:8px 0 0; }
+.qtext .qbody { margin-top:12px; padding:14px 16px; border:1px solid var(--line); border-left:4px solid var(--ink-soft); border-radius:8px; background:#fbfaf6; font-size:16px; font-weight:400; line-height:1.8; color:var(--ink); }
+.qtext .qbody p { margin:0 0 8px; white-space:pre-wrap; } .qtext .qbody p:last-child { margin-bottom:0; }

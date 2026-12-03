@@ -194,7 +194,7 @@ function rankBox(p){
   const v=document.createElement('p'); v.className='tf-rank-v'; v.setAttribute('role','status'); w.appendChild(v);
   const row=document.createElement('div'); row.className='btn-row hidden'; const again=document.createElement('button'); again.type='button'; again.className='btn-ghost'; again.textContent='다시 불러오기'; row.appendChild(again); w.appendChild(row);
   const second=document.createElement('p'); second.className='note hidden'; second.textContent='두 번째 이후 응시라 이번 점수는 집계에 넣지 않았어요.'; w.appendChild(second);
-  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 학교·회차·점수만 이름 없이 자동으로 모여요. 이 기기에서 처음 본 점수만 모으며, 실제 시험 합격선과는 달라요.'; w.appendChild(nt);
+  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 '+(C.who||'학교')+'·회차·점수만 이름 없이 자동으로 모여요. 이 기기에서 처음 본 점수만 모으며, 실제 시험 합격선과는 달라요.'; w.appendChild(nt);
   const fmt=n=>Number(n||0).toLocaleString('ko-KR');
   const send=async()=>{
     v.className='tf-rank-v'; v.textContent='불러오는 중이에요…'; row.classList.add('hidden'); again.disabled=true;

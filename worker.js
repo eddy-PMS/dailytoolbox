@@ -98,7 +98,7 @@ const D1_DAY_REPORT = 300;      // 관리자에게 보내기: 사이트 전체 �
 const D1_DAY_REPORT_PAGE = 30;  // 관리자에게 보내기: 쪽 하나 하루(2a)
 const D1_CRON_DELETE = 2000;     // cron 한 번 지우는 줄 합
 const D1_CRON_FB_MOVE = 0;       // 옛 KV 의견 옮기기 — 12-01 끝남(0). 0 이면 cron 이 옮기기를 돌지 않는다
-const FB_PAGE = { cs2: '/computer-skills-2', ss2: '/social-survey-2', ipe: '/info-engineer', wp: '/word-processor', acc2: '/accounting-2', cs1: '/computer-skills-1', acc1: '/accounting-1' };
+const FB_PAGE = { cs2: '/computer-skills-2', ss2: '/social-survey-2', ipe: '/info-engineer', wp: '/word-processor', acc2: '/accounting-2', cs1: '/computer-skills-1', acc1: '/accounting-1', 'tf-civil9': '/civil9-english' };
 function fbPageOf(r) { return r.page || FB_PAGE[r.tool] || (/^tf-[a-z]{2,12}$/.test(r.tool || '') ? '/transfer-' + r.tool.slice(3) : ''); }
 function isoDayStart(t = new Date()) { return t.toISOString().slice(0, 10) + 'T00:00:00.000Z'; }
 function utcDayStartMs(t = new Date()) { return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); }
@@ -244,7 +244,7 @@ async function wcStatsOf(env, id) {
 // 이 기능 저장은 D1 dtb-main(바인딩 DB, dailytoolbox 계정) tf_rank_dist·tf_rank_day. 저장 1건 = 한 batch 에 D1 쓰기 2줄, 회차당 하루 TF_RANK_ROUND_DAY(행 81개 합 최대 8,100건 = 16,200줄, 무료 하루 10만 가정), 요청 1건 = 읽기 1~2줄. KV 는 쓰지 않는다. Studio 스펙 2026-11-27-dtb-transfer-rank 변경 이력 (5)
 // 저장은 학교·회차·판·점수 칸(100점 기준 1점 단위) 합계와 날짜별 응시 수뿐. IP·User-Agent·시각은 저장하지 않는다(rateOk 메모리 대조만).
 // 환경 변수 TF_RANK_PAUSE === '1' 이면 저장만 멈춘다('0'·없음은 정상). 값은 대시보드에서 대표가 넣는다(코드·wrangler.jsonc 에 값 없음).
-const TF_RANK_SCHOOLS = ['skku', 'sookmyung', 'sejong', 'cau', 'gachon', 'konkuk', 'kyonggi', 'khu', 'sogang', 'dankook', 'ajou', 'duksung', 'ssu', 'inha', 'hufs', 'kw', 'mju', 'tukorea', 'kau', 'swu', 'hongik', 'uos', 'police', 'catholic', 'hanyang', 'ewha'];
+const TF_RANK_SCHOOLS = ['skku', 'sookmyung', 'sejong', 'cau', 'gachon', 'konkuk', 'kyonggi', 'khu', 'sogang', 'dankook', 'ajou', 'duksung', 'ssu', 'inha', 'hufs', 'kw', 'mju', 'tukorea', 'kau', 'swu', 'hongik', 'uos', 'police', 'catholic', 'hanyang', 'ewha', 'civil9'];
 // 학교별 문제 파일 checked → 판 글자. 오타·해설 손질로 checked 만 바뀌면 새 checked 를 같은 판 글자로 더한다(표본 유지).
 // 문항 내용·정답이 바뀌면 새 checked 를 새 판 글자('2'…)로 더한다. 옛 checked 줄은 지우지 않는다(캐시된 옛 파일 사용자용).
 const TF_RANK_VERS = {
@@ -254,7 +254,7 @@ const TF_RANK_VERS = {
   ssu: { '2026-11-23': '1' }, inha: { '2026-11-23': '1' }, hufs: { '2026-11-23': '1' }, kw: { '2026-11-23': '1' },
   mju: { '2026-11-23': '1' }, tukorea: { '2026-11-23': '1' }, kau: { '2026-11-23': '1' }, swu: { '2026-11-23': '1' },
   hongik: { '2026-11-23': '1' }, uos: { '2026-11-23': '1' }, police: { '2026-11-23': '1' }, catholic: { '2026-11-23': '1' },
-  hanyang: { '2026-11-23': '1' }, ewha: { '2026-11-24': '1' }
+  hanyang: { '2026-11-23': '1' }, ewha: { '2026-11-24': '1' }, civil9: { '2026-12-03': '1' }
 };
 const TF_RANK_ROUNDS = 3;        // 허용 회차 1~3
 const TF_RANK_ROUND_DAY = 100;   // 회차(행)당 하루(UTC) 저장 몫. 행의 d·w 로 같은 upsert 안에서 판단(판단에 쓰기 0)

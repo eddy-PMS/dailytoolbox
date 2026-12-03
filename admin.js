@@ -233,6 +233,7 @@
       var pick = $('certPick'); clear(pick);
       Object.keys(CERT).forEach(function (k) { pick.appendChild(el('option', { value: k, text: CERT[k][0] })); });
       pick.onchange = drawLow; drawLow();
+      drawTfPick();
     }).catch(function (e) { if (e.message !== 'auth') t.appendChild(el('tr', null, [el('td', { cls: 'thin', text: LOAD_FAIL })])); loaded.cert = false; });
   }
   function drawLow() {
@@ -252,6 +253,34 @@
     };
     if (banks[k]) return draw(banks[k]);
     fetch(CERT[k][1]).then(function (r) { return r.json(); }).then(function (b) { banks[k] = b; if ($('certPick').value === k) { clear(lt); drawLow(); } }, function () { banks[k] = {}; drawLow(); });
+  }
+
+  // 편입·공무원 영어(tf_q): 학교|회차|판 별 정답률 낮은 10개. 문제 글은 지금 판(tfCur)일 때만 은행에서 붙인다
+  var tfBanks = {};
+  function tfBankUrl(s) { return s === 'civil9' ? '/civil9-english-bank.json' : '/transfer-' + s + '-bank.json'; }
+  function drawTfPick() {
+    var pick = $('tfPick'); clear(pick);
+    var keys = Object.keys(certData.tfLow || {}).sort(function (a, b) { var x = a.split('|'), y = b.split('|'); return (SCHOOL[x[0]] || x[0]).localeCompare(SCHOOL[y[0]] || y[0], 'ko') || x[1] - y[1] || (x[2] < y[2] ? 1 : -1); });
+    keys.forEach(function (k) { var p = k.split('|'); pick.appendChild(el('option', { value: k, text: (SCHOOL[p[0]] || p[0]) + ' ' + p[1] + '회 · 판 ' + p[2] + ' (' + certData.tfLow[k].length + ')' })); });
+    if (!keys.length) pick.appendChild(el('option', { value: '', text: '아직 기록 없음' }));
+    pick.onchange = drawTfLow; drawTfLow();
+  }
+  function drawTfLow() {
+    var k = $('tfPick').value, lt = $('tfLow'); clear(lt);
+    lt.appendChild(el('tr', null, ['번호', '정답률', '응시', '문제'].map(function (h, i) { return el('th', { cls: i === 1 || i === 2 ? 'num' : '', text: h }); })));
+    var list = (k && certData.tfLow[k]) || [];
+    if (!list.length) { lt.appendChild(el('tr', null, [el('td', { colspan: '4', cls: 'thin', text: '응시 20회가 넘은 문항이 아직 없어요.' })])); return; }
+    var p = k.split('|'), cur = certData.tfCur && certData.tfCur[p[0]] === p[2];
+    var draw = function (bank) {
+      var byId = {}; ((bank && bank.q) || []).forEach(function (q) { if (String(q[1]) === p[1]) byId[q[0]] = q; });
+      list.forEach(function (x) {
+        var q = cur ? byId[x.qid] : null, txt = q ? String(q[4]).replace(/<\/?u>/g, '').split('\n').slice(-1)[0] : '';
+        lt.appendChild(el('tr', null, [el('td', { text: String(x.qid) }), el('td', { cls: 'num', text: Math.round(x.c * 100 / x.t) + '%' }),
+          el('td', { cls: 'num', text: x.t.toLocaleString('ko-KR') }), el('td', { text: txt ? (txt.length > 40 ? txt.slice(0, 40) + '…' : txt) : (cur ? '—' : '옛 판') })]));
+      });
+    };
+    if (!cur || tfBanks[p[0]]) return draw(tfBanks[p[0]]);
+    fetch(tfBankUrl(p[0])).then(function (r) { return r.json(); }).then(function (b) { tfBanks[p[0]] = b; if ($('tfPick').value === k) drawTfLow(); }, function () { tfBanks[p[0]] = {}; drawTfLow(); });
   }
 
   // ---------- 서버 ----------

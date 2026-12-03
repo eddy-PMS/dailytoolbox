@@ -175,7 +175,7 @@ function finishExam(timeout){
   const sm=document.createElement('small'); sm.textContent= C.noScore? `정답률 ${(cnt/set.length*100).toFixed(1)}%` : (POINTS? `(배점 합 ${got}점 / ${full}점` : `(100점 환산 ${score}점`)+(PENALTY? (POINTS? ` · 오답 감점 ${Math.round(minus*100)/100}점 반영)` : ' · 오답 감점 반영)') : ')'); big.appendChild(sm); r.appendChild(big);
   try{ const answered=Object.keys(ans).length, dur=Date.now()-T0;
     if(mode==='exam' && set.length===roundQs().length && !C.noScore && !C.areas && answered>=Math.ceil(set.length/2) && dur>=answered*8000)
-      r.appendChild(rankBox({pct: Math.min(100, POINTS? got/full*100 : score), total:set.length, answered, dur}));
+      r.appendChild(rankBox({pct: Math.min(100, POINTS? got/full*100 : score), total:set.length, answered, dur, qs:set.map((q,i)=>[q[0], ans[i]===q[6][0]?1:0])}));
   }catch(e){}
   r.appendChild(bars(set,q=>ans[set.indexOf(q)]===q[6][0]));
   const note=document.createElement('p'); note.className='note'; note.textContent= C.noScore? (C.scoreNote||'') : (POINTS? '문항별 배점을 더한 점수예요. ' : '맞은 문항 수를 100점으로 환산한 점수예요. ')+(PENALTY? `틀린 문항은 배점의 ${fr(PENALTY)}을 뺐고, 답하지 않은 문항은 0점으로 셌어요. ` : '')+'실제 시험 점수와는 다를 수 있어요.'; r.appendChild(note);
@@ -184,7 +184,7 @@ function finishExam(timeout){
   save({d:today(), n:set.length, c:cnt, wrong:wl.map(x=>x.q[0])});
   ev('result',C.noScore? {correct:cnt,total:set.length} : Object.assign({score}, POINTS? {full} : {}, PENALTY? {penalty:PENALTY} : {}));
 }
-// 응시자 중 내 위치: 실전 모드 한 회차를 끝내면 학교·회차·판·점수만 이름 없이 서버로 보내고 상위 % 를 받는다.
+// 응시자 중 내 위치: 실전 모드 한 회차를 끝내면 학교·회차·판·점수와 문항별 정답 여부(qs, 관리자 문항 통계)만 이름 없이 서버로 보내고 상위 % 를 받는다.
 // 이 기기에서 같은 회차·같은 판을 이미 집계에 넣었으면(tf_rank_<학교>_r<회차> = 판) count=false 로 위치만 본다.
 function rankBox(p){
   const rk='tf_rank_'+C.school+'_r'+ROUND, school=C.school, round=ROUND, ver=VER;
@@ -199,7 +199,7 @@ function rankBox(p){
   const send=async()=>{
     v.className='tf-rank-v'; v.textContent='불러오는 중이에요…'; row.classList.add('hidden'); again.disabled=true;
     try{
-      const r=await fetch('/api/tf-rank',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({school,round,ver,pct:p.pct,total:p.total,answered:p.answered,dur:p.dur,count,website:''})});
+      const r=await fetch('/api/tf-rank',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({school,round,ver,pct:p.pct,total:p.total,answered:p.answered,dur:p.dur,qs:p.qs,count,website:''})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.ok||!Number.isInteger(j.n)) throw new Error(r.status);
       v.textContent='';

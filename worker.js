@@ -288,6 +288,27 @@ WHERE d <> ?5 OR w < ?7
 RETURNING b, n, w`;
 const TF_RANK_DAY_UPSERT = `INSERT INTO tf_rank_day (day, school, round, ver, n) SELECT ?1, ?2, ?3, ?4, 1 WHERE changes() = 1
 ON CONFLICT (day, school, round, ver) DO UPDATE SET n = n + 1`;
+// 문항 통계(tf_q): ①이 저장된 때(②의 changes() = 1)만, 그리고 그 회차 오늘 저장 수(w)가 TF_Q_DAY 이하일 때만 더한다(D1 하루 쓰기 몫 — 최악 27곳×3회차×TF_Q_DAY 줄).
+// ?1 school ?2 round ?3 ver ?4 처음 s ?5 오늘 ?6 [[qid, 0|1], …] ?7 TF_Q_DAY
+const TF_Q_DAY = 10;
+const TF_Q_UPSERT = `INSERT INTO tf_q (school, round, ver, s, d) SELECT ?1, ?2, ?3, ?4, ?5
+  WHERE changes() = 1 AND (SELECT w FROM tf_rank_dist WHERE school = ?1 AND round = ?2 AND ver = ?3) <= ?7
+ON CONFLICT (school, round, ver) DO UPDATE SET d = ?5, s = (SELECT json_group_object(k, json_array(c, t)) FROM (
+  SELECT k, SUM(c) AS c, SUM(t) AS t FROM (
+    SELECT key AS k, json_extract(value, '$[0]') AS c, json_extract(value, '$[1]') AS t FROM json_each(tf_q.s)
+    UNION ALL
+    SELECT CAST(json_extract(value, '$[0]') AS TEXT), json_extract(value, '$[1]'), 1 FROM json_each(?6)
+  ) GROUP BY k))`;
+// 문항 통계 본문 검사: [[qid(1~399, 겹침 없음), 0|1], …] 길이 total. 틀리면 null(점수 저장은 그대로, 문항 통계만 건너뜀 — 옛 캐시 페이지는 qs 없음)
+function tfQs(qs, total) {
+  if (!Array.isArray(qs) || qs.length !== total) return null;
+  const seen = new Set();
+  for (const x of qs) {
+    if (!Array.isArray(x) || x.length !== 2 || !Number.isInteger(x[0]) || x[0] < 1 || x[0] > 399 || seen.has(x[0]) || (x[1] !== 0 && x[1] !== 1)) return null;
+    seen.add(x[0]);
+  }
+  return qs;
+}
 // 상위 % = (나보다 높은 칸 수 + 1) / n. 정수 곱을 먼저 해 부동소수 오차를 피한다
 function tfRankTop(b, n, bin) {
   if (n < TF_RANK_MIN_N) return null;
@@ -345,10 +366,11 @@ function certCheck(b) {
 // 관리자 '시험' 탭: 시험별 분포 + 응시 20 이상 문항 중 정답률 낮은 10개 + 최근 14일
 async function adminCert(env) {
   const since = utcDay(new Date(Date.now() - 13 * 86400000));
-  const [d, q, days] = await env.DB.batch([
+  const [d, q, days, tq] = await env.DB.batch([
     env.DB.prepare('SELECT key, std, b, n, d, w FROM cert_rank_dist ORDER BY key, std'),
     env.DB.prepare('SELECT key, std, s FROM cert_q'),
-    env.DB.prepare('SELECT day, SUM(n) AS n FROM cert_rank_day WHERE day >= ?1 GROUP BY day ORDER BY day DESC').bind(since)
+    env.DB.prepare('SELECT day, SUM(n) AS n FROM cert_rank_day WHERE day >= ?1 GROUP BY day ORDER BY day DESC').bind(since),
+    env.DB.prepare('SELECT school, round, ver, s FROM tf_q')
   ]);
   const today = utcDay();
   const low = {};
@@ -357,9 +379,17 @@ async function adminCert(env) {
     low[r.key + '|' + r.std] = Object.keys(s).map(k => ({ qid: Number(k), c: Number(s[k][0]) || 0, t: Number(s[k][1]) || 0 }))
       .filter(x => x.t >= TF_RANK_MIN_N).sort((a, b) => a.c / a.t - b.c / b.t || b.t - a.t || a.qid - b.qid).slice(0, 10);
   }
+  // 편입·공무원 영어: 학교|회차|판 → 정답률 낮은 10개. tfCur = 학교별 지금 판 글자(문제 글은 지금 판만 맞음)
+  const tfLow = {}, tfCur = {};
+  for (const r of tq.results || []) {
+    let s; try { s = JSON.parse(r.s); } catch { s = {}; }
+    tfLow[r.school + '|' + r.round + '|' + r.ver] = Object.keys(s).map(k => ({ qid: Number(k), c: Number(s[k][0]) || 0, t: Number(s[k][1]) || 0 }))
+      .filter(x => x.t >= TF_RANK_MIN_N).sort((a, b) => a.c / a.t - b.c / b.t || b.t - a.t || a.qid - b.qid).slice(0, 10);
+  }
+  for (const sc of TF_RANK_SCHOOLS) { const v = Object.values(TF_RANK_VERS[sc]); tfCur[sc] = v.sort()[v.length - 1]; }
   return json({ ok: true, today, dayMax: CERT_RANK_DAY, minN: TF_RANK_MIN_N,
     rows: (d.results || []).map(r => ({ key: r.key, std: r.std, n: r.n, w: r.d === today ? r.w : 0, b: tfRankParse(r.b) })),
-    low, days: days.results || [] });
+    low, days: days.results || [], tfLow, tfCur });
 }
 const VOTE_SAMPLE_AFTER = 100; // 이 참여 수부터 표본 집계
 const VOTE_SAMPLE_RATE = 5;    // 5회 중 1회만 KV 에 기록
@@ -746,6 +776,7 @@ export default {
       if (!Number.isInteger(answered) || answered < Math.ceil(total / 2) || answered > total) return json({ ok: false, error: 'bad_request' }, 400);
       if (typeof dur !== 'number' || !Number.isFinite(dur) || dur < answered * 8000) return json({ ok: false, error: 'bad_request' }, 400);
       if (b.website) return json({ ok: false, error: 'bad_request' }, 400);         // 숨은 칸이 채워졌으면 봇
+      const qs = tfQs(b.qs, total);
       // 집계 여부: 같은 IP 1시간 10건, 같은 IP·같은 회차 하루 3건까지. 넘쳐도 오류 없이 위치만 보여 준다
       const use = b.count === true && rateOk('tfrh:' + ip, 10, 60 * 60 * 1000) && rateOk('tfr1:' + ip + ':' + school + ':' + round, 3, 24 * 60 * 60 * 1000);
       const today = utcDay(), paused = env.TF_RANK_PAUSE === '1';
@@ -759,7 +790,7 @@ export default {
           const r = await env.DB.batch([
             env.DB.prepare(TF_RANK_UPSERT).bind(k.school, k.round, k.ver, JSON.stringify(mine), today, path, TF_RANK_ROUND_DAY),
             env.DB.prepare(TF_RANK_DAY_UPSERT).bind(today, k.school, k.round, k.ver)
-          ]);
+          ].concat(qs ? [env.DB.prepare(TF_Q_UPSERT).bind(k.school, k.round, k.ver, JSON.stringify(Object.fromEntries(qs.map(x => [String(x[0]), [x[1], 1]]))), today, JSON.stringify(qs), TF_Q_DAY)] : []));
           const row = r[0] && r[0].results && r[0].results[0];
           if (row) { saved = true; dist = tfRankParse(row.b); n = row.n; }
           else full = true;                           // 회차당 하루 몫 찼음: 쓰기 0
@@ -1267,7 +1298,8 @@ export default {
     try {
       await env.DB.batch([
         env.DB.prepare('DELETE FROM tf_rank_day WHERE day < ?1').bind(cut),
-        env.DB.prepare('DELETE FROM tf_rank_dist WHERE d < ?1').bind(cut)
+        env.DB.prepare('DELETE FROM tf_rank_dist WHERE d < ?1').bind(cut),
+        env.DB.prepare('DELETE FROM tf_q WHERE d < ?1').bind(cut)
       ]);
     } catch (e) { console.error('tf_rank_db', e && e.message); }
     // 이 뒤는 스펙 2026-11-27-dtb-admin-d1 몫(공유·받은 글·랭킹·월드컵 집계 지우기, 옛 KV 옮기기). 위 A 지우기와 따로 돈다

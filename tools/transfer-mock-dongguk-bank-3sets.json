@@ -1,0 +1,2387 @@
+{
+ "school": "dongguk",
+ "title": "동국대 편입영어 모의고사",
+ "source": "동국대 편입영어 2021~2026학년도 공개 기출 출제 유형(문항 수·영역·문제 꼴, VocabFactory 분석)을 분석해 dailyfreetoolbox 가 새로 만든 연습 문제",
+ "checked": "2026-12-04",
+ "minutes": 70,
+ "sections": [
+  {
+   "id": "vocab",
+   "name": "동의어"
+  },
+  {
+   "id": "grammar",
+   "name": "문법"
+  },
+  {
+   "id": "cloze",
+   "name": "빈칸"
+  },
+  {
+   "id": "reading",
+   "name": "독해"
+  }
+ ],
+ "points": [
+  [
+   1,
+   9,
+   2
+  ],
+  [
+   10,
+   14,
+   2.5
+  ],
+  [
+   15,
+   16,
+   3
+  ],
+  [
+   17,
+   18,
+   2.5
+  ],
+  [
+   19,
+   19,
+   3
+  ],
+  [
+   20,
+   21,
+   2.5
+  ],
+  [
+   22,
+   22,
+   3
+  ],
+  [
+   23,
+   23,
+   2.5
+  ],
+  [
+   24,
+   24,
+   3
+  ],
+  [
+   25,
+   26,
+   2.5
+  ],
+  [
+   27,
+   27,
+   3
+  ],
+  [
+   28,
+   29,
+   2.5
+  ],
+  [
+   30,
+   30,
+   3
+  ],
+  [
+   31,
+   32,
+   2.5
+  ],
+  [
+   33,
+   33,
+   3
+  ],
+  [
+   34,
+   35,
+   2.5
+  ],
+  [
+   36,
+   36,
+   3
+  ],
+  [
+   37,
+   38,
+   2.5
+  ],
+  [
+   39,
+   39,
+   3
+  ],
+  [
+   40,
+   40,
+   2
+  ]
+ ],
+ "passages": [
+  {
+   "id": "r1-s1",
+   "text": "Peatlands cover only about three percent of the planet's land, yet they hold approximately twice as much carbon as all the world's forests combined. Peat accumulates not because plants grow faster in bogs than elsewhere but because, in waterlogged ground, their remains decay so (A) ____ that more is added each year than is lost, thickening the stratum by about a millimetre a year until it may reach ten metres. For millennia this arrangement was Ⓐ<u>durable</u>, sealing away carbon that would otherwise have warmed the atmosphere. Drainage Ⓑ<u>undoes</u> that bargain. When farmers lower the water table to cultivate crops or oil palms, air reaches the peat, and the long-buried carbon is oxidised into carbon dioxide so rapidly that a drained bog can discharge in a single decade what it took centuries to Ⓒ<u>sequester</u>. Fire Ⓓ<u>compounds</u> the damage: dried peat can smoulder underground for months, beyond the reach of firefighters, and the smoke shrouds whole regions. Sceptics note that restored bogs also emit methane, a gas far more potent than carbon dioxide, and that rewetting can therefore Ⓔ<u>alleviate</u> warming in the short run. The objection has merit, but only over a few decades; methane breaks down in the air within about a dozen years, whereas carbon dioxide lingers for centuries. Because keeping a bog wet costs only a small fraction of what it would cost to remove the same carbon from the air later, many climate economists contend that peatlands warrant far more attention than their modest size suggests, provided that restoration is coupled with enforcement against new drainage."
+  },
+  {
+   "id": "r1-s2",
+   "text": "Most mammals lose the capacity to digest milk once they are weaned: the gene that produces lactase, the enzyme that breaks down milk sugar, switches off in childhood. Yet roughly a third of adult humans can tolerate milk without discomfort. Genetic analyses imply that this trait, called lactase persistence, arose only within the last ten thousand years, after people began to domesticate cattle, goats and camels. The timing is Ⓐ<u>suggestive</u>: a mutation that left the gene switched on would have been of scant benefit before milk became a regular food. Once it did, adults who could digest it acquired surplus calories and they presumably bequeathed more offspring than those who could not. Yet the story is not simple. In several herding populations the same ability arose from Ⓑ<u>distinct</u> mutations, which implies that it evolved independently more than once. And many people who lack the trait still consume yogurt and cheese, in which bacteria have already degraded much of the sugar, so the benefit of the mutation Ⓒ<u>hinges</u> on a society's customs as well as on its genes. Where dairy foods were never a staple, the mutation stayed Ⓓ<u>prevalent</u>, since it offered no advantage worth passing on. Some researchers go further and dispute that milk drinking drove the change at all, pointing to prehistoric herders whose remains exhibit no trace of the mutation. A trait's value is thus Ⓔ<u>contingent</u>: whether it counts as an advantage depends on (A) ____, and a gene that is idle in one culture may be decisive in another."
+  },
+  {
+   "id": "r1-s3",
+   "text": "A field left bare after harvest looks immaculate, but it is exposed. When torrential rain batters bare soil, the drops shatter the crumbs of earth, seal the surface and send muddy water running downhill, sweeping away the most fertile layer first. Farmers who sow a cover crop, such as rye or clover, between cash crops are seeking to preclude this. Living roots bind the soil, while leaves and the residue left on the surface <u>attenuate</u> the impact of falling drops, so that more water infiltrates and less runs off. The plants also trap leftover nitrogen that would otherwise leach into streams, and the legumes among them replenish nitrogen of their own. The method has shortcomings, however. Seed and labour entail expense; a cover crop that is allowed to grow too long can sap moisture that the next crop needs; and in regions with short growing seasons there may be no time to plant one at all. Trials therefore show a wide spectrum of results, from clear gains in yield to none. Sceptics conclude that the practice is a fashion kept alive by public subsidy. That conclusion is premature, for the benefits that matter most, less erosion and cleaner streams, accrue to the public rather than to the farmer, and a yield figure alone cannot encapsulate them. A rise in the share of fields kept green through the winter suggests that more farmers deem the investment worthwhile, and that topsoil, which forms at a pace measured in centuries, deserves to be treated as capital rather than as an expendable input, provided the costs are shared equitably."
+  },
+  {
+   "id": "r1-s4",
+   "text": "Every cell in the body generates waste, and most organs rely on the lymphatic system to clear it. The brain, sealed within the skull and screened by the blood-brain barrier, has long seemed an anomaly. In 2012 a team studying mice proposed a plausible solution: during sleep, channels around the brain's blood vessels dilate, letting cerebrospinal fluid flush through tissue and sweep away debris, including a protein that aggregates into the plaques found in Alzheimer's disease. The researchers named this network the glymphatic system, a coinage that blends 'glial', the type of cell that helps run the channels, with 'lymphatic'. The finding offered an (A) ____ account of why sleep is indispensable: an animal that never slept would never cleanse its brain. Since then, the picture has become less tidy. Some groups report that the flow is faster under certain anaesthetics than in natural sleep, and others query whether fluid genuinely permeates brain tissue or merely travels along its outer surface. Such disagreements are commonplace in a nascent field, and they do not render the original observation worthless. Yet enthusiasm has outpaced the evidence: popular articles already urge readers to sleep more in order to ward off dementia, though no study has demonstrated that the system clears the same debris in people, let alone that improving it would forestall disease. What the disagreements do show is that a mechanism seen in mice cannot be presumed to work in humans, where gauging it is far harder. Until it has been measured directly in people, then, the glymphatic hypothesis is best regarded as (B) ____."
+  },
+  {
+   "id": "r1-s5",
+   "text": "Each summer, a patch of sea near the mouth of a large river is stripped of nearly all its oxygen, and marine life that cannot swim away perishes in large numbers. Fertiliser washed from farmland into streams transports nitrogen and phosphorus to the coast, where these nutrients Ⓐ<u>nourish</u> microscopic algae, which proliferate into vast blooms. When the algae die and sink, bacteria feeding on them Ⓑ<u>deplete</u> the oxygen of the deeper water faster than it can be replaced. Wetter springs, which flush more fertiliser into the rivers, therefore make the dead zone Ⓒ<u>larger</u>, and farmers who apply only as much fertiliser as their crops can absorb help to Ⓓ<u>shrink</u> it. The damage is worst when a warm surface layer Ⓔ<u>hastens</u> the mixing of fresh oxygen into the deep water. Cutting fertiliser use is thus the self-evident remedy, but it is not a (A) ____. Nutrients already stored in soils and river sediment continue to seep for years; farmers who use less may harvest less unless they are compensated for the difference; and a warming sea, which stratifies more readily, can make a smaller supply of nutrients as damaging as a larger one used to be. Some argue that, because the benefits of cleaner water accrue to fishing towns far downstream while the costs fall on upstream farmers, no voluntary scheme can succeed. Experience suggests otherwise: policies that pay for buffer strips along streams and reward careful use, while accepting that recovery will take a decade or more, have so far outperformed those that merely exhort farmers to cut back, though they work only where payments are steady and monitoring is scrupulous."
+  },
+  {
+   "id": "r1-s6",
+   "text": "A long-running monitoring programme in several nature reserves reported this week that the total weight of flying insects trapped in its nets had fallen by more than half over two decades, a decline its authors called <u>precipitous</u>. The traps, emptied on a fixed schedule, were installed to supply specimens for taxonomists, and the weights were recorded almost as an afterthought. That is part of what makes the result compelling: nobody was seeking a trend. Even so, the authors caution that biomass is a blunt measure. Fewer large beetles can lower the total even if small flies are flourishing, and a few years of data from one reserve prove little. What troubles them is the pattern across sites, including reserves untouched by farming, which hints that the cause is not simply local land use. Habitat loss, pesticides and a changing climate are all culprits, and the study cannot disentangle them. Critics of the report contend that traps measure what flies into them, not what lives nearby, and that a wetter or windier year could empty the nets without any insect perishing. The authors reply that weather fluctuates from year to year and cannot produce a steady two-decade slide. The stakes are far-reaching, because birds, bats and many flowering plants depend on insects; the loss of insects would therefore (A) ____, even where no single species had yet disappeared from view. The programme's directors have solicited funding to extend the traps to more sites, arguing that a decline noticed late is a decline that is arduous to reverse, and that the case for acting should not wait for certainty about the cause."
+  },
+  {
+   "id": "r1-s7",
+   "text": "Educators have always known that students' minds wander, and for most of the twentieth century this was regarded as a Ⓐ<u>lapse</u> of discipline to be rectified. Brain scans transformed the picture. When volunteers cease concentrating on a task, a network of regions, later named the default mode network, grows Ⓑ<u>quieter</u>, as though the brain were switching to a different but equally taxing kind of work. Researchers now posit that this network underpins recollecting the past, imagining the Ⓒ<u>future</u> and reading other people's intentions: activities that matter enormously, though they rarely appear on a timetable. The practical repercussions of a wandering mind are mixed. Mind-wandering Ⓓ<u>impairs</u> performance on tasks that demand close focus, such as perusing a demanding passage or driving in heavy traffic. Yet in experiments, participants who performed an undemanding task during a break later generated more ideas for novel uses of mundane objects than those who had worked on a demanding one, which suggests that wandering Ⓔ<u>fosters</u> creative problem-solving when the mind is not otherwise occupied. Sceptics retort that such experiments measure the number of ideas, not their quality, and that a mind that drifts during a lecture has simply missed the lecture. The objection is legitimate, but it concerns one setting, not the whole phenomenon. The prudent lesson is therefore one of timing rather than of virtue: mind-wandering is (A) ____. Schools that ban daydreaming outright may be removing a useful tool; those that laud it at every moment may be forgetting the exam that is only an hour away."
+  },
+  {
+   "id": "r1-s8",
+   "text": "When a new cancer drug reaches the market, patients understandably want to know whether it will let them live longer. Answering that question directly can take years, since the only conclusive evidence is how long volunteers survive. To save time, regulators have increasingly sanctioned a (A) ____ in place of survival itself, a measurement that is swift to procure and is presumed to track survival, such as the shrinkage of a tumour on a scan. The logic is seductive: if the tumour shrinks, patients ought to live longer, and the drug can reach them years earlier. Critics reply that the assumption is sometimes (B) ____: a tumour can shrink while overall survival remains unchanged, because the same drug may damage the heart or weaken the immune system, and history supports them, since several drugs that improved such a measurement were later shown to leave survival unchanged or even to curtail it. Defenders answer that waiting for survival data would withhold effective treatments from people who have little time, and that a regulator can approve a drug on the quick measurement while stipulating confirmatory trials afterwards. They add that for a few diseases the link between the measurement and survival has been corroborated so often that it is beyond dispute. Neither side is wholly mistaken. Patients, and even some physicians, readily <u>conflate</u> a drug that shrinks tumours with one that extends life, so the compromise is tenable only on a proviso that is easy to state and hard to enforce: the confirmatory trials must actually be completed, and a drug that fails them must be withdrawn expeditiously. An early approval that is never tested again is not a bridge to better evidence; it is a permanent substitute for it."
+  },
+  {
+   "id": "r2-s3",
+   "text": "Schools in many countries segregate pupils into ability groups, and the practice rests on an appealing intuition: teachers can calibrate lessons at the right level, so able pupils are not stifled and weaker ones are not left behind. The evidence, however, is Ⓐ<u>mixed</u>. In several large studies, pupils placed in top groups benefit marginally, but those in lower groups forfeit more, so the overall effect is negligible. A plausible explanation is that a group conveys more than lessons: peers set the tempo, and teachers tend to Ⓑ<u>expect</u> less of a class branded slow. Placement, moreover, is less impartial than it looks, because it often rests on a solitary test administered at an early age. Pupils from impoverished homes are Ⓒ<u>often</u> relegated to lower groups, even when their test scores match those of more affluent classmates, and once relegated, few ever extricate themselves. Defenders of grouping reply that mixed classes are Ⓓ<u>easier</u> to teach and that the gifted merit a challenge. The reply is fair, yet it disregards a cheaper remedy: flexible groups that are reshuffled every few weeks by subject, so that no child's label ossifies into an identity. Such a configuration retains the advantages of tailored instruction while Ⓔ<u>limiting</u> the damage done by early judgments. It is no panacea, for it entails frequent testing and a willingness to move pupils up as readily as down; yet where schools have tried it, the stigma attached to any single group has dissipated, and so has much of the rancor."
+  },
+  {
+   "id": "r2-s5",
+   "text": "When offices emptied during the pandemic, many city centers suffered a Ⓐ<u>modest</u> fall in footfall, and the cafés, dry cleaners and lunch counters that had subsisted on commuters began to fold. Some analysts dreaded a doom loop: fewer workers meant lower sales, lower sales meant boarded-up storefronts, and boarded-up storefronts made the streets less hospitable to those who still came. Falling property values would then Ⓑ<u>shrink</u> the tax revenue a city needs to keep its streets sanitary and safe, driving out still more tenants. Yet the loop has proved less inexorable than forecast. Its force, it turns out, depends on what else a district offers besides desks. Centers that were already places to live and be entertained, and not merely to work, Ⓒ<u>recovered</u> within a few years: their sidewalks stayed (A) ____ after dark, and rents scarcely moved. By contrast, districts of monolithic office towers, deserted at five o'clock, found that nothing Ⓓ<u>replaced</u> the lost trade. The lesson for planners is that a downtown's vitality depends less on the magnitude of its workforce than on the breadth of its uses: (B) ____, in the way that a farmer who plants many crops survives a single failed harvest. Several cities now convert redundant offices into apartments, although the conversion is Ⓔ<u>costly</u>, since deep floor plates leave interior rooms bereft of windows, and it works only where zoning rules permit residents to live beside shops, taverns and clinics rather than inside a district that sleeps by night."
+  },
+  {
+   "id": "r2-s7",
+   "text": "In Australia, a citizen who fails to vote without a legitimate excuse receives a modest fine, and turnout has stayed above ninety percent for generations, whereas in democracies where voting is voluntary it is often markedly lower. Proponents of compulsory voting argue that the rule does more than fill polling places, and add that a rule enforced by a mild fine is scarcely tyranny, since the citizen who objects can still return a blank ballot. Because every adult must vote, parties reap little from Ⓐ<u>mobilizing</u> their own diehard supporters at the expense of everyone else, and must instead appeal to the Ⓑ<u>moderate</u> middle, which tends to Ⓒ<u>sharpen</u> the tone of campaigns. Opponents retort that a compelled vote is a vote without conviction, and they point to the so-called donkey votes cast mechanically in the order printed on the ballot. Such ballots, critics add, reveal nothing to candidates about what voters want. A more insidious objection is that compulsion treats an act of citizenship as a debt: (A) ____. Yet the evidence for the charge of empty voting is flimsier than it sounds. Most compelled voters do mark genuine preferences, and surveys suggest that they grow Ⓓ<u>more</u> interested in politics once they have been made to take part, a habit that may outlive the fine itself. Whatever one thinks of the principle, the practice appears to Ⓔ<u>ease</u> the very divisions that make elections so acrimonious elsewhere, although it would be rash to assume that the same rule would work in a country whose parties are less accustomed to courting the center."
+  },
+  {
+   "id": "r2-s1",
+   "text": "For decades, cities tried to combat congestion by building more roads, and for decades the traffic rebounded. A growing number now try the opposite: they levy a fee on drivers entering the busiest streets at the busiest hours. Economists have long championed the idea, since a road is a scarce commodity that is dispensed free just when it is most valuable. When schemes were first proposed, polls found that about two in three inhabitants were Ⓐ<u>opposed</u>, and critics denounced the fee as a punitive tax on people who had no choice but to drive. Yet the results often swayed skeptics. Once a charge took effect, traffic inside the cordon dropped by approximately a fifth, buses ran Ⓑ<u>faster</u>, and the revenue, spent on transit, trickled back to many of the very people who had paid it. The residual objection is fairness, since a flat fee bears more heavily on a poor driver than on an affluent one, and some shopkeepers fear that patrons will shun the area. Experience suggests that the fear is Ⓒ<u>overstated</u>, because shoppers in dense centers more often arrive on foot or by train than by car. Discounts for residents and low-income drivers have kept several schemes politically (A) ____ to voters who once called them unfair. Opposition has Ⓓ<u>softened</u> almost everywhere, and the motorists who protested most vociferously before the fee began were, a few years later, among its defenders. Policymakers elsewhere should therefore expect resistance to be Ⓔ<u>weakest</u> before a scheme starts, not after it has proved itself, and should plan to weather that early anger rather than to sidestep it."
+  },
+  {
+   "id": "r2-s2",
+   "text": "A franchise is a bargain in which one party licenses a name and a method and the other furnishes the capital and the labor. The arrangement lets a restaurant brand proliferate across a continent without its founder having to raise the money for every outlet, and it lets a first-time owner begin with a formula that has already been vetted. The relationship is nonetheless more fraught than the tidy contract suggests. A franchisor typically levies a royalty on sales, not on profit, and so it gains whenever an outlet sells more, even if the extra sales are bought with markdowns that leave the owner with (A) ____ margins. The owner, who shoulders the lease and the wages, would prefer a different blend. This divergence of interest, <u>latent</u> while sales are rising, erupts as soon as a market stagnates, and it explains why disputes over opening hours, supplier prices and the number of outlets allowed in one neighborhood recur with such persistence. Franchisors have responded in different ways. Some demand rigid uniformity, reasoning that a customer who has one bad meal will blame every outlet bearing the name. Others allow local variation and sacrifice some consistency for the goodwill of their owners. Neither approach removes the conflict, and neither is clearly the more lucrative: uniform chains safeguard the brand but engender resentment, whereas looser ones placate their owners but risk diluting what the customer came for. The best contracts, then, make the conflict explicit early, when it is still inexpensive to resolve, and give each side a way to withdraw if the bargain turns sour."
+  },
+  {
+   "id": "r2-s4",
+   "text": "Term limits are a simple answer to an old misgiving: that officeholders who stay too long grow complacent, strike deals with those who bankroll them, and lose touch with the constituents they serve. By forcing even popular legislators to step down after a fixed period, supporters argue, the rule opens seats to new people and keeps careers from calcifying into dynasties. The results, however, have been (A) ____: the rule achieved its stated aim, yet in doing so it weakened the purpose behind it. In states that adopted limits, turnover rose as intended, but the newcomers, who arrived with scant knowledge of the budget or of the rules, leaned heavily on lobbyists and permanent staff, who knew where everything was kept. Legislators who knew they would be gone in six years also had less incentive to cultivate expertise or to weigh the long run, and many spent their final term angling for the next job. Defenders reply that the problem lies in the particulars, not in the principle, and that longer limits mitigate the worst effects. Perhaps so, but the evidence for that claim is sparse, since few states have tried limits of more than a dozen years. The episode suggests that a reform aimed at one kind of power can displace it onto another kind that is harder to see and impossible to vote out, unless the reform also gives the newcomers the staff and the training they need to say no."
+  },
+  {
+   "id": "r2-s6",
+   "text": "Retailers have long understood that a price is seldom judged on its own. It is judged against a reference, and the reference can be manipulated. A blazer marked with a line through $200 and a new price of $120 feels like a bargain, even if almost no one ever paid $200 for it, and the same blazer on a plain tag at $120 would seem merely overpriced. (A) ____. The effect is not confined to shops. Negotiators who open with an audacious demand often end with more than those who start modestly, and a judge who has heard a prosecutor demand a lengthy sentence tends to mete out a longer one than a judge who has not. Regulators have taken notice, and some countries now mandate that a former price be one at which the item was actually sold for a reasonable interval. Honest sellers welcome the rule, since <u>dubious</u> discounts make every genuine discount less credible. Yet no rule can eradicate the underlying habit, because the mind compares even when it has nothing sensible to compare with. Skeptics add that the rule has limits, since a seller can always concoct a reference elsewhere: a suggested price set by the maker, a value bundled with complimentary extras, or a rival's price chosen for its height. Consumers can therefore only learn to pose a blunt question to every bargain, compared with what?, and to pose it before they see the number rather than after."
+  },
+  {
+   "id": "r2-s8",
+   "text": "Why do talented people so often falter after being promoted? Management writers have long answered with the Peter principle, the claim that employees rise until they reach a post that exceeds their competence. A recent analysis of sales staff in several firms lends the idea some support. The best salespeople were routinely promoted to manager, yet teams led by them fared no better than those led by middling colleagues, and in some firms fared worse. The explanation is not that the promoted were inept. It is that the two jobs call for different gifts: a salesperson is rewarded for personal persuasion, whereas a manager succeeds by enabling others to persuade. A star accustomed to winning every deal may find it hard to mentor, and may even resent a subordinate who begins to outsell him. Companies nonetheless persist in making the same promotion for a simple reason. A loftier title is the only way many firms know to reward success, so withholding it feels like a penalty. Several have therefore devised parallel ladders on which an expert can earn as much as a manager without supervising anyone. Such ladders are old ideas, yet they diffuse slowly, since few firms will admit that a star's best contribution may be the work he already does. Early results are (A) ____, though far from conclusive: those who chose the expert track tend to stay longer, and the firms retain the skills that made them valuable. Skeptics note that such ladders add to payroll costs and may <u>exacerbate</u> resentment among those who hold the lower-paid managerial posts. The wiser lesson may be that a promotion is a bet about a future job, not a prize for a past one: (B) ____."
+  },
+  {
+   "id": "r3-s1",
+   "text": "Historians have long treated the archive as a (A) ____ repository: documents go in, and the past can be drawn out again on request, with nothing added and nothing lost. Recent scholarship has unsettled that picture: preservation, it now seems, is never a passive act. Whoever decides which records deserve preservation also decides, usually without announcing it, whose lives will remain Ⓐ<u>legible</u> to later generations. The papers of governors and merchants survive by the thousand, whereas servants, laborers, and enslaved people appear, if at all, as a name in a ledger or a line in a court record composed by someone else, and their absence is itself a kind of testimony. Some of these silences were deliberate, since clerks who regarded such lives as Ⓑ<u>negligible</u>, or even dangerous, had little reason to record them. Hence the fashion for reading documents \"against the grain\": a tax register, it is argued, may disclose less about taxation than about the households that tried to Ⓒ<u>enforce</u> with it, and a magistrate's complaint may reveal as much about the complainant as about the accused. The method is not without risk. Where evidence is thin, an imaginative portrait of a forgotten life can easily say Ⓓ<u>more</u> about the historian's hopes than about the person described, and the temptation to fill every silence with invented speech is strong. Provided that scholars Ⓔ<u>openly</u> mark the point at which documents end and speculation begins, such reconstruction can enlarge the record; if they do not, it merely replaces one silence with another."
+  },
+  {
+   "id": "r3-s2",
+   "text": "Few public controversies are as bitter as the fate of a monument. A statue erected a century ago to honor a general or a colonial governor was meant to fix a judgment in stone, but the verdict of one generation is seldom ratified by the next. Those who want such monuments removed argue that a public square speaks in the name of the whole community, so that to leave a figure on his pedestal is to go on honoring him. Defenders retort that removal is a species of erasure: a city that has taken down its uncomfortable past has not learned to (A) ____ it, only to avoid looking at it. Between the camps lies a third position, which would keep the statue but surround it with new plaques, counter-memorials, or even a small museum telling the story the original sculptors omitted. Critics find this compromise <u>tepid</u>, since a plaque can hardly undo the daily message of a pedestal, which thousands of passers-by absorb without ever stopping to read the text. Its supporters reply that the compromise is no retreat, for (B) ____. A statue that provokes argument, they contend, teaches a community more than one that is either worshipped or hauled away unnoticed. Even so, the compromise carries a condition: unless the added commentary is given prominence equal to that of the monument itself, visitors will go on reading the stone and ignoring the caption, and the judgment the statue was meant to fix will have been fixed after all."
+  },
+  {
+   "id": "r3-s3",
+   "text": "A garden is often described as nature in its most agreeable form, yet nothing in a garden is simply natural. Every garden answers, in its own idiom, a single question: how should people stand in relation to a world they did not make? The formal gardens of seventeenth-century France treated nature as raw material to be Ⓐ<u>subdued</u>: hedges were clipped into cones, avenues ran straight for miles, and a king could survey the entire design from a single window. The English landscape garden that followed Ⓑ<u>repudiated</u> that rigidity in favor of winding paths, gentle slopes, and groves that appeared to have grown by chance. Yet the appearance of spontaneity was Ⓒ<u>painstakingly</u> contrived, for designers did not hesitate to move hills or dig lakes to achieve it. Japanese gardens, by contrast, often invite the visitor to read a whole landscape in miniature, so that a few stones and a basin of raked gravel can evoke mountains and sea. It might be objected that such differences are merely matters of taste, and some historians hold that the French king simply wanted a larger lawn. But taste is seldom innocent: a society that clips its hedges into cones and one that conceals its labor have Ⓓ<u>divergent</u> convictions about what nature is. If that is so, a garden is less a piece of nature than a statement about it, and a visitor who admires a landscape for its naturalness without asking who arranged it has overlooked the fact that its layout Ⓔ<u>conceals</u> the values of the people who made it."
+  },
+  {
+   "id": "r3-s4",
+   "text": "Suppose that a gallery discovers that a celebrated landscape, admired for two centuries, was in fact painted last year by a gifted imitator. Nothing about the canvas has changed: its colors, its brushwork, and its composition are exactly what they were the day before. Yet most visitors feel that the painting has lost something. Some philosophers regard this feeling as a confusion, since aesthetic experience, they argue, should depend only on what can be seen, and nothing that can be seen has altered. Others reply that we value a painting not merely as an arrangement of colors but as an achievement, and an achievement belongs to a particular person at a particular moment. A forger, however accurate, solves problems that another artist solved first; <u>a forgery earns on credit what the original paid for in discovery</u>. The forger's skill is real, but it is a skill of (A) ____ rather than of invention: it can reproduce a solution but never originate one. Critics of this view point out that musicians who perform a masterpiece are not accused of fraud, though they too reproduce another's achievement. The cases differ, defenders answer, only if the performer claims no more than fidelity; a performer who passed off a recording as a new composition would deserve exactly the scorn the forger receives. If that is so, our admiration was never directed at the canvas alone, and the discovery of a fraud merely reveals a standard we had applied all along without noticing it."
+  },
+  {
+   "id": "r3-s5",
+   "text": "Translators have long argued over whether a faithful translation should read like the original or like the language into which it is carried. Advocates of \"domestication\" smooth away every foreign trace so that the reader forgets she is reading a translation at all. Their critics reply that such fluency is a kind of Ⓐ<u>candor</u>: it hides the translator's labor and persuades readers that a foreign text was always as comfortable as their own literature. A translator who wants readers to feel the strangeness of the original must therefore (A) ____ its unfamiliar rhythms and images rather than hide them. Yet this strategy carries risks of its own. A rendering that follows the source word for word may Ⓑ<u>preserve</u> every foreign feature while failing to convey what those features meant to the original audience, since an idiom that sounds fresh in one language can sound merely awkward in another. Most practitioners therefore concede that the ideal lies in neither extreme. Translation is not a mechanical transfer but an act of Ⓒ<u>interpretation</u>, and every choice a translator makes embodies a reading of the text. It follows that the most honest translators will use a preface or notes to Ⓓ<u>disclose</u> the choices they have made, so that readers can judge for themselves. If readers accept that no rendering can escape this condition, they will have little reason to demand a single definitive version; indeed, the fact that great works are retranslated again and again is Ⓔ<u>unsurprising</u>, for no version can ever be final."
+  },
+  {
+   "id": "r3-s6",
+   "text": "When the city of Marlow introduced an algorithm last year to flag welfare applications for fraud review, officials praised it as an impartial instrument. The program, built by a private contractor, assigns each application a risk score derived from forty variables, and applicants above a threshold are referred to an investigator. Within eight months, however, advocacy groups noticed that applicants from two poorer districts were referred roughly three times as often as those elsewhere. The contractor insisted that the system never uses residence directly, and city officials added that a human investigator makes every final determination. Critics were unmoved. \"Deleting a variable from the model does not delete it from the data,\" said Dr. Lena Hartwell, a computer scientist who reviewed the program for a local watchdog; other variables, such as former employers or prior addresses, can act as (A) ____ for the very factor that was removed. Council members have since voted to require that any automated tool used in public benefits be accompanied by a plain-language account of how its scores are produced. The contractor has objected that such disclosure would expose trade secrets. Supporters of the rule counter that a decision which cannot be (B) ____ cannot be meaningfully appealed, and that a citizen denied a benefit is owed more than the output of a black box. Whether the rule will survive a legal challenge is unclear: unless a court accepts that the public interest outweighs the contractor's claim, the city may be left with a tool whose reasoning no one outside the company is permitted to examine."
+  },
+  {
+   "id": "r3-s7",
+   "text": "The school board of the Westford district voted this spring to adopt software that grades student essays within seconds, and the first results have already proved more <u>contentious</u> than administrators expected. District officials argue that teachers, who once spent weekends marking stacks of papers, can now return work the same day and use the saved hours for individual conferences. Teachers' groups are less enthusiastic. They point out that the program rewards features it can count, such as sentence length and the number of transitional phrases, and that students quickly learn to (A) ____ the system by padding their essays with such features instead of improving their arguments. A study commissioned by the board found that scores from the software and from human graders agreed in about eight cases out of ten, a figure the vendor calls impressive. Critics respond that agreement is a poor test of quality: two graders can concur and still both overlook an essay that is original, because originality is precisely what a formula cannot count. Defenders concede the point but note that human graders, tired and hurried, overlook such essays as well, and that the software at least applies the same standard to every student. The board has now ordered that every essay receiving a failing grade be read by a teacher. Unless a similar check is extended to essays that pass, however, the safeguard will protect only those whom the formula already distrusts, while the original essay that quietly receives an average mark will go unnoticed."
+  },
+  {
+   "id": "r3-s8",
+   "text": "Historians divide the past into periods with such confidence that it is easy to forget that most of the labels were invented long after the people they describe had died. No one in the fifteenth century woke up believing that he lived in the \"Middle Ages\"; the phrase was coined by later scholars who admired the ancient world and portrayed the centuries after its fall as a Ⓐ<u>barren</u> interval between two peaks of civilization. Once such a label has been attached, it begins to steer attention. Evidence of invention during the supposedly sterile centuries is easily treated as an exception, while evidence of decline is Ⓑ<u>welcomed</u> as typical. Labels also create sharp boundaries where the past offers only gradual change: a historian who must say in which decade one era Ⓒ<u>yielded</u> to the next is forced to choose, and any date chosen will be somewhat <u>arbitrary</u>. Some scholars have therefore proposed abandoning period names altogether. Most, however, consider this remedy Ⓓ<u>salutary</u>, since a historian who cannot say when something happened can hardly begin to explain why. A wiser course, they suggest, is to keep the labels while remembering what they are: instruments for organizing memory, not discoveries about the past. The danger lies not in using such instruments but in the possibility that (A) ____. When that happens, a convenient name hardens into an assumption, and the assumption quietly decides in advance what the evidence is allowed to mean. Knowing a thing in principle does not prevent one from forgetting it in practice, and textbooks seldom remind their readers that the dividing lines are conventions. If the labels are to remain useful, then, they must be used Ⓔ<u>deliberately</u>, as one uses a map, rather than being allowed to use us."
+  }
+ ],
+ "q": [
+  [
+   1,
+   1,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe auditor characterised the firm's explanation of the missing funds as <u>equivocal</u>.",
+   [
+    "reticent",
+    "mendacious",
+    "ambiguous",
+    "disingenuous",
+    "perfunctory"
+   ],
+   [
+    3
+   ],
+   "equivocal 은 '두 가지로 해석될 수 있는, 모호한'이라는 뜻이라 ambiguous 와 같아요. reticent(말을 아끼는), mendacious(거짓된), disingenuous(솔직한 척하는)는 모두 설명의 솔직함·진실성을 말하는 같은 의미장이라 그럴듯하지만, 뜻이 둘로 읽힌다는 모호함과는 달라요. 태도나 진위를 말하는 낱말이에요."
+  ],
+  [
+   2,
+   1,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nPlanting shelterbelts along the barren ridge may <u>mitigate</u> the erosion of the farmland below.",
+   [
+    "alleviate",
+    "eradicate",
+    "forestall",
+    "avert",
+    "exacerbate"
+   ],
+   [
+    1
+   ],
+   "mitigate 는 '완화하다'라는 뜻이라 alleviate 와 같아요. eradicate(뿌리 뽑다), forestall(미리 막다), avert(피하다)는 침식을 없애거나 사전에 막는다는 뜻이라 정도를 줄이는 것과 달라요. may 가 쓰인 것도 완전한 제거를 말하지 않는다는 점과 맞아요. exacerbate 는 정반대예요."
+  ],
+  [
+   3,
+   1,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe workers' disdain for the new regulations was <u>palpable</u> to everyone who attended the meeting.",
+   [
+    "unspoken",
+    "exaggerated",
+    "incipient",
+    "nebulous",
+    "tangible"
+   ],
+   [
+    5
+   ],
+   "palpable 은 '뚜렷이 느껴지는, 만져질 듯한'이라는 뜻이라 tangible 과 가장 가까워요. unspoken(말로 하지 않은)은 겉으로 드러내지 않았다는 쪽이라 모두가 느꼈다는 문맥과 어긋나고, incipient(막 시작되는)와 nebulous(흐릿한)는 뚜렷함과 반대예요. exaggerated(과장된)는 정도를 평가하는 말이라 달라요."
+  ],
+  [
+   4,
+   1,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe union leaders remained <u>obdurate</u> through three rounds of negotiations.",
+   [
+    "truculent",
+    "intransigent",
+    "petulant",
+    "irresolute",
+    "querulous"
+   ],
+   [
+    2
+   ],
+   "obdurate 는 '고집 센, 요지부동인'이라는 뜻이라 intransigent(타협하지 않는)와 같아요. truculent(공격적으로 따지는), petulant(토라진), querulous(불평하는)는 협상 태도를 말하는 낱말이라 그럴듯하지만 고집이 아니라 호전성·성마름·푸념이에요. irresolute(우유부단한)는 정반대예요."
+  ],
+  [
+   5,
+   1,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nThe proportion of households that Ⓐ<u>own</u> more than one car Ⓑ<u>has risen</u> steadily for decades and Ⓒ<u>is</u> now levelling off, although the number of vehicles registered in the region's cities, together with the fees that councils levy on them, Ⓓ<u>continue</u> to grow, a trend Ⓔ<u>that</u> officials blame on cheap credit.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "주어는 the number 이고 together with 로 이어진 the fees 는 부가어구일 뿐 주어를 복수로 만들지 않아서 continue 가 아니라 continues 여야 해요. 사이의 vehicles, cities, fees, councils 가 복수라 끌리기 쉬운 함정이에요. Ⓐ own 은 that 절의 선행사가 households(복수)라 맞고, 앞의 단수 proportion 에 끌려 고치면 안 돼요. Ⓑ has risen 과 Ⓒ is 는 주어 the proportion 에 맞아요."
+  ],
+  [
+   6,
+   1,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nHad the regulators, who had asked for the ledgers on three separate occasions, Ⓐ<u>been allowed</u> to inspect them, the discrepancy Ⓑ<u>would likely have found</u> long before the outside audit Ⓒ<u>that</u> eventually Ⓓ<u>exposed</u> it, a delay Ⓔ<u>for which</u> no one has yet accepted responsibility.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    2
+   ],
+   "Had ... been 도치는 과거 사실의 반대를 가정하는 if 생략 꼴이고, 주절은 would likely have been found 여야 해요. 발견되는 것은 the discrepancy 라 수동태가 필요한데 Ⓑ 는 been 이 빠진 would likely have found 라 틀려요. 긴 종속절이 끼어 있어 주절의 조동사 꼴을 놓치기 쉬워요. Ⓐ 의 been allowed 와 Ⓔ 의 for which(전치사+관계대명사)는 맞아요."
+  ],
+  [
+   7,
+   1,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nⒶ<u>Having been drawn up</u> in haste after the floods, the ministry's officials never costed the plan, and when the funding was exhausted Ⓑ<u>it was</u> they who Ⓒ<u>had to explain</u> why the embankments Ⓓ<u>promised</u> to villages along the river Ⓔ<u>remained</u> unbuilt.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    1
+   ],
+   "분사구문의 의미상 주어가 주절 주어(officials)와 같아야 하는데, 서둘러 만들어진 것은 계획(the plan)이라 officials 가 주어이면 Ⓐ 가 틀려요. 분사구문 뒤 주어를 the plan 으로 바꾸거나 When it was drawn up 처럼 써야 해요. Ⓑ it was they who 는 강조 구문에서 주격이 맞고, Ⓓ promised 는 embankments 를 꾸미는 과거분사예요."
+  ],
+  [
+   8,
+   1,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nThe inspectors questioned several workers, Ⓐ<u>some of whom</u> Ⓑ<u>had been</u> dismissed, and a manager Ⓒ<u>whom</u> they were told Ⓓ<u>had falsified</u> the records, a claim Ⓔ<u>that</u> the company has repudiated.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    3
+   ],
+   "they were told 는 삽입절이고 whom 은 had falsified 의 주어 역할이라 주격 who 여야 해요. 바로 앞뒤의 they 때문에 목적격처럼 보이는 것이 함정이에요. Ⓐ some of whom 은 전치사 of 의 목적어라 whom 이 맞고, Ⓔ 의 that 은 a claim 과 동격인 접속사예요."
+  ],
+  [
+   9,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nEarly reviews of the reading programme were laudatory: attendance climbed, test scores improved, and parents declared themselves gratified. Scrutiny, however, revealed that the schools in the trial had been chosen because they already had unusually dedicated staff, so the gains may owe less to the programme than to the personnel running it. The results are therefore best described as ____, since they show what can happen under auspicious conditions without showing what will happen elsewhere.",
+   [
+    "conclusive",
+    "spurious",
+    "suggestive",
+    "anecdotal",
+    "unprecedented"
+   ],
+   [
+    3
+   ],
+   "출석·점수 향상은 실제로 있었으니 결과를 '시사하는 정도'로 보는 것이 맞아요. 뒤의 since 절도 유리한 조건에서 무슨 일이 일어날 수 있는지는 보여 주지만 다른 곳은 보장하지 못한다고 해요. spurious(허위의)는 앞 단락의 'owe less'만 보면 그럴듯하지만 성과 자체가 가짜라는 말은 아니고, anecdotal(일화적인)은 측정된 수치와 맞지 않아요. conclusive 는 정반대 방향이에요."
+  ],
+  [
+   10,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nIt is often said that the printing press rendered knowledge cheaper, and in one sense that is true: a book that once took a scribe a year to transcribe could be produced in days. Yet cheaper books did not at first mean more readers. Literacy was still scarce, books were still prohibitively expensive for ordinary families, and the first printers mostly sold what the Church and the universities had always demanded. The press's repercussions for thought were real, but they were ____, building over generations rather than arriving with the first Bibles.",
+   [
+    "gradual",
+    "negligible",
+    "belated",
+    "superficial",
+    "immediate"
+   ],
+   [
+    1
+   ],
+   "효과는 실제였지만 여러 세대에 걸쳐 쌓였다고 했으니 gradual 이 맞아요. belated(뒤늦은)는 '첫 성경과 함께 오지 않았다'만 보면 그럴듯하지만, building 이 말하는 점진적 축적을 나타내지 못해요. negligible 은 앞의 were real 과 어긋나고 immediate 는 정반대예요."
+  ],
+  [
+   11,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nA single laboratory reported that the compound retarded the disease in mice, and the headlines were enthusiastic. The authors themselves were more guarded. The effect was meagre, the sample small, and no one outside their group has yet replicated the experiment. They therefore asked that the result be regarded as a hypothesis to be tested rather than a conclusion to be ____.",
+   [
+    "taken aback",
+    "taken apart",
+    "taken in stride",
+    "taken for granted",
+    "taken to task"
+   ],
+   [
+    4
+   ],
+   "가설이지 결론이 아니니 '당연한 것으로 여겨서는' 안 된다는 뜻이라 taken for granted 가 맞아요. taken in stride(대수롭지 않게 받아들이다)는 꼴이 비슷하지만 사실로 확정한다는 뜻이 아니고, taken apart(분해하다)는 시험한다는 쪽과 가까워 보이나 '결론'에 어울리지 않아요."
+  ],
+  [
+   12,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nIn the tropics, the same flower may open at dawn on one island and at dusk on another. One tempting explanation is that light or temperature differs between the islands, but the pattern persists even in adjacent valleys with identical climates. What does differ is the visitors: where moths do the pollinating the flowers open late, and where bees do it they open early. Such differences are not random; the flowers' schedules ____ the habits of the local pollinators rather than the weather.",
+   [
+    "precede",
+    "mirror",
+    "anticipate",
+    "contradict",
+    "outlast"
+   ],
+   [
+    2
+   ],
+   "나방이 오면 늦게, 벌이 오면 일찍 핀다고 했으니 개화 시각이 수분 동물의 습성을 그대로 '반영한다'는 mirror 가 맞아요. anticipate(미리 대비하다)는 꽃이 방문자를 예상한다는 뜻이라 그럴듯하지만, 지문은 방문자에 맞춰 달라진다는 대응 관계를 말해요. contradict 는 정반대예요."
+  ],
+  [
+   13,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nPublic-health officials often face a dilemma when a vaccine is highly effective: success makes the disease rare, and rarity makes it seem unthreatening. Parents who have never seen a child with measles may weigh a vaccine's rare side effects more heavily than the ailment it forestalls. Officials can of course publish statistics, but figures about a peril no one has met are abstract, whereas a neighbour's story of a child who fell ill after an injection is vivid. ____. The very triumph of the programme, in other words, erodes the memory that sustains it.",
+   [
+    "Parents therefore need better statistics, since the figures that officials now publish are too hard to understand.",
+    "Success therefore breeds complacency: parents come to regard vaccination as optional, so uptake falls and the disease returns.",
+    "A vaccine's side effects become more frequent as the disease it prevents becomes rarer.",
+    "Stories of vaccine injury persuade parents less than statistics do, which is why uptake remains high.",
+    "A threat that has faded from memory loses its vividness, and a vivid but rare harm can then outweigh a forgotten but larger one."
+   ],
+   [
+    5
+   ],
+   "빈칸은 마지막 문장(성공이 기억을 지운다)으로 이어져야 하므로, 병의 기억이 사라지면 드문 부작용 이야기가 더 생생해져 더 큰 위험을 압도한다는 문장이 와요. 둘째 보기는 안이함이 접종률 하락과 질병 재발로 이어진다고 하는데, 이는 지문에 없는 결과이고 바로 앞의 '추상적 통계 대 생생한 이야기' 대비를 설명하지 못해요. 첫 보기는 통계가 어렵다는 새 주장이라 '기억'과 이어지지 않아요."
+  ],
+  [
+   14,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nUrban planners once treated rainwater as a nuisance to be expelled from streets as quickly as possible through concrete conduits. The approach had real merits: it kept roads passable, cut the stagnant water in which mosquitoes bred, and in the short term it sufficed. ____. Many cities now build sponge parks and permeable pavements that let water soak into the ground where it falls, easing floods downstream and refilling the aquifer below.",
+   [
+    "Its flaw was that pipes of that kind proved too expensive for any city to maintain beyond a few decades.",
+    "Its merit was that it kept the water clean, and sponge parks have since confirmed that merit.",
+    "Its flaw was that it solved the problem only locally, delivering the same water, all at once, to places further down the river.",
+    "Its flaw was that it let too much water soak into the ground, lowering the aquifer below.",
+    "Its merits were soon forgotten, and planners who built pipes were criticised for ignoring mosquitoes."
+   ],
+   [
+    3
+   ],
+   "앞에서 장점을 인정했으니 빈칸은 반전이고, 뒤의 sponge parks 가 '하류 홍수를 줄인다'는 것으로 보아 관로의 결점은 물을 하류로 한꺼번에 넘기는 것이에요. 첫 보기는 결점이지만 비용 문제라 뒤 내용과 이어지지 않고, 넷째 보기는 스며드는 것을 결점으로 말해 반대예요."
+  ],
+  [
+   15,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nIt is tempting to think that more information invariably yields better decisions, and in many settings it does: a navigator with three instruments is better placed than one with a single instrument. Medicine is different, since a physician who commissions every available test may end up worse informed than one who orders three. Each additional result carries some chance of a false alarm, and each false alarm must be pursued at cost and risk to the patient. ____. Information, in short, is valuable only in proportion to the care taken in choosing what to look for.",
+   [
+    "Beyond a certain point, then, extra data adds more noise than knowledge, and the noise can steer a decision away from the truth.",
+    "Physicians who rely on fewer tests are therefore more likely to miss rare but serious diseases.",
+    "The remedy is for patients to refuse any test whose result they would not act upon.",
+    "A false alarm, once chased down, usually leaves the patient better informed than before.",
+    "The accuracy of any single test improves with the number of tests that a physician orders."
+   ],
+   [
+    1
+   ],
+   "검사를 늘릴수록 오경보가 늘어 오히려 정보가 나빠진다는 앞 내용을 요약하면, 어느 선을 넘으면 추가 자료가 지식보다 잡음을 더한다는 문장이에요. 둘째 보기(적게 검사하면 병을 놓친다)는 일반적으로 그럴듯하지만 지문에 없는 주장이고 마지막 문장(선택의 신중함)과도 이어지지 않아요. 넷째 보기는 앞 내용과 반대예요."
+  ],
+  [
+   16,
+   1,
+   "cloze",
+   null,
+   "Choose the one that best completes the passage.\nEcologists distinguish between a species that is rare and one that is merely elusive. A bird that nests on remote cliffs may seem scarce for decades because few observers climb there; once a drone survey uncovers thousands of nests, its status is revised upward, and no harm is done beyond some embarrassment. The reverse error is more pernicious. ____. By the time anyone looks closely, a decline that began years earlier may be virtually complete.",
+   [
+    "A species that nests on remote cliffs is assumed to be declining, so that funds are wasted on birds that are in fact thriving.",
+    "A species that is hard to find is declared extinct, and protection is withdrawn while a few individuals survive.",
+    "Drone surveys are trusted so completely that traditional ground surveys are abandoned.",
+    "A species once seen in great numbers is assumed to be safe, so that no one thinks to count it again while its population begins to collapse.",
+    "Observers who climb remote cliffs tend to over-report what they find, which inflates the counts."
+   ],
+   [
+    4
+   ],
+   "앞 오류는 '드물어 보였는데 많았다'이고 reverse error 는 '많아 보여서 안전하다고 믿었는데 줄고 있다'예요. 뒤 문장(한참 뒤에야 감소가 거의 끝나 있다)과도 맞아요. 첫째 보기는 방향이 앞 오류와 같아 reverse 가 아니고, 둘째 보기는 멸종 선언이라 '감소를 눈치채지 못함'과 달라요."
+  ],
+  [
+   17,
+   1,
+   "reading",
+   "r1-s1",
+   "Which best fills in blank (A)?",
+   [
+    "swiftly",
+    "sluggishly",
+    "imperceptibly",
+    "erratically",
+    "selectively"
+   ],
+   [
+    2
+   ],
+   "not A but B 구조에서 식물이 빨리 자라서가 아니라, 잔해가 '느리게' 분해되어 한 해에 더해지는 양이 사라지는 양보다 크다는 뜻이라 sluggishly 가 맞아요. imperceptibly(눈에 띄지 않게)는 느림과 비슷해 보이지만 쌓이는 이유를 말하지 못해요. swiftly 는 정반대예요."
+  ],
+  [
+   18,
+   1,
+   "reading",
+   "r1-s1",
+   "Which of the underlined words (Ⓐ–Ⓔ) is NOT appropriate in the context?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "Ⓔ 의 alleviate 는 문맥상 aggravate 나 worsen 이어야 해요. 회의론자는 습지 복원 때 메탄이 나오므로 단기적으로 온난화가 오히려 심해질 수 있다고 주장해요. Ⓑ undoes 와 Ⓓ compounds 는 낯설어도 배수가 저장을 되돌리고 불이 피해를 더한다는 흐름에 맞아요."
+  ],
+  [
+   19,
+   1,
+   "reading",
+   "r1-s1",
+   "Which best states the main idea of the passage?",
+   [
+    "Restored peatlands release methane, a gas more potent than carbon dioxide, so rewetting them is not worth the effort.",
+    "Fire, rather than drainage, is the chief reason that peatlands have become a source of carbon.",
+    "Peatlands store vast amounts of carbon that drainage releases, and because the methane objection is short-lived, keeping them wet is worthwhile if new drainage is also curbed.",
+    "Peat accumulates at about a millimetre a year, so a layer ten metres thick took many millennia to form.",
+    "Drainage turns peatlands, which hold more carbon than the world's forests, from stores into sources of carbon dioxide, and fire makes matters worse."
+   ],
+   [
+    3
+   ],
+   "지문은 이탄지가 탄소 저장고인데 배수하면 배출원이 되고, 메탄 반론은 단기적이라 물을 유지하되 새 배수를 막아야 한다고 결론지어요. 첫 보기는 회의론자의 주장이라 지문이 반박한 쪽이에요. 마지막 보기는 사실이지만 앞부분(배수와 불)만 다루고 메탄 반론과 복원·단속이라는 결론이 빠져서 범위가 좁아요. 넷째 보기(쌓이는 속도)는 세부 내용이에요."
+  ],
+  [
+   20,
+   1,
+   "reading",
+   "r1-s2",
+   "Which is the most appropriate title for the passage?",
+   [
+    "A Gene's Worth Depends on the Culture That Hosts It",
+    "How Dairy Farming Gave Humans a New Gene",
+    "Culture, Not Genes, Decides Who Can Drink Milk",
+    "The Lone Mutation That Allowed Humans to Herd Animals",
+    "Do Ancient Herders' Remains Disprove Natural Selection?"
+   ],
+   [
+    1
+   ],
+   "지문 전체의 결론은 같은 유전자의 가치가 문화에 따라 달라진다는 것이에요. 셋째 보기는 문화가 결정한다고 단정하지만 지문은 'customs as well as genes'라며 유전자도 함께 말해서 과장이에요. 둘째 보기(낙농이 유전자를 주었다)는 앞부분만 다루고 '이야기는 단순하지 않다' 이후를 빼먹어요. 넷째 보기는 인과가 거꾸로이고, 다섯째 보기는 반론 한 줄을 부풀렸어요."
+  ],
+  [
+   21,
+   1,
+   "reading",
+   "r1-s2",
+   "Which of the underlined words (Ⓐ–Ⓔ) is NOT appropriate in the context?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "Ⓓ 의 prevalent 는 uncommon 이나 scarce 여야 해요. 낙농이 주식이 아닌 곳에서는 이점이 없어 돌연변이가 드물게 남았다는 흐름이에요. Ⓔ contingent(조건에 달린)와 Ⓒ hinges(달려 있다)는 낯설어 보여도 뒤의 depends on 및 마지막 절과 일치해요."
+  ],
+  [
+   22,
+   1,
+   "reading",
+   "r1-s2",
+   "Which best fills in blank (A)?",
+   [
+    "how many generations have passed since the mutation arose",
+    "the way of life of the people who carry it",
+    "which foods a community relies on for its calories",
+    "whether the mutation arose once or several times",
+    "how much milk sugar a person's body can digest"
+   ],
+   [
+    2
+   ],
+   "마지막 절이 한 문화에서는 쓸모없는 유전자가 다른 문화에서는 결정적일 수 있다고 하니, 이점은 보유자의 생활 방식에 달려 있어요. 셋째 보기(주된 열량 식품)는 요거트·치즈 같은 식문화만 가리켜 생활 방식 전체보다 범위가 좁고, 지문은 'customs'라는 더 넓은 말을 써요. 첫째 보기는 시간, 마지막 보기는 형질 자체를 되풀이한 순환이에요."
+  ],
+  [
+   23,
+   1,
+   "reading",
+   "r1-s3",
+   "Which is closest in meaning to the underlined word <u>attenuate</u> in the passage?",
+   [
+    "deflect",
+    "redistribute",
+    "disperse",
+    "amplify",
+    "weaken"
+   ],
+   [
+    5
+   ],
+   "잎과 잔여물이 빗방울의 충격을 줄여 물이 더 스며든다고 했으니 attenuate 는 '약화시키다'이고 weaken 과 같아요. deflect(튕겨 내다)와 disperse(흩뜨리다)는 빗방울을 다루는 낱말이라 그럴듯하지만, 충격의 세기를 줄인다는 뜻은 없어요. amplify 는 정반대예요."
+  ],
+  [
+   24,
+   1,
+   "reading",
+   "r1-s3",
+   "Which best states the main idea of the passage?",
+   [
+    "Because yields rarely improve, cover crops are a fashion kept alive by subsidy that farmers should abandon.",
+    "Legumes are the most important cover crop because they add nitrogen to the soil.",
+    "Raindrops damage bare soil mainly by washing away the nitrogen that the next crop needs.",
+    "Because their main benefits go to the public, cover crops ought to be paid for entirely by taxpayers rather than by farmers.",
+    "Cover crops guard topsoil and water quality, yet they cost farmers money and give uneven yield results, so their worth must be judged by public as well as private gains."
+   ],
+   [
+    5
+   ],
+   "지문은 피복작물이 토양과 하천을 지키지만 비용이 들고 수확 결과가 들쭉날쭉하며, 가장 큰 이익은 농가가 아니라 공공에 돌아간다고 결론지어요. 넷째 보기는 공공 이익이라는 단서는 맞지만 비용을 전부 납세자가 내야 한다는 것은 지문에 없는 과장이에요(지문은 비용을 '공정하게 나누라'고만 해요). 첫 보기는 회의론자의 주장인데 지문이 premature 라고 반박해요. 둘째는 세부 내용이에요."
+  ],
+  [
+   25,
+   1,
+   "reading",
+   "r1-s4",
+   "Which best fills in blank (A)?",
+   [
+    "elegant",
+    "exhaustive",
+    "ambiguous",
+    "evasive",
+    "erratic"
+   ],
+   [
+    1
+   ],
+   "잠을 안 자는 동물은 뇌를 씻지 못한다는 한 줄 설명이라 '깔끔한' 설명인 elegant 가 맞아요. 이어지는 문장의 less tidy 와도 대비돼요. exhaustive(빠짐없는)는 한 줄짜리 설명과 맞지 않고, ambiguous 는 설명이 명쾌하다는 문맥과 반대예요."
+  ],
+  [
+   26,
+   1,
+   "reading",
+   "r1-s4",
+   "Which is consistent with the passage?",
+   [
+    "Some groups have found fluid moving faster under certain anaesthetics than in natural sleep, which shows that sleep plays no part in clearing waste.",
+    "The system was first described in human volunteers and later confirmed in mice.",
+    "Researchers have shown that improving the system's function prevents dementia.",
+    "Advice linking sleep to the prevention of dementia has appeared before the system has been measured in people.",
+    "The name glymphatic comes from the blood-brain barrier and the lymphatic system."
+   ],
+   [
+    4
+   ],
+   "지문은 대중 기사가 치매 예방을 위해 잠을 더 자라고 하지만 사람에게서 측정된 적이 없다고 해요. 첫 보기는 마취 상태에서 흐름이 더 빠르다는 보고는 맞지만 그것이 수면이 무관함을 보여 준다는 결론은 지문에 없는 비약이에요. 셋째 보기는 'let alone'이 부정한 내용이고, 마지막 보기는 glial 세포에서 온 이름이라는 설명과 달라요."
+  ],
+  [
+   27,
+   1,
+   "reading",
+   "r1-s4",
+   "Which best fills in blank (B)?",
+   [
+    "a settled fact that only anaesthetics have complicated",
+    "a finding well supported in mice whose relevance to humans remains unproven",
+    "a mere speculation with no experimental support",
+    "a discredited idea that popular writers have kept alive",
+    "a result that applies to mice but is irrelevant to human health"
+   ],
+   [
+    2
+   ],
+   "쥐에서 관찰된 기전을 사람에게 그대로 적용할 수 없고 직접 측정이 어렵다고 했으니, 쥐에서는 뒷받침되나 사람에게는 미확인인 가설이에요. 셋째 보기(실험적 근거 없는 추측)는 원래 관찰이 worthless 하지 않다는 내용과 어긋나요. 마지막 보기의 '무관하다'는 단정은 지문에 없어요."
+  ],
+  [
+   28,
+   1,
+   "reading",
+   "r1-s5",
+   "Which of the underlined words (Ⓐ–Ⓔ) is NOT appropriate in the context?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "Ⓔ 의 hastens 는 retards 나 impedes 여야 해요. 따뜻한 표층은 층을 만들어 산소가 깊은 물로 섞이는 것을 막아서 피해가 커져요. 산소가 더 빨리 섞이면 faster than it can be replaced 라는 앞 내용과 모순돼요. Ⓐ nourish 는 조류를 키우는 것이고 Ⓑ deplete 는 산소를 고갈시킨다는 뜻이라 맞아요."
+  ],
+  [
+   29,
+   1,
+   "reading",
+   "r1-s5",
+   "Which best fills in blank (A)?",
+   [
+    "bargain",
+    "gamble",
+    "panacea",
+    "novelty",
+    "formality"
+   ],
+   [
+    3
+   ],
+   "비료를 줄이는 것이 분명한 처방이지만 저장된 영양분의 누출, 농가 소득, 바다 온난화 같은 한계가 이어지니 그것만으로 충분한 '만병통치약'은 아니라는 뜻이에요. bargain(득이 되는 거래)은 소득 감소 한 가지만 설명해서 범위가 좁고, 나머지 두 한계(누출·온난화)는 설명하지 못해요."
+  ],
+  [
+   30,
+   1,
+   "reading",
+   "r1-s5",
+   "Which best states the main idea of the passage?",
+   [
+    "Fertiliser runoff starves coastal waters of oxygen; cutting it is necessary but not enough, and schemes that pay farmers have worked better than simple demands.",
+    "Upstream farmers bear the costs of dead zones that fishing towns far downstream have caused.",
+    "Dead zones will disappear within a decade once farmers use less fertiliser.",
+    "Warming seas, not fertiliser, are the main cause of oxygen loss in coastal waters.",
+    "Voluntary schemes cannot succeed because the costs and benefits fall on different people."
+   ],
+   [
+    1
+   ],
+   "지문은 비료 유출이 산소를 고갈시키고, 줄이는 것만으로는 부족해서 보상과 완충대가 더 효과적이었다고 해요. 마지막 보기는 'some argue'로 소개된 반론인데 지문이 'Experience suggests otherwise'로 뒤집어요. 넷째 보기는 온난화가 피해를 키울 뿐이라는 점을 원인으로 바꿨어요."
+  ],
+  [
+   31,
+   1,
+   "reading",
+   "r1-s6",
+   "Which is consistent with the passage?",
+   [
+    "The traps were designed to count the individual insects of each species.",
+    "The authors proved that climate change is the principal cause of the loss.",
+    "The programme's directors hold that extending the traps is a precondition for deciding whether to act.",
+    "The decline was also found in reserves that farming has not touched.",
+    "Critics showed that unusual weather accounts for the whole decline."
+   ],
+   [
+    4
+   ],
+   "지문은 농업의 영향을 받지 않은 보호구역에서도 같은 패턴이 나타났다고 해요. 셋째 보기는 책임자들이 트랩 확장 기금을 요청한 점만 보면 그럴듯하지만, 지문은 '행동의 근거가 원인에 대한 확신을 기다려서는 안 된다'고 해서 어긋나요. 둘째 보기는 원인을 가르지 못했다는 내용과 다르고, 마지막 보기는 비판을 소개했을 뿐 입증했다는 말이 없으며 저자는 날씨로는 20년 감소를 설명할 수 없다고 반박해요."
+  ],
+  [
+   32,
+   1,
+   "reading",
+   "r1-s6",
+   "Which is closest in meaning to the underlined word <u>precipitous</u> in the passage?",
+   [
+    "precarious",
+    "steep",
+    "protracted",
+    "erratic",
+    "perilous"
+   ],
+   [
+    2
+   ],
+   "20년 동안 절반 넘게 줄었다는 수치가 이어지니 precipitous 는 '가파른'이고 steep 과 같아요. precarious(위태로운)와 perilous(위험한)는 모양이나 어감이 비슷해 헷갈리지만 감소의 속도·규모가 아니라 불안정함이나 위험을 말해요. protracted(오래 끄는)는 속도가 반대 방향이에요."
+  ],
+  [
+   33,
+   1,
+   "reading",
+   "r1-s6",
+   "Which best fills in blank (A)?",
+   [
+    "matter chiefly to the taxonomists who study them",
+    "threaten the flowering plants that rely on insects for pollination, though not the birds and bats",
+    "affect only the reserves in which it was recorded",
+    "reverse itself once the weather returns to normal",
+    "weaken the food webs and the pollination that depend on them"
+   ],
+   [
+    5
+   ],
+   "새, 박쥐, 꽃 피는 식물이 곤충에 의존한다는 앞 문장이 근거라, 한 종도 사라지지 않았어도 먹이사슬과 수분이 약해진다는 말이 와요. 둘째 보기는 식물 쪽은 맞지만 새와 박쥐가 영향받지 않는다고 해서 앞 문장(새와 박쥐도 곤충에 의존)과 어긋나고, 셋째 보기는 농업과 무관한 보호구역에서도 줄었다는 내용과 어긋나요. 넷째 보기는 날씨 탓이 아니라는 저자 반박과 맞지 않아요."
+  ],
+  [
+   34,
+   1,
+   "reading",
+   "r1-s7",
+   "Which is the most appropriate title for the passage?",
+   [
+    "Why Schools Should Ban Daydreaming",
+    "The Default Mode Network and the Creative Genius",
+    "When a Drifting Mind Helps and When It Harms",
+    "Brain Scans Prove That Distraction Improves Exam Results",
+    "The Wandering Mind: Rarer Than Teachers Believe"
+   ],
+   [
+    3
+   ],
+   "지문은 딴생각이 집중 과제에는 해롭고 한가할 때는 창의성에 이롭다는 때에 따른 평가를 다뤄요. 둘째 보기는 창의성 한 면만 다뤄 범위가 좁고, 넷째 보기는 시험 성적을 높인다고 과장해요. 첫째 보기는 지문이 'removing a useful tool'이라며 경계한 입장이에요."
+  ],
+  [
+   35,
+   1,
+   "reading",
+   "r1-s7",
+   "Which of the underlined words (Ⓐ–Ⓔ) is NOT appropriate in the context?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    2
+   ],
+   "Ⓑ 의 quieter 는 more active 여야 해요. 뇌가 '다른 종류의 똑같이 힘든 일'로 바꾸는 것처럼 보인다는 설명은 이 네트워크가 오히려 활발해진다는 뜻이에요. Ⓓ impairs 는 집중이 필요한 과제의 예와 어울리고, Ⓐ lapse 는 '규율의 흐트러짐'이라 맞아요."
+  ],
+  [
+   36,
+   1,
+   "reading",
+   "r1-s7",
+   "Which best fills in blank (A)?",
+   [
+    "harmful whenever it occurs, since it always lowers performance",
+    "beneficial only to students who are already creative",
+    "a creative tool that schools ought to encourage in every lesson",
+    "an asset when the demands are light and a liability when they are heavy",
+    "equally valuable at any moment, provided it is brief"
+   ],
+   [
+    4
+   ],
+   "앞에서 집중 과제에는 해롭고 한가할 때는 창의성을 돕는다고 했으니 때에 따라 자산이자 부담이라는 결론이에요. 셋째 보기는 도움이 된다는 점만 보면 그럴듯하지만, 마지막 문장이 '매 순간 칭찬하는 학교'를 경계해서 틀려요. 첫째와 다섯째 보기는 때를 가리지 않는 단정이에요."
+  ],
+  [
+   37,
+   1,
+   "reading",
+   "r1-s8",
+   "Which best fills in blank (A)?",
+   [
+    "biomarker",
+    "surrogate endpoint",
+    "control group",
+    "placebo effect",
+    "side effect"
+   ],
+   [
+    2
+   ],
+   "survival 대신 받아들이는, 빠르게 얻어 생존을 대신 가리킨다고 믿는 측정치이니 surrogate endpoint 예요. biomarker 는 생물학적 상태를 나타내는 일반 지표라 그럴듯하지만, '생존을 대신한다'는 뜻까지는 담지 못해요. control group 과 placebo effect 는 측정치를 가리키는 말이 아니에요."
+  ],
+  [
+   38,
+   1,
+   "reading",
+   "r1-s8",
+   "Which best fills in blank (B)?",
+   [
+    "inevitable",
+    "implausible",
+    "unfalsifiable",
+    "inconsequential",
+    "unwarranted"
+   ],
+   [
+    5
+   ],
+   "콜론 뒤에서 종양이 줄어도 생존은 그대로일 수 있다고 하니 그 가정이 '근거 없을' 때가 있다는 unwarranted 가 맞아요. implausible(그럴듯하지 않은)은 sometimes 와 어울려 보이나 앞에서 논리가 seductive 하다고 했고 방어자도 일부 질환에서는 입증됐다고 해서 전면 부정은 아니에요. inevitable 은 가정이 늘 옳다는 쪽이에요."
+  ],
+  [
+   39,
+   1,
+   "reading",
+   "r1-s8",
+   "Which best states the main idea of the passage?",
+   [
+    "Surrogate measures have proved unreliable, so regulators should refuse to approve any drug on them.",
+    "Teaching patients and physicians to distinguish tumour shrinkage from survival would remove the risk of early approvals.",
+    "Surrogate measures can speed patients' access to drugs, but the bargain is justified only if confirmatory trials are actually completed and failures withdrawn.",
+    "Regulators may approve a drug on a quick measurement, provided that confirmatory trials are required afterwards.",
+    "Companies seldom complete confirmatory trials, so surrogate measures should be abandoned."
+   ],
+   [
+    3
+   ],
+   "지문은 대리 지표가 접근을 앞당기지만 확인 시험이 실제로 완료되고 실패한 약이 철회될 때에만 정당하다는 조건부 결론이에요. 넷째 보기는 '확인 시험을 요구한다'는 조건은 맞지만, 지문이 마지막에 강조한 '실제로 완료하고 실패 시 철회'라는 이행 조건이 빠져서 범위가 좁아요. 첫째 보기는 비판자 쪽만 따랐고, 둘째 보기의 '위험을 없앤다'는 과장이에요. 마지막 보기는 지문에 없는 사실을 지어냈어요."
+  ],
+  [
+   40,
+   1,
+   "reading",
+   "r1-s8",
+   "Which is closest in meaning to the underlined word <u>conflate</u> in the passage?",
+   [
+    "equate",
+    "reconcile",
+    "exaggerate",
+    "isolate",
+    "postpone"
+   ],
+   [
+    1
+   ],
+   "종양을 줄이는 약과 수명을 늘리는 약을 같은 것으로 본다는 뜻이라 conflate 는 equate 와 가까워요. reconcile(화해시키다)은 둘을 한데 묶는다는 점에서 비슷해 보이지만 서로 충돌하는 것을 맞춘다는 뜻이에요. isolate 는 정반대 방향이에요."
+  ],
+  [
+   1,
+   2,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nCourtiers who had been <u>obsequious</u> in the king's presence were quick to mock him once he lost his throne.",
+   [
+    "deferential",
+    "gregarious",
+    "servile",
+    "audacious",
+    "meticulous"
+   ],
+   [
+    3
+   ],
+   "obsequious 는 '비굴할 만큼 아첨하는'이라 servile(굽실거리는)이 가장 가까워요. 왕 앞에서 굽실대던 신하가 왕이 몰락하자 돌아섰다는 흐름이에요. deferential 은 '정중하게 따르는'이라 같은 의미장이지만, 비굴하게 지나치다는 뜻이 없어서 한 끗 달라요."
+  ],
+  [
+   2,
+   2,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nEven the most <u>recalcitrant</u> pupils in the class settled once the new teacher began asking for their opinions.",
+   [
+    "unruly",
+    "indolent",
+    "apathetic",
+    "lethargic",
+    "bashful"
+   ],
+   [
+    1
+   ],
+   "recalcitrant 는 '통제에 완강히 반항하는'이라 unruly(다루기 힘든)가 가장 가까워요. 의견을 묻자 가라앉았다는 뒷부분이 단서예요. indolent·apathetic·lethargic 은 '게으른·무관심한·무기력한'이라 의욕이 없다는 쪽이어서 반항과는 달라요."
+  ],
+  [
+   3,
+   2,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe inspector's check of the wiring was <u>perfunctory</u>, and her report ran to a single page.",
+   [
+    "slipshod",
+    "desultory",
+    "punctilious",
+    "cursory",
+    "impartial"
+   ],
+   [
+    4
+   ],
+   "perfunctory 는 '형식만 갖춘, 건성인'이라 cursory(대충 훑는)가 가장 가까워요. 보고서가 한 쪽뿐이라는 뒷말이 약한 단서예요. slipshod 는 '날림으로 엉성한'이라 결과물의 질이 조잡하다는 뜻이어서 점검을 건성으로 했다는 뜻과 한 끗 달라요. desultory 는 '두서없이 오가는'이라 방식이 일정하지 않다는 쪽이고, punctilious 는 '매우 꼼꼼한'이라 반대 방향이에요."
+  ],
+  [
+   4,
+   2,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe minister's reply on pensions was <u>cryptic</u>, and reporters left with three different readings of it.",
+   [
+    "evasive",
+    "enigmatic",
+    "emphatic",
+    "convoluted",
+    "candid"
+   ],
+   [
+    2
+   ],
+   "cryptic 은 '뜻을 알아내기 어렵게 숨긴'이라 enigmatic(수수께끼 같은)이 가장 가까워요. 기자들이 세 가지로 읽었다는 뒷부분이 단서예요. evasive 는 '답을 피하는'이라 말하는 태도를 가리키고, convoluted 는 '복잡하게 꼬인'이라 구조가 얽혔다는 뜻이어서 둘 다 한 끗 달라요. emphatic·candid 는 뜻이 분명한 쪽이에요."
+  ],
+  [
+   5,
+   2,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nⒶ<u>Among</u> the findings that Ⓑ<u>have drawn</u> the most attention in recent surveys of urban commuters Ⓒ<u>is</u> the fact that few of those who switched to cycling Ⓓ<u>say</u> they would ever return to driving, however congested the roads Ⓔ<u>becomes</u>.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "however 절 안의 주어 the roads 는 복수라 becomes 가 아니라 become 이어야 해요. 앞의 단수 명사 driving 이 가까워 헷갈리기 쉬운 자리예요. Ⓒ is 는 Among 구가 앞으로 나와 도치된 문장이고 주어가 the fact that 절이라 단수 is 가 맞아요. Ⓓ say 는 few 가 복수로 받아서 맞아요."
+  ],
+  [
+   6,
+   2,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nThe committee insisted that the contractor Ⓐ<u>submits</u> a revised budget before any further money was paid, a demand that Ⓑ<u>would spare</u> the city much of the expense it Ⓒ<u>now faces</u> had it Ⓓ<u>come</u> a year earlier, as even the contractor's own lawyers Ⓔ<u>have since admitted</u>.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    1
+   ],
+   "insist 뒤 that 절의 동사는 원형(가정법 현재)이어야 하므로 submits 가 아니라 submit 이에요. Ⓑ would spare 는 '과거에 했더라면(had it come) 지금의 비용을 덜었을 것'이라는 혼합 가정법이라 맞아요. 지금의 결과를 말하는 now faces 와도 어울려요. Ⓓ come 은 if 가 생략돼 도치된 had it come 이라 맞고, Ⓔ have since admitted 는 현재완료라 맞아요."
+  ],
+  [
+   7,
+   2,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nⒶ<u>Few</u> of the delegates, Ⓑ<u>most of whom</u> had never met, Ⓒ<u>were</u> aware that the chairman, Ⓓ<u>whom</u> everyone assumed Ⓔ<u>was</u> neutral, had already drafted the final report in secret.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "everyone assumed 는 삽입절이고 관계사는 뒤의 was 의 주어 역할을 해요. 그래서 목적격 whom 이 아니라 주격 who 여야 해요. Ⓑ most of whom 은 '전치사구 + 관계대명사'로 맞고, Ⓐ Few 는 복수 취급이라 Ⓒ were 도 맞아요."
+  ],
+  [
+   8,
+   2,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nSurveys suggest that employees who work from home are likelier Ⓐ<u>to report</u> higher satisfaction and Ⓑ<u>taking</u> fewer sick days, though they also Ⓒ<u>find</u> it harder Ⓓ<u>to separate</u> work from leisure than do colleagues Ⓔ<u>whose</u> jobs keep them in an office.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    2
+   ],
+   "likelier 뒤에 to report 와 to take 가 and 로 병렬되어야 하므로 taking 이 아니라 to take 여야 해요. 뒤에 though they also find 가 나와서 동사 형태가 섞여 보이는 자리예요. Ⓒ find 는 주어 they 의 정동사라 맞아요. Ⓓ to separate 는 it 이 가주어인 진주어 꼴이고, Ⓔ whose 는 소유격 관계사라 맞아요."
+  ],
+  [
+   9,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nA tax meant to discourage smoking is often called a sin tax, yet its yield is, ironically, ____ upon the very habit it condemns. If every smoker quit tomorrow, the budget it supports would collapse.",
+   [
+    "resilient",
+    "contingent",
+    "insistent",
+    "adjacent",
+    "consistent"
+   ],
+   [
+    2
+   ],
+   "be contingent upon 은 '~에 달려 있다'예요. 흡연자가 모두 끊으면 예산이 무너진다는 뒷문장이 단서예요. insistent upon 은 문법상 자연스럽지만 '고집하는'이라 세금 수입에는 맞지 않고, consistent 는 with 와 짝이라 upon 과 어긋나요."
+  ],
+  [
+   10,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nDespite its reputation for rigidity, the civil service has proved remarkably ____: when a new government takes office, thousands of officials adjust to unfamiliar priorities within weeks, and the machinery of the state hardly stutters.",
+   [
+    "durable",
+    "reliable",
+    "tolerable",
+    "formidable",
+    "adaptable"
+   ],
+   [
+    5
+   ],
+   "콜론 뒤에서 새 우선순위에 몇 주 만에 맞춘다고 하고, despite 가 '경직됐다는 평판'과 대조를 이루니 adaptable(적응력 있는)이 맞아요. reliable·durable 은 '변함없다'는 쪽이라 문장에 넣으면 그럴듯하지만 새 정부에 맞춰 바뀐다는 내용과 어긋나요."
+  ],
+  [
+   11,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nTeachers often assume that praise always motivates, but research suggests that it can prove ____. Children told that they are clever tend to avoid hard tasks for fear of losing that label, whereas those praised for effort welcome a challenge.",
+   [
+    "counterproductive",
+    "unproductive",
+    "inconclusive",
+    "superfluous",
+    "unobtrusive"
+   ],
+   [
+    1
+   ],
+   "칭찬이 어려운 과제를 피하게 만든다는 설명은 '의도와 반대 효과'라는 뜻이라 counterproductive 가 맞아요. unproductive 는 '효과가 없는' 정도라 약하게 말하는 보기예요. 과제를 피하게 만든다는 해로운 결과까지 담은 것은 counterproductive 뿐이에요."
+  ],
+  [
+   12,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nThe company's founder insisted that quality would never be sacrificed. Yet with each new model the firm quietly ____ the standard it had promised: cheaper screws, thinner glass, a shorter warranty.",
+   [
+    "fell back on",
+    "fell in with",
+    "fell afoul of",
+    "fell short of",
+    "fell for"
+   ],
+   [
+    4
+   ],
+   "fall short of 는 '기준에 못 미치다'예요. 콜론 뒤의 싸구려 나사, 얇은 유리, 짧은 보증이 약속한 기준 아래로 내려간 사례예요. fell afoul of 는 규칙을 어겨 곤란해진다는 뜻이라 가깝게 보이지만, 사례는 기준에 못 미치는 쪽이에요. fell back on 은 '의지하다'라 맞지 않아요."
+  ],
+  [
+   13,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nSupporters who had once defended the reform with passion have grown ____: its promised savings never appeared, and some now doubt that its authors ever believed them.",
+   [
+    "disgruntled",
+    "disoriented",
+    "disillusioned",
+    "disinterested",
+    "disingenuous"
+   ],
+   [
+    3
+   ],
+   "열렬히 옹호하던 사람이 약속한 절감이 나타나지 않자 믿음을 잃었다는 뜻이라 disillusioned(환멸을 느낀)가 맞아요. disgruntled 는 '불만스러운'이라 가깝지만 믿음이 깨졌다는 핵심이 없어요. disingenuous 는 '불성실한'이라 지지자가 아니라 입안자에게 쓸 말이에요."
+  ],
+  [
+   14,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nUrban planners warn that a city built entirely around the car is caught in a ____: each new highway lane draws more drivers, congestion returns within a few years, and the demand for yet another lane begins.",
+   [
+    "virtuous circle",
+    "downward spiral",
+    "double bind",
+    "blind alley",
+    "vicious circle"
+   ],
+   [
+    5
+   ],
+   "차선을 늘리면 차가 늘고 정체가 돌아와 다시 차선을 늘리는 되풀이라 vicious circle(악순환)이 맞아요. downward spiral 은 점점 나빠진다는 뜻이라 되풀이를 설명하지 못하고, virtuous circle 은 반대 방향이에요."
+  ],
+  [
+   15,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nTax breaks for first-time home buyers were meant to widen access to ownership. Studies of several such programs, however, found that prices in the affected areas rose soon after the breaks were introduced. ____. A subsidy aimed at demand, in other words, does little when the bottleneck lies in supply. Governments have therefore begun to pair such help with building programs.",
+   [
+    "Where homes were scarce, the extra money in buyers' hands was bid into higher prices rather than into more purchases",
+    "Where homes were plentiful, the extra money in buyers' hands widened ownership with little change in prices",
+    "Where homes were scarce, the extra money in buyers' hands raised prices, yet it still let more families buy before the rise took hold",
+    "Where prices rose, local governments repealed the breaks to restore the balance between buyers and sellers",
+    "Where demand was weak, the extra money in buyers' hands was saved instead of being spent on homes"
+   ],
+   [
+    1
+   ],
+   "뒤 문장 'in other words, a subsidy aimed at demand does little when the bottleneck lies in supply'가 빈칸을 다시 말한 것이라, 공급이 부족하면 보조금이 가격 상승으로 흡수되어 구매가 늘지 않는다는 진술이 와요. 공급이 넉넉한 곳을 말하는 보기는 그 자체로 맞는 말일 수 있지만 '효과가 작다'는 재진술이 아니에요. 집이 부족해도 더 많은 가족이 샀다는 보기는 소유 확대가 일어났다는 뜻이라 'does little'과 어긋나요."
+  ],
+  [
+   16,
+   2,
+   "cloze",
+   null,
+   "Choose the one that best completes the blank.\nWhen a local newspaper closes, the effects reach well beyond the lost jobs of its reporters. Studies of towns that lost their papers suggest that fewer candidates stand for municipal office and fewer residents turn out to vote. ____. Without anyone to ask why a contract went to a friend of the mayor, the cost of such favors falls, and as bond buyers sense weaker oversight, the town's borrowing costs tend to rise.",
+   [
+    "A local paper, it seems, does its main work by drawing residents into public life, a role that has little to do with how officials behave",
+    "A local paper, it seems, does two jobs at once: it draws residents into public life and it keeps officials wary of being asked questions",
+    "A local paper, it seems, does its main work by exposing officials, a role that has little to do with whether residents take part",
+    "A local paper, it seems, does little that residents could not get from a national outlet with a larger staff and wider reach",
+    "A local paper, it seems, does harm as often as good, since reporters at small papers tend to dwell on the failures of local officials"
+   ],
+   [
+    2
+   ],
+   "앞 문장은 참여(후보·투표)가 줄었다는 내용이고 뒤 문장은 감시(계약을 따질 사람)가 사라졌다는 내용이에요. 그래서 빈칸은 두 기능을 함께 묶는 진술이어야 해요. 한쪽 기능만 말하는 두 보기는 앞이나 뒤 한쪽과만 이어져요."
+  ],
+  [
+   17,
+   2,
+   "reading",
+   "r2-s1",
+   "Which of the underlined words, Ⓐ–Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "Ⓔ weakest 가 어색해요. 앞 문장에서 가장 크게 항의하던 운전자가 몇 해 뒤 지지자가 됐다고 하고, 뒤에서 '그 초기의 분노를 견딜 계획을 세우라'고 하니 저항은 시작 전에 가장 강하다(strongest)는 뜻이어야 해요. 문장 구조만 보면 weakest 도 말이 되어 보여서 끝까지 읽어야 가려져요. 나머지 밑줄은 흐름과 맞아요."
+  ],
+  [
+   18,
+   2,
+   "reading",
+   "r2-s1",
+   "Choose the one that best completes blank (A).",
+   [
+    "negotiable",
+    "tangible",
+    "palatable",
+    "reputable",
+    "adjustable"
+   ],
+   [
+    3
+   ],
+   "to voters 와 짝이 되어 '유권자가 받아들일 만한'이라는 뜻이라 palatable 이 맞아요. 거주자·저소득층 할인이 불공평하다는 반발을 달랬다는 앞 내용이 단서예요. 나머지는 -able 로 끝나는 꼴만 맞춘 보기예요."
+  ],
+  [
+   19,
+   2,
+   "reading",
+   "r2-s1",
+   "Choose the one that best states the main idea of the passage.",
+   [
+    "Cities that build more roads will always face more traffic",
+    "Congestion charges, though resented at first, tend to win public support once their results are seen",
+    "Public policies that raise costs for citizens rarely survive without discounts for the poor",
+    "Public support for road charges grew because traffic fell before the fees were introduced",
+    "Congestion charges cut traffic by about a fifth and speed up buses"
+   ],
+   [
+    2
+   ],
+   "처음에는 반대가 컸지만 요금제의 결과를 본 뒤 지지가 늘었다는 것이 글 전체의 요지예요. 도로를 늘려도 정체가 돌아온다는 것은 첫 문장의 배경이고, 정책에 대한 일반론인 세 번째 보기는 범위가 너무 넓어요. 지지가 늘어서 정체가 줄었다는 인과는 지문과 거꾸로예요. 요금제로 교통량이 줄고 그 결과를 본 뒤에 여론이 바뀌었어요. 교통량이 약 5분의 1 줄고 버스가 빨라졌다는 것은 사실이지만 요지의 일부일 뿐이에요."
+  ],
+  [
+   20,
+   2,
+   "reading",
+   "r2-s2",
+   "Choose the one that best completes blank (A).",
+   [
+    "modest",
+    "fragile",
+    "erratic",
+    "buoyant",
+    "meager"
+   ],
+   [
+    5
+   ],
+   "할인으로 매출을 올려도 임대료와 임금을 떠안은 점주에게 남는 것은 적다는 흐름이라 meager(빈약한)가 맞아요. modest 는 '크지 않은'이라 가깝지만 점주가 손해를 본다는 뉘앙스가 약해요. buoyant 는 반대 방향이에요."
+  ],
+  [
+   21,
+   2,
+   "reading",
+   "r2-s2",
+   "Choose the one that is closest in meaning to the underlined word.",
+   [
+    "dormant",
+    "implicit",
+    "mutual",
+    "vexing",
+    "trivial"
+   ],
+   [
+    1
+   ],
+   "latent 는 '겉으로 드러나지 않고 잠복한'이라 dormant(휴면 상태의)가 가장 가까워요. 매출이 늘 때는 숨어 있다가 시장이 정체하면 드러난다는 뒷부분이 단서예요. implicit 는 '암묵적인'이라 말로 드러내지 않았다는 뜻이어서, 때가 되면 터져 나온다는 잠복의 뜻과 한 끗 달라요."
+  ],
+  [
+   22,
+   2,
+   "reading",
+   "r2-s2",
+   "Choose the most appropriate title for the passage.",
+   [
+    "The Case for Strict Uniformity in Franchising",
+    "How Franchises Help First-Time Owners Succeed",
+    "Why Royalties Should Be Charged on Profit, Not Sales",
+    "A Shared Brand, Divided Interests",
+    "Restaurant Brands and Their Spread Across a Continent"
+   ],
+   [
+    4
+   ],
+   "같은 상표를 쓰지만 본사와 점주의 이해가 갈린다는 것이 글 전체의 내용이에요. 엄격한 통일, 초보 점주에게 주는 도움, 대륙으로 퍼지는 브랜드는 일부분이나 배경이고, 이익 기준 로열티는 지문에 나오지 않은 주장이에요."
+  ],
+  [
+   23,
+   2,
+   "reading",
+   "r2-s3",
+   "Which of the underlined words, Ⓐ–Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "Ⓓ easier 가 어색해요. 이 문장은 능력별 반편성을 옹호하는 쪽의 반론인데, 혼합반이 '가르치기 더 쉽다'면 반론이 되지 않아요. harder 여야 해요. 나머지 밑줄은 앞뒤 문장의 방향과 맞아요."
+  ],
+  [
+   24,
+   2,
+   "reading",
+   "r2-s3",
+   "Choose the one that best states the main idea of the passage.",
+   [
+    "Mixed-ability classes always beat ability groups",
+    "Teachers' low expectations are the only reason grouping fails",
+    "Pupils from poor homes are unfairly kept out of top groups",
+    "Ability grouping helps strong pupils but harms weak ones",
+    "Fixed grouping does little, and flexible grouping serves better"
+   ],
+   [
+    5
+   ],
+   "고정 반편성은 전체로는 효과가 거의 없고, 자주 바꾸는 유연한 편성이 낫다는 것이 요지예요. 혼합반이 항상 낫다는 보기는 과장이고, 교사의 기대가 '유일한' 원인이라는 것도 과장이에요. 가난한 가정 학생 배치와 상위·하위 반 효과 차이는 지문에 나오지만 일부 내용이라 요지가 아니에요."
+  ],
+  [
+   25,
+   2,
+   "reading",
+   "r2-s4",
+   "Choose the one that best completes blank (A).",
+   [
+    "mixed",
+    "disappointing",
+    "paradoxical",
+    "inconclusive",
+    "encouraging"
+   ],
+   [
+    3
+   ],
+   "콜론 뒤에서 규칙이 목표(교체)는 이뤘지만 그 과정에서 본래 취지를 약화시켰다고 하니 자기모순적이라는 paradoxical 이 맞아요. mixed 는 '좋고 나쁜 것이 섞인'이라 그럴듯하지만, 목표 달성이 곧 취지 훼손으로 이어졌다는 모순을 담지 못해요."
+  ],
+  [
+   26,
+   2,
+   "reading",
+   "r2-s4",
+   "Choose the one that is consistent with the passage.",
+   [
+    "Term limits raised turnover but left newcomers dependent on those who knew where everything was kept",
+    "Defenders of limits argue that longer terms would remove the worst effects, and the evidence supports them",
+    "Legislators with a short tenure paid more attention to the long run, so turnover fell",
+    "Lobbyists and staff gained influence because they, like the newcomers, were bound by term limits",
+    "Few states have tried limits longer than a dozen years, which shows that longer limits are unpopular"
+   ],
+   [
+    1
+   ],
+   "교체율은 의도대로 올랐지만 신입 의원이 예산과 규칙을 몰라 어디에 무엇이 있는지 아는 로비스트와 상임 직원에게 의존했다는 내용을 풀어 쓴 보기예요. 옹호하는 쪽의 주장은 맞지만 지문은 그 증거가 '빈약하다'고 했어요. 임기가 짧은 의원은 장기적 안목이 줄었다고 했으니 방향이 거꾸로예요. 로비스트와 직원은 '영구적(permanent)'이라 제한을 받지 않아요. 임기 제한이 긴 주가 드물다는 것은 사실이지만 그것이 인기가 없다는 뜻이라는 추론은 지문에 없어요."
+  ],
+  [
+   27,
+   2,
+   "reading",
+   "r2-s4",
+   "Choose the one that best states the main idea of the passage.",
+   [
+    "Longer term limits would solve the problems short limits create",
+    "A reform against entrenched power can shift power elsewhere",
+    "Experienced legislators serve voters better than newcomers do",
+    "Lobbyists gain influence whenever turnover in a legislature rises",
+    "Term limits succeeded in raising turnover among legislators"
+   ],
+   [
+    2
+   ],
+   "특정 권력을 겨냥한 개혁이 더 보이지 않는 다른 권력으로 힘을 옮길 수 있다는 마지막 문장이 요지예요. 긴 제한이 해결책이라는 것은 옹호자의 주장이고 필자는 '증거가 얇다'고 했어요. 경험 많은 의원이 낫다는 것은 지문에 없는 비교이고, 로비스트가 늘 힘을 얻는다는 것은 과장, 교체율 상승은 사실이지만 요지가 아니에요."
+  ],
+  [
+   28,
+   2,
+   "reading",
+   "r2-s5",
+   "Which of the underlined words, Ⓐ–Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    1
+   ],
+   "Ⓐ modest 가 어색해요. 출근하는 사람에 기대던 가게들이 문을 닫기 시작했고 분석가들이 악순환을 걱정했다는 흐름이라 감소폭이 '컸다(sharp)'는 뜻이어야 해요. 나머지 밑줄은 흐름과 맞아요."
+  ],
+  [
+   29,
+   2,
+   "reading",
+   "r2-s5",
+   "Choose the one that best completes blank (A).",
+   [
+    "deserted",
+    "subdued",
+    "shuttered",
+    "animated",
+    "illuminated"
+   ],
+   [
+    4
+   ],
+   "살 곳과 즐길 곳이 이미 있는 중심가는 밤에도 인도가 북적였고 임대료가 거의 안 움직였다는 흐름이라 animated(활기찬)가 맞아요. deserted 는 사무실만 있는 지구를 말한 뒷문장 내용이라 반대예요. illuminated 는 '불이 켜진'이라 활기라는 핵심이 없어요."
+  ],
+  [
+   30,
+   2,
+   "reading",
+   "r2-s5",
+   "Choose the one that best completes blank (B).",
+   [
+    "a place serving many purposes can attract more workers than any district with a single purpose",
+    "a place serving many purposes can absorb the loss of any one of them",
+    "a place serving one purpose well can outperform one that tries to do everything",
+    "a place with a large workforce can afford to lose a few of its shops",
+    "a place with many tenants can still collapse if a single large tenant leaves"
+   ],
+   [
+    2
+   ],
+   "여러 작물을 심으면 한 작물이 망해도 버틴다는 비유가 '용도가 다양하면 한 가지를 잃어도 흡수한다'는 진술을 가리켜요. 직원 수가 큰 곳을 말하는 보기는 바로 앞의 '인력 규모보다 용도의 폭'과 어긋나요. 다양한 곳이 근로자를 더 끌어온다는 보기는 그럴듯하지만 비유와 이어지지 않아요."
+  ],
+  [
+   31,
+   2,
+   "reading",
+   "r2-s6",
+   "Choose the one that is closest in meaning to the underlined word.",
+   [
+    "deceptive",
+    "contentious",
+    "tenuous",
+    "sporadic",
+    "questionable"
+   ],
+   [
+    5
+   ],
+   "dubious 는 '의심스러운'이라 questionable 이 가장 가까워요. 의심스러운 할인이 진짜 할인의 신뢰까지 깎는다는 흐름이에요. deceptive 와 비슷해 보이지만 '속이려는'이라 의도까지 단정해서 한 끗 달라요. tenuous 는 '근거가 빈약한'이라 의심과는 다른 방향이고, contentious 는 '논란이 많은'이라 신뢰가 아니라 다툼을 가리켜요."
+  ],
+  [
+   32,
+   2,
+   "reading",
+   "r2-s6",
+   "Choose the one that best completes blank (A).",
+   [
+    "Experiments show that a large figure seen first, even an irrelevant one, pulls later estimates of value toward itself",
+    "Experiments show that shoppers who see a large figure first distrust the later figure and look for a cheaper store",
+    "Experiments show that people judge value best when they see the highest and the lowest prices side by side",
+    "Experiments show that sellers who mark prices down often earn less than those who keep a single price",
+    "Experiments show that a large figure seen first pulls estimates of value downward, since shoppers compare it with their wages"
+   ],
+   [
+    1
+   ],
+   "빈칸 뒤의 협상가·판사 사례는 모두 먼저 나온 큰 숫자가 이후 판단을 끌어당긴다는 닻 효과의 예라서, 그 일반 진술이 빈칸이에요. 가격표 비교의 불신, 최고가·최저가 병치, 할인의 손해는 그럴듯하지만 뒤 사례로 이어지지 않아요. 아래로 끌린다는 보기는 방향이 거꾸로예요."
+  ],
+  [
+   33,
+   2,
+   "reading",
+   "r2-s6",
+   "Choose the most appropriate title for the passage.",
+   [
+    "How Honest Sellers Can Win Back Shoppers' Trust",
+    "Why Discount Laws Cannot Stop Misleading Prices",
+    "Prices Are Judged by Their Reference Points, Not on Their Own",
+    "The Rise of Bargain Hunting in Modern Retail",
+    "Bargaining Skills That Beat Every Seller"
+   ],
+   [
+    3
+   ],
+   "가격은 기준점과 비교해서 판단된다는 것이 글 전체의 내용이에요. 정직한 판매자의 신뢰, 할인 규제의 한계, 협상은 모두 일부분이고, 할인 사냥의 유행은 지문에 없는 소재예요."
+  ],
+  [
+   34,
+   2,
+   "reading",
+   "r2-s7",
+   "Which of the underlined words, Ⓐ–Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    3
+   ],
+   "Ⓒ sharpen 이 어색해요. 모든 성인이 투표해야 하면 정당이 중도층에 호소하게 되므로 선거 운동의 어조는 누그러진다(soften)는 흐름이에요. 마지막 문장의 ease(완화하다)와 이어지는 내용이기도 해요. 나머지 밑줄은 흐름과 맞아요."
+  ],
+  [
+   35,
+   2,
+   "reading",
+   "r2-s7",
+   "Choose the one that is consistent with the passage.",
+   [
+    "Compulsion has been shown to reduce the number of donkey votes",
+    "Parties campaign more mildly because compelled voters dislike harsh language",
+    "Turnout in Australia is high chiefly because the fine is large",
+    "Surveys suggest that compulsion may increase political interest among some of those it compels",
+    "Opponents admit that compulsion improves the quality of campaigns"
+   ],
+   [
+    4
+   ],
+   "강제로 투표에 참여한 사람들이 정치에 더 관심을 갖게 된다는 조사 이야기를 바꿔 쓴 보기예요. 벌금은 '적당한(modest)' 수준이라 크다는 보기는 틀리고, 어조가 부드러워진 까닭은 정당이 중도층에 호소해야 해서라고 했어요. 무효표 감소와 반대하는 쪽의 인정은 지문에 없어요."
+  ],
+  [
+   36,
+   2,
+   "reading",
+   "r2-s7",
+   "Choose the one that best completes blank (A).",
+   [
+    "what a citizen owes cannot also be given freely, and a vote cast under threat of a fine expresses obedience more than opinion",
+    "what a citizen owes is chiefly time, and a fine is a fair price for those who prefer to spend it elsewhere",
+    "what a citizen owes can be paid only once, and a fine ends the duty of the one who has paid it",
+    "what a citizen owes is loyalty, and a vote withheld in protest is the most loyal act of all",
+    "what a citizen owes is attention, and a compelled vote forces parties to treat every voter as a moderate"
+   ],
+   [
+    1
+   ],
+   "빈칸은 시민의 행위를 '빚'으로 보면 왜 문제인지 설명하는 자리이고, 바로 뒤의 'empty voting 이라는 비판'이 그 내용을 받아요. 빚처럼 강제된 표는 자유로운 선택이 못 되고 순종의 표시에 가깝다는 진술이 맞아요. 벌금을 내면 의무가 끝난다는 보기는 빚 비유를 이어가지만 empty voting 비판과 이어지지 않아요."
+  ],
+  [
+   37,
+   2,
+   "reading",
+   "r2-s8",
+   "Choose the one that best states the main idea of the passage.",
+   [
+    "Salespeople fail as managers because they resent colleagues' success",
+    "Parallel career ladders are proven to keep experts in their firms",
+    "A promotion that rewards past success can fail, since the new job demands different gifts from the old",
+    "The Peter principle explains most failures among promoted staff",
+    "Firms rely on titles to reward success, and that habit explains why promotions so often misfire"
+   ],
+   [
+    3
+   ],
+   "뛰어난 영업 사원이 관리자로 승진해 실패하는 까닭은 두 일이 요구하는 재능이 다르기 때문이라는 것이 글 전체의 요지예요. 동료의 성공을 시기해서라는 것은 일부 가능성일 뿐이고, 병행 사다리의 효과는 '결론이 나지 않았다'고 했어요. 피터 원리는 '어느 정도 뒷받침'이라고만 했어요. 직함으로 보상하는 관행은 회사들이 같은 승진을 되풀이하는 이유이지 승진이 실패하는 원인이 아니라서 인과가 어긋나요."
+  ],
+  [
+   38,
+   2,
+   "reading",
+   "r2-s8",
+   "Choose the one that best completes blank (A).",
+   [
+    "telling",
+    "promising",
+    "sobering",
+    "curious",
+    "unremarkable"
+   ],
+   [
+    2
+   ],
+   "though far from conclusive 앞에 오는 평가이고, 뒤 콜론이 전문가 경로를 택한 사람이 더 오래 머물고 회사가 기술을 지킨다는 좋은 결과를 말해요. 그래서 호의적인 promising 이 맞아요. telling 은 '의미심장한'이라 평가의 방향이 없어요."
+  ],
+  [
+   39,
+   2,
+   "reading",
+   "r2-s8",
+   "Choose the one that best completes blank (B).",
+   [
+    "the sensible test is how well the candidate has done the old job, since past success is the best evidence available",
+    "the sensible test is whether the candidate wants the new job, since willingness predicts success better than talent",
+    "the sensible test is whether the firm can afford to lose the candidate's old skills, since each promotion removes a performer",
+    "the sensible test is whether the new title carries enough pay, since reward is what makes a promotion worth taking",
+    "the sensible test is whether the candidate will do the new job well, with past success counting only as one piece of evidence"
+   ],
+   [
+    5
+   ],
+   "승진은 미래의 일에 거는 내기이지 과거 일에 대한 상이 아니라고 했으니, 기준은 새 일을 잘할지이고 과거 성과는 증거의 하나일 뿐이에요. 옛 일을 잘했는지를 앞세우는 보기는 이 문장과 정반대예요. 의욕과 보수, 기존 기술의 손실은 지문 소재를 쓴 그럴듯한 말이지만 '미래의 일'이라는 기준을 말하지 않아요."
+  ],
+  [
+   40,
+   2,
+   "reading",
+   "r2-s8",
+   "Choose the one that is closest in meaning to the underlined word.",
+   [
+    "provoke",
+    "conceal",
+    "justify",
+    "aggravate",
+    "alleviate"
+   ],
+   [
+    4
+   ],
+   "exacerbate 는 '악화시키다'라 aggravate 가 가장 가까워요. 낮은 보수를 받는 관리자들의 불만이 이미 있고 그것을 더 키운다는 뜻이에요. provoke 는 '불러일으키다'라 없던 것을 만든다는 뜻이어서 한 끗 달라요. alleviate 는 반대 방향이에요."
+  ],
+  [
+   1,
+   3,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nFew outside the field could follow the <u>abstruse</u> debates that filled the journal's pages.",
+   [
+    "erudite",
+    "esoteric",
+    "pedantic",
+    "prolix",
+    "arduous"
+   ],
+   [
+    2
+   ],
+   "abstruse 는 '깊고 난해해서 소수만 이해하는'이라 esoteric 과 뜻이 같아요. 분야 밖 사람이 따라가지 못했다는 말이 단서예요. erudite(박학한)와 pedantic(학식을 뽐내는)은 같은 학문 영역의 말이지만 '이해하기 어려움'이 아니라 사람의 성향이라 아니에요."
+  ],
+  [
+   2,
+   3,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nThe witness gave a <u>laconic</u> reply that left both lawyers with little to build on.",
+   [
+    "verbose",
+    "evasive",
+    "candid",
+    "terse",
+    "hostile"
+   ],
+   [
+    4
+   ],
+   "laconic 은 '말수가 적은, 간결한'이라 terse 가 가장 가까워요. 말이 짧아서 변호사가 이어 갈 거리가 없었다는 문맥이에요. evasive(회피하는)는 답을 피한다는 뜻이라 말 길이와는 달라요. verbose(장황한)는 반대말이고, candid(솔직한)·hostile(적대적인)은 뜻이 어긋나요."
+  ],
+  [
+   3,
+   3,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nHer colleagues found his <u>supercilious</u> manner toward the junior staff hard to watch.",
+   [
+    "deferential",
+    "officious",
+    "garrulous",
+    "truculent",
+    "disdainful"
+   ],
+   [
+    5
+   ],
+   "supercilious 는 '남을 얕보는, 오만한'이라 disdainful 이 가장 가까워요. 아랫사람을 대하는 태도를 보기 힘들어했다는 문맥과도 맞아요. deferential(공손한)은 거의 반대 뜻이고, officious(참견하는)는 지나치게 나서는 것이라 달라요. garrulous(수다스러운)와 truculent(공격적인)는 오만함과 뜻이 달라요."
+  ],
+  [
+   4,
+   3,
+   "vocab",
+   null,
+   "Choose the one that is closest in meaning to the underlined word.\nHe was known for a <u>truculent</u> style of argument that few cared to meet in public.",
+   [
+    "belligerent",
+    "irascible",
+    "obdurate",
+    "petulant",
+    "diffident"
+   ],
+   [
+    1
+   ],
+   "truculent 는 '싸우려 드는, 공격적인'이라 belligerent 와 같아요. irascible(걸핏하면 화내는)은 성미를 말하고 truculent 는 시비를 거는 태도라 달라요. obdurate(고집 센)와 petulant(토라진)도 가까워 보이는 함정이에요."
+  ],
+  [
+   5,
+   3,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nSeldom Ⓐ<u>has</u> a discovery changed a field as quickly as the recovery of the poet's letters, which scholars Ⓑ<u>had assumed</u> were destroyed in a fire. The archive, a collection of drafts, diaries, and unsent notes that her heirs Ⓒ<u>kept</u> in a trunk for decades, Ⓓ<u>reveal</u> that she revised her best-known elegy no fewer than thirty times, a fact that, had it been known earlier, Ⓔ<u>would have altered</u> every biography written since.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "Ⓓ 의 주어는 The archive 로 단수라 reveals 여야 해요. 사이에 낀 a collection of drafts, diaries … 가 복수처럼 보이지만 동격이라 동사를 끌지 않아요. Ⓐ Seldom has 는 부정어 도치로 맞고, Ⓔ had it been known earlier … would have altered 는 과거 가정법이라 맞아요."
+  ],
+  [
+   6,
+   3,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nThe auction house consulted a critic Ⓐ<u>whom</u> colleagues agreed had the sharpest eye for forgeries, yet even she Ⓑ<u>was</u> deceived by a canvas Ⓒ<u>of which</u> the provenance, as it later turned out, had been fabricated. Her error, Ⓓ<u>much as it embarrassed her</u>, taught the trade a lesson no one Ⓔ<u>who</u> had studied the case could easily dismiss.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    1
+   ],
+   "Ⓐ 의 관계대명사는 had 의 주어라서 주격 who 여야 해요. colleagues agreed 는 끼어든 말이라 whom 으로 끌리기 쉬운 함정이에요. Ⓒ of which the provenance 는 whose provenance 와 같은 꼴로 맞고, Ⓓ much as 는 '비록 ~이지만'이라는 양보절로 맞아요."
+  ],
+  [
+   7,
+   3,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nHad the regulators Ⓐ<u>intervened</u> earlier, the bank, which Ⓑ<u>by then had lent</u> far more than its reserves allowed, Ⓒ<u>would collapse</u> less spectacularly than it did, and the thousands of depositors Ⓓ<u>left</u> without savings might have been spared. Not until the auditors Ⓔ<u>published</u> their report did anyone grasp how thin the margins had become.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    3
+   ],
+   "Ⓒ 는 Had the regulators intervened 로 시작한 과거 사실의 반대 가정이므로 would have collapsed 여야 해요. 뒤의 than it did 가 과거라는 점도 단서예요. Ⓐ 의 Had … intervened 는 if 생략 도치로 맞고, Ⓔ Not until … did anyone grasp 도 부정어 도치라 맞아요."
+  ],
+  [
+   8,
+   3,
+   "grammar",
+   null,
+   "Choose the one that is NOT correct in standard written English.\nThe new curriculum aims Ⓐ<u>not to replace</u> traditional instruction but to supplement it, and teachers, Ⓑ<u>many of whom</u> had opposed the change at first, now concede Ⓒ<u>that</u> it has made students both Ⓓ<u>more curious about the material</u> and Ⓔ<u>having grown less dependent on memorization</u>.",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "Ⓔ 는 both A and B 의 B 가 A(more curious about …)와 같은 꼴이어야 해서 less dependent on memorization 이어야 해요. having grown 은 병렬이 깨져요. Ⓐ not to replace but to supplement 는 to 부정사끼리 병렬이라 맞고, Ⓑ many of whom 은 전치사+관계대명사라 맞아요."
+  ],
+  [
+   9,
+   3,
+   "cloze",
+   null,
+   "Choose the best word to fill in the blank.\nAlthough the biographer admired her subject's public courage, she was careful not to ____ her subject, whose private letters show a woman who was often petty, jealous, and unsure of herself.",
+   [
+    "extol",
+    "exaggerate",
+    "idealize",
+    "embellish",
+    "vindicate"
+   ],
+   [
+    3
+   ],
+   "공적 용기는 존경하지만 사적 편지에는 옹졸하고 질투 많은 모습이 나온다는 대비라, 주인공을 흠 없는 사람으로 그리지 않으려 했다는 idealize 가 맞아요. extol(칭송하다)도 문장만 보면 가능하지만 편지가 어긋나게 만드는 것은 '칭송'이 아니라 '완벽하다는 상'이에요. embellish 는 없는 사실을 덧붙이는 뜻이에요."
+  ],
+  [
+   10,
+   3,
+   "cloze",
+   null,
+   "Choose the best word to fill in the blank.\nA historian who ____ every source she consults will never finish a book; one who trusts every source will finish a book not worth reading. The skill lies in knowing which doubts to pursue and which to let rest.",
+   [
+    "impugns",
+    "venerates",
+    "cites",
+    "recounts",
+    "catalogs"
+   ],
+   [
+    1
+   ],
+   "'모든 사료를 믿는' 사람과 짝을 이루는 말이라 모든 사료의 신빙성을 의심하는 impugns 가 맞아요. 끝 문장의 doubts(의심)도 근거예요. venerates(떠받들다)는 오히려 모든 사료를 믿는 쪽에 가까워서 대비가 깨지고, 책을 못 끝낸다는 말과도 이어지지 않아 아니에요."
+  ],
+  [
+   11,
+   3,
+   "cloze",
+   null,
+   "Choose the best word to fill in the blank.\nSatire is often accused of changing nothing, since those it mocks rarely mend their ways. This objection, however, ____ what satire is for: it seldom aims to reform its target and more often aims to equip its audience with a shared vocabulary for what they already suspect.",
+   [
+    "anticipates",
+    "exemplifies",
+    "concedes",
+    "overstates",
+    "misconstrues"
+   ],
+   [
+    5
+   ],
+   "however 뒤에서 반론을 하고 콜론 뒤에서 풍자의 목적을 바로잡아요. 반론은 목적을 잘못 이해한 것이라 misconstrues 가 맞아요. overstates 는 '부풀리다'라 목적 자체를 틀리게 잡았다는 뜻과 맞지 않아요."
+  ],
+  [
+   12,
+   3,
+   "cloze",
+   null,
+   "Choose the best expression to fill in the blank.\nAt first the company insisted that the defect was confined to a single batch. That explanation did not ____: engineers noted that failures appeared in units made after the supplier had been changed, a change the company had earlier called irrelevant. Regulators have since requested the complete production records.",
+   [
+    "hold sway",
+    "hold water",
+    "hold the line",
+    "hold its tongue",
+    "hold a grudge"
+   ],
+   [
+    2
+   ],
+   "엔지니어가 반증을 내놓고 규제 당국이 기록을 요구하니, 처음 설명이 '앞뒤가 맞지 않았다'는 뜻의 did not hold water 가 맞아요. hold sway(영향력을 쥐다)는 같은 hold 라서 고르기 쉽지만 설명의 타당성이 아니라 힘을 말해요."
+  ],
+  [
+   13,
+   3,
+   "cloze",
+   null,
+   "Choose the best sentence to fill in the blank.\nPublic debate about nuclear power is usually framed as a contest between those who fear accidents and those who fear climate change. Yet the two groups are rarely arguing about the same thing. One side measures risk by the worst possible event; the other measures it by the average harm over decades. Until that difference is acknowledged, ____. Each side will keep presenting evidence that the other regards as beside the point.",
+   [
+    "additional evidence will eventually narrow the disagreement, since the best data favor one of the two camps",
+    "neither camp will accept the evidence unless it comes from sources that both sides trust",
+    "the public will remain unable to judge which side is better informed about the facts",
+    "additional evidence will not narrow the disagreement, because each side counts different things as evidence of risk",
+    "the disagreement will persist because one side is simply more emotional than the other"
+   ],
+   [
+    4
+   ],
+   "두 진영은 위험을 재는 기준이 달라 서로의 증거를 '요점 밖'으로 본다고 해요. 그래서 증거를 더해도 간격이 좁혀지지 않는다는 4번이 맞아요. 2번은 문장 하나로는 그럴듯하지만, 글은 출처 불신이 아니라 기준의 차이를 문제 삼아요. 1번은 글과 반대예요."
+  ],
+  [
+   14,
+   3,
+   "cloze",
+   null,
+   "Choose the best expression to fill in the blank.\nMidway through the strike, the union leader, who had begun by promising a swift victory, started to ____ her earlier claims, speaking instead of a long struggle in which patience would count for more than numbers.",
+   [
+    "play down",
+    "back up",
+    "walk back",
+    "live up to",
+    "bring forward"
+   ],
+   [
+    3
+   ],
+   "빨리 이기겠다던 말에서 오래 버티자는 말로 바뀌었으니 앞선 주장을 거두어들이는 walk back 이 맞아요. play down(축소하다)은 중요성을 낮춘다는 뜻이라 주장을 철회한다는 흐름과는 한 끗 달라요. back up 은 '뒷받침하다'라 반대예요."
+  ],
+  [
+   15,
+   3,
+   "cloze",
+   null,
+   "Choose the best sentence to fill in the blank.\nEconomists usually defend free trade by noting that its overall benefits exceed its costs. The claim is statistically sound, yet it hides something. The gains are spread thinly across millions of consumers, whereas the losses fall heavily on a few thousand workers in particular towns. If this is so, ____. A policy can be beneficial on average and still be unjust to the people who bear its costs, and a defense that mentions only the average has left out the very people who will oppose it.",
+   [
+    "the average benefit alone cannot settle whether a trade policy is fair or politically sustainable",
+    "the average benefit is probably smaller than economists have claimed",
+    "the workers who bear the losses are likely to gain more than anyone else in the long run",
+    "free trade should be abandoned whenever any group suffers a loss from it",
+    "consumers would reject the policy if they understood how little each of them gains"
+   ],
+   [
+    1
+   ],
+   "평균 이익은 맞지만 손실이 소수에게 몰리므로 평균만으로는 공정함이나 정치적 지속 가능성을 가릴 수 없다는 1번이 맞아요. 2번은 '통계적으로 타당하다'는 앞 문장과 어긋나요. 4번은 '어느 집단이든 손실이면 폐기'라는 과장이에요."
+  ],
+  [
+   16,
+   3,
+   "cloze",
+   null,
+   "Choose the best sentence to fill in the blank.\nTeachers are often urged to praise effort rather than ability, on the theory that children who hear \"you must be smart\" will avoid challenges that might expose them as otherwise. The theory has some support. But praise for effort has its own hazard: a child told repeatedly that she \"worked hard\" on an easy task may infer that the teacher expects her to need effort, and therefore doubts her ability. This suggests that ____. What matters is not the category of the praise but whether it is accurate, specific, and credible to the child who receives it.",
+   [
+    "praise for ability is more beneficial than praise for effort in nearly all classrooms",
+    "teachers should avoid praising children altogether, because any praise implies low expectations",
+    "effort-based praise is harmful to children who are already confident in their ability",
+    "children can rarely tell the difference between sincere and insincere praise",
+    "the effect of praise depends less on whether it names effort or ability than on whether the child finds it believable"
+   ],
+   [
+    5
+   ],
+   "노력 칭찬에도 함정이 있다는 말 뒤에 칭찬의 종류가 아니라 정확하고 믿을 만한가가 중요하다고 맺어요. 그래서 5번이 맞아요. 2번은 '함정'에 끌리지만 칭찬 자체를 피하라는 과장이고, 4번은 믿을 만한가를 아이가 판단한다는 끝 문장과 반대예요."
+  ],
+  [
+   17,
+   3,
+   "reading",
+   "r3-s1",
+   "Which of the underlined words, Ⓐ through Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    3
+   ],
+   "Ⓒ 가 든 문장은 세금 장부가 세금 자체보다 그 부담을 피하려던 가구를 더 드러낸다는 반전을 설명해요. 그런데 tried to enforce it 이라고 하면 세금을 걷는 쪽의 일이라 가구가 할 수 없는 행동이라서 문맥에 맞지 않아요. 가구에게는 따르거나 피하려는 행동이 어울려요. Ⓑ negligible 은 '무시해도 될 만한'이라 기록자의 태도와 맞고, Ⓓ more 는 근거가 얇을 때 역사가의 바람이 더 드러난다는 뜻이라 맞아요."
+  ],
+  [
+   18,
+   3,
+   "reading",
+   "r3-s1",
+   "Choose the best word for blank (A).",
+   [
+    "selective",
+    "transparent",
+    "provisional",
+    "hierarchical",
+    "ornamental"
+   ],
+   [
+    2
+   ],
+   "문서를 넣고 꺼내도 '아무것도 더해지거나 사라지지 않는다'는 옛 관점이라, 과거를 그대로 통과시키는 transparent 가 맞아요. 바로 뒤 문장부터 나오는 새 관점이 selective(선별적인)라서, selective 는 옛 관점이 아니라 비판의 내용이에요."
+  ],
+  [
+   19,
+   3,
+   "reading",
+   "r3-s1",
+   "Which of the following best expresses the main idea of the passage?",
+   [
+    "Because archives omit so much, historians should rely on imaginative reconstruction in place of documents.",
+    "Reading documents against the grain is the only reliable way to recover the lives of the marginalized.",
+    "Archives omit many lives because their keepers were openly hostile to the poor.",
+    "Archives are shaped by choices about whose lives are kept, so using them responsibly requires attention to what they omit and honesty about conjecture.",
+    "Historians who read documents against the grain reveal more about themselves than about the past."
+   ],
+   [
+    4
+   ],
+   "글은 보관소가 누구의 삶을 남기는지 선택의 결과라는 점, 그 빈틈을 읽는 방법이 위험도 있어서 추측의 경계를 밝혀야 한다는 점을 함께 말해요. 그래서 4번이 요지예요. 5번은 위험 한 대목만 키운 것이고, 2번은 '유일한 방법'이라는 과장이에요. 3번은 '일부는 의도적'이라는 글을 '공공연한 적대'로 부풀렸어요."
+  ],
+  [
+   20,
+   3,
+   "reading",
+   "r3-s2",
+   "Choose the one that is closest in meaning to the underlined word <u>tepid</u> in the passage.",
+   [
+    "lukewarm",
+    "conciliatory",
+    "equivocal",
+    "sacrilegious",
+    "belligerent"
+   ],
+   [
+    1
+   ],
+   "tepid 는 '미지근한, 열의 없는'이라 lukewarm 과 같아요. 비판자들이 명패 하나로 받침대의 메시지를 지울 수 없다고 보는 문맥이에요. conciliatory(화해적인)는 '절충안'과 겹쳐 고르기 쉽지만 비판의 말이 아니라 절충안의 성격이에요."
+  ],
+  [
+   21,
+   3,
+   "reading",
+   "r3-s2",
+   "Choose the best expression for blank (A).",
+   [
+    "get around",
+    "make light of",
+    "do justice to",
+    "make up for",
+    "come to grips with"
+   ],
+   [
+    5
+   ],
+   "불편한 과거를 치워 버린 도시는 그것을 '정면으로 마주하는 법'을 배운 것이 아니라 외면하는 법만 배웠다는 흐름이라 come to grips with 가 맞아요. do justice to(제대로 평가하다)도 그럴듯하지만 '외면' 대비에는 정면으로 맞서는 뜻이 필요해요."
+  ],
+  [
+   22,
+   3,
+   "reading",
+   "r3-s2",
+   "Choose the best sentence for blank (B).",
+   [
+    "the plaques will eventually be accepted by critics as a sufficient replacement for the statue",
+    "the meaning of a monument is never fixed but is renewed by each generation's quarrel with it",
+    "a statue's offensive message is weakened simply by the passage of time, whatever is placed beside it",
+    "a monument that has been contested has already proved that the community no longer shares its original judgment",
+    "the public square belongs to the community only so long as its monuments are left untouched"
+   ],
+   [
+    2
+   ],
+   "절충안 지지자는 논쟁을 일으키는 동상이 더 많은 것을 가르친다고 해요. 그래서 기념물의 뜻은 고정되지 않고 세대의 논쟁으로 갱신된다는 2번이 맞아요. 4번은 논쟁이 있었다는 사실에서 같은 방향으로 가지만 '가르침'이 아니라 합의 붕괴를 말해 근거가 달라요. 5번은 철거를 주장하는 쪽과 반대예요."
+  ],
+  [
+   23,
+   3,
+   "reading",
+   "r3-s3",
+   "Which of the underlined words, Ⓐ through Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    5
+   ],
+   "Ⓔ 는 뒤 문장의 결론과 맞지 않아요. 글은 정원이 만든 사람의 가치를 드러내는 '진술'이라고 하고 '취향은 결코 순진하지 않다'고 하니, 배치가 그 가치를 conceal(감춘다)이 아니라 reveal(드러낸다)이어야 해요. Ⓒ painstakingly 는 언덕을 옮기고 호수를 판다는 말과 맞아요."
+  ],
+  [
+   24,
+   3,
+   "reading",
+   "r3-s3",
+   "Which of the following is the most appropriate title for the passage?",
+   [
+    "From Paris to Kyoto: A Short History of Formal Garden Design",
+    "The Hidden Labor Behind English Landscape Gardens",
+    "Gardens as Arguments: What Landscapes Reveal About Their Makers",
+    "Why Nature Is Always Superior to the Gardens That Imitate It",
+    "Kings, Hedges, and Lakes: How Rulers Reshaped the Landscape"
+   ],
+   [
+    3
+   ],
+   "글은 프랑스·영국·일본 정원이 자연을 대하는 서로 다른 태도를 보여 주고, 정원은 자연이 아니라 자연에 대한 진술이라고 맺어요. 그래서 3번이 제목이에요. 1번은 역사 서술로 넓고, 2번은 한 사례에 좁아요. 5번은 왕과 호수만 다루어 글의 결론을 놓쳐요."
+  ],
+  [
+   25,
+   3,
+   "reading",
+   "r3-s4",
+   "Which of the following is consistent with the passage?",
+   [
+    "The philosophers who call the feeling a confusion hold that visitors cannot actually see the painting's colors.",
+    "The passage argues that musicians who perform masterpieces are guilty of a milder form of forgery.",
+    "According to the passage, the painting's brushwork would reveal the forgery to any trained observer.",
+    "Defenders of the achievement view hold that a performer who presents a recording as a new composition would be as blameworthy as a forger.",
+    "Defenders of the achievement view hold that the forger's skill is merely imaginary."
+   ],
+   [
+    4
+   ],
+   "방어하는 쪽은 연주자가 충실함만 주장하면 문제없지만 녹음을 새 작곡으로 내세우면 위조범과 같은 비난을 받는다고 해요. 그래서 4번이 글과 맞아요. 2번은 반론이 제기됐을 뿐 글이 주장한 것이 아니고, 3번은 '캔버스는 하나도 바뀌지 않았다'와 반대예요. 5번은 위조범의 기술이 진짜라는 글과 반대예요."
+  ],
+  [
+   26,
+   3,
+   "reading",
+   "r3-s4",
+   "Choose the best word for blank (A).",
+   [
+    "replication",
+    "emulation",
+    "appreciation",
+    "speculation",
+    "perception"
+   ],
+   [
+    1
+   ],
+   "위조범은 앞선 화가가 푼 문제를 다시 풀 뿐 새로 만들어 내지 못한다는 뜻이고, 콜론 뒤가 '재현은 하지만 창안은 못 한다'고 풀어 줘요. 그래서 replication(복제)이 맞아요. emulation 은 겨루거나 능가하려는 모방이라 '재현만 한다'는 풀이와는 달라요."
+  ],
+  [
+   27,
+   3,
+   "reading",
+   "r3-s4",
+   "Which of the following best explains the underlined sentence?",
+   [
+    "A forgery is valued by collectors only until the forger's identity becomes known.",
+    "A forger cannot be paid until the original artist's work has been authenticated.",
+    "A forgery's apparent worth draws on an earlier artist's accomplishment rather than on anything the forger has newly achieved.",
+    "A forger's skill is greater than the original artist's because the forger must conceal every sign of his own style.",
+    "A forgery's value rises once it is exposed, because the original discovery is then recognized."
+   ],
+   [
+    3
+   ],
+   "밑줄 문장은 위조품의 값어치가 앞선 화가가 '발견'으로 치른 대가에 외상으로 기대고 있다는 비유예요. 바로 앞 문장 solves problems that another artist solved first 가 풀어 줘요. 그래서 3번이 맞아요. 4번은 위조범의 기술을 높이는 글에 없는 비교이고, 2번은 credit 을 돈 이야기로 읽은 함정이에요."
+  ],
+  [
+   28,
+   3,
+   "reading",
+   "r3-s5",
+   "Choose the best expression for blank (A).",
+   [
+    "make light of",
+    "play up",
+    "hold back",
+    "bring off",
+    "fall back on"
+   ],
+   [
+    2
+   ],
+   "독자가 원문의 낯섦을 느끼게 하려면 낯선 리듬을 숨기지 않고 부각해야 하므로 play up 이 맞아요. hold back(억누르다)은 rather than hide 와 겹쳐 오히려 반대 뜻이에요. bring off 는 '해내다'라 문맥과 맞지 않아요."
+  ],
+  [
+   29,
+   3,
+   "reading",
+   "r3-s5",
+   "Which of the underlined words, Ⓐ through Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    1
+   ],
+   "Ⓐ 가 든 문장은 비판자들이 '매끄러운 번역'을 비판하는 말이에요. 콜론 뒤가 번역자의 수고를 숨기고 독자를 속인다고 하니 candor(솔직함)가 아니라 concealment 쯤이어야 해요. Ⓔ unsurprising 은 '어떤 번역도 최종일 수 없다'는 끝 문장과 이어져 맞아요."
+  ],
+  [
+   30,
+   3,
+   "reading",
+   "r3-s5",
+   "Which of the following best expresses the main idea of the passage?",
+   [
+    "Domestication produces the most faithful translations because readers forget they are reading a translation.",
+    "Word-for-word translation is superior to fluent translation because it preserves every foreign feature.",
+    "Translators should avoid prefaces and notes so that readers can enjoy the text without interruption.",
+    "Great works are retranslated mainly because earlier versions contain errors.",
+    "Because every translation embodies interpretive choices that no single approach can make perfect, honest translators acknowledge those choices and no version is final."
+   ],
+   [
+    5
+   ],
+   "글은 매끄러운 번역과 직역 모두 한계가 있고 번역은 해석이라서, 정직한 번역자는 선택을 밝히고 최종판은 없다고 말해요. 그래서 5번이 요지예요. 2번은 비판자 입장 한쪽만 키운 것이고, 1번은 그 비판을 받는 쪽 주장이에요. 4번은 글에 없는 이유예요."
+  ],
+  [
+   31,
+   3,
+   "reading",
+   "r3-s6",
+   "Which of the following is NOT stated or implied in the passage?",
+   [
+    "Applicants from two poorer districts were referred more often than those elsewhere.",
+    "The contractor maintains that residence is never used directly.",
+    "City officials said that a human investigator makes the final determination.",
+    "The council's rule would force the contractor to release the program's source code to the public.",
+    "The outcome of a legal challenge to the rule is uncertain."
+   ],
+   [
+    4
+   ],
+   "의회 규칙은 점수가 어떻게 나오는지 '쉬운 말로 된 설명'을 요구할 뿐 소스 코드 공개를 요구한다는 말은 글에 없어요. 그래서 4번이 정답이에요. 나머지는 글에 그대로 있어요."
+  ],
+  [
+   32,
+   3,
+   "reading",
+   "r3-s6",
+   "Choose the best word for blank (A).",
+   [
+    "triggers",
+    "safeguards",
+    "proxies",
+    "symptoms",
+    "alibis"
+   ],
+   [
+    3
+   ],
+   "삭제한 변수 대신 이전 직장이나 주소가 같은 요인을 대신하므로 proxies(대리 변수)가 맞아요. the very factor that was removed 가 단서예요. symptoms 는 어떤 요인이 겉으로 드러난 결과를 뜻해서 '대신한다'는 뜻과 달라요."
+  ],
+  [
+   33,
+   3,
+   "reading",
+   "r3-s6",
+   "Choose the best word for blank (B).",
+   [
+    "delegated",
+    "explained",
+    "replicated",
+    "reversed",
+    "automated"
+   ],
+   [
+    2
+   ],
+   "점수가 어떻게 나왔는지 설명할 수 없으면 이의 제기도 의미가 없다는 논리이고, 앞에서 의회가 쉬운 말로 된 설명을 요구했어요. 그래서 explained 가 맞아요. replicated(재현하다)는 결과를 다시 내는 것이라 이의 제기의 전제인 '이유를 아는 것'과는 달라요."
+  ],
+  [
+   34,
+   3,
+   "reading",
+   "r3-s7",
+   "Choose the one that is closest in meaning to the underlined word <u>contentious</u> in the passage.",
+   [
+    "conclusive",
+    "unprecedented",
+    "burdensome",
+    "litigious",
+    "controversial"
+   ],
+   [
+    5
+   ],
+   "contentious 는 '논쟁을 일으키는'이라 controversial 과 같아요. 이어서 교사 단체의 반대가 소개돼요. litigious(소송을 좋아하는)는 철자가 비슷한 함정이에요."
+  ],
+  [
+   35,
+   3,
+   "reading",
+   "r3-s7",
+   "Choose the best word for blank (A).",
+   [
+    "appease",
+    "circumvent",
+    "validate",
+    "manipulate",
+    "overhaul"
+   ],
+   [
+    4
+   ],
+   "점수가 되는 특징으로 채우기만 하고 논증은 나아지지 않으니 제도를 교묘히 이용하는 manipulate 가 맞아요. circumvent(우회하다)는 제도를 피해 가는 것이라, 제도의 기준을 충족시켜 점수를 얻는 행동과는 달라요."
+  ],
+  [
+   36,
+   3,
+   "reading",
+   "r3-s7",
+   "Which of the following is the most appropriate title for the passage?",
+   [
+    "Counting the Uncountable: The Debate over Machine-Graded Essays",
+    "Tired Graders and Fair Standards: The Case for Software in Schools",
+    "Weekends Reclaimed: How Westford Teachers Benefit from New Software",
+    "Eight in Ten: What Agreement Between Graders Really Measures",
+    "A Safeguard for Failing Grades: The Board's New Policy"
+   ],
+   [
+    1
+   ],
+   "글은 센 수 있는 특징만 보상하는 채점 소프트웨어를 두고 벌어진 찬반을 다뤄요. 독창성은 공식이 셀 수 없다는 비판이 핵심이라 1번이 제목이에요. 3·4·5번은 각각 한 쪽 주장, 한 대목, 한 정책에 좁아요."
+  ],
+  [
+   37,
+   3,
+   "reading",
+   "r3-s8",
+   "Which of the following is consistent with the passage?",
+   [
+    "Most scholars believe period names should be abandoned because every date they require is arbitrary.",
+    "A label can lead historians to treat evidence that fits it as typical and evidence that contradicts it as exceptional.",
+    "The scholars who coined the phrase \"Middle Ages\" regarded the era after antiquity as a high point.",
+    "The author holds that textbooks and museum captions regularly explain that dividing lines are conventions.",
+    "People living in the fifteenth century commonly used the phrase \"Middle Ages\" for their own era."
+   ],
+   [
+    2
+   ],
+   "글은 이름이 붙으면 어떤 증거는 예외로, 어떤 증거는 전형으로 본다고 해요. 그래서 2번이 맞아요. 1번은 학자 대부분이 폐기를 비현실적이라 본다는 글과 반대예요. 4번은 교과서가 거의 일깨우지 않는다는 글과 반대예요."
+  ],
+  [
+   38,
+   3,
+   "reading",
+   "r3-s8",
+   "Which of the underlined words, Ⓐ through Ⓔ, is NOT appropriate in the context of the passage?",
+   [
+    "Ⓐ",
+    "Ⓑ",
+    "Ⓒ",
+    "Ⓓ",
+    "Ⓔ"
+   ],
+   [
+    4
+   ],
+   "Ⓓ 가 든 문장은 시기 이름을 아예 없애자는 안을 평가해요. 뒤에 '언제 일어났는지 말 못 하면 왜 일어났는지도 설명 못 한다'가 이어지니 salutary(이로운)가 아니라 impractical 쯤이어야 해요. Ⓐ barren 은 뒤의 sterile 과 같은 방향이라 맞아요."
+  ],
+  [
+   39,
+   3,
+   "reading",
+   "r3-s8",
+   "Choose the best sentence for blank (A).",
+   [
+    "the labels were first invented by scholars who lived after the periods they named",
+    "historians will be unable to agree on the exact years at which each period began",
+    "ordinary readers will lose interest in periods that are no longer taught in schools",
+    "scholars who rely on labels will stop gathering new evidence about the periods they study",
+    "we cease to remember that the labels are our own constructions and begin to treat them as features of the past itself"
+   ],
+   [
+    5
+   ],
+   "뒤 문장이 편의상의 이름이 가정으로 굳는다고 이어지므로, 위험은 그것이 우리가 만든 것임을 잊는 데 있다는 5번이 맞아요. 1번은 첫머리에서 이미 사실로 말한 내용이라 위험의 내용이 아니에요. 4번은 가정이 증거의 뜻을 정한다는 말과 비슷해 보이지만 증거 수집을 멈춘다는 말은 없어요."
+  ],
+  [
+   40,
+   3,
+   "reading",
+   "r3-s8",
+   "Choose the one that is closest in meaning to the underlined word <u>arbitrary</u> in the passage.",
+   [
+    "provisional",
+    "imprecise",
+    "random",
+    "symbolic",
+    "contentious"
+   ],
+   [
+    3
+   ],
+   "arbitrary 는 '근거 없이 정한, 임의의'라 random 과 가까워요. 점진적 변화에서 날짜 하나를 골라야 하니 어느 해를 택해도 그렇다는 문맥이에요. provisional(잠정적인)과 imprecise(부정확한)는 그럴듯하지만 '이유 없이 고른다'는 뜻이 아니에요."
+  ]
+ ]
+}

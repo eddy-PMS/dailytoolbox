@@ -73,10 +73,13 @@
 })();
 
 // ---- 쪽 열림 세기(관리자 페이지 '유입' 탭의 사이트 집계) ----
-// 쪽 경로만 보낸다. 이름·IP·기기 정보는 저장하지 않는다(개인정보처리방침).
+// 쪽 경로와 직전 사이트 도메인 이름(밖에서 들어왔을 때만)만 보낸다. 이름·IP·기기 정보는 저장하지 않는다(개인정보처리방침).
 (function () {
   try {
     if (location.hostname !== 'dailyfreetoolbox.com' || /^\/admin/.test(location.pathname) || !navigator.sendBeacon) return;
-    navigator.sendBeacon('/api/pv', JSON.stringify({ p: location.pathname }));
+    var r = '';
+    try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    if (r === location.hostname) r = '';
+    navigator.sendBeacon('/api/pv', JSON.stringify({ p: location.pathname, r: r }));
   } catch (e) {}
 })();

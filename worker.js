@@ -552,6 +552,11 @@ function pvPath(p) {
   if (p === '/index') p = '/';
   return /^\/admin/.test(p) ? null : p;
 }
+function pvRef(r, host) {   // 직전 사이트 도메인 이름만(소문자). 우리 사이트·빈값·이상한 값은 ''
+  if (typeof r !== 'string') return '';
+  r = r.toLowerCase();
+  return r.length <= 100 && /^[a-z0-9][a-z0-9.-]*$/.test(r) && r !== host ? r : '';
+}
 async function ingestStats(env, request) {
   const raw = await request.text();
   if (raw.length > 256 * 1024) return json({ ok: false, error: 'too_large' }, 413);
@@ -576,15 +581,17 @@ async function ingestStats(env, request) {
 async function adminTraffic(env, url) {
   const days = Math.min(90, Math.max(14, parseInt(url.searchParams.get('days'), 10) || 28));
   const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
-  const [d, pv, t] = await env.DB.batch([
+  const since7 = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const [d, pv, t, src] = await env.DB.batch([
     env.DB.prepare("SELECT day, kind, value FROM adm_stats_daily WHERE day >= ?1 AND key = 'all' ORDER BY day").bind(since),
     env.DB.prepare("SELECT day, SUM(value) AS v FROM adm_stats_daily WHERE day >= ?1 AND kind = 'page_views' GROUP BY day").bind(since),
-    env.DB.prepare('SELECT kind, rank, key, value, asof FROM adm_stats_top ORDER BY kind, rank')
+    env.DB.prepare('SELECT kind, rank, key, value, asof FROM adm_stats_top ORDER BY kind, rank'),
+    env.DB.prepare("SELECT key, SUM(value) AS v FROM adm_stats_daily WHERE kind = 'cf_src' AND day >= ?1 GROUP BY key ORDER BY v DESC LIMIT 10").bind(since7)
   ]);
   const by = {};
   for (const r of d.results || []) (by[r.day] = by[r.day] || {})[r.kind] = r.value;
   for (const r of pv.results || []) (by[r.day] = by[r.day] || {}).ga_pv = r.v;
-  return json({ ok: true, days, since, daily: Object.keys(by).sort().map(k => ({ day: k, ...by[k] })), top: t.results || [] });
+  return json({ ok: true, days, since, daily: Object.keys(by).sort().map(k => ({ day: k, ...by[k] })), top: t.results || [], srcSite: src.results || [] });
 }
 async function adminTools(env, url) {
   const days = url.searchParams.get('days') === '28' ? 28 : 7;
@@ -1268,10 +1275,10 @@ export default {
       if (!env.DB) return json({ ok: false, error: 'not_configured' }, 500);
       return reportPost(env, request, host);
     }
-    // ---- 쪽 열림 비콘(common.js, 2b 자체 집계): Analytics Engine 에만 한 점(D1 쓰기 0). 쪽 경로만, IP·User-Agent 는 넣지 않는다 ----
+    // ---- 쪽 열림 비콘(common.js, 2b 자체 집계): Analytics Engine 에만 한 점(D1 쓰기 0). 쪽 경로 + 직전 사이트 도메인 이름만, IP·User-Agent 는 넣지 않는다 ----
     if (url.pathname === '/api/pv' && request.method === 'POST') {
       if (env.PV && isSameOrigin(request, host)) {
-        try { const b = JSON.parse((await request.text()).slice(0, 1000)); const p = pvPath(b && b.p); if (p) env.PV.writeDataPoint({ blobs: [p], indexes: [p.slice(0, 96)] }); } catch (e) {}
+        try { const b = JSON.parse((await request.text()).slice(0, 1000)); const p = pvPath(b && b.p); if (p) env.PV.writeDataPoint({ blobs: [p, pvRef(b.r, host)], indexes: [p.slice(0, 96)] }); } catch (e) {}
       }
       return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     }

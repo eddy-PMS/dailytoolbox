@@ -378,6 +378,8 @@
         var rs = d.top.filter(function (t) { return t.kind === c[0]; }).map(function (t) { return el('tr', null, [el('td', { text: t.rank + '. ' + t.key }), el('td', { cls: 'num', text: fmt(t.value) })]); });
         tableOf($(c[1]), [c[2], '세션'], rs.length ? rs : [el('tr', null, [el('td', { colspan: '2', cls: 'thin', text: '아직 없음' })])]);
       });
+      var ss = (d.srcSite || []).map(function (t, i) { return el('tr', null, [el('td', { text: (i + 1) + '. ' + t.key }), el('td', { cls: 'num', text: fmt(t.v) })]); });
+      tableOf($('trSrcSite'), ['유입 경로', '쪽 열림'], ss.length ? ss : [el('tr', null, [el('td', { colspan: '2', cls: 'thin', text: '아직 없음' })])]);
       var gi = sum('gsc_impr', 1, 28), gc = sum('gsc_clicks', 1, 28);
       $('trGsc').textContent = '구글 검색 28일: 노출 ' + fmt(gi) + ' · 클릭 ' + fmt(gc) + ' · CTR ' + (gi ? (gc / gi * 100).toFixed(2) + '%' : '—') + ' (GSC 는 2~3일 늦어요)';
     }).catch(function (e) { if (e.message !== 'auth') basis.textContent = LOAD_FAIL; loaded.traffic = false; });

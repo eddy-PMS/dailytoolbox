@@ -12,8 +12,8 @@ soldier-pay  | 병사 월급 계산기      | 계급별 월급·총액      | #f
 career       | 경력 계산기          | 근무기간 합산        | #f3ecfb
 phone-typing | 핸드폰 타자연습       | 엄지 타자 속도       | #fff4d6
 random-pick  | 랜덤 뽑기·제비뽑기    | 당첨자 무작위 추첨    | #fdeaef
-# 아래는 예비(위 도구가 없어질 때만 올라옴) — Growth 12-03 예비 순서
+# 아래는 예비(위 도구가 없어질 때만 올라옴) — Growth 12-06 예비 순서 (GA4 11-29~12-05 이용자, discharge 33 > stamp 31)
 jlpt-test
 ipgeo
 gpa
-stamp
+discharge

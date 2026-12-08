@@ -103,13 +103,13 @@ function finish(){
   if(target){ target.remove(); target=null; }
   $('count').disabled=$('size').disabled=false;
   const acc=hits/(hits+miss)*100, avg=ms/total;
-  let best=getBest(); const isBest=!best||ms<best; if(isBest){ try{ localStorage.setItem(bestKey(),String(ms)); }catch(e){} best=ms; }
+  const ranked= total===30&&size===46, okAcc=acc>=80, okTime=ms>=6000&&ms<=180000;
+  let best=getBest(); const isBest=okAcc&&(!best||ms<best); if(isBest){ try{ localStorage.setItem(bestKey(),String(ms)); }catch(e){} best=ms; }
   $('hudTime').textContent=(ms/1000).toFixed(1)+'초'; hud();
   $('msg').style.display='flex'; $('msg').innerHTML=`<div>${sec(ms)}</div><small>정확도 ${acc.toFixed(0)}% · 눌러서 다시</small>`;
-  const ranked= total===30&&size===46, okAcc=acc>=80;
-  $('result').innerHTML=`<div class="stat-grid"><div class="stat"><div class="num">${sec(ms)}</div><div class="label">총 시간</div></div><div class="stat"><div class="num">${(avg/1000).toFixed(3)}초</div><div class="label">과녁당 평균</div></div><div class="stat"><div class="num">${acc.toFixed(0)}%</div><div class="label">정확도 (${hits}/${hits+miss})</div></div><div class="stat"><div class="num">${sec(best)}</div><div class="label">내 최고</div></div></div>
-    <div class="note">${isBest?'새 최고 기록이에요. ':''}${ranked? (okAcc?'아래 랭킹에 올릴 수 있어요.':'정확도가 80% 미만이라 랭킹에는 올릴 수 없어요.') : '랭킹은 과녁 30개·보통 크기 기록만 받아요.'}</div>`;
-  if(ranked&&okAcc&&ms>=6000&&ms<=180000) LB.submit(ms,{duration:ms, meta:'정확도 '+acc.toFixed(0)+'%'});      // 서버 규칙과 같은 범위(6초~3분)만 랭킹에 올린다
+  $('result').innerHTML=`<div class="stat-grid"><div class="stat"><div class="num">${sec(ms)}</div><div class="label">총 시간</div></div><div class="stat"><div class="num">${(avg/1000).toFixed(3)}초</div><div class="label">과녁당 평균</div></div><div class="stat"><div class="num">${acc.toFixed(0)}%</div><div class="label">정확도 (${hits}/${hits+miss})</div></div><div class="stat"><div class="num">${best?sec(best):'-'}</div><div class="label">내 최고</div></div></div>
+    <div class="note">${isBest?'새 최고 기록이에요. ':''}${!okAcc?'정확도가 80% 미만이라 최고 기록·랭킹에는 넣지 않아요.' : !ranked?'랭킹은 과녁 30개·보통 크기 기록만 받아요.' : okTime?'아래 랭킹에 올릴 수 있어요.':'랭킹은 6초~3분 사이 기록만 받아요.'}</div>`;
+  if(ranked&&okAcc&&okTime) LB.submit(ms,{duration:ms, meta:'정확도 '+acc.toFixed(0)+'%'});      // 서버 규칙과 같은 범위(6초~3분)만 랭킹에 올린다
   if(typeof gtag==='function') gtag('event','aim_test_done',{count:total,size,ms,acc:Math.round(acc)});
 }
 arena.addEventListener('pointerdown',e=>{

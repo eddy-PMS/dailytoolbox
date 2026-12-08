@@ -62,7 +62,13 @@
 const $=id=>document.getElementById(id);
 let DICT=null;
 fetch('hanja-data.json').then(r=>r.json()).then(d=>{DICT=d;$('status').textContent='';render();}).catch(()=>{$('status').textContent='사전 데이터를 불러오지 못했어요. 새로고침 해주세요.';});
-const isHanja=ch=>/[\u4e00-\u9fff\uf900-\ufaff]/.test(ch);
+const isHanja=ch=>/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{3134f}]/u.test(ch);
+// 전체 음독: 다음자는 흔히 쓰는 대표음, 나머지는 사전 첫 음. ㄹ 음은 낱말 첫 글자에서 두음법칙(락→낙, 률→율)
+const REP={'不':'불','北':'북','樂':'락','車':'차','便':'편','宅':'택','省':'성','參':'참','暴':'폭','數':'수','則':'칙','沈':'침','葉':'엽','龜':'귀','行':'행','宿':'숙','乾':'건','更':'경','塞':'색','索':'색','辰':'진'};
+function eumOf(c){ const e=DICT[c]; let r=REP[c]||e[0][0]; const L=e.map(x=>x[0]).find(x=>x!==r&&rieul(x)===r); return L||r; }
+function rieul(x){ const k=x.charCodeAt(0)-0xAC00; if(k<0||k>11171||Math.floor(k/588)!==5) return null; const v=Math.floor(k%588/28); return String.fromCharCode(0xAC00+([2,6,7,12,17,20].includes(v)?11:2)*588+k%588); }
+function dueumN(x){ const k=x.charCodeAt(0)-0xAC00; return k>=0&&k<=11171&&Math.floor(k/588)===2&&[2,6,7,12,17,20].includes(Math.floor(k%588/28))? String.fromCharCode(x.charCodeAt(0)+9*588) : x; }
+function reading(text){ let out='', prev=false; for(const ch of text){ const h=isHanja(ch); if(h){ let r=DICT[ch]?eumOf(ch):'?'; if(!prev&&r!=='?') r=rieul(r)||dueumN(r); out+=r; } prev=h; } return out; }
 function render(){
   const text=$('input').value; const chars=[...text].filter(isHanja);
   if(!chars.length){ $('result').innerHTML='<div class="empty">한자를 입력하면 여기에 음과 훈이 표시돼요</div>'; return; }
@@ -74,8 +80,7 @@ function render(){
     const list=entries.map(([eum,hun])=>`<div><b style="color:var(--accent)">${eum}</b> ${hun? '<span style="color:var(--ink-soft)">'+hun+'</span>':''}</div>`).join('');
     return `<div class="card" style="padding:14px 18px;display:flex;gap:16px;align-items:center"><div style="font-size:40px;font-weight:700;min-width:56px;text-align:center">${c}</div><div style="font-size:15px;line-height:1.7">${list}</div></div>`;
   });
-  const reading=chars.map(c=>DICT[c]? DICT[c][DICT[c].length-1][0] : '?').join('');
-  $('result').innerHTML=`<div class="card" style="padding:14px 18px"><span class="note" style="margin:0">전체 음독 (대표음 기준)</span><div style="font-size:18px;margin-top:4px">${reading}</div></div>`+cards.join('');
+  $('result').innerHTML=`<div class="card" style="padding:14px 18px"><span class="note" style="margin:0">전체 음독 (대표음 기준)</span><div style="font-size:18px;margin-top:4px">${reading(text)}</div></div>`+cards.join('');
 }
 let t; $('input').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{render(); if(typeof gtag==='function') gtag('event','hanja_lookup',{chars:[...$('input').value].filter(isHanja).length});},200);});
  

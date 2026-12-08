@@ -91,8 +91,11 @@
 <script>
 
 const $=id=>document.getElementById(id);
-const MSG={invalid_ip:'올바른 IP 주소 형식이 아니에요.',private_ip:'사설/내부 IP는 인터넷 상 위치가 없어 조회할 수 없어요.',not_found:'이 IP의 위치 정보를 찾지 못했어요.',quota:'오늘 무료 조회량이 많아 잠시 제한됐어요. 내일 다시 시도하거나 "내 IP 확인" 도구를 이용해주세요.',upstream:'조회 서버가 응답하지 않아요. 잠시 후 다시 시도해주세요.',forbidden:'허용되지 않은 요청이에요.'};
-const IPV4=/^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/, IPV6=/^[0-9a-fA-F:]{2,39}$/;
+const MSG={invalid_ip:'올바른 IP 주소 형식이 아니에요.',private_ip:'사설/내부 IP는 인터넷 상 위치가 없어 조회할 수 없어요.',doc_ip:'문서·예시용으로 떼어 둔 IP(192.0.2.x·198.51.100.x·203.0.113.x·2001:db8::)라 실제 위치가 없어요.',not_found:'이 IP의 위치 정보를 찾지 못했어요.',quota:'오늘 무료 조회량이 많아 잠시 제한됐어요. 내일 다시 시도하거나 "내 IP 확인" 도구를 이용해주세요.',upstream:'조회 서버가 응답하지 않아요. 잠시 후 다시 시도해주세요.',forbidden:'허용되지 않은 요청이에요.'};
+const IPV4=/^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+const IPV6={test:ip=>{ if(!/^[0-9a-fA-F:]{2,39}$/.test(ip)||!ip.includes(':')) return false; const dbl=ip.split('::').length-1; if(dbl>1) return false;
+  const g=ip.split(':').filter((x,i,a)=>!(x===''&&dbl)); return g.every(x=>/^[0-9a-fA-F]{1,4}$/.test(x)) && (dbl? g.length<8 : g.length===8); }};
+const isDoc=ip=>/^(192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|2001:0?db8:)/i.test(ip);
 const isPrivate=ip=>/^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|0\.|::1$|fc|fd|fe80)/i.test(ip);
 // 브라우저에서 직접 호출 (사용자별 한도) → 실패 시 워커 경유
 async function viaIpsb(ip){ const r=await fetch(`https://api.ip.sb/geoip/${ip}`); if(!r.ok) throw (r.status===429?'quota':'upstream'); const d=await r.json(); if(!d.country&&!d.country_code) throw 'not_found';
@@ -104,11 +107,13 @@ async function viaIpapi(ip){ const r=await fetch(`https://ipapi.co/${ip}/json/`)
 async function viaWorker(ip){ const r=await fetch('/api/geo?ip='+encodeURIComponent(ip)); const d=await r.json(); if(!d.ok) throw d.error||'upstream'; return d; }
 async function lookup(auto){
   const ip=$('ip').value.trim(); if(!ip){ $('status').textContent='IP 주소를 입력해주세요.'; return; }
-  if(!(IPV4.test(ip)||IPV6.test(ip))){ $('status').textContent=MSG.invalid_ip; return; }
-  if(isPrivate(ip)){ $('status').textContent=MSG.private_ip; return; }
+  const stop=m=>{ $('status').textContent=m; $('out').innerHTML=`<div class="empty">${m}</div>`; };
+  if(!(IPV4.test(ip)||IPV6.test(ip))) return stop(MSG.invalid_ip);
+  if(isPrivate(ip)) return stop(MSG.private_ip);
+  if(isDoc(ip)) return stop(MSG.doc_ip);
   $('status').textContent='조회 중…'; $('run').disabled=true;
   let d=null, lastErr='upstream';
-  for(const fn of [viaIpsb, viaIpwho, viaIpapi, viaWorker]){ try{ d=await fn(ip); break; }catch(e){ lastErr= typeof e==='string'? e : 'upstream'; } }
+  for(const fn of [viaIpsb, viaIpwho, viaIpapi, viaWorker]){ try{ d=await fn(ip); break; }catch(e){ e= typeof e==='string'? e : 'upstream'; if(lastErr!=='not_found'&&lastErr!=='quota') lastErr=e; } }
   $('run').disabled=false;
   if(!d){ const m=MSG[lastErr]||MSG.upstream; $('status').textContent=m; $('out').innerHTML=`<div class="empty">${m}</div>`; return; }
   $('status').textContent='';

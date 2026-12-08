@@ -127,10 +127,7 @@ function finish(){
   $('result').innerHTML=`<div class="big-result" style="font-size:40px">${type}</div>
     <p style="font-size:16px;line-height:1.7;margin-top:10px">${BLURB[type]}</p>
     <div class="stat-grid" style="margin-top:16px">
-      <div class="stat"><div class="num">${tally.E}:${tally.I}</div><div class="label">E ${tally.E>=tally.I?'우세':''} · I ${tally.I>tally.E?'우세':''}</div></div>
-      <div class="stat"><div class="num">${tally.S}:${tally.N}</div><div class="label">S · N</div></div>
-      <div class="stat"><div class="num">${tally.T}:${tally.F}</div><div class="label">T · F</div></div>
-      <div class="stat"><div class="num">${tally.J}:${tally.P}</div><div class="label">J · P</div></div>
+      ${[['E','I'],['S','N'],['T','F'],['J','P']].map(([a,b])=>`<div class="stat"><div class="num">${tally[a]}:${tally[b]}</div><div class="label">${a}${tally[a]>=tally[b]?' 우세':''} · ${b}${tally[b]>tally[a]?' 우세':''}</div></div>`).join('')}
     </div>
     <div class="btn-row"><button class="btn" id="retry">다시 하기</button></div>
     <div class="note" style="margin-top:12px">MBTI®는 Myers &amp; Briggs Foundation, Inc.의 등록상표이며, 이 테스트는 공식 검사가 아닌 참고·재미용 간이 버전이에요.</div>`;

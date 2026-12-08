@@ -183,7 +183,8 @@
     const same = voices.filter(v => v.lang.toLowerCase().startsWith(prefix) && !exact.includes(v));
     const all = [...exact, ...same];
     voiceSelect.innerHTML = '';
-    if (!all.length) { voiceSelect.innerHTML = '<option value="">이 언어 음성이 없어요</option>'; return; }
+    const nv = $('noVoice'); if (nv) nv.remove();
+    if (!all.length) { voiceSelect.innerHTML = '<option value="">이 언어 음성이 없어요</option>'; if (synth) $('setup').insertAdjacentHTML('beforeend', '<div class="hint" id="noVoice">이 기기에는 이 언어 음성이 없어 다른 언어 목소리로 읽거나 소리가 안 날 수 있어요. 기기 설정에서 음성을 추가하거나 다른 브라우저를 써 보세요.</div>'); return; }
     all.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; voiceSelect.appendChild(o); });
   }
   if (synth) { loadVoices(); if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices; }
@@ -238,13 +239,14 @@
     checked = false;
     $('progressText').textContent = `${idx + 1} / ${list.length}`;
     $('scoreText').textContent = results.length ? `평균 ${Math.round(results.reduce((s, r) => s + r.acc, 0) / results.length)}%` : '';
-    answer.value = ''; answer.disabled = false;
+    answer.value = ''; answer.disabled = false; answer.placeholder = '들은 대로 입력하고 Enter';
     $('diffWrap').classList.add('hidden'); $('nextBtn').classList.add('hidden'); $('checkBtn').classList.remove('hidden');
     setTimeout(() => { speak(list[idx]); answer.focus(); }, 300);
   }
 
   function check() {
     if (checked) return;
+    if (!answer.value.trim()) { answer.placeholder = '들은 문장을 먼저 입력해 주세요'; answer.focus(); return; }   // 빈칸 Enter 는 채점·평균에 넣지 않는다
     checked = true;
     const target = list[idx];
     const a = tokens(target), b = tokens(answer.value);

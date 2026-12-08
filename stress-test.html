@@ -76,9 +76,9 @@ $('submit').addEventListener('click',()=>{
   if(answered<Q.length){ $('status').innerHTML='<span class="bad">모든 문항에 답해주세요.</span>'; return; }
   const max=Q.length*3; const pct=Math.round(total/max*100);
   let msg, color;
-  if(total<=15){ msg='지금은 꽤 여유 있는 상태예요. 이 컨디션을 잘 유지해보세요.'; color='#2f5d4e'; }
-  else if(total<=30){ msg='보통 수준의 스트레스예요. 가끔 숨 돌릴 틈을 챙겨주세요.'; color='#b8823a'; }
-  else if(total<=45){ msg='꽤 지쳐있는 상태로 보여요. 오늘은 나를 위한 시간을 좀 내주세요.'; color='#a8483a'; }
+  if(total<=11){ msg='지금은 꽤 여유 있는 상태예요. 이 컨디션을 잘 유지해보세요.'; color='#2f5d4e'; }
+  else if(total<=22){ msg='보통 수준의 스트레스예요. 가끔 숨 돌릴 틈을 챙겨주세요.'; color='#b8823a'; }
+  else if(total<=33){ msg='꽤 지쳐있는 상태로 보여요. 오늘은 나를 위한 시간을 좀 내주세요.'; color='#a8483a'; }
   else { msg='많이 힘든 시간을 보내고 계신 것 같아요. 잠깐이라도 푹 쉬시고, 힘들 땐 주변 사람이나 전문가와 이야기 나눠보는 것도 도움이 될 수 있어요.'; color='#8a2f23'; }
   $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
   $('result').innerHTML=`<div class="big-result" style="font-size:34px;color:${color}">${total} / ${max}<small>스트레스 지수 ${pct}%</small></div>

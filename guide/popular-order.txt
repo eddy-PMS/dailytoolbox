@@ -3,8 +3,8 @@
 #   · 파일이름만 적어도 돼요. 비운 칸은 nav.js 의 제목·설명과 기본 배경색을 씁니다.
 #   · 사용량 순위가 바뀌면 줄 순서만 바꾸세요. python build-guides.py 를 돌리면 홈에 반영돼요(매일 새벽 자동 빌드 때도 반영).
 #   · 7번째 줄부터는 예비예요. 앞의 도구가 없어지면 차례로 올라옵니다.
-# 기준: 2026-12-09 — GA4 2026-12-02 ~ 12-08(7일) 페이지별 이용자(모든 유입), 도구 페이지만, 종류 섞기(계산·생활 3 · 게임·테스트 2 · 공부·어학 1). Growth 가 매일 아침 갱신(11-13 사용자 지시)
-#       이용자: driving-test 209 · pyeong 100 · ipgeo 67 · soldier-pay 64 · phone-typing 37 · worldcup 18 (예비 transfer-ewha · jlpt-test · career · gpa)
+# 기준: 2026-12-11 — GA4 2026-12-04 ~ 12-10(7일) 페이지별 이용자(모든 유입), 도구 페이지만, 종류 섞기(계산·생활 3 · 게임·테스트 2 · 공부·어학 1). Growth 가 매일 아침 갱신(11-13 사용자 지시)
+#       6개는 12-09 와 같음(driving-test · pyeong · ipgeo · soldier-pay · phone-typing · worldcup). 예비 이용자: career 56 · transfer-ewha 56 · jlpt-test 54 · school-grade 39 (gpa 38)
 
 driving-test | 운전면허 필기 모의고사 | 필기 문제 무료 풀기   | #e6f0fd
 pyeong       | 평수 계산기          | 평 ↔ ㎡ 변환         | #e8f6ee
@@ -12,8 +12,8 @@ ipgeo        | IP 주소 확인·조회     | IP로 국가·통신사      | #e8
 soldier-pay  | 병사 월급 계산기      | 계급별 월급·총액      | #f3ecfb
 phone-typing | 핸드폰 타자연습       | 엄지 타자 속도       | #fff4d6
 worldcup     | 이상형 월드컵         | 토너먼트 만들고 공유   | #fdeaef
-# 아래는 예비(위 도구가 없어질 때만 올라옴) — Growth 12-09 예비 순서
+# 아래는 예비(위 도구가 없어질 때만 올라옴) — Growth 12-11 예비 순서
+career
 transfer-ewha
 jlpt-test
-career
-gpa
+school-grade

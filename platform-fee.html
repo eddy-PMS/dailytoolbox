@@ -27,7 +27,7 @@
 <script src="/common.js"></script>
 <link rel="stylesheet" href="/tool.css">
 <style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "배달앱 수수료에 부가세가 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 중개수수료·결제수수료·배달비 모두 공급가액이라 10% 부가세가 별도로 붙어요. 이 부가세는 매입세액공제를 받을 수 있어요."}}, {"@type": "Question", "name": "정산금이 매출인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 매출은 손님이 결제한 판매금액이고, 수수료는 비용이에요. 부가세 신고 때 매출은 판매금액 기준으로 해야 해요."}}, {"@type": "Question", "name": "카드수수료 우대를 받으려면요?", "acceptedAnswer": {"@type": "Answer", "text": "별도 신청 없이 국세청 매출 기준으로 자동 적용돼요. 신규 가맹점은 첫 반기 동안 일반 요율이 적용되다 소급 환급돼요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "배달앱 수수료에 부가세가 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 중개수수료·결제수수료·배달비 모두 공급가액이라 10% 부가세가 별도로 붙어요. 이 부가세는 매입세액공제를 받을 수 있어요. 반면 카드사가 받는 카드수수료는 부가세가 면제되는 금융 서비스라 부가세가 붙지 않아요."}}, {"@type": "Question", "name": "정산금이 매출인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 매출은 손님이 결제한 판매금액이고, 수수료는 비용이에요. 부가세 신고 때 매출은 판매금액 기준으로 해야 해요."}}, {"@type": "Question", "name": "카드수수료 우대를 받으려면요?", "acceptedAnswer": {"@type": "Answer", "text": "별도 신청 없이 국세청 매출 기준으로 자동 적용돼요. 신규 가맹점은 첫 반기 동안 일반 요율이 적용되다 소급 환급돼요."}}]}</script>
 </head>
 <body>
 
@@ -50,7 +50,7 @@
       <div class="field hidden app"><label>배달비 중 사장님 부담</label><div class="unit"><input type="number" id="delivery" value="2900" step="100"><span>원</span></div></div>
       <div class="field"><label>원가 (재료비 등, 선택)</label><div class="unit"><input type="number" id="cost" value="0" step="100"><span>원</span></div></div>
     </div>
-    <div class="row" style="margin-top:12px"><label><input type="checkbox" id="vatOnFee" checked> 수수료에 부가세 10% 붙음</label></div>
+    <div class="row" style="margin-top:12px"><label><input type="checkbox" id="vatOnFee"> 수수료에 부가세 10% 붙음</label></div>
     <div id="out" style="margin-top:14px"></div>
   </div>
  <div class="ad-slot" data-ad="below-result"></div>
@@ -59,13 +59,13 @@
 <div class="guides-rel"><div class="lb"><img src="/icons/ui-guide.webp" width="22" height="22" alt="">관련 가이드</div><a href="/guide/freelancer-tax-33"><img class="gic" src="/icons/ui-guide.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span class="tx">프리랜서 3.3% 세금 완전 정리 — 5월 종합소득세 신고로 돌려받는 방법</span><span class="go">›</span></a></div>
 <!-- guides:tool:end -->
 <section class="seo">
-<h2>배달앱·카드 수수료 구조</h2><p>배달앱 주문 한 건에는 중개수수료(매출의 6.8~9.8%), 결제수수료(약 3%), 사장님 부담 배달비(2,000~3,000원대)가 붙고, 각 수수료에 부가세 10%가 별도로 더해져요. 2만원 주문이면 수수료 합계가 5,000~6,000원, 매출의 25~30%에 이르는 경우가 흔해요. 여기에 재료비·인건비·임대료를 빼면 남는 게 얼마인지 주문 단가별로 미리 계산해두는 게 중요해요.</p><p>카드 결제 수수료는 연매출 구간별 우대 요율이 적용돼 영세(3억 이하) 0.5~0.6%, 중소 1.1~1.5%, 일반 2% 안팎이에요. 계약서의 요율을 확인해 입력하세요.</p>
-<h2>2026년 카드수수료 우대 요율 (참고)</h2><p><table><thead><tr><th>연매출</th><th class="r">신용카드</th><th class="r">체크카드</th></tr></thead><tbody><tr><td>3억원 이하</td><td class="r">0.40%</td><td class="r">0.15%</td></tr><tr><td>3~5억원</td><td class="r">0.85%</td><td class="r">0.60%</td></tr><tr><td>5~10억원</td><td class="r">1.15%</td><td class="r">0.85%</td></tr><tr><td>10~30억원</td><td class="r">1.45%</td><td class="r">1.15%</td></tr><tr><td>30억원 초과</td><td class="r">2.0% 안팎</td><td class="r">1.5% 안팎</td></tr></tbody></table></p><p>우대 요율은 반기마다 국세청 매출 자료로 재산정돼요. 배달앱 수수료율은 앱·요금제·프로모션에 따라 달라 정확한 값은 정산서에서 확인하세요.</p>
+<h2>배달앱·카드 수수료 구조</h2><p>배달앱 주문 한 건에는 중개수수료, 결제수수료, 사장님 부담 배달비가 붙고, 각 수수료에 부가세 10%가 별도로 더해져요. 중개수수료는 배민배달과 쿠팡이츠 모두 2.0~7.8%이고, 쿠팡이츠는 매출 순위에 따라 상위 35%는 7.8%, 35~80%는 6.8%, 하위 20%는 2.0%로 나뉘어요(출처: <a href="https://ols.baemin.com/" rel="nofollow noopener" target="_blank">배달의민족 입점 안내</a>, <a href="https://partners.coupangeats.com/onboarding/" rel="nofollow noopener" target="_blank">쿠팡이츠 입점 안내</a>, 확인일 2026-12-19). 예를 들어 2만원 주문에 중개 6.8%, 결제 3%, 배달비 2,900원을 넣으면 수수료 합계는 부가세를 더해 5,346원, 판매금액의 26.7%예요. 여기에 재료비·인건비·임대료를 빼면 남는 게 얼마인지 주문 단가별로 미리 계산해두는 게 중요해요.</p><p>카드 결제 수수료는 연매출 30억원 이하면 구간별 우대 요율이 적용돼 신용카드 0.40~1.45%, 체크카드 0.15~1.15%예요. 아래 표나 계약서의 요율을 확인해 입력하세요.</p>
+<h2>2026년 카드수수료 우대 요율 (참고)</h2><p><table><thead><tr><th>연매출</th><th class="r">신용카드</th><th class="r">체크카드</th></tr></thead><tbody><tr><td>3억원 이하</td><td class="r">0.40%</td><td class="r">0.15%</td></tr><tr><td>3~5억원</td><td class="r">1.00%</td><td class="r">0.75%</td></tr><tr><td>5~10억원</td><td class="r">1.15%</td><td class="r">0.90%</td></tr><tr><td>10~30억원</td><td class="r">1.45%</td><td class="r">1.15%</td></tr><tr><td>30억원 초과</td><td class="r">우대 없음</td><td class="r">우대 없음</td></tr></tbody></table></p><p>출처: <a href="https://www.fsc.go.kr/no010101/87498" rel="nofollow noopener" target="_blank">금융위원회 2026년 하반기 우대수수료율 안내</a>(2026년 8월 14일부터 적용, 확인일 2026-12-19). 30억원을 넘으면 카드사와 계약한 요율을 따라요.</p><p>우대 대상인지는 반기마다 매출 자료로 다시 정해져요. 배달앱 수수료율은 앱·요금제·프로모션에 따라 달라 정확한 값은 정산서에서 확인하세요.</p>
 <h2>사용 방법</h2><ol><li>카드 결제 또는 배달앱 주문 탭을 고르세요.</li><li>판매금액과 각 수수료율, 배달비 부담분, 원가를 입력하세요.</li><li>정산 예상금과 부가세·원가를 뺀 실제 남는 돈이 나와요.</li></ol>
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
-<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>배달앱 수수료에 부가세가 붙나요?</summary><p>네. 중개수수료·결제수수료·배달비 모두 공급가액이라 10% 부가세가 별도로 붙어요. 이 부가세는 매입세액공제를 받을 수 있어요.</p></details><details><summary>정산금이 매출인가요?</summary><p>아니요. 매출은 손님이 결제한 판매금액이고, 수수료는 비용이에요. 부가세 신고 때 매출은 판매금액 기준으로 해야 해요.</p></details><details><summary>카드수수료 우대를 받으려면요?</summary><p>별도 신청 없이 국세청 매출 기준으로 자동 적용돼요. 신규 가맹점은 첫 반기 동안 일반 요율이 적용되다 소급 환급돼요.</p></details></section>
-  <footer>실제 정산 방식은 플랫폼 약관과 계약 조건을 확인하세요.<br><span class="version-tag">v1.0 · 2026-09-16 업데이트</span></footer>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>배달앱 수수료에 부가세가 붙나요?</summary><p>네. 중개수수료·결제수수료·배달비 모두 공급가액이라 10% 부가세가 별도로 붙어요. 이 부가세는 매입세액공제를 받을 수 있어요. 반면 카드사가 받는 카드수수료는 부가세가 면제되는 금융 서비스라 부가세가 붙지 않아요.</p></details><details><summary>정산금이 매출인가요?</summary><p>아니요. 매출은 손님이 결제한 판매금액이고, 수수료는 비용이에요. 부가세 신고 때 매출은 판매금액 기준으로 해야 해요.</p></details><details><summary>카드수수료 우대를 받으려면요?</summary><p>별도 신청 없이 국세청 매출 기준으로 자동 적용돼요. 신규 가맹점은 첫 반기 동안 일반 요율이 적용되다 소급 환급돼요.</p></details></section>
+  <footer>실제 정산 방식은 플랫폼 약관과 계약 조건을 확인하세요.<br><span class="version-tag">v1.1 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -73,7 +73,7 @@
 const $=id=>document.getElementById(id);
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 let mode='card';
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.m;$('cardWrap').classList.toggle('hidden',mode!=='card');document.querySelectorAll('.app').forEach(e=>e.classList.toggle('hidden',mode!=='app'));calc();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.m;$('vatOnFee').checked=mode==='app';$('cardWrap').classList.toggle('hidden',mode!=='card');document.querySelectorAll('.app').forEach(e=>e.classList.toggle('hidden',mode!=='app'));calc();}));
 function calc(){
   const a=+$('amount').value||0, v=$('vatOnFee').checked?1.1:1, cost=+$('cost').value||0; let rows=[], fees=0;
   if(mode==='card'){ const f=a*(+$('cardFee').value||0)/100*v; fees=f; rows.push(['카드수수료',f]); }
@@ -81,7 +81,7 @@ function calc(){
   const net=a-fees; const supply=a/1.1, vat=a-supply; const profit=net-cost-vat;
   $('out').innerHTML=`<div class="big-result">${won(net)}<small>정산 예상금 (판매금액의 ${(net/a*100).toFixed(1)}%)</small></div>
     <table style="margin-top:12px"><tbody>${rows.map(r=>`<tr><td>${r[0]}${$('vatOnFee').checked?' (부가세 포함)':''}</td><td class="r">-${won(r[1])}</td></tr>`).join('')}<tr><td><b>수수료 합계</b></td><td class="r"><b>-${won(fees)} (${(fees/a*100).toFixed(1)}%)</b></td></tr><tr><td>정산금</td><td class="r">${won(net)}</td></tr><tr><td>판매액에 포함된 부가세 (별도 납부)</td><td class="r">-${won(vat)}</td></tr>${cost?`<tr><td>원가</td><td class="r">-${won(cost)}</td></tr>`:''}<tr><td><b>부가세·원가 제외 남는 돈</b></td><td class="r"><b class="${profit>=0?'ok':'bad'}">${won(profit)}</b></td></tr></tbody></table>
-    <div class="note">플랫폼 수수료율은 요금제·계약에 따라 달라요(예: 배달앱 중개 6.8~9.8%, 결제 3% 안팎). 수수료에는 보통 부가세 10%가 별도로 붙고, 판매액의 부가세는 매입세액공제 후 신고·납부해요.</div>`;
+    <div class="note">플랫폼 수수료율은 요금제·계약에 따라 달라요(예: 배민·쿠팡이츠 중개 2.0~7.8%). ${mode==="card"?"카드사 카드수수료에는 부가세가 붙지 않아요. 정산서에 부가세가 따로 적혀 있을 때만 위 칸을 켜세요.":"배달앱 수수료에는 부가세 10%가 별도로 붙어요."} 판매액의 부가세는 매입세액공제 후 신고·납부해요.</div>`;
 }
 ['amount','cardFee','brokerFee','payFee','delivery','cost','vatOnFee'].forEach(id=>$(id).addEventListener('input',calc)); calc();
 let sent=false; $('amount').addEventListener('input',()=>{ if(!sent&&typeof gtag==='function'){ gtag('event','platform_fee_calculated',{mode}); sent=true; } });

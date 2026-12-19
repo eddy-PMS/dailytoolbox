@@ -59,7 +59,7 @@
   footer { margin-top:56px; font-size:12px; color:#8993a3; text-align:center; line-height:1.8; }
 </style>
 <style>.tagline{font-size:18px;font-weight:600;color:var(--ink,#1f1d1a);margin:0 0 8px;line-height:1.45;letter-spacing:-0.01em}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "발음이 안 들려요.", "acceptedAnswer": {"@type": "Answer", "text": "기기에 영어 음성이 있어야 해요. 목소리 목록이 비어 있으면 \"뜻만\" 모드로 쓰거나 브라우저를 바꿔보세요."}}, {"@type": "Question", "name": "단어 목록이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 새로고침하면 사라지니 메모장에 따로 보관하세요."}}, {"@type": "Question", "name": "한 번에 몇 개까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "개수 제한은 없어요. 다만 길게 이어 풀면 뒤쪽은 집중이 떨어지니 나눠서 푸는 편이 나아요."}}, {"@type": "Question", "name": "대문자로 써도 정답인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 채점할 때 대소문자를 구분하지 않아서 Wednesday를 wednesday로 써도, 모두 대문자로 써도 정답이에요."}}, {"@type": "Question", "name": "띄어쓰기·하이픈이 있는 단어는 어떻게 채점되나요?", "acceptedAnswer": {"@type": "Answer", "text": "띄어쓰기와 하이픈(-), 아포스트로피(')는 철자의 일부로 봐요. ice cream은 한 칸 띄어 써야, well-known은 하이픈을 넣어야 정답이에요. 마침표 같은 다른 문장부호는 채점할 때 빼고 봐요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "발음이 안 들려요.", "acceptedAnswer": {"@type": "Answer", "text": "기기에 영어 음성이 있어야 해요. 목소리 목록이 비어 있으면 \"뜻만\" 모드로 쓰거나 브라우저를 바꿔보세요."}}, {"@type": "Question", "name": "단어 목록이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 새로고침하면 사라지니 메모장에 따로 보관하세요."}}, {"@type": "Question", "name": "한 번에 몇 개까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "개수 제한은 없어요. 다만 길게 이어 풀면 뒤쪽은 집중이 떨어지니 나눠서 푸는 편이 나아요."}}, {"@type": "Question", "name": "대문자로 써도 정답인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 채점할 때 대소문자를 구분하지 않아서 Wednesday를 wednesday로 써도, 모두 대문자로 써도 정답이에요."}}, {"@type": "Question", "name": "띄어쓰기·하이픈이 있는 단어는 어떻게 채점되나요?", "acceptedAnswer": {"@type": "Answer", "text": "띄어쓰기와 하이픈(-), 아포스트로피(')는 철자의 일부로 봐요. ice cream은 한 칸 띄어 써야, well-known은 하이픈을 넣어야 정답이에요. 둥근 따옴표(’)로 쳐도 괜찮고, café는 cafe로 써도 정답이에요. 마침표 같은 다른 문장부호는 채점할 때 빼고 봐요."}}]}</script>
 </head>
 <body>
 
@@ -93,6 +93,7 @@ environment"></textarea>
   </div>
 
   <div id="quiz" class="card hidden">
+    <div class="hint" id="skipNote"></div>
     <div class="progress"><span id="progressText"></span><span id="scoreText"></span></div>
     <div class="prompt">
       <div class="meaning" id="meaning"></div>
@@ -125,21 +126,21 @@ environment"></textarea>
 <h2>단어 목록 넣는 법</h2><p>한 줄에 단어 하나씩 넣어요. 단어 뒤에 쉼표(,)나 탭을 두고 뜻을 쓰면 그 뜻이 문제로 나와요. 엑셀·구글 시트에서 "단어 | 뜻" 두 칸을 복사해 붙이면 탭으로 들어가니 그대로 쓰면 돼요.</p><pre>necessary, 필요한
 receive	받다
 Wednesday
-well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으로 나와요. 첫 칸이 영어 알파벳으로 시작하지 않는 줄(우리말 제목, 번호만 있는 줄)은 문제에서 빠져요. <a href="/wordlist">단어장 추출기</a>에서 받은 단어장 CSV는 "단어," 꼴이라 그대로 붙이면 발음 문제가 되고, 엑셀에서 뜻 칸을 채운 뒤 붙이면 뜻 문제도 나와요. 빈도 CSV는 둘째 칸이 숫자라 뜻 자리에 숫자가 보이니 단어장 CSV를 쓰세요.</p>
+well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으로 나오고, "뜻만" 방식에서는 빠져요. 줄 앞의 번호(1. apple)는 떼고 읽어요. 영어 단어로 읽을 수 없는 줄(우리말 제목, 번호만 있는 줄)은 문제에서 빠지고, 무엇이 빠졌는지 문제 위에 알려 드려요. <a href="/wordlist">단어장 추출기</a>에서 받은 단어장 CSV는 "단어," 꼴이라 그대로 붙이면 발음 문제가 되고, 엑셀에서 뜻 칸을 채운 뒤 붙이면 뜻 문제도 나와요. 빈도 CSV는 둘째 칸이 숫자라 뜻 자리에 숫자가 보이니 단어장 CSV를 쓰세요.</p>
 <h2>철자를 자주 틀리는 꼴</h2><p>영어 철자에는 예외가 많아서 "규칙"으로 외우기보다 자주 틀리는 꼴을 알아 두는 편이 쓸모 있어요.</p><p><table><thead><tr><th>꼴</th><th>예</th><th>왜 틀리나</th></tr></thead><tbody><tr><td>겹자음</td><td>necessary(c 하나·s 둘), accommodate(c 둘·m 둘), occurred(c 둘·r 둘)</td><td>겹쳐 써도 소리는 하나라 몇 번 겹치는지 귀로는 알 수 없어요</td></tr><tr><td>ie / ei</td><td>believe, receive, ceiling</td><td>둘 다 [이:] 소리. c 바로 뒤에서는 receive처럼 ei가 되는 단어가 많아요</td></tr><tr><td>소리 나지 않는 글자</td><td>knife, Wednesday, listen</td><td>k·d·t처럼 쓰지만 읽지 않는 글자를 빼먹어요</td></tr><tr><td>흐려지는 가운데 모음</td><td>separate(seperate ✗), definitely(definately ✗)</td><td>약하게 읽는 모음은 a·e·i가 비슷하게 들려요. definitely는 finite(유한한)에서 온 말이라 i예요</td></tr><tr><td>소리가 같은 끝말</td><td>available / possible, importance / difference</td><td>-able·-ible, -ance·-ence는 소리로 구별되지 않아 단어마다 외워야 해요</td></tr></tbody></table></p>
 <h2>시험 전 며칠 동안 이렇게 쓰기</h2><ol><li>첫날: "발음 + 뜻"으로 전체를 한 번 풀어요. 한 번에 20~30개씩 나눠 넣는 게 집중하기 좋아요.</li><li>다음 날: "뜻만"으로 바꿔 우리말 뜻만 보고 써요. 끝나면 "틀린 단어만 다시"로 틀린 것만 한 번 더.</li><li>시험 전날: 지난 이틀 동안 틀린 단어만 모아 "발음만"으로 받아쓰기하듯 풀어요. 순서 섞기는 켜 둔 채로.</li></ol><p>문장을 통째로 듣고 쓰는 연습은 <a href="/dictation">받아쓰기 연습</a>이 맞고, 이 퀴즈는 단어 하나하나의 철자를 확인하는 데 맞춰져 있어요. 발음을 먼저 듣고 싶으면 <a href="/tts">발음 듣기</a>에 목록을 넣어 보고, 동사 과거형·과거분사 철자는 <a href="/irregular-verbs">불규칙동사 표·퀴즈</a>, 뜻을 빠르게 떠올리는 연습은 <a href="/vocab-quiz">영단어 스피드 퀴즈</a>에서 할 수 있어요.</p>
 <h2>사용 방법</h2><ol><li>단어 목록을 한 줄에 하나씩 붙여넣으세요("단어, 뜻" 형식 가능).</li><li>출제 방식(발음+뜻 / 발음만 / 뜻만)과 목소리를 고르세요.</li><li>철자를 입력하고 Enter, 끝나면 틀린 단어만 다시 풀어보세요.</li></ol>
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
-<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>발음이 안 들려요.</summary><p>기기에 영어 음성이 있어야 해요. 목소리 목록이 비어 있으면 "뜻만" 모드로 쓰거나 브라우저를 바꿔보세요.</p></details><details><summary>단어 목록이 저장되나요?</summary><p>아니요. 새로고침하면 사라지니 메모장에 따로 보관하세요.</p></details><details><summary>한 번에 몇 개까지 되나요?</summary><p>개수 제한은 없어요. 다만 길게 이어 풀면 뒤쪽은 집중이 떨어지니 나눠서 푸는 편이 나아요.</p></details><details><summary>대문자로 써도 정답인가요?</summary><p>네. 채점할 때 대소문자를 구분하지 않아서 Wednesday를 wednesday로 써도, 모두 대문자로 써도 정답이에요.</p></details><details><summary>띄어쓰기·하이픈이 있는 단어는 어떻게 채점되나요?</summary><p>띄어쓰기와 하이픈(-), 아포스트로피(')는 철자의 일부로 봐요. ice cream은 한 칸 띄어 써야, well-known은 하이픈을 넣어야 정답이에요. 마침표 같은 다른 문장부호는 채점할 때 빼고 봐요.</p></details></section>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>발음이 안 들려요.</summary><p>기기에 영어 음성이 있어야 해요. 목소리 목록이 비어 있으면 "뜻만" 모드로 쓰거나 브라우저를 바꿔보세요.</p></details><details><summary>단어 목록이 저장되나요?</summary><p>아니요. 새로고침하면 사라지니 메모장에 따로 보관하세요.</p></details><details><summary>한 번에 몇 개까지 되나요?</summary><p>개수 제한은 없어요. 다만 길게 이어 풀면 뒤쪽은 집중이 떨어지니 나눠서 푸는 편이 나아요.</p></details><details><summary>대문자로 써도 정답인가요?</summary><p>네. 채점할 때 대소문자를 구분하지 않아서 Wednesday를 wednesday로 써도, 모두 대문자로 써도 정답이에요.</p></details><details><summary>띄어쓰기·하이픈이 있는 단어는 어떻게 채점되나요?</summary><p>띄어쓰기와 하이픈(-), 아포스트로피(')는 철자의 일부로 봐요. ice cream은 한 칸 띄어 써야, well-known은 하이픈을 넣어야 정답이에요. 둥근 따옴표(’)로 쳐도 괜찮고, café는 cafe로 써도 정답이에요. 마침표 같은 다른 문장부호는 채점할 때 빼고 봐요.</p></details></section>
 
-  <footer>발음은 브라우저 내장 영어 음성을 사용합니다. 채점은 대소문자를 구분하지 않아요.<br><span class="version-tag" style="opacity:.75">v1.1 · 2026-10-27 업데이트</span></footer>
+  <footer>발음은 브라우저 내장 영어 음성을 사용합니다. 채점은 대소문자를 구분하지 않아요.<br><span class="version-tag" style="opacity:.75">v1.2 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
   const $ = id => document.getElementById(id);
   const synth = window.speechSynthesis;
-  let voices = [], items = [], order = [], idx = 0, correct = 0, missed = [], answered = false;
+  let voices = [], items = [], order = [], idx = 0, correct = 0, missed = [], answered = false, nextTimer = 0;
 
   function loadVoices() {
     voices = synth ? synth.getVoices().filter(v => v.lang.toLowerCase().startsWith('en')) : [];
@@ -158,18 +159,35 @@ well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으�
     synth.speak(u);
   }
 
+  // 둥근 따옴표와 악센트 글자(é)를 자판으로 친 꼴과 같게 본다
+  function plain(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’ʼ′]/g, "'"); }
+
   function parse(text) {
-    return text.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const skipped = [], noMeaning = [];
+    const list = text.normalize('NFC').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+      l = l.replace(/^\(?\d+(?:[.):,]\s*|\s+)/, '') || l; // 줄 앞 번호
       const parts = l.split(/[,\t]/).map(s => s.trim().replace(/^"|"$/g, ''));
       return { word: parts[0], meaning: parts.slice(1).filter(Boolean).join(', ') };
-    }).filter(it => /^[A-Za-z][A-Za-z' -]*$/.test(it.word));
+    }).filter(it => {
+      if (!/^[A-Za-z][A-Za-z' -]*$/.test(plain(it.word))) { skipped.push(it.word || '(빈칸)'); return false; }
+      if ($('mode').value === 'meaning' && !it.meaning) { noMeaning.push(it.word); return false; }
+      return true;
+    });
+    const names = a => a.slice(0, 5).join(', ') + (a.length > 5 ? ' …' : '');
+    const notes = [];
+    if (skipped.length) notes.push(`영어 단어로 읽지 못한 ${skipped.length}줄을 뺐어요: ${names(skipped)}`);
+    if (noMeaning.length) notes.push(`뜻이 없는 단어 ${noMeaning.length}개를 뺐어요: ${names(noMeaning)}`);
+    return { list, notes, noMeaning };
   }
 
   function start(subset) {
     if (!subset) {
-      items = parse($('words').value);
-      if (!items.length) { alert('영어 단어를 한 줄에 하나씩 입력해주세요.'); return; }
-    } else items = subset;
+      const r = parse($('words').value);
+      if (!r.list.length) { alert(r.noMeaning.length ? '"뜻만" 방식은 "단어, 뜻"처럼 뜻이 있어야 풀 수 있어요. 뜻을 넣거나 다른 방식을 골라 주세요.' : '영어 단어를 한 줄에 하나씩 입력해주세요.'); return; }
+      items = r.list;
+      $('skipNote').textContent = r.notes.join(' · ');
+    } else { items = subset; $('skipNote').textContent = ''; }
+    clearTimeout(nextTimer);
     order = items.map((_, i) => i);
     if ($('shuffle').checked) order.sort(() => Math.random() - 0.5);
     idx = 0; correct = 0; missed = [];
@@ -186,7 +204,7 @@ well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으�
     $('progressText').textContent = `${idx + 1} / ${items.length}`;
     $('scoreText').textContent = `정답 ${correct}`;
     const showMeaning = it.meaning && mode !== 'audio';
-    $('meaning').textContent = showMeaning ? it.meaning : (mode === 'meaning' ? '(뜻 없음)' : '🔊');
+    $('meaning').textContent = showMeaning ? it.meaning : '🔊';
     $('meta').textContent = `${it.word.length}글자`;
     $('replayBtn').style.display = mode === 'meaning' ? 'none' : '';
     const a = $('answer'); a.value = ''; a.className = 'answer'; a.disabled = false; a.focus();
@@ -194,7 +212,7 @@ well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으�
     setTimeout(() => speak(it.word), 250);
   }
 
-  function norm(s) { return s.toLowerCase().replace(/[^a-z' -]/g, '').trim(); }
+  function norm(s) { return plain(s).toLowerCase().replace(/[^a-z' -]/g, '').trim(); }
 
   function submit(skip) {
     if (answered) return;
@@ -205,7 +223,7 @@ well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으�
     if (ok) { correct++; a.classList.add('ok'); $('feedback').textContent = '정답!'; $('feedback').style.color = '#2f5d4e'; }
     else { a.classList.add('bad'); a.value = it.word; $('feedback').textContent = skip ? `정답: ${it.word}` : `틀렸어요 — 정답: ${it.word}`; $('feedback').style.color = '#a8483a'; missed.push(it); }
     $('scoreText').textContent = `정답 ${correct}`;
-    setTimeout(() => { idx++; if (idx < items.length) show(); else finish(); }, ok ? 600 : 1300);
+    nextTimer = setTimeout(() => { idx++; if (idx < items.length) show(); else finish(); }, ok ? 600 : 1300);
   }
 
   function finish() {
@@ -220,10 +238,10 @@ well-known, 잘 알려진</pre><p>뜻이 없는 줄(Wednesday)은 발음만으�
   $('startBtn').addEventListener('click', () => start());
   $('replayBtn').addEventListener('click', () => speak(current().word));
   $('skipBtn').addEventListener('click', () => submit(true));
-  $('quitBtn').addEventListener('click', () => { synth && synth.cancel(); $('quiz').classList.add('hidden'); $('setup').classList.remove('hidden'); });
+  $('quitBtn').addEventListener('click', () => { clearTimeout(nextTimer); synth && synth.cancel(); $('quiz').classList.add('hidden'); $('setup').classList.remove('hidden'); });
   $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(false); } });
   $('retryMissed').addEventListener('click', () => start(missed.slice()));
-  $('againBtn').addEventListener('click', () => start(parse($('words').value)));
+  $('againBtn').addEventListener('click', () => start());
   $('backBtn').addEventListener('click', () => { $('result').classList.add('hidden'); $('setup').classList.remove('hidden'); });
 </script>
 

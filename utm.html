@@ -64,21 +64,22 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>UTM 링크가 너무 길어요.</summary><p>단축 URL 서비스(bit.ly, 네이버 me2.do 등)로 줄여 쓰면 돼요. 단축해도 UTM은 유지돼요.</p></details><details><summary>내부 링크에도 UTM을 붙이나요?</summary><p>아니요. 사이트 안에서 이동하는 링크에 UTM을 붙이면 세션이 끊기고 원래 유입 정보가 덮어써져요. 외부에서 들어오는 링크에만 쓰세요.</p></details><details><summary>GA4에서 어디서 확인하나요?</summary><p>보고서 > 획득 > 트래픽 획득에서 세션 소스/매체, 세션 캠페인 측정기준으로 보면 돼요.</p></details></section>
-  <footer>UTM 값은 GA4·네이버 애널리틱스에서 대소문자를 구분해요. 팀 내 표기 규칙(소문자, 언더바)을 정해두면 보고서가 깔끔해져요.<br><span class="version-tag">v1.0 · 2026-09-16 업데이트</span></footer>
+  <footer>UTM 값은 GA4·네이버 애널리틱스에서 대소문자를 구분해요. 팀 내 표기 규칙(소문자, 언더바)을 정해두면 보고서가 깔끔해져요.<br><span class="version-tag">v1.1 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
 
 const $=id=>document.getElementById(id);
-const PRESETS=[['네이버 검색광고','naver','cpc'],['구글 검색광고','google','cpc'],['메타(인스타·페북) 광고','meta','paid_social'],['인스타그램 게시물','instagram','social'],['유튜브','youtube','video'],['카카오 채널','kakao','message'],['뉴스레터','newsletter','email'],['블로그','blog','referral']];
+const PRESETS=[['네이버 검색광고','naver','cpc'],['구글 검색광고','google','cpc'],['메타(인스타·페북) 광고','facebook','paid_social'],['인스타그램 게시물','instagram','social'],['유튜브','youtube','video'],['카카오 채널','kakao','message'],['뉴스레터','newsletter','email'],['블로그','blog','referral']];
 PRESETS.forEach(p=>{ const b=document.createElement('button'); b.className='btn-ghost'; b.style.cssText='padding:5px 10px;font-size:12px'; b.textContent=p[0]; b.addEventListener('click',()=>{ $('source').value=p[1]; $('medium').value=p[2]; build(); }); $('presets').appendChild(b); });
 let result='';
 function norm(v){ v=v.trim(); if($('dash').checked) v=v.replace(/\s+/g,'_'); if($('lower').checked) v=v.toLowerCase(); return v; }
 function build(){
   let url=$('url').value.trim(); const s=norm($('source').value), m=norm($('medium').value), c=norm($('campaign').value), ct=norm($('content').value), t=norm($('term').value);
   if(!url||!s||!m||!c){ $('out').textContent='URL과 필수 항목(source·medium·campaign)을 입력하세요'; $('out').style.color='var(--ink-soft)'; $('copy').disabled=true; result=''; return; }
+  if(/\s/.test(url)){ $('out').textContent='주소에 띄어쓰기가 있어요. 빼고 다시 넣어 주세요'; $('out').style.color='var(--ink-soft)'; $('copy').disabled=true; result=''; return; }
   if(!/^https?:\/\//i.test(url)) url='https://'+url;
-  let u; try{ u=new URL(url); }catch{ $('out').textContent='URL 형식을 확인하세요'; $('copy').disabled=true; return; }
+  let u; try{ u=new URL(url); }catch{ $('out').textContent='URL 형식을 확인하세요'; $('out').style.color='var(--ink-soft)'; $('copy').disabled=true; result=''; return; }
   u.searchParams.set('utm_source',s); u.searchParams.set('utm_medium',m); u.searchParams.set('utm_campaign',c); if(ct) u.searchParams.set('utm_content',ct); else u.searchParams.delete('utm_content'); if(t) u.searchParams.set('utm_term',t); else u.searchParams.delete('utm_term');
   result=u.toString(); $('out').textContent=result; $('out').style.color='var(--ink)'; $('copy').disabled=false;
 }

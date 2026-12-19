@@ -63,11 +63,11 @@
 <h2>3대 300·400·500이라는 말</h2><p>3대 300, 3대 400, 3대 500 같은 표현은 운동 커뮤니티에서 수준을 가늠할 때 쓰는 말이에요. 공식 등급이나 인증 기준은 아닙니다. 이 페이지에는 "몇 kg이면 상위 몇 %" 같은 평균·등급표를 싣지 않았어요. 믿을 만한 출처를 확인하지 못했기 때문입니다. 내 기록의 변화와 체중 대비 배수를 기준으로 삼는 편이 낫습니다.</p>
 <h2>측정할 때 주의할 점</h2><p>최대 무게에 가까운 시도는 다칠 위험이 커요. 보조자와 함께하고, 스쿼트와 벤치프레스는 안전바(세이프티)를 맞춰 두세요. 무리해서 1RM을 직접 재기보다 3~5회 들 수 있는 무게로 추정하는 방법이 더 안전합니다.</p><p>근력을 늘리는 동안 먹는 양은 <a href="/macros">칼로리·단백질 계산기</a>로, 체성분은 <a href="/body-fat">체지방률 계산기</a>와 <a href="/bmi">BMI 계산기</a>로 확인할 수 있어요.</p>
 <h2>사용 방법</h2><ol><li>종목마다 든 무게와 횟수를 넣으세요. 1RM을 알고 있으면 횟수를 1로 두면 됩니다.</li><li>체중을 넣으면 체중 대비 배수가 함께 나와요.</li><li>아래 표에서 종목별 추정 1RM, 체중 대비 배수, 합계에서 차지하는 비율을 확인하세요.</li></ol>
-<p class="note">1RM 추정은 Epley(무게 × (1 + 횟수 ÷ 30)), Brzycki(무게 × 36 ÷ (37 − 횟수)), Lombardi(무게 × (1 + 0.033 × 횟수)) 세 공식의 평균이에요. 횟수가 많을수록 오차가 커집니다.</p>
+<p class="note">1RM 추정은 Epley(무게 × (1 + 횟수 ÷ 30)), Brzycki(무게 × 36 ÷ (37 − 횟수)), Lombardi(무게 × 횟수<sup>0.1</sup>) 세 공식의 평균이에요. 횟수가 많을수록 오차가 커집니다.</p>
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>3대 측정은 어떻게 하나요?</summary><p>스쿼트·벤치프레스·데드리프트 세 종목에서 한 번 들 수 있는 최대 무게(1RM)를 각각 구해 더하면 돼요. 세 값을 더한 숫자를 흔히 3대 몇이라고 부릅니다. 이 계산기에 종목별 무게와 횟수를 넣으면 합계와 체중 대비 배수가 나와요.</p></details><details><summary>1RM을 직접 안 들어 봐도 되나요?</summary><p>네. 여러 번 든 기록으로 추정할 수 있어요. 무게와 횟수를 넣으면 Epley·Brzycki·Lombardi 세 공식의 평균으로 1RM을 추정합니다. 이 사이트의 1RM 계산기와 같은 식이에요. 횟수가 12회를 넘으면 오차가 커지니 10회 이하 기록을 쓰는 게 좋아요.</p></details><details><summary>3대 500은 어느 정도인가요?</summary><p>세 종목 최대 무게를 더해 500kg이라는 뜻이에요. 3대 300·400·500 같은 말은 운동 커뮤니티에서 수준을 가늠할 때 쓰는 표현이고, 공식 등급은 아닙니다. 같은 500kg이라도 체중에 따라 의미가 달라서, 이 계산기는 체중 대비 배수를 함께 보여 줘요.</p></details><details><summary>체중 대비로 보는 이유는요?</summary><p>몸이 클수록 드는 무게도 커지기 쉬워서, 합계만으로는 체중이 다른 사람끼리 비교하기 어려워요. 합계를 체중으로 나누면 내 몸무게의 몇 배를 드는지가 나와서, 체중이 달라도 견줘 볼 수 있습니다. 체중이 변하는 동안 내 기록의 변화를 볼 때도 쓸모가 있어요.</p></details><details><summary>스미스머신 기록도 넣어도 되나요?</summary><p>넣을 수는 있지만 프리웨이트 기록과 같은 값으로 보기는 어려워요. 스미스머신은 바의 움직임을 레일이 잡아 줘서 균형을 잡는 부담이 다릅니다. 기록을 비교할 때는 같은 기구·같은 방식으로 잰 것끼리 비교하세요.</p></details></section>
-  <footer>추정값이며 실제 최대 무게와 다를 수 있어요. 최대 중량 시도는 보조자와 함께 안전하게 하세요.<br><span class="version-tag">v1.0 · 2026-10-07 업데이트</span></footer>
+  <footer>추정값이며 실제 최대 무게와 다를 수 있어요. 최대 중량 시도는 보조자와 함께 안전하게 하세요.<br><span class="version-tag">v1.1 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -78,29 +78,29 @@ const pos=id=>{ const s=$(id).value.trim(), v=Number(s); return s!==''&&Number.i
 // 1RM 추정 — onerm.html 과 같은 식(Epley·Brzycki·Lombardi 평균). 횟수 1은 직접 잰 1RM 으로 보고 그대로 쓴다.
 function rm(w,r){
   if(r===1) return w;
-  const epley=w*(1+r/30), brz=w*36/(37-r), lom=w*(1+0.033*r);
+  const epley=w*(1+r/30), brz=w*36/(37-r), lom=w*Math.pow(r,0.1);
   return (epley+brz+lom)/3;
 }
 const f1=n=>n.toFixed(1);
 function calc(){
   const bw=pos('bw'); let total=0, okAll=true; const rows=[];
   LIFTS.forEach(([k,name])=>{
-    const w=pos(k+'-w'); let r=Math.round(pos(k+'-r'));
-    const ok=Number.isFinite(w)&&Number.isFinite(r)&&r>=1&&r<=30;
+    const w=pos(k+'-w'); const r=pos(k+'-r');
+    const ok=Number.isFinite(w)&&Number.isInteger(r)&&r>=1&&r<=30;
     const v= ok? rm(w,r) : NaN;
     if(ok) total+=v; else okAll=false;
     rows.push({name,w,r,v,ok});
   });
   if(!okAll){
-    $('out').innerHTML='<div class="big-result">—</div><p class="note">세 종목의 무게와 횟수(1~30회)를 모두 넣어 주세요.</p>'; return;
+    $('out').innerHTML='<div class="big-result">—</div><p class="note">세 종목의 무게와 횟수를 모두 넣어 주세요. 횟수는 1~30 사이 정수만 돼요.</p>'; return;
   }
-  const hasBw=Number.isFinite(bw);
+  const hasBw=Number.isFinite(bw), est=rows.some(x=>x.r>1);
   $('out').innerHTML=`<div class="big-result">3대 ${f1(total)}kg<small>${hasBw? '체중의 '+(total/bw).toFixed(2)+'배' : '체중을 넣으면 배수가 나와요'}</small></div>
-    <div class="tw"><table style="margin-top:12px"><thead><tr><th>종목</th><th class="r">추정 1RM</th><th class="r">체중 대비</th><th class="r">비율</th></tr></thead><tbody>
+    <div class="tw"><table style="margin-top:12px"><thead><tr><th>종목</th><th class="r">${est?'추정 1RM':'1RM'}</th><th class="r">체중 대비</th><th class="r">비율</th></tr></thead><tbody>
     ${rows.map(x=>`<tr><td>${x.name}</td><td class="r">${f1(x.v)}kg</td><td class="r">${hasBw?(x.v/bw).toFixed(2)+'배':'—'}</td><td class="r">${(x.v/total*100).toFixed(0)}%</td></tr>`).join('')}
     <tr><td><b>합계</b></td><td class="r"><b>${f1(total)}kg</b></td><td class="r"><b>${hasBw?(total/bw).toFixed(2)+'배':'—'}</b></td><td class="r">100%</td></tr>
     </tbody></table></div>
-    <div class="note">${rows.some(x=>x.r>12)?'횟수가 12회를 넘는 종목은 오차가 커요. ':''}무게×횟수로 넣은 종목은 추정값이에요(1RM 계산기와 같은 식). 최대 무게 시도는 보조자와 함께 하세요.</div>`;
+    <div class="note">${rows.some(x=>x.r>12)?'횟수가 12회를 넘는 종목은 오차가 커요. ':''}${est?'2회 이상으로 넣은 종목은 추정값이에요(1RM 계산기와 같은 식). ':''}최대 무게 시도는 보조자와 함께 하세요.</div>`;
 }
 let sent=false;
 ['sq-w','sq-r','bp-w','bp-r','dl-w','dl-r','bw'].forEach(id=>$(id).addEventListener('input',()=>{ calc(); if(!sent&&typeof gtag==='function'){ gtag('event','big3_calculated',{}); sent=true; } }));

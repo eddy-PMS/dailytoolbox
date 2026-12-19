@@ -176,6 +176,7 @@
     </div>
   </div>
   <div class="status-line" id="status"></div>
+  <div class="status-line" id="noVoice" hidden>이 기기에는 이 언어 음성이 없어 다른 언어 목소리로 읽거나 소리가 안 날 수 있어요. 기기 설정에서 음성을 추가하거나 다른 브라우저를 써 보세요.</div>
 
   <div class="tips">
     <b>팁</b><br>
@@ -199,7 +200,7 @@
 
   <footer>
     브라우저 내장 음성합성(Web Speech API)을 사용합니다. 서버로 텍스트를 보내지 않아요.
-  <br><span class="version-tag" style="opacity:.75">v1.0 · 2026-09-16 업데이트</span></footer>
+  <br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -238,6 +239,7 @@
     const same = voices.filter(v => v.lang.toLowerCase().startsWith(prefix) && !exact.includes(v));
     const list = [...exact, ...same];
     voiceSelect.innerHTML = '';
+    document.getElementById('noVoice').hidden = !synth || list.length > 0;
     if (list.length === 0) {
       const opt = document.createElement('option');
       opt.value = '';

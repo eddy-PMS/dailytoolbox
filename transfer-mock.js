@@ -151,8 +151,10 @@ function bars(list, okOf){
 function reviewList(list, into){
   if(!list.length) return;
   const rv=document.createElement('div'); rv.className='review'; const h=document.createElement('h2'); h.textContent='틀린 문제'; rv.appendChild(h);
-  list.forEach(({q,mine})=>{ const d=document.createElement('details'); const s=document.createElement('summary'); s.textContent=`${SEC[q[2]]||''}${AREA?' '+dispNo(q)+'번':''} · ${plain(q[4])}`;
+  // 지문이 문제 글에 함께 든 문항은 제목에 첫 줄과 지문 앞부분만 보이고 전체는 접어 둔다
+  list.forEach(({q,mine})=>{ const qt=plain(q[4]).split(/\n+/), rest=qt.slice(1).join(' '); const d=document.createElement('details'); const s=document.createElement('summary'); s.textContent=`${SEC[q[2]]||''}${AREA?' '+dispNo(q)+'번':''} · ${qt.length>1? qt[0]+' — '+(rest.length>40?rest.slice(0,40)+'…':rest) : qt[0]}`;
     d.appendChild(s);
+    if(qt.length>1){ const qd=document.createElement('details'); qd.className='rpsg'; const qs=document.createElement('summary'); qs.textContent='문제 전체 보기'; const qb=document.createElement('div'); qb.className='psgtx'; qb.innerHTML=qhtml(q[4]); qd.appendChild(qs); qd.appendChild(qb); d.appendChild(qd); }
     if(q[3] && PSG[q[3]]!=null){ const pd=document.createElement('details'); pd.className='rpsg'; const ps=document.createElement('summary'); ps.textContent='지문 보기'; const pt=document.createElement('div'); pt.className='psgtx'; pt.innerHTML=paras(PSG[q[3]]); pd.appendChild(ps); pd.appendChild(pt); d.appendChild(pd); }
     if(mine!==undefined){ const p0=document.createElement('p'); p0.textContent= mine? '내 답: '+lab(q,mine-1)+' '+plain(q[5][mine-1]) : '내 답: 고르지 않음'; d.appendChild(p0); }
     const a=document.createElement('p'); a.textContent='정답: '+lab(q,q[6][0]-1)+' '+plain(q[5][q[6][0]-1]);
@@ -194,7 +196,7 @@ function rankBox(p){
   const v=document.createElement('p'); v.className='tf-rank-v'; v.setAttribute('role','status'); w.appendChild(v);
   const row=document.createElement('div'); row.className='btn-row hidden'; const again=document.createElement('button'); again.type='button'; again.className='btn-ghost'; again.textContent='다시 불러오기'; row.appendChild(again); w.appendChild(row);
   const second=document.createElement('p'); second.className='note hidden'; second.textContent='두 번째 이후 응시라 이번 점수는 집계에 넣지 않았어요.'; w.appendChild(second);
-  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 '+(C.who||'학교')+'·회차·점수만 이름 없이 자동으로 모여요. 이 기기에서 처음 본 점수만 모으며, 실제 시험 합격선과는 달라요.'; w.appendChild(nt);
+  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 '+(C.who||'학교')+'·회차·점수와 문항별 정답 여부가 이름 없이 자동으로 모여요. 답한 문항 수와 걸린 시간은 이상한 기록을 거르는 데만 쓰고 저장하지 않아요. 이 기기에서 처음 본 점수만 모으며, 실제 시험 합격선과는 달라요.'; w.appendChild(nt);
   const fmt=n=>Number(n||0).toLocaleString('ko-KR');
   const send=async()=>{
     v.className='tf-rank-v'; v.textContent='불러오는 중이에요…'; row.classList.add('hidden'); again.disabled=true;

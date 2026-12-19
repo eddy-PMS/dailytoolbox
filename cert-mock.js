@@ -170,7 +170,7 @@ function rankBox(p){
   const v=document.createElement('p'); v.className='tf-rank-v'; v.setAttribute('role','status'); w.appendChild(v);
   const row=document.createElement('div'); row.className='btn-row hidden'; const again=document.createElement('button'); again.type='button'; again.className='btn-ghost'; again.textContent='다시 불러오기'; row.appendChild(again); w.appendChild(row);
   const skip=document.createElement('p'); skip.className='note hidden'; skip.textContent='이번 점수는 집계에 넣지 않았어요.'; w.appendChild(skip);
-  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 시험·점수와 문항별 정답 여부만 이름 없이 모여요. 모인 점수는 응시자 위치와 문제 난이도를 고치는 데만 써요. 실제 시험 합격률과는 달라요.'; w.appendChild(nt);
+  const nt=document.createElement('p'); nt.className='note'; nt.textContent='실전 모드를 끝내면 시험·점수와 문항별 정답 여부만 이름 없이 모여요. 답한 문항 수와 걸린 시간은 이상한 기록을 거르는 데만 쓰고 저장하지 않아요. 모인 점수는 응시자 위치와 문제 난이도를 고치는 데만 써요. 실제 시험 합격률과는 달라요.'; w.appendChild(nt);
   const fmt=n=>Number(n||0).toLocaleString('ko-KR');
   const send=async()=>{
     const c=count; count=false;

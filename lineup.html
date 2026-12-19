@@ -104,6 +104,7 @@ svg.pitch{width:100%;height:auto;display:block;user-select:none;-webkit-user-sel
 9 이서연
 정도윤" style="min-height:110px"></textarea></div>
       <div class="btn-row" style="margin-top:8px"><button class="btn" id="applyRoster">명단 반영</button></div>
+      <div class="status" id="rosterStatus" role="status"></div>
       <div class="roster" id="roster" style="margin-top:10px"></div>
       <p class="hint">배치되지 않은 선수는 자동으로 후보 명단이 돼요.</p>
     </div>
@@ -131,7 +132,7 @@ svg.pitch{width:100%;height:auto;display:block;user-select:none;-webkit-user-sel
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>선수 위치를 자유롭게 옮길 수 있나요?</summary><p>네. 포메이션을 고르면 기본 위치가 잡히고, 경기장 위의 선수를 드래그해서 원하는 곳으로 옮길 수 있어요. 한 선수를 다른 선수 위에 놓으면 두 사람의 자리가 바뀌어요.</p></details><details><summary>카톡 단톡방에 어떻게 올리나요?</summary><p>"이미지로 저장"을 누르면 전술판이 PNG 파일로 저장돼 사진처럼 올릴 수 있고, "공유 링크 만들기"를 누르면 짧은 링크가 생겨 팀원이 열어볼 수 있어요.</p></details><details><summary>링크는 얼마나 유지되나요?</summary><p>만든 날로부터 30일 동안 유지되고 그 뒤엔 자동으로 삭제돼요. 이미지로 저장해두면 기간과 상관없이 남아요.</p></details><details><summary>풋살이나 7인제도 되나요?</summary><p>5인(풋살)부터 6·7·8·9·11인까지 인원별 포메이션을 제공해요. 인원을 바꾸면 그에 맞는 포메이션 목록이 나와요.</p></details><details><summary>쿼터별로 다른 라인업을 만들고 싶어요.</summary><p>지금은 라인업 하나에 전술 메모로 교체 계획을 적는 방식이에요. 쿼터마다 다른 라인업이 필요하면 각각 만들어 링크를 따로 보내주세요.</p></details></section>
-  <footer>공유 링크의 라인업은 서버(Cloudflare KV)에 저장돼 짧은 링크로 공유되고, 만든 날로부터 30일 뒤 자동 삭제돼요. 이미지 저장은 브라우저 안에서만 처리돼요.<br><span class="version-tag">v1.3 · 2026-09-17 업데이트</span></footer>
+  <footer>공유 링크의 라인업은 서버(Cloudflare KV)에 저장돼 짧은 링크로 공유되고, 만든 날로부터 30일 뒤 자동 삭제돼요. 이미지 저장은 브라우저 안에서만 처리돼요.<br><span class="version-tag">v1.4 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -151,8 +152,8 @@ function slotsFor(size,form){
     const y= n===1? 48 : bottom-(bottom-top)*li/(n-1);
     const role= li===0?'DF' : li===n-1?'FW' : (n===4&&li===1?'DM': n===4&&li===2?'AM':'MF');
     for(let k=0;k<cnt;k++){
-      const x= cnt===1? 50 : 14+(72*k/(cnt-1));
-      // 3명 이상 라인은 양끝을 조금 안쪽으로, 1명은 가운데
+      // 1명은 가운데, 2명은 가운데로 모으고, 3명 이상은 양끝까지 벌림
+      const x= cnt===1? 50 : cnt===2? 32+36*k : 14+(72*k/(cnt-1));
       out.push({x:Math.round(x), y:Math.round(y), role});
     }
   });
@@ -164,10 +165,17 @@ let state={team:'',vs:'',when:'',place:'',size:11,formation:'4-4-2',color:0,play
 let selSlot=-1, currentId=null, currentExpires=null;
 
 function fillFormations(){ const f=FORMS[state.size]; $('formation').innerHTML=f.map(x=>`<option value="${x}">${x}</option>`).join(''); if(!f.includes(state.formation)) state.formation=f[0]; $('formation').value=state.formation; }
+let parked=[]; // 인원을 줄여 없어진 자리의 선수 — 인원을 되돌리면 그 자리로 다시 넣는다
 function resetSlots(keepPlayers){
   const old=state.slots; const ns=slotsFor(state.size,state.formation);
-  ns.forEach((s,i)=>{ s.p = keepPlayers && old[i] && old[i].p!=null ? old[i].p : null; });
-  state.slots=ns;
+  if(!keepPlayers) parked=[];
+  else{
+    const used=new Set(old.slice(0,ns.length).map(s=>s.p));
+    ns.forEach((s,i)=>{ if(old[i]) s.p=old[i].p; else if(parked[i]!=null && !used.has(parked[i])) s.p=parked[i]; });
+    for(let i=ns.length;i<old.length;i++) parked[i]=old[i].p;
+  }
+  ns.forEach(s=>{ if(s.p===undefined) s.p=null; });
+  state.slots=ns; selSlot=-1;
 }
 $('size').addEventListener('change',()=>{ state.size=+$('size').value; fillFormations(); resetSlots(true); render(); });
 $('formation').addEventListener('change',()=>{ state.formation=$('formation').value; resetSlots(true); render(); });
@@ -179,23 +187,29 @@ function renderColors(){ $('colors').querySelectorAll('span[data-i]').forEach(el
 function parseRoster(text){
   const out=[]; text.split(/\n/).forEach(line=>{
     let t=line.trim(); if(!t) return;
-    let no=''; let m=t.match(/^(\d{1,2})\s*[.\-)]?\s+(.+)$/); if(m){ no=m[1]; t=m[2]; } else { m=t.match(/^(.+?)\s+(\d{1,2})$/); if(m){ t=m[1]; no=m[2]; } }
-    t=t.replace(/[#()]/g,'').trim().slice(0,12); if(t) out.push({name:t,no});
+    let no=''; let m=t.match(/^[#(]?(\d{1,2})\s*(?:번\s*|[.,\-):/]\s*|\s)(?!\d)(.+)$/); if(m){ no=m[1]; t=m[2]; } else { m=t.match(/^(.*\D)[\s,.\-(#:/]+(\d{1,2})\s*번?\)?$/); if(m){ t=m[1]; no=m[2]; } }
+    t=t.replace(/[#()]/g,'').replace(/^[\s,.\-:/]+|[\s,.\-:/]+$/g,'').slice(0,12); if(t) out.push({name:t,no});
   });
   return out.slice(0,40);
 }
 $('applyRoster').addEventListener('click',()=>{
   const list=parseRoster($('rosterText').value);
   // 이미 배치된 선수는 이름으로 이어붙임
-  const byName={}; state.players.forEach((p,i)=>byName[p.name]=i);
-  const remap={}; list.forEach((p,i)=>{ if(byName[p.name]!=null) remap[byName[p.name]]=i; });
+  // (같은 이름은 번호까지 같은 사람부터, 한 명씩 짝지음)
+  const remap={}, matched=new Set();
+  [(a,b)=>a.name===b.name&&a.no===b.no,(a,b)=>a.name===b.name].forEach(same=>list.forEach((p,i)=>{
+    if(matched.has(i)) return; const j=state.players.findIndex((o,k)=>remap[k]==null&&same(o,p));
+    if(j>=0){ remap[j]=i; matched.add(i); }
+  }));
+  parked=parked.map(p=>p!=null&&remap[p]!=null?remap[p]:null);
   state.slots.forEach(s=>{ s.p = s.p!=null && remap[s.p]!=null ? remap[s.p] : null; });
   state.players=list; render();
-  $('status').textContent=list.length? `${list.length}명 반영됐어요.` : '명단이 비어 있어요.';
+  const odd=list.filter(p=>/\d/.test(p.name)).map(p=>p.name);
+  $('rosterStatus').textContent=list.length? `${list.length}명 반영됐어요.`+(odd.length? ` 숫자가 이름에 들어간 줄이 있어요(${odd.slice(0,3).join(', ')}${odd.length>3?' …':''}). 번호라면 "7 이름"이나 "이름 7"로 적어 주세요.`:'') : '명단이 비어 있어요.';
 });
 $('autoFill').addEventListener('click',()=>{ const used=new Set(); state.slots.forEach(s=>{ if(s.p!=null) used.add(s.p); }); let k=0; state.slots.forEach(s=>{ if(s.p!=null) return; while(k<state.players.length && used.has(k)) k++; if(k<state.players.length){ s.p=k; used.add(k); k++; } }); render(); });
 $('resetPos').addEventListener('click',()=>{ resetSlots(true); render(); });
-$('clearField').addEventListener('click',()=>{ state.slots.forEach(s=>s.p=null); selSlot=-1; render(); });
+$('clearField').addEventListener('click',()=>{ parked=[]; state.slots.forEach(s=>s.p=null); selSlot=-1; render(); });
 
 // ===== 경기장 그리기 =====
 function pitchSvg(svg,st,interactive){
@@ -265,16 +279,19 @@ function saveImage(svgEl, st){
   const src=new XMLSerializer().serializeToString(clone);
   const img=new Image(); const url=URL.createObjectURL(new Blob([src],{type:'image/svg+xml;charset=utf-8'}));
   img.onload=()=>{
-    const c=document.createElement('canvas'); c.width=720; c.height=1120+150; const ctx=c.getContext('2d');
+    const c=document.createElement('canvas'); c.width=720; const ctx=c.getContext('2d');
+    // 후보: 경기장 아래에 줄을 나눠 적는다
+    const bench=st.players.filter((p,i)=>!st.slots.some(s=>s.p===i)).map(p=>(p.no?p.no+' ':'')+p.name);
+    const lines=[]; ctx.font='22px sans-serif';
+    bench.forEach((b,i)=>{ const t=(i?'':'후보: ')+b+(i<bench.length-1?',':''); const last=lines.length-1; if(last>=0 && ctx.measureText(lines[last]+' '+t).width<=672) lines[last]+=' '+t; else lines.push(t); });
+    c.height=1270+(lines.length? 18+lines.length*30 : 0);
     ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
     ctx.fillStyle='#1f1d1a'; ctx.font='700 34px sans-serif'; ctx.fillText(st.team||'라인업',24,52);
     ctx.fillStyle='#57534b'; ctx.font='20px sans-serif';
     const meta=[st.when, st.vs?('vs '+st.vs):'', st.place].filter(Boolean).join(' · '); ctx.fillText(meta||`${st.size}인제 ${st.formation}`,24,86);
     ctx.fillText(`${st.size}인제 ${st.formation}${meta?'':''}`,24,116);
     ctx.drawImage(img,0,140,720,1120);
-    // 후보
-    const bench=st.players.filter((p,i)=>!st.slots.some(s=>s.p===i)).map(p=>(p.no?p.no+' ':'')+p.name);
-    if(bench.length){ ctx.fillStyle='#57534b'; ctx.font='18px sans-serif'; ctx.fillText('후보: '+bench.join(', ').slice(0,80),24,c.height-14); }
+    ctx.fillStyle='#1f1d1a'; ctx.font='22px sans-serif'; lines.forEach((t,i)=>ctx.fillText(t,24,1294+i*30));
     URL.revokeObjectURL(url);
     const a=document.createElement('a'); a.download=`${(st.team||'라인업').replace(/[\\/:*?"<>|]/g,'')}_${st.formation}.png`; a.href=c.toDataURL('image/png'); a.click();
   };
@@ -301,7 +318,7 @@ $('share').addEventListener('click',async()=>{
 
 // ===== 공유 링크 진입 =====
 function loadState(d){
-  state={team:d.team||'',vs:d.vs||'',when:d.when||'',place:d.place||'',size:+d.size||11,formation:d.formation,color:+d.color||0,players:d.players||[],slots:d.slots||[],memo:d.memo||''};
+  state={team:d.team||'',vs:d.vs||'',when:d.when||'',place:d.place||'',size:+d.size||11,formation:d.formation,color:+d.color||0,players:d.players||[],slots:d.slots||[],memo:d.memo||''}; parked=[];
   if(!FORMS[state.size]) state.size=11; if(!FORMS[state.size].includes(state.formation)) state.formation=FORMS[state.size][0];
   if(!state.slots.length) resetSlots(false);
   $('team').value=state.team; $('vs').value=state.vs; $('when').value=state.when; $('place').value=state.place; $('memo').value=state.memo;
@@ -318,10 +335,10 @@ function showLanding(d){
   const bench=state.players.filter((p,i)=>!state.slots.some(s=>s.p===i));
   $('lBenchWrap').classList.toggle('hidden',!bench.length); $('lBench').innerHTML=bench.map(p=>`<div><b>후보</b>${p.no?p.no+'번 ':''}${esc(p.name)}</div>`).join('');
   $('lMemoWrap').classList.toggle('hidden',!state.memo.trim()); $('lMemo').textContent=state.memo;
-  document.querySelector('.tagline').textContent='팀에서 공유한 이번 경기 라인업이에요';
+  const sub=document.querySelector('main .sub'), subText=sub.textContent; sub.textContent='팀에서 공유한 이번 경기 라인업이에요';
   $('lSave').addEventListener('click',()=>saveImage($('lPitch'),state));
   $('lCopy').addEventListener('click',async()=>{ const url=location.origin+location.pathname+'?id='+currentId; try{ await navigator.clipboard.writeText(url); $('lStatus').innerHTML='<span class="ok">링크를 복사했어요!</span>'; }catch{ $('lStatus').textContent=url; } });
-  $('lRemix').addEventListener('click',()=>{ currentId=null; $('landing').classList.add('hidden'); $('editor').classList.remove('hidden'); render(); $('status').innerHTML='<span class="ok">복사본을 편집 중이에요. 고친 뒤 "공유 링크 만들기"를 누르면 새 링크가 생겨요.</span>'; window.scrollTo({top:0,behavior:'smooth'}); });
+  $('lRemix').addEventListener('click',()=>{ currentId=null; sub.textContent=subText; $('landing').classList.add('hidden'); $('editor').classList.remove('hidden'); render(); $('status').innerHTML='<span class="ok">복사본을 편집 중이에요. 고친 뒤 "공유 링크 만들기"를 누르면 새 링크가 생겨요.</span>'; window.scrollTo({top:0,behavior:'smooth'}); });
 }
 (async function init(){
   $('size').value='11'; fillFormations(); resetSlots(false);

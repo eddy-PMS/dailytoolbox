@@ -72,7 +72,7 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>질문 개수 제한이 있나요?</summary><p>최대 100개까지 넣을 수 있어요. 플레이하는 사람이 지치지 않게 10~20개 정도가 적당해요.</p></details><details><summary>공유 링크는 언제까지 유지되나요?</summary><p>만든 날로부터 30일 동안 유지되고, 그 뒤엔 자동으로 삭제돼요(연장 없음). 남은 기간은 링크를 열면 표시돼요.</p></details><details><summary>상대방과 답을 비교할 수 있나요?</summary><p>같은 링크로 각자 플레이한 뒤 결과 화면을 캡처해서 비교해보세요. 실시간 비교 기능은 없어요.</p></details><details><summary>만든 질문을 수정하려면요?</summary><p>공유 링크를 열고 "질문을 고쳐서 내 것 만들기"를 누르면 질문이 채워진 편집 화면이 나와요. 고친 뒤 새 링크를 만들면 돼요.</p></details><details><summary>질문이 떨어지면 어떻게 하나요?</summary><p>이 페이지 아래 "상황별 밸런스게임 질문"에 커플·음식·친구·회사·가족용 질문이 있어요. 골라서 표에 옮겨 적으면 바로 새 게임이 돼요.</p></details></section>
-  <footer>공유 링크의 제목·질문은 서버(Cloudflare KV)에 저장돼 짧은 링크로 공유되고, 만든 날로부터 30일 뒤 자동 삭제돼요. 링크를 잃어버리면 찾을 수 없으니 저장해두세요.<br><span class="version-tag">v1.2 · 2026-10-27 업데이트</span></footer>
+  <footer>공유 링크의 제목·질문은 서버(Cloudflare KV)에 저장돼 짧은 링크로 공유되고, 만든 날로부터 30일 뒤 자동 삭제돼요. 링크를 잃어버리면 찾을 수 없으니 저장해두세요.<br><span class="version-tag">v1.3 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -134,7 +134,7 @@ function showLanding(data){
   $('landingTitle').textContent=data.title||'밸런스 게임';
   $('landingMeta').textContent=`${data.pairs.length}문제 · 첫 질문: ${data.pairs[0][0]} vs ${data.pairs[0][1]}${data.expiresAt?` · ${expiryText(data.expiresAt)}`:''}`;
   $('setup').classList.add('hidden'); $('landing').classList.remove('hidden');
-  document.querySelector('.tagline').textContent='친구가 공유한 밸런스 게임이에요';
+  document.querySelector('main .sub').textContent='친구가 공유한 밸런스 게임이에요';
   $('landingStart').addEventListener('click',()=>{ pairs=collectPairs(); if(pairs.length<1) return; idx=0; choices=[]; $('landing').classList.add('hidden'); $('play').classList.remove('hidden'); showQ(); if(typeof gtag==='function') gtag('event','balance_game_started',{n:pairs.length}); });
   $('remix').addEventListener('click',e=>{ e.preventDefault(); currentId=null; $('landing').classList.add('hidden'); $('setup').classList.remove('hidden'); $('status').innerHTML='<span class="ok">복사본을 편집 중이에요. 질문을 고친 뒤 "공유 링크 복사"를 누르면 새 링크가 생겨요.</span>'; });
 }

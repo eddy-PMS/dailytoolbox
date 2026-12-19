@@ -247,6 +247,9 @@
     color: var(--ink-soft);
   }
 
+  .plain-head { display: flex; justify-content: space-between; align-items: center; }
+  .plain-text { white-space: pre-line; }
+
   .plain-line b {
     color: var(--ink);
     font-weight: 600;
@@ -336,8 +339,8 @@
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>다음자(多音字)는 어떻게 처리되나요?</summary><p>行(xíng/háng), 长(cháng/zhǎng)처럼 여러 발음이 있는 글자는 한 글자씩 변환하면서 그 글자의 대표 발음 하나로 표시돼요. 앞뒤 문맥은 보지 않기 때문에 银行을 단어로 넣어도 yín xíng으로 나와요. 다음자가 보이면 단어 사전으로 확인하세요.</p></details><details><summary>你好는 nǐ hǎo인가요, ní hǎo인가요?</summary><p>표기는 nǐ hǎo이고, 읽을 때는 3성이 이어지면 앞 글자를 2성처럼 ní hǎo로 발음해요. 이 변환기도 표기 규칙대로 nǐ hǎo로 보여줘요. 一·不의 성조 변화(yí gè, bú shì)와 경성도 화면에는 반영되지 않아요.</p></details><details><summary>성조 없이 병음만 볼 수 있나요?</summary><p>현재는 성조 부호가 포함된 형태로만 표시돼요. 성조 없는 병음이 필요하면 복사 후 부호를 지우거나, 숫자 성조(ma1)로 바꿔 쓰세요.</p></details><details><summary>번체자도 변환되나요?</summary><p>네. 간체·번체 모두 인식해요. 번체를 간체로 바꾸고 싶으면 간체↔번체 변환기를 함께 쓰세요.</p></details><details><summary>한국식 한자 독음(음)도 볼 수 있나요?</summary><p>한자 음훈 조회 도구에서 한국식 음과 훈을 확인할 수 있어요.</p></details></section>
 
   <footer>
-    성조 표기는 pinyin-pro 사전 데이터를 기준으로 합니다. 다음자(여러 발음 한자)는 문맥에 따라 다르게 표시될 수 있어요.
-  <br><span class="version-tag" style="opacity:.75">v1.0 · 2026-09-16 업데이트</span></footer>
+    성조 표기는 pinyin-pro 사전 데이터를 기준으로 합니다. 다음자(여러 발음 한자)는 문맥을 보지 않고 대표 발음 하나로 표시돼요.
+  <br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-19 업데이트</span></footer>
 </main>
 
 <script>
@@ -393,6 +396,7 @@
         html += `<div class="char-block"><span class="py ${cls}">${py}</span><span class="hz">${ch}</span></div>`;
         plain += py + ' ';
       } else if (ch.trim() === '') {
+        if (ch === '\n') plain += '\n';
         html += `<div class="char-block punct"><span class="py">&nbsp;</span><span class="hz">${ch === '\n' ? '' : ch}</span></div>`;
       } else {
         html += `<div class="char-block punct"><span class="py">&nbsp;</span><span class="hz">${ch}</span></div>`;
@@ -400,9 +404,23 @@
       }
     }
     html += '</div>';
-    html += `<div class="plain-line"><b>전체 병음</b> · ${plain.trim()}</div>`;
+    html += '<div class="plain-line"><div class="plain-head"><b>전체 병음</b><button class="clear-btn" id="copyBtn">복사</button></div><div class="plain-text" id="plainText"></div></div>';
 
     result.innerHTML = html;
+    // 입력한 줄 그대로 줄을 나눈다 (단어장·가사를 옆 칸에 붙일 때 줄이 맞도록)
+    document.getElementById('plainText').textContent = plain.split('\n').map(l => l.trim()).join('\n').trimEnd();
+    document.getElementById('copyBtn').addEventListener('click', copyPlain);
+  }
+
+  function copyPlain() {
+    const btn = document.getElementById('copyBtn');
+    const el = document.getElementById('plainText');
+    const done = () => { btn.textContent = '복사했어요'; setTimeout(() => { btn.textContent = '복사'; }, 1500); };
+    const fallback = () => {
+      getSelection().selectAllChildren(el);
+      if (document.execCommand('copy')) done(); else btn.textContent = '길게 눌러 복사해 주세요';
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(el.textContent).then(done, fallback); else fallback();
   }
 
   let usageTimer = null;

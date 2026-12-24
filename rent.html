@@ -37,7 +37,7 @@
 <main>
   <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>전월세·중개수수료</nav>
   <h1><img class="h1ic" src="/icons/rent.webp" width="32" height="32" alt="">전월세 전환 계산기 & 부동산 중개수수료 계산기</h1>
-  <p class="sub">전월세 전환율(기준금리+2%, 2026년 9월 현재 5.0%)로 보증금과 월세를 서로 바꾸고, 공인중개사법 상한 요율로 중개보수를 계산해요.</p>
+  <p class="sub">전월세 전환율(기준금리+2%, 2026년 11월 26일 이후 5.25%)로 보증금과 월세를 서로 바꾸고, 공인중개사법 상한 요율로 중개보수를 계산해요.</p>
   <div class="ad-slot" data-ad="top"></div>
 
   <div class="tabs"><button class="tab active" data-t="conv">전월세 전환</button><button class="tab" data-t="fee">중개수수료</button></div>
@@ -45,7 +45,7 @@
     <div class="grid2">
       <div class="field"><label>현재 보증금</label><div class="unit"><input type="number" id="dep" value="300000000" step="1000000"><span>원</span></div></div>
       <div class="field"><label>줄이고 싶은 보증금 (월세로 전환할 금액)</label><div class="unit"><input type="number" id="conv" value="100000000" step="1000000"><span>원</span></div></div>
-      <div class="field"><label>전환율 (연)</label><div class="unit"><input type="number" id="rate" value="5.0" step="0.1"><span>%</span></div></div>
+      <div class="field"><label>전환율 (연)</label><div class="unit"><input type="number" id="rate" value="5.25" step="0.1"><span>%</span></div></div>
     </div>
     <div id="convOut" style="margin-top:14px"></div>
   </div>
@@ -64,7 +64,7 @@
 <div class="guides-rel"><div class="lb"><img src="/icons/ui-guide.webp" width="22" height="22" alt="">관련 가이드</div><a href="/guide/jeonse-loan-guide"><img class="gic" src="/icons/ui-guide.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span class="tx">전세대출 조건과 이자 계산 — 한도, 금리, 월 이자 얼마인지</span><span class="go">›</span></a><a href="/guide/pyeong-square-meter"><img class="gic" src="/icons/ui-guide.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span class="tx">평과 ㎡ 환산법 — 전용면적 공급면적 차이, 84㎡가 34평인 이유</span><span class="go">›</span></a><a href="/guide/jeonse-wolse-guide"><img class="gic" src="/icons/ui-guide.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span class="tx">전세·월세 완전 정리 — 뭐가 유리한지, 보증금은 어떻게 지키는지</span><span class="go">›</span></a></div>
 <!-- guides:tool:end -->
 <section class="seo">
-<h2>전월세 전환율이란</h2><p>전월세 전환율은 전세 보증금을 월세로 바꿀 때 적용하는 연 이율이에요. 주택임대차보호법은 계약 갱신 시 전환율 상한을 "한국은행 기준금리 + 2%p"와 "연 10%" 중 낮은 값으로 정하고 있어요. 2026년 8월 27일 이후 기준금리가 연 3.00%이므로 상한은 5.0%예요. 보증금 1억원을 월세로 바꾸면 1억 × 5.0% ÷ 12 = 월 약 41.7만원이 상한입니다.</p>
+<h2>전월세 전환율이란</h2><p>전월세 전환율은 전세 보증금을 월세로 바꿀 때 적용하는 연 이율이에요. 주택임대차보호법은 계약 갱신 시 전환율 상한을 "한국은행 기준금리 + 2%p"와 "연 10%" 중 낮은 값으로 정하고 있어요. 2026년 11월 26일 이후 기준금리가 연 3.25%이므로 상한은 5.25%예요(한국은행 기준금리 추이, 확인일 2026-12-24). 보증금 1억원을 월세로 바꾸면 1억 × 5.25% ÷ 12 = 월 약 43.8만원이 상한입니다.</p>
 <img src="/img/rent/rent-conversion-rate-formula.svg" width="800" height="356" alt="전월세 전환율 계산 공식"
      loading="lazy" decoding="async"
      style="max-width:100%;height:auto;display:block;margin:12px auto"><p>이 상한은 기존 계약을 갱신하면서 전세→월세로 바꿀 때 적용돼요. 신규 계약은 당사자 합의로 정하지만, 시장에서 통용되는 전환율은 지역·시기에 따라 5~7% 수준으로 법정 상한보다 높은 경우가 많아요.</p>
@@ -89,7 +89,7 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>집주인이 전환율 상한보다 높게 월세를 요구해요.</summary><p>갱신 계약이라면 법정 상한(기준금리+2%p)을 넘는 부분은 무효예요. 신규 계약은 합의 사항이지만 주변 시세와 비교해 협상하세요.</p></details><details><summary>복비는 누가 내나요?</summary><p>매매는 매도인·매수인이, 임대차는 임대인·임차인이 각각 중개사에게 지급해요. 표의 요율은 한쪽이 내는 금액 기준입니다.</p></details><details><summary>오피스텔 복비는 다른가요?</summary><p>주거용 오피스텔(전용 85㎡ 이하, 부엌·화장실 구비)은 매매 0.5%, 임대차 0.4% 고정 요율이에요. 그 외 오피스텔·상가는 0.9% 이내 협의입니다.</p></details></section>
-  <footer>중개보수 요율은 2021년 10월 개정 기준(주택). 전환율은 기준금리 변동에 따라 달라지니 계약 시점 금리를 확인하세요.<br><span class="version-tag">v1.1 · 2026-09-20 업데이트</span></footer>
+  <footer>중개보수 요율은 2021년 10월 개정 기준(주택). 전환율은 기준금리 변동에 따라 달라지니 계약 시점 금리를 확인하세요.<br><span class="version-tag">v1.2 · 2026-12-24 업데이트</span></footer>
 </main>
 
 <script>

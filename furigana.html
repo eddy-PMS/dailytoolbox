@@ -246,7 +246,7 @@
 
   <footer>
     형태소 분석 사전을 처음 불러올 때 몇 초 정도 걸릴 수 있어요. 다음자 한자는 문맥에 따라 다르게 표시될 수 있습니다.
-  <br><span class="version-tag" style="opacity:.75">v1.0 · 2026-09-16 업데이트</span></footer>
+  <br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-25 업데이트</span></footer>
 </main>
 
 <script>
@@ -335,7 +335,7 @@
         status.textContent = '사전 로딩에 실패했어요. 새로고침 후 다시 시도해주세요.';
       } else if (data.type === 'result') {
         if (data.id !== latestRequestedId) return; // 이전 입력에 대한 응답은 무시
-        result.innerHTML = `<div class="result-box">${data.html}</div>`;
+        result.innerHTML = `<div class="result-box">${fixCounter(data.html)}</div>`;
       } else if (data.type === 'convert-error') {
         if (data.id !== latestRequestedId) return;
         result.innerHTML = '<div class="empty-state">변환 중 오류가 발생했어요.</div>';
@@ -347,6 +347,12 @@
       status.classList.remove('loading');
       status.textContent = '사전 로딩에 실패했어요. 새로고침 후 다시 시도해주세요.';
     };
+  }
+
+  // 숫자 + 時: 사전이 七·四·九를 なな·よん·きゅう로 읽어 しちじ·よじ·くじ로 고침
+  const TIME_FIX = { 'なな': 'しち', 'よん': 'よ', 'きゅう': 'く' };
+  function fixCounter(html) {
+    return html.replace(/<rt>(なな|よん|きゅう)<\/rt>(<rp>\)<\/rp><\/ruby><ruby>時<rp>)/g, (m, r, rest) => '<rt>' + TIME_FIX[r] + '</rt>' + rest);
   }
 
   function render() {

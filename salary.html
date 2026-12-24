@@ -69,7 +69,7 @@
 <h2>2026년 4대보험 요율 (근로자 부담분)</h2>
 <img src="/img/salary/insurance-rates-2026.svg" width="800" height="466" alt="2026 4대보험 요율 근로자 부담"
      loading="lazy" decoding="async"
-     style="max-width:100%;height:auto;display:block;margin:12px auto"><p><table><thead><tr><th>항목</th><th class="r">요율</th><th>비고</th></tr></thead><tbody><tr><td>국민연금</td><td class="r">4.75%</td><td>기준소득월액 상한 659만원·하한 41만원 (2026.7~)</td></tr><tr><td>건강보험</td><td class="r">3.595%</td><td>2026년 7.09% → 7.19% 인상(근로자 절반)</td></tr><tr><td>장기요양보험</td><td class="r">건강보험료의 13.14%</td><td>건강보험료에 곱해서 계산</td></tr><tr><td>고용보험</td><td class="r">0.9%</td><td>실업급여 계정</td></tr></tbody></table></p><p>국민연금은 2026년부터 연금개혁에 따라 근로자 부담이 4.5%에서 4.75%로 올랐어요. 상한액이 있어서 월 659만원 이상 벌어도 국민연금은 그 이상 늘지 않습니다.</p>
+     style="max-width:100%;height:auto;display:block;margin:12px auto"><p><table><thead><tr><th>항목</th><th class="r">요율</th><th>비고</th></tr></thead><tbody><tr><td>국민연금</td><td class="r">4.75%</td><td>기준소득월액 상한 659만원·하한 41만원 (2026.7~)</td></tr><tr><td>건강보험</td><td class="r">3.595%</td><td>2026년 7.09% → 7.19% 인상(근로자 절반)</td></tr><tr><td>장기요양보험</td><td class="r">건강보험료의 13.14%</td><td>건강보험료에 곱해서 계산</td></tr><tr><td>고용보험</td><td class="r">0.9%</td><td>실업급여 계정</td></tr></tbody></table></p><p>국민연금은 2026년부터 연금개혁에 따라 근로자 부담이 4.5%에서 4.75%로 올랐고, 2027년 1월부터는 5.0%(전체 10%)예요. 장기요양보험은 2027년 1월부터 건강보험료의 13.90%로 오르고, 건강보험료율 7.19%는 2027년에도 그대로예요. 이 계산기는 2027-01-01부터 새 요율로 자동 계산해요(보건복지부 발표, 확인일 2026-12-25). 고용보험 0.9%→1.0% 인상안은 아직 시행령이 바뀌지 않아 0.9%로 계산해요. 상한액이 있어서 월 659만원 이상 벌어도 국민연금은 그 이상 늘지 않습니다.</p>
 <h2>연봉별 실수령액 예시 (2026년, 부양가족 1인·비과세 식대 20만원 기준)</h2>
 <img src="/img/salary/take-home-by-salary-2026.svg" width="800" height="574" alt="연봉별 월급 실수령액 표 2026"
      loading="lazy" decoding="async"
@@ -83,24 +83,27 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>계산 결과가 급여명세서와 몇천 원 다른데 왜 그런가요?</summary><p>회사는 매월 국세청 간이세액표로 소득세를 떼고 연말정산에서 정산해요. 이 계산기는 연말정산 방식으로 연 세액을 구해 12로 나누기 때문에 매월 명세서와는 소액 차이가 날 수 있어요. 1년 합계는 비슷합니다.</p></details><details><summary>비과세 식대는 무엇인가요?</summary><p>회사가 식대 명목으로 지급하는 월 20만원까지는 세금과 4대보험을 매기지 않아요. 연봉에 식대가 포함되어 있다면 "식대는 연봉에 포함" 옵션을 켜두세요.</p></details><details><summary>연봉에 퇴직금이 포함된 경우는요?</summary><p>퇴직금 포함 연봉이라면 연봉을 13으로 나눈 값에 12를 곱한 금액(연봉 × 12/13)을 입력하세요. 퇴직금은 월급으로 받는 돈이 아니라 실수령 계산에서 빼야 해요.</p></details><details><summary>부양가족이 많으면 실수령이 늘어나나요?</summary><p>네. 부양가족 1인당 연 150만원의 기본공제가 적용돼 소득세가 줄어들어요. 4대보험료는 부양가족과 무관합니다.</p></details></section>
-  <footer>2026년 요율 기준(국민연금·건강보험은 2026.1월, 국민연금 상·하한은 2026.7월 조정 반영). 요율은 매년 바뀌니 급여명세서와 다를 수 있으며 참고용입니다.<br><span class="version-tag">v1.0 · 2026-09-16 업데이트</span></footer>
+  <footer>2026년 요율 기준(국민연금·건강보험은 2026.1월, 국민연금 상·하한은 2026.7월 조정 반영). 2027-01-01부터 국민연금 5.0%·장기요양 13.90%로 자동 반영. 요율은 매년 바뀌니 급여명세서와 다를 수 있으며 참고용입니다.<br><span class="version-tag">v1.1 · 2026-12-25 업데이트</span></footer>
 </main>
 
 <script>
 
 const $=id=>document.getElementById(id);
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 2027-01-01부터 국민연금 10%(근로자 5.0%)·장기요양 건보료의 13.90% (건보 7.19% 동결, 고용보험 0.9% 현행)
+const R=new Date()>=new Date(2027,0,1)?{y:2027,np:5.0,ltc:13.90}:{y:2026,np:4.75,ltc:13.14};
 function calc(){
   const annual=+$('salary').value||0, meal=Math.min(+$('meal').value||0,200000), fam=Math.max(1,+$('family').value||1), kids=+$('children').value||0;
   const includeMeal=$('includeMeal').checked;
-  const monthlyGross=annual/12;
-  const taxableMonthly=Math.max(0, includeMeal? monthlyGross-meal : monthlyGross);
-  const nonTaxMonthly=includeMeal? meal : 0;
+  // 식대가 연봉에 포함이면 연봉/12 안에서 빼고, 아니면 연봉/12 위에 더해 받는다(둘 다 식대는 비과세)
+  const monthlyGross=includeMeal? annual/12 : annual/12+meal;
+  const taxableMonthly=Math.max(0, includeMeal? annual/12-meal : annual/12);
+  const nonTaxMonthly=Math.min(meal, monthlyGross);
   // 4대보험 (근로자 부담, 과세급여 기준)
   const npBase=Math.min(Math.max(taxableMonthly,410000),6590000);
-  const np=Math.floor(npBase*0.0475/10)*10;
+  const np=Math.floor(npBase*R.np/100/10)*10;
   const hi=Math.floor(taxableMonthly*0.03595/10)*10;
-  const ltc=Math.floor(hi*0.1314/10)*10;
+  const ltc=Math.floor(hi*R.ltc/100/10)*10;
   const ei=Math.floor(taxableMonthly*0.009/10)*10;
   const ins=np+hi+ltc+ei;
   // 소득세 (연간 근사) — 근로소득공제, 기본공제, 보험료공제, 세액공제
@@ -120,9 +123,9 @@ function calc(){
     <div class="big-result">${won(net)}<small>월 실수령액 (예상)</small></div>
     <div class="note" style="margin-bottom:14px">연 실수령 약 ${won(net*12)} · 월 세전 ${won(monthlyGross)}${nonTaxMonthly?` (비과세 ${won(nonTaxMonthly)} 포함)`:''}</div>
     <table><thead><tr><th>공제 항목</th><th class="r">월 금액</th></tr></thead><tbody>
-      <tr><td>국민연금 (4.75%)</td><td class="r">${won(np)}</td></tr>
+      <tr><td>국민연금 (${R.np.toFixed(2).replace(/0$/,'')}%)</td><td class="r">${won(np)}</td></tr>
       <tr><td>건강보험 (3.595%)</td><td class="r">${won(hi)}</td></tr>
-      <tr><td>장기요양 (건보료의 13.14%)</td><td class="r">${won(ltc)}</td></tr>
+      <tr><td>장기요양 (건보료의 ${R.ltc.toFixed(2)}%)</td><td class="r">${won(ltc)}</td></tr>
       <tr><td>고용보험 (0.9%)</td><td class="r">${won(ei)}</td></tr>
       <tr><td>소득세 (근사)</td><td class="r">${won(incomeTax)}</td></tr>
       <tr><td>지방소득세 (소득세의 10%)</td><td class="r">${won(localTax)}</td></tr>

@@ -211,6 +211,7 @@ let deg=true; try{ deg=localStorage.getItem('dtb_sci_deg')!=='0'; }catch(e){}
 function isDeg(){ return deg; }
 function setDeg(v){ deg=v; document.getElementById('degBtn').classList.toggle('active',v); document.getElementById('radBtn').classList.toggle('active',!v); try{ localStorage.setItem('dtb_sci_deg',v?'1':'0'); }catch(e){} preview(); }
 document.getElementById('degBtn').onclick=()=>setDeg(true); document.getElementById('radBtn').onclick=()=>setDeg(false);
+document.getElementById('degBtn').classList.toggle('active',deg); document.getElementById('radBtn').classList.toggle('active',!deg);
 function opts(){ return {deg: typeof isDeg==='function'?isDeg():true, ans}; }
 function preview(){
   err.textContent='';

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>평균 계산기 — 표준편차·중앙값·분산·가중평균 한 번에</title>
+<meta name="description" content="숫자를 붙여 넣으면 평균·중앙값·최빈값·표준편차(표본·모집단)·분산·사분위수를 한 번에 계산해요. 학점 같은 가중평균도 따로 구할 수 있어요.">
+<meta name="keywords" content="평균 계산기, 표준편차 계산기, 평균 구하기, 중앙값 계산, 분산 계산기, 가중평균 계산기, 평균 표준편차">
+<link rel="canonical" href="https://dailyfreetoolbox.com/average">
+<meta property="og:type" content="website">
+<meta property="og:title" content="평균 계산기 — 표준편차·중앙값·분산·가중평균 한 번에">
+<meta property="og:description" content="숫자를 붙여 넣으면 평균·중앙값·최빈값·표준편차(표본·모집단)·분산·사분위수를 한 번에 계산해요. 학점 같은 가중평균도 따로 구할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/average">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-average.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "평균·표준편차 계산기", "url": "https://dailyfreetoolbox.com/average", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "숫자를 붙여 넣으면 평균·중앙값·최빈값·표준편차(표본·모집단)·분산·사분위수를 한 번에 계산해요. 학점 같은 가중평균도 따로 구할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+#nums{min-height:130px;font-size:15px}
+.out td{padding:8px 10px}
+.out td:first-child{color:var(--ink-soft);width:48%}
+.out td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.wrow{display:grid;grid-template-columns:1fr 1fr 36px;gap:6px;margin-bottom:6px}
+.wrow button{border:1px solid #dfe3ea;background:#fff;border-radius:6px;cursor:pointer}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "엑셀 데이터를 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 엑셀에서 칸들을 복사해 붙여 넣으면 탭·줄바꿈으로 나뉜 숫자를 모두 읽어요."}}, {"@type": "Question", "name": "천 단위 쉼표가 있는 숫자는요?", "acceptedAnswer": {"@type": "Answer", "text": "쉼표를 나누는 기호로 읽기 때문에 1,234 는 1과 234로 나뉘어요. 천 단위 쉼표는 빼고 넣어 주세요."}}, {"@type": "Question", "name": "표본 표준편차와 모집단 표준편차 차이는요?", "acceptedAnswer": {"@type": "Answer", "text": "표본은 제곱한 차이의 합을 n−1로, 모집단은 n으로 나눠요. 데이터가 전체가 아니라 일부라면 표본을 쓰세요."}}, {"@type": "Question", "name": "넣은 숫자가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막으로 넣은 숫자가 이 기기 브라우저에만 저장되고 서버로 보내지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>평균·표준편차 계산기</nav>
+  <h1><img class="h1ic" src="/icons/average.webp" width="32" height="32" alt="">평균 계산기 · 표준편차·중앙값</h1>
+  <p class="sub">숫자를 쉼표·띄어쓰기·줄바꿈으로 나눠 넣으세요. 엑셀에서 복사해 붙여 넣어도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="tabs" role="tablist"><button class="tab active" data-p="pa" type="button">평균·표준편차</button><button class="tab" data-p="pb" type="button">가중평균</button></div>
+  <div class="card" id="pa">
+    <div class="field"><label for="nums">숫자 넣기 (쉼표·띄어쓰기·줄바꿈 아무거나로 나눠요. 엑셀 칸을 복사해 붙여 넣어도 돼요)</label><textarea id="nums">85, 90, 78, 92, 88, 70, 95</textarea></div>
+    <div class="row"><label><input type="checkbox" id="sample" checked> 표본 표준편차 (n−1) 로 보기</label></div>
+    <div class="big-result" id="mean">—<small>평균</small></div>
+    <table class="out"><tbody id="tb"></tbody></table>
+    <div class="btn-row"><button class="btn" id="copy" type="button">결과 복사</button><button class="btn-ghost" id="sort" type="button">작은 순으로 정렬</button><button class="btn-ghost" id="clr" type="button">비우기</button></div>
+    <p class="status" id="st"></p>
+  </div>
+  <div class="card hidden" id="pb">
+    <div class="wrow"><b style="font-size:13px">값 (점수 등)</b><b style="font-size:13px">가중치 (학점·비율)</b><span></span></div>
+    <div id="wr"></div>
+    <div class="btn-row"><button class="btn-ghost" id="addw" type="button">+ 줄 추가</button></div>
+    <div class="big-result" id="wmean">—<small>가중평균</small></div>
+    <p class="note" id="wexp"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>평균·중앙값·최빈값은 어떻게 다른가요?</h2>
+<p>평균은 모두 더해 개수로 나눈 값이에요. 중앙값은 작은 순으로 세웠을 때 가운데 있는 값이고, 개수가 짝수면 가운데 두 값의 평균이에요. 최빈값은 가장 자주 나온 값이에요. 연봉·집값처럼 아주 큰 값이 몇 개 섞이면 평균이 위로 끌려가서, 이럴 땐 중앙값이 실제 모습에 더 가까워요.</p>
+<h2>표준편차란?</h2>
+<p>값들이 평균에서 얼마나 흩어져 있는지 나타내요. 각 값에서 평균을 뺀 차이를 제곱해 평균 낸 것이 분산이고, 분산의 제곱근이 표준편차예요. 표준편차가 작으면 값들이 평균 근처에 모여 있다는 뜻이에요.</p>
+<h2>표본과 모집단, 무엇을 골라야 하나요?</h2>
+<p>반 학생 전체처럼 알고 싶은 대상 전부를 넣었다면 모집단(n으로 나눔)을, 전체 중 일부를 뽑아 전체를 짐작하려면 표본(n−1로 나눔)을 고르세요. 엑셀의 STDEV.S 가 표본, STDEV.P 가 모집단이에요. 이 계산기는 처음에 표본으로 보여 줘요.</p>
+<h2>가중평균은 언제 쓰나요?</h2>
+<p>값마다 무게가 다를 때 써요. 학점이 3학점인 과목과 1학점인 과목의 성적을 그냥 평균 내면 안 되고, 학점을 가중치로 곱해 더한 뒤 학점 합으로 나눠야 해요. 가중평균 탭에서 값과 가중치를 줄마다 넣으면 계산 과정까지 보여 줘요. 학점 평균만 구한다면 <a href="/gpa">학점 계산기</a>가 더 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>엑셀 데이터를 넣을 수 있나요?</summary><p>네. 엑셀에서 칸들을 복사해 붙여 넣으면 탭·줄바꿈으로 나뉜 숫자를 모두 읽어요.</p></details><details><summary>천 단위 쉼표가 있는 숫자는요?</summary><p>쉼표를 나누는 기호로 읽기 때문에 1,234 는 1과 234로 나뉘어요. 천 단위 쉼표는 빼고 넣어 주세요.</p></details><details><summary>표본 표준편차와 모집단 표준편차 차이는요?</summary><p>표본은 제곱한 차이의 합을 n−1로, 모집단은 n으로 나눠요. 데이터가 전체가 아니라 일부라면 표본을 쓰세요.</p></details><details><summary>넣은 숫자가 저장되나요?</summary><p>마지막으로 넣은 숫자가 이 기기 브라우저에만 저장되고 서버로 보내지 않아요.</p></details></section>
+  <footer>사분위수는 엑셀 QUARTILE.INC 와 같은 방식(선형 보간)으로 계산해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const f=(n,d=4)=>{ if(!isFinite(n)) return '—'; const r=Math.round(n*10**d)/10**d; return r.toLocaleString('ko-KR',{maximumFractionDigits:d}); };
+function parse(t){ return (t.match(/-?\d+(?:,\d{3})*(?:\.\d+)?|-?\.\d+/g)||[]).map(s=>/,\d{3}(\D|$)/.test(s)&&!/\s/.test(s)?+s.replace(/,/g,''):+s.replace(/,/g,'')).filter(isFinite); }
+function splitNums(t){ return t.split(/[\s,;\t]+|\n/).map(x=>x.trim()).filter(Boolean).map(Number).filter(x=>isFinite(x)); }
+let last='';
+function calc(){ const a=splitNums($('nums').value); const n=a.length; const tb=$('tb');
+  if(!n){ $('mean').innerHTML='—<small>평균</small>'; tb.innerHTML=''; $('st').textContent='숫자를 넣어 주세요.'; return; }
+  const bad=$('nums').value.split(/[\s,;\t]+/).filter(x=>x&&!isFinite(Number(x))); $('st').textContent=bad.length?'숫자가 아닌 것 '+bad.length+'개는 뺐어요: '+bad.slice(0,5).join(' '):'';
+  const s=[...a].sort((x,y)=>x-y), sum=a.reduce((p,c)=>p+c,0), mean=sum/n;
+  const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+  const ss=a.reduce((p,c)=>p+(c-mean)**2,0), vp=ss/n, vs=n>1?ss/(n-1):NaN, smp=$('sample').checked;
+  const cnt=new Map(); a.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1)); const mx=Math.max(...cnt.values()); const modes=mx>1?[...cnt].filter(e=>e[1]===mx).map(e=>e[0]):[];
+  const q=p=>{ const h=(n-1)*p, lo=Math.floor(h); return s[lo]+(s[Math.min(lo+1,n-1)]-s[lo])*(h-lo); };
+  const sd=smp?Math.sqrt(vs):Math.sqrt(vp);
+  const rows=[['개수',n],['합계',f(sum)],['평균',f(mean)],['중앙값',f(med)],['최빈값',modes.length?modes.slice(0,5).map(x=>f(x)).join(', ')+(modes.length>5?' …':'')+' ('+mx+'번)':'없음 (모두 한 번씩)'],
+    ['최솟값',f(s[0])],['최댓값',f(s[n-1])],['범위',f(s[n-1]-s[0])],['1사분위수 (Q1)',f(q(.25))],['3사분위수 (Q3)',f(q(.75))],
+    ['표준편차 ('+(smp?'표본, n−1':'모집단, n')+')',n<2&&smp?'— (2개 이상 필요)':f(sd)],['분산 ('+(smp?'표본':'모집단')+')',n<2&&smp?'—':f(smp?vs:vp)],['변동계수 (표준편차÷평균)',mean&&isFinite(sd)?f(sd/Math.abs(mean)*100,2)+'%':'—']];
+  $('mean').innerHTML=f(mean)+'<small>평균 · '+n+'개</small>';
+  tb.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+  last=rows.map(r=>r[0]+'\t'+String(r[1]).replace(/,(?=\d{3})/g,'')).join('\n');
+  try{ localStorage.setItem('dtb_average',$('nums').value.slice(0,5000)); }catch(e){}
+}
+$('nums').addEventListener('input',calc); $('sample').onchange=calc;
+$('copy').onclick=()=>{ if(last) navigator.clipboard.writeText(last).then(()=>{ $('copy').textContent='복사했어요'; setTimeout(()=>$('copy').textContent='결과 복사',1500); }); };
+$('sort').onclick=()=>{ const a=splitNums($('nums').value).sort((x,y)=>x-y); $('nums').value=a.join(', '); calc(); };
+$('clr').onclick=()=>{ $('nums').value=''; calc(); $('nums').focus(); };
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t)); ['pa','pb'].forEach(id=>$(id).classList.toggle('hidden',id!==t.dataset.p)); });
+function wrow(v='',w=''){ const d=document.createElement('div'); d.className='wrow'; d.innerHTML='<input type="number" inputmode="decimal" placeholder="예: 4.5" aria-label="값"><input type="number" inputmode="decimal" placeholder="예: 3" aria-label="가중치"><button type="button" aria-label="이 줄 지우기">×</button>'; const [a,b]=d.querySelectorAll('input'); a.value=v; b.value=w; a.oninput=b.oninput=wcalc; d.querySelector('button').onclick=()=>{ d.remove(); wcalc(); }; $('wr').appendChild(d); }
+function wcalc(){ let sw=0, sx=0, k=0; $('wr').querySelectorAll('.wrow').forEach(r=>{ const [a,b]=r.querySelectorAll('input'); const v=parseFloat(a.value), w=parseFloat(b.value); if(isFinite(v)&&isFinite(w)&&w>0){ sw+=w; sx+=v*w; k++; } });
+  if(!sw){ $('wmean').innerHTML='—<small>가중평균</small>'; $('wexp').textContent='값과 가중치를 넣어 주세요. 가중치는 0보다 커야 해요.'; return; }
+  $('wmean').innerHTML=f(sx/sw,3)+'<small>가중평균</small>'; $('wexp').textContent='(값×가중치)의 합 '+f(sx)+' ÷ 가중치 합 '+f(sw)+' = '+f(sx/sw,3)+' · '+k+'줄 계산'; }
+$('addw').onclick=()=>wrow();
+[[4.5,3],[3.5,3],[4,2],[3,1]].forEach(x=>wrow(x[0],x[1])); wcalc();
+try{ const o=localStorage.getItem('dtb_average'); if(o) $('nums').value=o; }catch(e){}
+calc();
+</script>
+
+</body>
+</html>

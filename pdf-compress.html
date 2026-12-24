@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>PDF 압축 — 업로드 없이 PDF 용량 줄이기, 무료</title>
+<meta name="description" content="PDF 용량을 브라우저 안에서 바로 줄여요. 파일을 서버에 올리지 않아 안전하고, 약하게·보통·강하게 세 단계로 고를 수 있어요. 압축 전후 용량을 보여 주고 바로 받아요.">
+<meta name="keywords" content="pdf 압축, pdf 용량 줄이기, pdf 파일 압축, pdf 크기 줄이기, pdf 압축 사이트, 온라인 pdf 압축, pdf 용량">
+<link rel="canonical" href="https://dailyfreetoolbox.com/pdf-compress">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 압축 — 업로드 없이 PDF 용량 줄이기, 무료">
+<meta property="og:description" content="PDF 용량을 브라우저 안에서 바로 줄여요. 파일을 서버에 올리지 않아 안전하고, 약하게·보통·강하게 세 단계로 고를 수 있어요. 압축 전후 용량을 보여 주고 바로 받아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/pdf-compress">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-pdf-compress.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF 압축", "url": "https://dailyfreetoolbox.com/pdf-compress", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "PDF 용량을 브라우저 안에서 바로 줄여요. 파일을 서버에 올리지 않아 안전하고, 약하게·보통·강하게 세 단계로 고를 수 있어요. 압축 전후 용량을 보여 주고 바로 받아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.drop{border:2px dashed var(--line);border-radius:6px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.lvls label{border:1px solid #dfe3ea;border-radius:8px;padding:10px;text-align:center;cursor:pointer;font-size:14px}
+.lvls input{display:none}
+.lvls label:has(input:checked){border:2px solid var(--accent);background:#f4f7ff;font-weight:700}
+.lvls small{display:block;font-weight:400;color:var(--ink-soft);font-size:12px;margin-top:2px}
+.sz{display:flex;justify-content:center;gap:14px;align-items:center;font-size:18px;font-weight:700;margin:10px 0;flex-wrap:wrap}
+.sz .arr{color:var(--ink-soft)}
+.prog{height:8px;background:#eef0f4;border-radius:4px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일이 서버에 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PDF는 브라우저 안에서만 처리하고 어디에도 보내지 않아요. 처리용 프로그램만 인터넷에서 불러와요."}}, {"@type": "Question", "name": "압축하면 글자가 흐려지나요?", "acceptedAnswer": {"@type": "Answer", "text": "「약하게」는 대부분 눈으로 보기에 차이가 적어요. 「강하게」는 작은 글자가 조금 흐려질 수 있으니 결과를 열어 확인해 보세요."}}, {"@type": "Question", "name": "압축했는데 용량이 커졌어요.", "acceptedAnswer": {"@type": "Answer", "text": "글자 위주로 이미 작게 만들어진 PDF는 그림으로 바꾸면 더 커질 수 있어요. 이럴 땐 원본을 그대로 쓰는 것이 나아요."}}, {"@type": "Question", "name": "몇 쪽까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 제한은 없지만 기기 메모리에 따라 다르고, 수백 쪽이면 시간이 오래 걸릴 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>PDF 압축</nav>
+  <h1><img class="h1ic" src="/icons/pdf-compress.webp" width="32" height="32" alt="">PDF 압축 · PDF 용량 줄이기</h1>
+  <p class="sub">PDF를 넣고 압축 정도를 고른 뒤 압축하기를 누르세요. 파일은 이 기기에서만 처리해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <label class="drop" id="drop" for="file">📄 PDF 파일을 눌러서 고르거나 여기로 끌어 놓으세요<br><small>파일은 이 기기에서만 처리하고 어디에도 올리지 않아요</small><input type="file" id="file" accept="application/pdf,.pdf" class="hidden"></label>
+    <p id="fi" class="note"></p>
+    <div class="lvls" role="radiogroup" aria-label="압축 정도">
+      <label><input type="radio" name="lv" value="1">약하게<small>화질 우선</small></label>
+      <label><input type="radio" name="lv" value="2" checked>보통<small>추천</small></label>
+      <label><input type="radio" name="lv" value="3">강하게<small>용량 우선</small></label>
+    </div>
+    <button class="btn" id="go" type="button" disabled>압축하기</button>
+    <div class="prog hidden" id="pg"><i id="pgi"></i></div>
+    <p class="status" id="st" aria-live="polite"></p>
+  </div>
+  <div class="card hidden" id="out" style="text-align:center">
+    <div class="sz"><span id="s0"></span><span class="arr">→</span><span id="s1"></span></div>
+    <p id="rate"></p>
+    <div class="btn-row" style="justify-content:center"><a class="btn" id="dl" download>압축한 PDF 받기</a><button class="btn-ghost" id="re" type="button">다른 정도로 다시</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/pdf-merge"><img class="sic" src="/icons/pdf-merge.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 합치기</span></a><a href="/pdf-split"><img class="sic" src="/icons/pdf-split.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 분할하기</span></a><a href="/pdf-to-jpg"><img class="sic" src="/icons/pdf-to-jpg.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF JPG 변환</span></a><a href="/image-to-pdf"><img class="sic" src="/icons/image-to-pdf.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 PDF 변환</span></a><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>어떻게 줄이나요?</h2>
+<p>PDF의 각 쪽을 브라우저 안에서 그림으로 그린 뒤, 고른 정도에 맞게 해상도와 JPG 화질을 낮춰 다시 PDF로 묶어요. 스캔한 문서·사진이 많은 PDF는 용량이 크게 줄어요. 파일은 서버로 보내지 않고 이 기기 안에서만 처리하기 때문에 계약서·증명서처럼 민감한 문서도 걱정 없이 쓸 수 있어요.</p>
+<h2>압축 정도 고르기</h2>
+<table><thead><tr><th>정도</th><th class="r">해상도</th><th class="r">JPG 화질</th><th>알맞은 곳</th></tr></thead><tbody>
+<tr><td>약하게</td><td class="r">150dpi</td><td class="r">80%</td><td>인쇄할 문서</td></tr><tr><td>보통</td><td class="r">110dpi</td><td class="r">65%</td><td>메일 첨부·제출용</td></tr><tr><td>강하게</td><td class="r">80dpi</td><td class="r">50%</td><td>용량 제한이 빡빡할 때</td></tr></tbody></table>
+<h2>알아 둘 점</h2>
+<ul><li>쪽이 그림으로 바뀌어서 압축한 PDF에서는 글자를 복사·검색할 수 없어요. 글자 선택이 필요하면 원본을 쓰세요.</li><li>글자만 있는 작은 PDF는 오히려 용량이 커질 수 있어요. 그럴 땐 결과에 알려 드려요.</li><li>쪽 수가 많으면 휴대폰에서는 시간이 걸리고 메모리가 모자랄 수 있어요. 컴퓨터에서 하면 더 빨라요.</li><li>비밀번호가 걸린 PDF는 처리할 수 없어요.</li></ul>
+<p>필요한 쪽만 남기면 용량이 더 줄어요. <a href="/pdf-split">PDF 나누기</a>로 쪽을 골라낸 뒤 압축해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>파일이 서버에 올라가나요?</summary><p>아니요. PDF는 브라우저 안에서만 처리하고 어디에도 보내지 않아요. 처리용 프로그램만 인터넷에서 불러와요.</p></details><details><summary>압축하면 글자가 흐려지나요?</summary><p>「약하게」는 대부분 눈으로 보기에 차이가 적어요. 「강하게」는 작은 글자가 조금 흐려질 수 있으니 결과를 열어 확인해 보세요.</p></details><details><summary>압축했는데 용량이 커졌어요.</summary><p>글자 위주로 이미 작게 만들어진 PDF는 그림으로 바꾸면 더 커질 수 있어요. 이럴 땐 원본을 그대로 쓰는 것이 나아요.</p></details><details><summary>몇 쪽까지 되나요?</summary><p>정해진 제한은 없지만 기기 메모리에 따라 다르고, 수백 쪽이면 시간이 오래 걸릴 수 있어요.</p></details></section>
+  <footer>PDF 처리는 오픈소스 pdf.js(Apache-2.0)와 pdf-lib(MIT)로 브라우저 안에서 해요. 파일은 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+const LV={1:{dpi:150,q:.8},2:{dpi:110,q:.65},3:{dpi:80,q:.5}};
+let file=null, url=null;
+const kb=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function pick(f){ if(!f) return; if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){ $('st').textContent='PDF 파일만 넣을 수 있어요.'; return; }
+  file=f; $('fi').textContent='고른 파일: '+f.name+' ('+kb(f.size)+')'; $('go').disabled=false; $('st').textContent=''; $('out').classList.add('hidden'); }
+$('file').onchange=e=>{ pick(e.target.files[0]); e.target.value=''; };
+const dp=$('drop'); ['dragenter','dragover'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.add('on'); })); ['dragleave','drop'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.remove('on'); }));
+dp.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+async function run(){ if(!file) return; if(!window.pdfjsLib||!window.PDFLib){ $('st').textContent='PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; return; }
+  const lv=LV[document.querySelector('input[name=lv]:checked').value]; $('go').disabled=true; $('pg').classList.remove('hidden'); $('out').classList.add('hidden');
+  try{
+    const buf=await file.arrayBuffer(); let pdf;
+    try{ pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise; }catch(e){ throw new Error(e&&e.name==='PasswordException'?'비밀번호가 걸린 PDF는 압축할 수 없어요.':'PDF를 열 수 없어요. 파일이 손상됐을 수 있어요.'); }
+    const out=await PDFLib.PDFDocument.create(); const cv=document.createElement('canvas'), cx=cv.getContext('2d');
+    for(let i=1;i<=pdf.numPages;i++){ $('st').textContent=i+' / '+pdf.numPages+' 쪽 처리 중…'; $('pgi').style.width=(i/pdf.numPages*100)+'%';
+      const pg=await pdf.getPage(i); const v1=pg.getViewport({scale:1}); const sc=Math.min(lv.dpi/72, 4000/Math.max(v1.width,v1.height)); const vp=pg.getViewport({scale:sc});
+      cv.width=Math.ceil(vp.width); cv.height=Math.ceil(vp.height); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx,viewport:vp}).promise;
+      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',lv.q)); const img=await out.embedJpg(await blob.arrayBuffer());
+      const p=out.addPage([v1.width,v1.height]); p.drawImage(img,{x:0,y:0,width:v1.width,height:v1.height}); pg.cleanup(); }
+    const bytes=await out.save(); const n=bytes.length;
+    if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    $('dl').href=url; $('dl').download=file.name.replace(/\.pdf$/i,'')+'-압축.pdf';
+    $('s0').textContent=kb(file.size); $('s1').textContent=kb(n);
+    const r=Math.round((1-n/file.size)*100);
+    $('rate').textContent=r>0?r+'% 줄었어요. 글자는 그림으로 바뀌어 복사·검색이 안 돼요.':'원본보다 줄지 않았어요. 이미 압축된 PDF예요. 원본을 그대로 쓰거나 「강하게」로 해 보세요.';
+    $('out').classList.remove('hidden'); $('st').textContent='끝났어요. '+pdf.numPages+'쪽';
+    if(typeof gtag==='function') gtag('event','pdf_compressed',{pages:pdf.numPages,saved:r});
+  }catch(e){ $('st').textContent=e.message||'압축하지 못했어요.'; }
+  $('go').disabled=false; $('pg').classList.add('hidden'); }
+$('go').onclick=run; $('re').onclick=()=>{ $('out').classList.add('hidden'); window.scrollTo({top:$('drop').getBoundingClientRect().top+scrollY-80,behavior:'smooth'}); };
+</script>
+
+</body>
+</html>

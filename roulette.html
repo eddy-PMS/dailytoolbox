@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>돌림판 — 온라인 룰렛 돌리기, 항목·비율 정하고 링크로 공유</title>
+<meta name="description" content="항목을 적고 돌리기를 누르면 원판이 돌아가 하나를 골라 줘요. 항목별 비율(칸 크기) 조절, 뽑힌 항목 빼기, 링크로 같은 돌림판 공유까지 무료.">
+<meta name="keywords" content="돌림판, 룰렛 돌리기, 룰렛, 온라인 돌림판, 랜덤 룰렛, 점심 메뉴 돌림판, 벌칙 룰렛">
+<link rel="canonical" href="https://dailyfreetoolbox.com/roulette">
+<meta property="og:type" content="website">
+<meta property="og:title" content="돌림판 — 온라인 룰렛 돌리기, 항목·비율 정하고 링크로 공유">
+<meta property="og:description" content="항목을 적고 돌리기를 누르면 원판이 돌아가 하나를 골라 줘요. 항목별 비율(칸 크기) 조절, 뽑힌 항목 빼기, 링크로 같은 돌림판 공유까지 무료.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/roulette">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-roulette.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "돌림판", "url": "https://dailyfreetoolbox.com/roulette", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "항목을 적고 돌리기를 누르면 원판이 돌아가 하나를 골라 줘요. 항목별 비율(칸 크기) 조절, 뽑힌 항목 빼기, 링크로 같은 돌림판 공유까지 무료."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d6452f; --accent-deep:#a8321f; }
+.wheelbox{position:relative;width:100%;max-width:360px;margin:0 auto}
+.wheelbox canvas{width:100%;height:auto;display:block}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #222;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));z-index:2}
+.res{text-align:center;font-size:24px;font-weight:800;min-height:36px;margin:12px 0 4px}
+.items .it{display:flex;gap:6px;align-items:center;margin:6px 0}
+.items .it input[type=text]{flex:1}
+.items .it select{width:76px}
+.items .it .del{border:0;background:none;color:#9aa1ad;font-size:20px;cursor:pointer;min-width:32px}
+.hist{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.7}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "항목은 몇 개까지 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2개부터 30개까지 넣을 수 있어요. 항목이 많으면 글자가 작아지고 긴 이름은 줄여서 보여 줘요."}}, {"@type": "Question", "name": "비율은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "칸 크기예요. ×2 로 하면 ×1 인 항목보다 칸이 두 배 크고, 뽑힐 확률도 두 배예요."}}, {"@type": "Question", "name": "결과를 미리 정해 둘 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 멈출 칸은 누를 때마다 암호용 난수로 새로 정해요. 확률은 칸 크기와 같아요."}}, {"@type": "Question", "name": "항목이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에 저장돼서 다음에 열어도 그대로 있어요. 링크 복사로 다른 사람에게 같은 항목을 보낼 수도 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d6452f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>돌림판</nav>
+  <h1><img class="h1ic" src="/icons/roulette.webp" width="32" height="32" alt="">돌림판 · 룰렛 돌리기</h1>
+  <p class="sub">항목을 적고 돌리기를 누르세요. 비율을 바꾸면 칸이 커져서 더 잘 걸려요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="wheelbox"><div class="pin" aria-hidden="true"></div><canvas id="wh" width="720" height="720" aria-label="돌림판"></canvas></div>
+    <div class="res" id="res" aria-live="polite">돌리기를 눌러 보세요</div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="spin" type="button">돌리기</button></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><label><input type="checkbox" id="rm" style="width:auto;min-height:0"> 뽑힌 항목은 다음 판에서 빼기</label></div>
+    <div class="hist" id="hist"></div>
+  </div>
+  <div class="card">
+    <h2>항목 (비율은 칸 크기)</h2>
+    <div class="items" id="items"></div>
+    <div class="btn-row"><button class="btn-ghost" id="add" type="button">+ 항목 추가</button><button class="btn-ghost" id="bulk" type="button">한꺼번에 입력</button><button class="btn-ghost" id="share" type="button">링크 복사</button><button class="btn-ghost" id="reset" type="button">기본값</button></div>
+    <div id="bulkbox" class="hidden" style="margin-top:10px"><textarea id="bulkta" placeholder="한 줄에 하나씩 적으세요"></textarea><div class="btn-row"><button class="btn" id="bulkok" type="button">적용</button></div></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/dice"><img class="sic" src="/icons/dice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주사위·동전 던지기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/fortune"><img class="sic" src="/icons/fortune.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사주 보기 & 오늘의 운세·궁합</span></a><a href="/balance-game"><img class="sic" src="/icons/balance-game.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>밸런스 게임 생성기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>돌림판 쓰는 법</h2>
+<ol><li>항목 칸에 고를 것들을 적어요. 한꺼번에 입력을 누르면 여러 줄을 붙여 넣을 수 있어요.</li><li>더 잘 걸리게 하고 싶은 항목은 비율을 ×2, ×3 으로 올려요. 칸이 그만큼 커져요.</li><li>돌리기(또는 원판)를 누르면 약 5초 동안 돌다가 멈춰요. 맨 위 화살표가 가리키는 칸이 결과예요.</li></ol>
+<h2>결과는 공정한가요?</h2>
+<p>멈출 칸은 돌리기를 누르는 순간 브라우저의 암호용 난수로 정해지고, 각 칸이 뽑힐 확률은 칸 크기(비율)와 같아요. 비율이 모두 ×1 이면 모든 항목의 확률이 같아요. 예를 들어 6개 항목이면 각각 1/6 이에요.</p>
+<h2>링크로 공유하기</h2>
+<p>링크 복사를 누르면 지금 항목과 비율이 담긴 주소가 복사돼요. 단톡방에 보내면 친구도 같은 돌림판을 열어 직접 돌려 볼 수 있어요. 항목은 주소 안에만 들어가고 서버에 저장되지 않아요.</p>
+<h2>이럴 때 써요</h2>
+<p>점심 메뉴 고르기, 발표 순서, 벌칙 정하기, 경품 추첨, 수업 시간 발표자 뽑기에 써요. 이름을 여러 명 한 번에 뽑거나 순서를 섞으려면 <a href="/random-pick">랜덤 뽑기</a>, 짝을 정하려면 <a href="/ladder">사다리타기</a>가 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>항목은 몇 개까지 넣을 수 있나요?</summary><p>2개부터 30개까지 넣을 수 있어요. 항목이 많으면 글자가 작아지고 긴 이름은 줄여서 보여 줘요.</p></details><details><summary>비율은 무엇인가요?</summary><p>칸 크기예요. ×2 로 하면 ×1 인 항목보다 칸이 두 배 크고, 뽑힐 확률도 두 배예요.</p></details><details><summary>결과를 미리 정해 둘 수 있나요?</summary><p>아니요. 멈출 칸은 누를 때마다 암호용 난수로 새로 정해요. 확률은 칸 크기와 같아요.</p></details><details><summary>항목이 저장되나요?</summary><p>이 기기 브라우저에 저장돼서 다음에 열어도 그대로 있어요. 링크 복사로 다른 사람에게 같은 항목을 보낼 수도 있어요.</p></details></section>
+  <footer>결과는 브라우저 암호용 난수로 정해요. 돈이 걸린 내기에는 쓰지 마세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#e8533f','#f2a33a','#f5d04c','#6cc070','#3fa7d6','#5b6ee1','#a05bd6','#e05ca6','#2fb5a3','#ff8c5a','#8bc34a','#7986cb'];
+const DEF=[['김치찌개',1],['돈가스',1],['짜장면',1],['비빔밥',1],['쌀국수',1],['샌드위치',1]];
+let items=DEF.map(x=>x.slice()), rot=0, spinning=false, hist=[];
+function rnd(){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296; }
+function load(){
+  try{ if(location.hash.length>1){ const v=JSON.parse(decodeURIComponent(location.hash.slice(1))); if(Array.isArray(v)&&v.length) return v.map(x=>[String(x[0]).slice(0,30),Math.min(10,Math.max(1,+x[1]||1))]); } }catch(e){}
+  try{ const v=JSON.parse(localStorage.getItem('dtb_roulette')||'null'); if(Array.isArray(v)&&v.length) return v; }catch(e){}
+  return DEF.map(x=>x.slice());
+}
+function save(){ try{ localStorage.setItem('dtb_roulette',JSON.stringify(items)); }catch(e){} }
+function live(){ return items.filter(x=>x[0].trim()); }
+function draw(){
+  const c=$('wh'), g=c.getContext('2d'), R=c.width/2, L=live(); g.clearRect(0,0,c.width,c.height);
+  if(!L.length){ g.fillStyle='#eee'; g.beginPath(); g.arc(R,R,R-8,0,7); g.fill(); return; }
+  const tot=L.reduce((a,x)=>a+x[1],0); let a=rot;
+  L.forEach((x,i)=>{ const sw=x[1]/tot*Math.PI*2;
+    g.beginPath(); g.moveTo(R,R); g.arc(R,R,R-8,a,a+sw); g.closePath(); g.fillStyle=COLORS[i%COLORS.length]; g.fill(); g.strokeStyle='#fff'; g.lineWidth=3; g.stroke();
+    g.save(); g.translate(R,R); g.rotate(a+sw/2); g.textAlign='right'; g.textBaseline='middle'; g.fillStyle='#fff';
+    const fs=Math.max(18,Math.min(40,sw*R*0.45)); g.font='700 '+fs+'px sans-serif'; g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=4;
+    let t=x[0].trim(); while(g.measureText(t).width>R*0.62&&t.length>1) t=t.slice(0,-1); if(t!==x[0].trim()) t+='…';
+    g.fillText(t,R-30,0); g.restore(); a+=sw; });
+  g.beginPath(); g.arc(R,R,34,0,7); g.fillStyle='#fff'; g.fill(); g.strokeStyle='#222'; g.lineWidth=4; g.stroke();
+}
+function list(){
+  $('items').innerHTML='';
+  items.forEach((x,i)=>{ const d=document.createElement('div'); d.className='it';
+    d.innerHTML='<input type="text" maxlength="30" aria-label="항목 '+(i+1)+'"><select aria-label="비율">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">×'+n+'</option>').join('')+'</select><button class="del" type="button" aria-label="삭제">×</button>';
+    const [t,s,b]=d.children; t.value=x[0]; s.value=x[1];
+    t.oninput=()=>{ x[0]=t.value; draw(); save(); }; s.onchange=()=>{ x[1]=+s.value; draw(); save(); };
+    b.onclick=()=>{ if(items.length<=2) return; items.splice(i,1); list(); draw(); save(); };
+    $('items').appendChild(d); });
+}
+function spin(){
+  const L=live(); if(spinning||L.length<2){ if(L.length<2) $('res').textContent='항목을 2개 이상 넣어 주세요'; return; }
+  const tot=L.reduce((a,x)=>a+x[1],0); let r=rnd()*tot, win=0; for(let i=0;i<L.length;i++){ r-=L[i][1]; if(r<0){ win=i; break; } }
+  let st=0; for(let i=0;i<win;i++) st+=L[i][1]/tot*Math.PI*2; const sw=L[win][1]/tot*Math.PI*2;
+  const t=st+sw*(0.12+0.76*rnd()), TAU=Math.PI*2;
+  let target=1.5*Math.PI-t; target=((target%TAU)+TAU)%TAU; let base=rot-(rot%TAU); let end=base+target+TAU*(6+Math.floor(rnd()*3)); if(end-rot<TAU*5) end+=TAU;
+  const from=rot, dur=4800, t0=performance.now(); spinning=true; $('spin').disabled=true; $('res').textContent='두구두구…';
+  (function f(now){ const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4); rot=from+(end-from)*e; draw();
+    if(p<1) requestAnimationFrame(f); else { spinning=false; $('spin').disabled=false; const name=L[win][0].trim(); $('res').textContent='🎉 '+name;
+      if(navigator.vibrate) navigator.vibrate(60); hist.unshift(name); $('hist').textContent='지난 결과: '+hist.slice(0,10).join(' → ');
+      if($('rm').checked){ const k=items.indexOf(L[win]); if(k>=0&&live().length>2){ items.splice(k,1); setTimeout(()=>{ list(); draw(); save(); },900); } }
+      if(typeof gtag==='function') gtag('event','roulette_spin',{items:L.length}); } })(t0);
+}
+$('spin').onclick=spin; $('wh').onclick=spin;
+$('add').onclick=()=>{ if(items.length>=30) return; items.push(['',1]); list(); draw(); const ins=$('items').querySelectorAll('input'); ins[ins.length-1].focus(); };
+$('bulk').onclick=()=>{ $('bulkbox').classList.toggle('hidden'); $('bulkta').value=items.map(x=>x[0]).join('\n'); };
+$('bulkok').onclick=()=>{ const v=$('bulkta').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30); if(v.length<2) return; items=v.map(s=>[s.slice(0,30),1]); list(); draw(); save(); $('bulkbox').classList.add('hidden'); };
+$('reset').onclick=()=>{ items=DEF.map(x=>x.slice()); list(); draw(); save(); };
+$('share').onclick=()=>{ const u=location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(live())); navigator.clipboard.writeText(u).then(()=>{ $('share').textContent='링크를 복사했어요'; setTimeout(()=>$('share').textContent='링크 복사',1500); }); };
+items=load(); list(); draw();
+</script>
+
+</body>
+</html>

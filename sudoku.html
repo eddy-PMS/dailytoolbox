@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>스도쿠 — 무료 온라인 스도쿠, 쉬움부터 아주 어려움까지 메모·힌트</title>
+<meta name="description" content="9×9 스도쿠를 4단계 난이도로 무료로 풀어요. 매번 답이 하나뿐인 새 문제가 만들어지고, 메모·힌트·되돌리기·틀린 칸 표시가 있어요. 하던 판은 자동 저장돼요.">
+<meta name="keywords" content="스도쿠, 스도쿠 게임, 온라인 스도쿠, 무료 스도쿠, 스도쿠 어려움, 숫자 퍼즐, 넘버 플레이스">
+<link rel="canonical" href="https://dailyfreetoolbox.com/sudoku">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스도쿠 — 무료 온라인 스도쿠, 쉬움부터 아주 어려움까지 메모·힌트">
+<meta property="og:description" content="9×9 스도쿠를 4단계 난이도로 무료로 풀어요. 매번 답이 하나뿐인 새 문제가 만들어지고, 메모·힌트·되돌리기·틀린 칸 표시가 있어요. 하던 판은 자동 저장돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/sudoku">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-sudoku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "스도쿠", "url": "https://dailyfreetoolbox.com/sudoku", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "9×9 스도쿠를 4단계 난이도로 무료로 풀어요. 매번 답이 하나뿐인 새 문제가 만들어지고, 메모·힌트·되돌리기·틀린 칸 표시가 있어요. 하던 판은 자동 저장돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar select{width:auto}
+.tm{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
+.board{display:grid;grid-template-columns:repeat(9,1fr);max-width:450px;margin:0 auto;border:2px solid #1d2330;border-radius:4px;background:#1d2330;gap:1px;user-select:none;touch-action:manipulation}
+.c{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5.4vw,26px);cursor:pointer;position:relative;color:#2457c5;font-weight:600}
+.c.g{color:#1d2330;font-weight:700}
+.c{box-sizing:border-box;min-width:0}
+.c:nth-child(9n+3),.c:nth-child(9n+6){border-right:2px solid #1d2330}
+.c.r3{border-bottom:2px solid #1d2330}
+.c.peer{background:#eef2fa}
+.c.same{background:#d9e4fb}
+.c.sel{background:#b9cdf7}
+.c.bad{color:#d33}
+.c.bad.g{background:#fde8e8}
+.c .m{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(8px,2.2vw,11px);color:#6b7383;font-weight:500;line-height:1}
+.c .m span{display:flex;align-items:center;justify-content:center}
+.pad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;max-width:450px;margin:12px auto 0}
+.pad button{height:48px;font-size:22px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-weight:600;color:#1d2330;position:relative}
+.pad button small{position:absolute;right:4px;bottom:2px;font-size:10px;color:#8a92a3;font-weight:400}
+.pad button.done{opacity:.35}
+.acts{display:flex;gap:6px;max-width:450px;margin:8px auto 0}
+.acts button{flex:1;height:44px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px}
+.acts button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.win{text-align:center}
+.win b{font-size:22px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스도쿠는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 가입 없이 무료로 몇 판이든 풀 수 있어요."}}, {"@type": "Question", "name": "풀던 판이 사라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 기기 브라우저에 자동 저장돼서 다시 들어오면 이어서 풀 수 있어요."}}, {"@type": "Question", "name": "틀린 숫자는 어떻게 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 줄·칸에 겹치는 숫자는 빨간색으로 보여 줘요. 막히면 힌트로 한 칸을 정답으로 채울 수 있어요."}}, {"@type": "Question", "name": "최고 기록은 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "난이도별로 이 기기에만 저장돼요. 힌트를 쓴 판은 기록에 넣지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>스도쿠</nav>
+  <h1><img class="h1ic" src="/icons/sudoku.webp" width="32" height="32" alt="">스도쿠 · 무료 온라인 스도쿠 게임</h1>
+  <p class="sub">빈칸에 1~9를 넣어 가로줄·세로줄·3×3 칸마다 숫자가 한 번씩만 나오게 하세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="bar">
+      <label>난이도 <select id="lv" aria-label="난이도"><option value="0">쉬움</option><option value="1" selected>보통</option><option value="2">어려움</option><option value="3">아주 어려움</option></select></label>
+      <span class="tm" id="tm" aria-label="걸린 시간">00:00</span>
+      <button class="btn-ghost" id="newg" type="button">새 문제</button>
+    </div>
+    <div class="board" id="bd" role="grid" aria-label="스도쿠 판"></div>
+    <div class="pad" id="pad"></div>
+    <div class="acts"><button id="memo" type="button" aria-pressed="false">✏️ 메모</button><button id="erase" type="button">지우기</button><button id="undo" type="button">되돌리기</button><button id="hint" type="button">💡 힌트</button></div>
+    <p class="status" id="st" aria-live="polite"></p>
+  </div>
+  <div class="card win hidden" id="win"><b>🎉 다 풀었어요!</b><p id="winTxt"></p><div class="btn-row" style="justify-content:center"><button class="btn" id="again" type="button">새 문제 풀기</button></div></div>
+  <div class="card"><h2>내 최고 기록</h2><div class="stat-grid" id="best"></div><p class="note">기록은 이 기기 브라우저에만 저장돼요. 힌트를 쓴 판은 기록에 넣지 않아요.</p></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/order"><img class="sic" src="/icons/order.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 순서 누르기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>스도쿠 규칙</h2>
+<p>9×9 판의 빈칸에 1부터 9까지 숫자를 넣어요. 가로 한 줄, 세로 한 줄, 굵은 선으로 나뉜 3×3 칸 안에 같은 숫자가 두 번 나오면 안 돼요. 처음부터 적혀 있는 진한 숫자는 바꿀 수 없어요.</p>
+<h2>난이도는 어떻게 다른가요?</h2>
+<p>처음에 주어지는 숫자 개수로 나눴어요. 쉬움 40개, 보통 34개, 어려움 28개, 아주 어려움 24개 안팎이에요. 문제는 열 때마다 새로 만들고, 답이 딱 하나인지 확인한 문제만 내요.</p>
+<h2>메모 기능 쓰는 법</h2>
+<p>✏️ 메모를 켜고 숫자를 누르면 칸에 작은 후보 숫자가 적혀요. 어떤 칸에 숫자를 확정하면 같은 줄·칸의 메모에서 그 숫자가 저절로 지워져요. 칸을 누르면 같은 숫자가 진하게 표시되어 어디에 이미 있는지 한눈에 보여요.</p>
+<h2>처음 푸는 분을 위한 요령</h2>
+<ul><li>숫자가 많이 채워진 줄이나 3×3 칸부터 보세요. 빈칸이 하나뿐이면 남은 숫자가 바로 답이에요.</li><li>한 숫자를 정해(예: 5) 판 전체에서 5가 들어갈 수 있는 자리를 찾아보세요.</li><li>막히면 메모로 후보를 적어 두고, 후보가 하나만 남은 칸을 찾으세요.</li></ul>
+<p>키보드로도 풀 수 있어요: 방향키로 칸 이동, 1~9 입력, Backspace 지우기, M 메모 켜고 끄기. 숫자 퍼즐을 더 즐기려면 <a href="/nonogram">네모로직</a>도 해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>스도쿠는 무료인가요?</summary><p>네. 가입 없이 무료로 몇 판이든 풀 수 있어요.</p></details><details><summary>풀던 판이 사라지나요?</summary><p>아니요. 이 기기 브라우저에 자동 저장돼서 다시 들어오면 이어서 풀 수 있어요.</p></details><details><summary>틀린 숫자는 어떻게 알 수 있나요?</summary><p>같은 줄·칸에 겹치는 숫자는 빨간색으로 보여 줘요. 막히면 힌트로 한 칸을 정답으로 채울 수 있어요.</p></details><details><summary>최고 기록은 어디에 남나요?</summary><p>난이도별로 이 기기에만 저장돼요. 힌트를 쓴 판은 기록에 넣지 않아요.</p></details></section>
+  <footer>문제는 열 때마다 브라우저에서 새로 만들고, 답이 하나뿐인지 확인해서 내요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const LV=['쉬움','보통','어려움','아주 어려움'], CLUES=[40,34,28,24];
+const rnd=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; };
+function shuf(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const PEERS=[]; for(let i=0;i<81;i++){ const r=Math.floor(i/9), c=i%9, s=new Set(); for(let k=0;k<9;k++){ s.add(r*9+k); s.add(k*9+c); } const br=r-r%3, bc=c-c%3; for(let y=0;y<3;y++) for(let x=0;x<3;x++) s.add((br+y)*9+bc+x); s.delete(i); PEERS.push([...s]); }
+function ok(g,i,v){ return PEERS[i].every(p=>g[p]!==v); }
+function fill(g){ const i=g.indexOf(0); if(i<0) return true; for(const v of shuf([1,2,3,4,5,6,7,8,9])){ if(ok(g,i,v)){ g[i]=v; if(fill(g)) return true; g[i]=0; } } return false; }
+function count(g,lim){ let best=-1, bm=null; for(let i=0;i<81;i++) if(!g[i]){ const m=[]; for(let v=1;v<=9;v++) if(ok(g,i,v)) m.push(v); if(!m.length) return 0; if(best<0||m.length<bm.length){ best=i; bm=m; if(m.length===1) break; } }
+  if(best<0) return 1; let n=0; for(const v of bm){ g[best]=v; n+=count(g,lim-n); if(n>=lim) break; } g[best]=0; return n; }
+function make(lv){ const sol=Array(81).fill(0); fill(sol); const g=sol.slice(); let left=81;
+  for(const i of shuf([...Array(81).keys()])){ if(left<=CLUES[lv]) break; const keep=g[i]; g[i]=0; if(count(g.slice(),2)!==1) g[i]=keep; else left--; }
+  return {sol, giv:g}; }
+let S=null, sel=-1, memo=false, timer=0, hist=[];
+function save(){ try{ localStorage.setItem('dtb_sudoku',JSON.stringify(S)); }catch(e){} }
+function bests(){ try{ return JSON.parse(localStorage.getItem('dtb_sudoku_best')||'{}'); }catch(e){ return {}; } }
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function newGame(){ const lv=+$('lv').value; $('st').textContent='문제 만드는 중…'; setTimeout(()=>{ const p=make(lv); S={lv, sol:p.sol, giv:p.giv, cur:p.giv.slice(), memo:Array.from({length:81},()=>[]), sec:0, hints:0, done:false}; hist=[]; sel=-1; $('win').classList.add('hidden'); $('st').textContent=''; draw(); save(); tick(); },20); }
+function tick(){ clearInterval(timer); timer=setInterval(()=>{ if(S&&!S.done&&!document.hidden){ S.sec++; $('tm').textContent=fmt(S.sec); if(S.sec%5===0) save(); } },1000); }
+function bad(i){ const v=S.cur[i]; return v&&PEERS[i].some(p=>S.cur[p]===v); }
+function draw(){ const bd=$('bd'); bd.innerHTML=''; const sv=sel>=0?S.cur[sel]:0;
+  for(let i=0;i<81;i++){ const d=document.createElement('div'); d.className='c'; d.setAttribute('role','gridcell'); const r=Math.floor(i/9);
+    if(r===2||r===5) d.classList.add('r3'); if(S.giv[i]) d.classList.add('g');
+    if(sel>=0){ if(i===sel) d.classList.add('sel'); else if(sv&&S.cur[i]===sv) d.classList.add('same'); else if(PEERS[sel].includes(i)) d.classList.add('peer'); }
+    if(bad(i)) d.classList.add('bad');
+    if(S.cur[i]) d.textContent=S.cur[i]; else if(S.memo[i].length){ const m=document.createElement('div'); m.className='m'; for(let v=1;v<=9;v++){ const s=document.createElement('span'); s.textContent=S.memo[i].includes(v)?v:''; m.appendChild(s); } d.appendChild(m); }
+    d.setAttribute('aria-label',(r+1)+'행 '+(i%9+1)+'열 '+(S.cur[i]||'빈칸'));
+    d.onclick=()=>{ sel=i; draw(); }; bd.appendChild(d); }
+  const cnt=Array(10).fill(0); S.cur.forEach(v=>cnt[v]++);
+  [...$('pad').children].forEach((b,k)=>{ b.classList.toggle('done',cnt[k+1]>=9); b.querySelector('small').textContent=9-cnt[k+1]>0?9-cnt[k+1]:''; });
+  $('tm').textContent=fmt(S.sec); }
+function put(v){ if(!S||S.done||sel<0||S.giv[sel]) return; hist.push({i:sel, v:S.cur[sel], m:S.memo[sel].slice()});
+  if(memo&&v){ if(S.cur[sel]) return; const m=S.memo[sel]; const k=m.indexOf(v); if(k<0) m.push(v); else m.splice(k,1); }
+  else { S.cur[sel]=S.cur[sel]===v?0:v; S.memo[sel]=[]; if(v&&S.cur[sel]) PEERS[sel].forEach(p=>{ const k=S.memo[p].indexOf(v); if(k>=0) S.memo[p].splice(k,1); }); }
+  draw(); save(); check(); }
+function check(){ if(S.cur.every((v,i)=>v===S.sol[i])){ S.done=true; save(); clearInterval(timer);
+  let msg=LV[S.lv]+' · '+fmt(S.sec)+(S.hints?' · 힌트 '+S.hints+'번':''); const b=bests(); const k='l'+S.lv;
+  if(!S.hints&&(!b[k]||S.sec<b[k])){ b[k]=S.sec; try{ localStorage.setItem('dtb_sudoku_best',JSON.stringify(b)); }catch(e){} msg+=' · 새 최고 기록!'; }
+  $('winTxt').textContent=msg; $('win').classList.remove('hidden'); showBest(); if(typeof gtag==='function') gtag('event','sudoku_clear',{level:LV[S.lv],sec:S.sec}); } }
+function showBest(){ const b=bests(); $('best').innerHTML=LV.map((n,i)=>'<div class="stat"><div class="num">'+(b['l'+i]?fmt(b['l'+i]):'—')+'</div><div class="label">'+n+'</div></div>').join(''); }
+for(let v=1;v<=9;v++){ const b=document.createElement('button'); b.type='button'; b.innerHTML=v+'<small></small>'; b.setAttribute('aria-label',v+' 넣기'); b.onclick=()=>put(v); $('pad').appendChild(b); }
+$('memo').onclick=()=>{ memo=!memo; $('memo').classList.toggle('on',memo); $('memo').setAttribute('aria-pressed',memo); };
+$('erase').onclick=()=>{ if(sel>=0&&!S.giv[sel]&&(S.cur[sel]||S.memo[sel].length)){ hist.push({i:sel, v:S.cur[sel], m:S.memo[sel].slice()}); S.cur[sel]=0; S.memo[sel]=[]; draw(); save(); } };
+$('undo').onclick=()=>{ const h=hist.pop(); if(!h||S.done) return; S.cur[h.i]=h.v; S.memo[h.i]=h.m; sel=h.i; draw(); save(); };
+$('hint').onclick=()=>{ if(!S||S.done) return; let i=sel; if(i<0||S.giv[i]||S.cur[i]===S.sol[i]){ const c=[]; for(let k=0;k<81;k++) if(S.cur[k]!==S.sol[k]) c.push(k); if(!c.length) return; i=c[rnd(c.length)]; }
+  hist.push({i, v:S.cur[i], m:S.memo[i].slice()}); S.cur[i]=S.sol[i]; S.memo[i]=[]; S.hints++; sel=i; draw(); save(); $('st').textContent='힌트로 한 칸을 채웠어요.'; check(); };
+$('newg').onclick=()=>{ if(S&&!S.done&&S.cur.some((v,i)=>v&&!S.giv[i])&&!confirm('지금 판을 그만두고 새 문제를 만들까요?')) return; newGame(); };
+$('again').onclick=newGame; $('lv').onchange=()=>$('newg').onclick();
+document.addEventListener('keydown',e=>{ if(!S||e.target.tagName==='SELECT'||e.target.tagName==='INPUT') return; const k=e.key;
+  if(/^[1-9]$/.test(k)){ put(+k); e.preventDefault(); } else if(k==='Backspace'||k==='Delete'||k==='0'){ $('erase').onclick(); e.preventDefault(); }
+  else if(k==='m'||k==='M'){ $('memo').onclick(); }
+  else if(k.startsWith('Arrow')){ if(sel<0) sel=0; else { const r=Math.floor(sel/9), c=sel%9; if(k==='ArrowUp') sel=((r+8)%9)*9+c; if(k==='ArrowDown') sel=((r+1)%9)*9+c; if(k==='ArrowLeft') sel=r*9+(c+8)%9; if(k==='ArrowRight') sel=r*9+(c+1)%9; } draw(); e.preventDefault(); } });
+showBest();
+try{ const o=JSON.parse(localStorage.getItem('dtb_sudoku')||'null'); if(o&&o.sol&&!o.done){ S=o; $('lv').value=S.lv; draw(); tick(); $('st').textContent='하던 판을 이어서 보여 드려요.'; } }catch(e){}
+if(!S) newGame();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>QR코드 스캔 — 카메라·사진으로 QR 읽기, 업로드 없이 주소 먼저 확인</title>
+<meta name="description" content="휴대폰·노트북 카메라나 사진·캡처 이미지로 QR코드를 읽어요. 이미지는 서버로 보내지 않고, 웹 주소는 열기 전에 어디로 가는지 먼저 보여 줘요. 와이파이 QR도 풀어 줘요.">
+<meta name="keywords" content="QR코드 스캔, QR코드 스캐너, QR 읽기, QR코드 인식, 사진 QR 스캔, 온라인 QR 스캔, 큐알코드 스캔">
+<link rel="canonical" href="https://dailyfreetoolbox.com/qr-scan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QR코드 스캔 — 카메라·사진으로 QR 읽기, 업로드 없이 주소 먼저 확인">
+<meta property="og:description" content="휴대폰·노트북 카메라나 사진·캡처 이미지로 QR코드를 읽어요. 이미지는 서버로 보내지 않고, 웹 주소는 열기 전에 어디로 가는지 먼저 보여 줘요. 와이파이 QR도 풀어 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/qr-scan">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-qr-scan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR코드 스캔", "url": "https://dailyfreetoolbox.com/qr-scan", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "휴대폰·노트북 카메라나 사진·캡처 이미지로 QR코드를 읽어요. 이미지는 서버로 보내지 않고, 웹 주소는 열기 전에 어디로 가는지 먼저 보여 줘요. 와이파이 QR도 풀어 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.cam{position:relative;background:#111;border-radius:6px;overflow:hidden;aspect-ratio:4/3;max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:14px;text-align:center}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:16%;border:3px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:18px;text-align:center;color:var(--ink-soft);font-size:14px;margin-top:12px;cursor:pointer}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.qres textarea{min-height:90px;font-size:15px}
+.kind{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:8px}
+.urlbox{background:#fff8e6;border:1px solid #f0d58a;border-radius:4px;padding:10px 12px;font-size:14px;margin-top:10px;word-break:break-all;line-height:1.6}
+.wifi td{padding:6px 8px}
+.hist{font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:1.8;word-break:break-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 카메라 화면과 사진은 브라우저 안에서만 읽고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "카메라가 켜지지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "브라우저가 카메라 권한을 막고 있을 수 있어요. 주소창의 자물쇠 아이콘에서 카메라를 허용하거나, 사진에서 읽기를 써 주세요."}}, {"@type": "Question", "name": "캡처한 QR 이미지도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이미지 파일을 고르거나 끌어 놓거나, 컴퓨터에서는 Ctrl+V 로 붙여 넣으면 읽어요."}}, {"@type": "Question", "name": "읽은 주소로 바로 이동하지 않는 이유는요?", "acceptedAnswer": {"@type": "Answer", "text": "가짜 사이트로 보내는 QR 사기를 막으려고 주소를 먼저 보여 줘요. 확인한 뒤 주소 열기를 누르세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>QR코드 스캔</nav>
+  <h1><img class="h1ic" src="/icons/qr-scan.webp" width="32" height="32" alt="">QR코드 스캔 · 사진에서 QR 읽기</h1>
+  <p class="sub">카메라를 켜서 비추거나, QR이 찍힌 사진·캡처를 넣으세요. 이미지는 내 기기 안에서만 읽어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="cam" id="cam"><span id="camMsg">카메라 켜기를 누르면 여기에 화면이 나와요.<br>QR코드를 네모 안에 맞추세요.</span></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="camOn" type="button">카메라 켜기</button><button class="btn-ghost hidden" id="camOff" type="button">카메라 끄기</button><button class="btn-ghost hidden" id="flip" type="button">카메라 바꾸기</button></div>
+    <label class="drop" id="drop" for="file">📷 사진·캡처 이미지에서 읽기 — 눌러서 고르거나, 여기로 끌어 놓거나, Ctrl+V 로 붙여 넣으세요<input type="file" id="file" accept="image/*" class="hidden"></label>
+    <p class="status" id="st" aria-live="polite"></p>
+  </div>
+  <div class="card qres hidden" id="out">
+    <span class="kind" id="kind"></span>
+    <textarea id="txt" readonly aria-label="읽은 내용"></textarea>
+    <div id="extra"></div>
+    <div class="btn-row"><button class="btn" id="copy" type="button">내용 복사</button><button class="btn-ghost hidden" id="open" type="button">주소 열기</button><button class="btn-ghost" id="again" type="button">다시 스캔</button></div>
+    <div class="hist" id="hist"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/qrcode"><img class="sic" src="/icons/qrcode.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 만들기</span></a><a href="/special-chars"><img class="sic" src="/icons/special-chars.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>특수문자 모음</span></a><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진 속 QR코드도 읽을 수 있어요</h2>
+<p>카카오톡으로 받은 QR 이미지나 화면 캡처처럼 카메라로 비추기 어려운 QR도 사진에서 읽기로 바로 풀 수 있어요. 컴퓨터에서는 캡처한 뒤 Ctrl+V 로 붙여 넣기만 하면 돼요.</p>
+<h2>업로드 없이 내 기기 안에서 읽어요</h2>
+<p>카메라 화면과 사진은 브라우저 안에서만 처리하고 서버로 보내지 않아요. 휴대폰 브라우저가 지원하면 브라우저에 들어 있는 QR 인식 기능을, 아니면 오픈소스 jsQR 라이브러리를 써요.</p>
+<h2>열기 전에 주소부터 확인하세요</h2>
+<p>QR코드로 가짜 사이트에 보내는 사기(큐싱)가 있어요. 그래서 이 스캐너는 웹 주소를 바로 열지 않고, 어느 사이트로 가는지 먼저 보여 준 뒤 「주소 열기」를 누를 때만 열어요. 주차 딱지·전단지에 붙은 QR, 은행·택배를 사칭한 문자 속 QR은 특히 주소를 잘 보세요.</p>
+<h2>읽을 수 있는 QR 종류</h2>
+<ul><li>웹 주소: 사이트 이름과 전체 주소를 보여 줘요.</li><li>와이파이: 와이파이 이름과 비밀번호를 표로 풀어 줘요.</li><li>전화번호·이메일·문자·연락처·일반 글자: 내용을 그대로 보여 주고 복사할 수 있어요.</li></ul>
+<h2>잘 안 읽힐 때</h2>
+<p>QR이 화면의 절반쯤 차도록 가까이 대고, 빛 반사가 없게 각도를 바꿔 보세요. 사진이라면 QR 부분만 크게 잘라 넣으면 잘 읽혀요. 카메라가 안 켜지면 주소창 옆 자물쇠 아이콘에서 카메라 권한을 허용해 주세요. QR코드를 직접 만들려면 <a href="/qrcode">QR코드 생성기</a>를 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 카메라 화면과 사진은 브라우저 안에서만 읽고 어디에도 보내지 않아요.</p></details><details><summary>카메라가 켜지지 않아요.</summary><p>브라우저가 카메라 권한을 막고 있을 수 있어요. 주소창의 자물쇠 아이콘에서 카메라를 허용하거나, 사진에서 읽기를 써 주세요.</p></details><details><summary>캡처한 QR 이미지도 되나요?</summary><p>네. 이미지 파일을 고르거나 끌어 놓거나, 컴퓨터에서는 Ctrl+V 로 붙여 넣으면 읽어요.</p></details><details><summary>읽은 주소로 바로 이동하지 않는 이유는요?</summary><p>가짜 사이트로 보내는 QR 사기를 막으려고 주소를 먼저 보여 줘요. 확인한 뒤 주소 열기를 누르세요.</p></details></section>
+  <footer>QR 읽기는 브라우저 기본 기능 또는 오픈소스 jsQR(Apache-2.0)을 써요. 이미지는 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let stream=null, facing='environment', timer=0, last='', hist=[], video=null, detector=null;
+if('BarcodeDetector' in window){ try{ BarcodeDetector.getSupportedFormats().then(f=>{ if(f.includes('qr_code')) detector=new BarcodeDetector({formats:['qr_code']}); }).catch(()=>{}); }catch(e){} }
+const cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+async function decode(src,w,h){
+  if(detector){ try{ const r=await detector.detect(src); if(r&&r.length) return r[0].rawValue; }catch(e){} }
+  if(typeof jsQR!=='function') return null;
+  const sc=Math.min(1,1000/Math.max(w,h)); cv.width=Math.round(w*sc); cv.height=Math.round(h*sc); cx.drawImage(src,0,0,cv.width,cv.height);
+  const d=cx.getImageData(0,0,cv.width,cv.height); const r=jsQR(d.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'}); return r?r.data:null;
+}
+function parseWifi(t){ const o={}; t.replace(/^WIFI:/i,'').replace(/([A-Z]):((?:\\.|[^;])*);/gi,(m,k,v)=>{ o[k.toUpperCase()]=v.replace(/\\(.)/g,'$1'); }); return o; }
+function show(t){
+  $('out').classList.remove('hidden'); $('txt').value=t; let kind='글자', extra='', url=null;
+  if(/^https?:\/\//i.test(t)){ kind='웹 주소'; try{ const u=new URL(t); url=u.href; extra='<div class="urlbox">이동할 곳: <b>'+esc(u.hostname)+'</b><br>'+esc(u.href)+'<br><small>모르는 주소라면 열기 전에 주소가 맞는지 꼭 확인하세요. 주소를 흉내 낸 가짜 사이트(큐싱)가 있어요.</small></div>'; }catch(e){} }
+  else if(/^WIFI:/i.test(t)){ kind='와이파이'; const w=parseWifi(t); extra='<table class="wifi"><tbody><tr><td>이름(SSID)</td><td><b>'+esc(w.S||'')+'</b></td></tr><tr><td>비밀번호</td><td><b>'+esc(w.P||'(없음)')+'</b></td></tr><tr><td>보안</td><td>'+esc(w.T||'없음')+'</td></tr></tbody></table>'; }
+  else if(/^(tel:)/i.test(t)){ kind='전화번호'; } else if(/^(mailto:|MATMSG:)/i.test(t)){ kind='이메일'; } else if(/^(SMSTO:|sms:)/i.test(t)){ kind='문자'; } else if(/^BEGIN:VCARD/i.test(t)){ kind='연락처'; } else if(/^\d{8,14}$/.test(t)){ kind='숫자'; }
+  $('kind').textContent=kind; $('extra').innerHTML=extra; $('open').classList.toggle('hidden',!url); $('open').onclick=()=>{ if(url) window.open(url,'_blank','noopener'); };
+  hist=[t,...hist.filter(x=>x!==t)].slice(0,5); $('hist').innerHTML=hist.length>1?'이번에 읽은 것: '+hist.slice(1).map(esc).join(' · '):'';
+  if(navigator.vibrate) navigator.vibrate(80);
+  if(typeof gtag==='function') gtag('event','qr_scanned',{kind});
+}
+async function loop(){ if(!stream||!video) return; if(video.readyState>=2){ const t=await decode(video,video.videoWidth,video.videoHeight); if(t&&t!==last){ last=t; show(t); stop(); $('st').textContent='읽었어요.'; return; } } timer=setTimeout(loop,180); }
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $('st').textContent='이 브라우저는 카메라를 쓸 수 없어요. 아래 사진에서 읽기를 써 주세요.'; return; }
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}); }
+  catch(e){ $('st').textContent='카메라를 켤 수 없어요. 브라우저 주소창의 카메라 권한을 허용하거나, 사진에서 읽기를 써 주세요.'; return; }
+  video=document.createElement('video'); video.setAttribute('playsinline',''); video.muted=true; video.srcObject=stream; $('cam').innerHTML=''; $('cam').appendChild(video); const f=document.createElement('div'); f.className='frame'; $('cam').appendChild(f);
+  await video.play().catch(()=>{}); last=''; $('camOn').classList.add('hidden'); $('camOff').classList.remove('hidden'); $('flip').classList.remove('hidden'); $('st').textContent='QR코드를 네모 안에 비춰 주세요.'; loop();
+}
+function stop(){ clearTimeout(timer); if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('cam').innerHTML='<span>카메라가 꺼졌어요.</span>'; $('camOn').classList.remove('hidden'); $('camOff').classList.add('hidden'); $('flip').classList.add('hidden'); }
+$('camOn').onclick=start; $('camOff').onclick=()=>{ stop(); $('st').textContent=''; };
+$('flip').onclick=()=>{ facing=facing==='environment'?'user':'environment'; stop(); start(); };
+$('again').onclick=()=>{ $('out').classList.add('hidden'); start(); };
+async function fromFile(f){ if(!f||!/^image\//.test(f.type)){ $('st').textContent='이미지 파일을 골라 주세요.'; return; }
+  $('st').textContent='읽는 중…'; const url=URL.createObjectURL(f); const img=new Image();
+  img.onload=async()=>{ let t=await decode(img,img.naturalWidth,img.naturalHeight); URL.revokeObjectURL(url);
+    if(t){ $('st').textContent='읽었어요.'; show(t); } else $('st').textContent='QR코드를 찾지 못했어요. QR이 크고 선명하게 나오도록 잘라서 다시 해 보세요.'; };
+  img.onerror=()=>{ $('st').textContent='이미지를 열 수 없어요.'; }; img.src=url; }
+$('file').onchange=e=>{ fromFile(e.target.files[0]); e.target.value=''; };
+const dp=$('drop'); ['dragenter','dragover'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.add('on'); })); ['dragleave','drop'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.remove('on'); }));
+dp.addEventListener('drop',e=>fromFile(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{ const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/')); if(it) fromFile(it.getAsFile()); });
+$('copy').onclick=()=>{ navigator.clipboard.writeText($('txt').value).then(()=>{ $('copy').textContent='복사했어요'; setTimeout(()=>$('copy').textContent='내용 복사',1500); }); };
+</script>
+
+</body>
+</html>

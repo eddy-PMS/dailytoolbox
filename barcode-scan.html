@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>바코드 스캔 — 카메라·사진으로 바코드 숫자 읽기, 설치 없이</title>
+<meta name="description" content="카메라나 사진으로 상품 바코드(EAN-13·UPC·Code 128 등)를 읽어 숫자를 보여 줘요. 검증 숫자 확인, 앞자리(880 등) 풀이, 네이버 검색까지. 이미지는 서버로 보내지 않아요.">
+<meta name="keywords" content="바코드 스캔, 바코드 스캐너, 바코드 조회, 바코드 읽기, 온라인 바코드 스캔, 사진 바코드 인식, 880 바코드">
+<link rel="canonical" href="https://dailyfreetoolbox.com/barcode-scan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="바코드 스캔 — 카메라·사진으로 바코드 숫자 읽기, 설치 없이">
+<meta property="og:description" content="카메라나 사진으로 상품 바코드(EAN-13·UPC·Code 128 등)를 읽어 숫자를 보여 줘요. 검증 숫자 확인, 앞자리(880 등) 풀이, 네이버 검색까지. 이미지는 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/barcode-scan">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-barcode-scan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "바코드 스캔", "url": "https://dailyfreetoolbox.com/barcode-scan", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "카메라나 사진으로 상품 바코드(EAN-13·UPC·Code 128 등)를 읽어 숫자를 보여 줘요. 검증 숫자 확인, 앞자리(880 등) 풀이, 네이버 검색까지. 이미지는 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.cam{position:relative;background:#111;border-radius:6px;overflow:hidden;aspect-ratio:4/3;max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:14px;text-align:center}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;left:8%;right:8%;top:32%;bottom:32%;border:3px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
+.cam .frame:after{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:2px solid #f33}
+.drop{border:2px dashed var(--line);border-radius:6px;padding:18px;text-align:center;color:var(--ink-soft);font-size:14px;margin-top:12px;cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.code{font-size:28px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;word-break:break-all;text-align:center;margin:6px 0}
+.kind{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+.info{font-size:14px;line-height:1.8;margin-top:8px}
+.hist{font-size:13px;color:var(--ink-soft);margin-top:10px;line-height:1.8;word-break:break-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "바코드로 상품 정보를 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "바코드에는 숫자만 들어 있어요. 숫자를 읽은 뒤 「네이버에서 찾기」로 상품을 검색해 볼 수 있어요."}}, {"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 카메라 화면과 사진은 브라우저 안에서만 읽고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "카메라가 켜지지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "주소창의 자물쇠 아이콘에서 카메라 권한을 허용해 주세요. 그래도 안 되면 사진에서 읽기를 쓰세요."}}, {"@type": "Question", "name": "880 바코드는 국산인가요?", "acceptedAnswer": {"@type": "Answer", "text": "880은 한국에서 번호를 받은 업체라는 뜻이에요. 실제 만든 나라(원산지)는 포장 표시로 확인해야 해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js" defer></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>바코드 스캔</nav>
+  <h1><img class="h1ic" src="/icons/barcode-scan.webp" width="32" height="32" alt="">바코드 스캔 · 사진으로 바코드 읽기</h1>
+  <p class="sub">카메라를 켜고 바코드를 빨간 선에 맞추거나, 바코드 사진을 넣으세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="cam" id="cam"><span>카메라 켜기를 누르고<br>바코드를 빨간 선에 가로로 맞추세요.</span></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="camOn" type="button">카메라 켜기</button><button class="btn-ghost hidden" id="camOff" type="button">카메라 끄기</button></div>
+    <label class="drop" id="drop" for="file">📷 바코드 사진에서 읽기 — 눌러서 고르거나, 끌어 놓거나, Ctrl+V 로 붙여 넣으세요<input type="file" id="file" accept="image/*" class="hidden"></label>
+    <p class="status" id="st" aria-live="polite"></p>
+  </div>
+  <div class="card hidden" id="out" style="text-align:center">
+    <span class="kind" id="kind"></span>
+    <div class="code" id="code"></div>
+    <div class="info" id="info"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="copy" type="button">숫자 복사</button><a class="btn-ghost" id="srch" target="_blank" rel="noopener">네이버에서 찾기</a><button class="btn-ghost" id="again" type="button">다시 스캔</button></div>
+    <div class="hist" id="hist"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/qr-scan"><img class="sic" src="/icons/qr-scan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 스캔</span></a><a href="/qrcode"><img class="sic" src="/icons/qrcode.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 만들기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/special-chars"><img class="sic" src="/icons/special-chars.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>특수문자 모음</span></a><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>읽을 수 있는 바코드</h2>
+<p>마트 상품에 붙은 EAN-13(13자리)·EAN-8, 미국 상품의 UPC-A·UPC-E, 택배·물류에서 쓰는 Code 128·Code 39·ITF, 도서관 등의 Codabar를 읽어요. 휴대폰 브라우저에 바코드 인식 기능이 있으면 그것을, 없으면 오픈소스 ZXing 라이브러리를 써요.</p>
+<h2>잘 읽히게 하는 법</h2>
+<ul><li>바코드를 빨간 선과 나란하게 가로로 두고, 화면 너비의 절반 이상 차도록 하세요.</li><li>너무 가까우면 초점이 흐려져요. 한 뼘쯤 떨어뜨렸다가 천천히 가까이 대 보세요.</li><li>비닐 포장에 빛이 반사되면 각도를 조금 기울이세요.</li><li>카메라가 안 되면 바코드를 사진으로 찍어 사진에서 읽기로 넣어도 돼요.</li></ul>
+<h2>880으로 시작하면 국산인가요?</h2>
+<p>상품 바코드의 앞 세 자리는 그 업체가 번호를 받은 나라(GS1 회원 기관)를 뜻해요. 880은 GS1 Korea에서 받은 번호라 한국 업체 상품이라는 뜻이지, 그 나라에서 만들었다는 뜻은 아니에요. 원산지는 포장에 적힌 표시를 확인하세요. 978·979로 시작하면 책의 ISBN이에요.</p>
+<h2>마지막 자리는 검증 숫자예요</h2>
+<p>EAN·UPC 바코드의 맨 끝 숫자는 앞자리로 계산한 검증 숫자예요. 이 스캐너는 읽은 숫자로 검증 숫자를 다시 계산해서 맞는지 알려 줘요. 맞지 않으면 잘못 읽었을 수 있으니 다시 스캔해 보세요. QR코드를 읽으려면 <a href="/qr-scan">QR코드 스캔</a>을 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>바코드로 상품 정보를 알 수 있나요?</summary><p>바코드에는 숫자만 들어 있어요. 숫자를 읽은 뒤 「네이버에서 찾기」로 상품을 검색해 볼 수 있어요.</p></details><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 카메라 화면과 사진은 브라우저 안에서만 읽고 어디에도 보내지 않아요.</p></details><details><summary>카메라가 켜지지 않아요.</summary><p>주소창의 자물쇠 아이콘에서 카메라 권한을 허용해 주세요. 그래도 안 되면 사진에서 읽기를 쓰세요.</p></details><details><summary>880 바코드는 국산인가요?</summary><p>880은 한국에서 번호를 받은 업체라는 뜻이에요. 실제 만든 나라(원산지)는 포장 표시로 확인해야 해요.</p></details></section>
+  <footer>바코드 읽기는 브라우저 기본 기능 또는 오픈소스 ZXing(Apache-2.0)을 써요. 이미지는 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let reader=null, detector=null, scanning=false, hist=[], video=null;
+const FMT_KO={EAN_13:'EAN-13',ean_13:'EAN-13',EAN_8:'EAN-8',ean_8:'EAN-8',UPC_A:'UPC-A',upc_a:'UPC-A',UPC_E:'UPC-E',upc_e:'UPC-E',CODE_128:'Code 128',code_128:'Code 128',CODE_39:'Code 39',code_39:'Code 39',ITF:'ITF',itf:'ITF',CODABAR:'Codabar',codabar:'Codabar',QR_CODE:'QR코드',qr_code:'QR코드'};
+if('BarcodeDetector' in window){ try{ BarcodeDetector.getSupportedFormats().then(f=>{ const want=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'].filter(x=>f.includes(x)); if(want.includes('ean_13')) detector=new BarcodeDetector({formats:want}); }).catch(()=>{}); }catch(e){} }
+function getReader(){ if(!reader&&window.ZXing){ const h=new Map(); h.set(ZXing.DecodeHintType.TRY_HARDER,true); reader=new ZXing.BrowserMultiFormatReader(h); } return reader; }
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function eanOk(c){ if(!/^\d{8}$|^\d{12,13}$/.test(c)) return null; const d=c.padStart(13,'0').split('').map(Number); if(c.length===8){ const e=c.split('').map(Number); const s=e.slice(0,7).reduce((p,v,i)=>p+v*(i%2?1:3),0); return (10-s%10)%10===e[7]; } const s=d.slice(0,12).reduce((p,v,i)=>p+v*(i%2?3:1),0); return (10-s%10)%10===d[12]; }
+function country(c){ if(c.length!==13) return ''; const p=+c.slice(0,3); if(p===880) return '대한민국에 등록된 업체 번호(880)'; if(p===978||p===979) return '책 번호(ISBN)'; if(p>=450&&p<=459||p>=490&&p<=499) return '일본에 등록된 업체 번호'; if(p>=690&&p<=699) return '중국에 등록된 업체 번호'; if(p<=139) return '미국·캐나다에 등록된 업체 번호'; if(p>=400&&p<=440) return '독일에 등록된 업체 번호'; if(p===977) return '잡지 번호(ISSN)'; if(p>=200&&p<=299) return '가게 안에서만 쓰는 번호(저울·자체 바코드 등)'; return ''; }
+function show(text,fmt){
+  $('out').classList.remove('hidden'); $('code').textContent=text; const f=FMT_KO[fmt]||String(fmt||'바코드'); $('kind').textContent=f;
+  let info=[]; const ok=eanOk(text);
+  if(ok===true) info.push('✅ 검증 숫자(맨 끝 자리)가 맞아요.'); else if(ok===false) info.push('⚠️ 검증 숫자가 맞지 않아요. 다시 스캔해 보세요.');
+  const c=country(text); if(c) info.push('앞자리: '+c+'. 바코드 앞자리는 업체가 번호를 받은 나라를 뜻하고, 만든 나라(원산지)와는 다를 수 있어요.');
+  $('info').innerHTML=info.map(esc).join('<br>');
+  $('srch').href='https://search.naver.com/search.naver?query='+encodeURIComponent(text);
+  hist=[text,...hist.filter(x=>x!==text)].slice(0,6); $('hist').textContent=hist.length>1?'이번에 읽은 것: '+hist.slice(1).join(' · '):'';
+  if(navigator.vibrate) navigator.vibrate(80);
+  if(typeof gtag==='function') gtag('event','barcode_scanned',{format:f});
+}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $('st').textContent='이 브라우저는 카메라를 쓸 수 없어요. 사진에서 읽기를 써 주세요.'; return; }
+  video=document.createElement('video'); video.setAttribute('playsinline',''); video.muted=true; $('cam').innerHTML=''; $('cam').appendChild(video); const fr=document.createElement('div'); fr.className='frame'; $('cam').appendChild(fr);
+  const cons={video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false};
+  try{
+    if(detector){ const s=await navigator.mediaDevices.getUserMedia(cons); video.srcObject=s; await video.play(); scanning=true; loopBD(); }
+    else { const r=getReader(); if(!r){ $('st').textContent='바코드 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; return; }
+      scanning=true; await r.decodeFromConstraints(cons, video, (res)=>{ if(res&&scanning){ show(res.getText(), ZXing.BarcodeFormat[res.getBarcodeFormat()]); stop(); $('st').textContent='읽었어요.'; } }); }
+  }catch(e){ $('st').textContent='카메라를 켤 수 없어요. 주소창의 카메라 권한을 허용하거나 사진에서 읽기를 써 주세요.'; stop(); return; }
+  $('camOn').classList.add('hidden'); $('camOff').classList.remove('hidden'); $('st').textContent='바코드를 빨간 선에 가로로 맞춰 주세요. 너무 가까우면 초점이 안 맞아요.';
+}
+async function loopBD(){ if(!scanning) return; try{ const r=await detector.detect(video); if(r&&r.length){ show(r[0].rawValue,r[0].format); stop(); $('st').textContent='읽었어요.'; return; } }catch(e){} setTimeout(loopBD,150); }
+function stop(){ scanning=false; if(reader) try{ reader.reset(); }catch(e){} if(video&&video.srcObject){ video.srcObject.getTracks().forEach(t=>t.stop()); } $('cam').innerHTML='<span>카메라가 꺼졌어요.</span>'; $('camOn').classList.remove('hidden'); $('camOff').classList.add('hidden'); }
+$('camOn').onclick=start; $('camOff').onclick=()=>{ stop(); $('st').textContent=''; }; $('again').onclick=()=>{ $('out').classList.add('hidden'); start(); };
+async function fromFile(f){ if(!f||!/^image\//.test(f.type)){ $('st').textContent='이미지 파일을 골라 주세요.'; return; }
+  $('st').textContent='읽는 중…'; const url=URL.createObjectURL(f); const img=new Image(); img.src=url;
+  try{ await img.decode(); }catch(e){ $('st').textContent='이미지를 열 수 없어요.'; return; }
+  if(detector){ try{ const r=await detector.detect(img); if(r&&r.length){ URL.revokeObjectURL(url); $('st').textContent='읽었어요.'; show(r[0].rawValue,r[0].format); return; } }catch(e){} }
+  const rd=getReader(); if(rd){ try{ const res=await rd.decodeFromImageUrl(url); $('st').textContent='읽었어요.'; show(res.getText(), ZXing.BarcodeFormat[res.getBarcodeFormat()]); URL.revokeObjectURL(url); return; }catch(e){} }
+  URL.revokeObjectURL(url); $('st').textContent='바코드를 찾지 못했어요. 바코드가 가로로 크고 선명하게 나오도록 잘라서 다시 해 보세요.'; }
+$('file').onchange=e=>{ fromFile(e.target.files[0]); e.target.value=''; };
+const dp=$('drop'); ['dragenter','dragover'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.add('on'); })); ['dragleave','drop'].forEach(n=>dp.addEventListener(n,e=>{ e.preventDefault(); dp.classList.remove('on'); }));
+dp.addEventListener('drop',e=>fromFile(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{ const it=[...((e.clipboardData||{}).items||[])].find(i=>i.type.startsWith('image/')); if(it) fromFile(it.getAsFile()); });
+$('copy').onclick=()=>{ navigator.clipboard.writeText($('code').textContent).then(()=>{ $('copy').textContent='복사했어요'; setTimeout(()=>$('copy').textContent='숫자 복사',1500); }); };
+</script>
+
+</body>
+</html>

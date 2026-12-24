@@ -8,6 +8,20 @@
   <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0900</lastBuildDate>
   <atom:link href="https://dailyfreetoolbox.com/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>데일리 프리 툴박스 | 회원가입 없이 바로 쓰는 무료 웹 도구 모음</title>
+    <link>https://dailyfreetoolbox.com/</link>
+    <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/</guid>
+  </item>
+  <item>
+    <title>사이트 소개 - Daily Free Toolbox</title>
+    <link>https://dailyfreetoolbox.com/about</link>
+    <description>Daily Free Toolbox는 생활 계산기, 변환기, 게임·헬스·재테크 도구, 어학 학습 도구를 회원가입 없이 무료로 제공하는 사이트입니다.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/about</guid>
+  </item>
+  <item>
     <title>맞춤법 검사기 — 띄어쓰기·오타 바로 고치기, 되/돼·안/않·며칠</title>
     <link>https://dailyfreetoolbox.com/spell-check</link>
     <description>글을 붙여 넣으면 자주 틀리는 맞춤법·띄어쓰기·외래어 표기를 찾아 고칠 말을 보여 줍니다. 되/돼, 안/않, 로서/로써, 며칠, 봬요까지. 글은 서버로 보내지 않고 내 브라우저에서만 검사합니다.</description>
@@ -20,6 +34,13 @@
     <description>영어 문장을 붙여넣으면 명사·동사·형용사·부사·전치사를 색으로 구분하고 주어와 동사를 짚어주는 무료 도구.</description>
     <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/sentence</guid>
+  </item>
+  <item>
+    <title>한글 타자연습·타자 속도 테스트 - 분당 타수·WPM 측정</title>
+    <link>https://dailyfreetoolbox.com/typing</link>
+    <description>한글·영문 예문을 따라 치며 타자연습을 하고 분당 타수(타/분)와 WPM, 정확도를 측정하는 무료 한글 타자연습 도구.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/typing</guid>
   </item>
   <item>
     <title>계산기 — 무료 온라인 계산기, 괄호·퍼센트·계산 기록까지</title>
@@ -78,11 +99,109 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/dice</guid>
   </item>
   <item>
-    <title>데일리 프리 툴박스 | 회원가입 없이 바로 쓰는 무료 웹 도구 모음</title>
-    <link>https://dailyfreetoolbox.com/</link>
-    <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
-    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/</guid>
+    <title>QR코드 스캔 — 카메라·사진으로 QR 읽기, 업로드 없이 주소 먼저 확인</title>
+    <link>https://dailyfreetoolbox.com/qr-scan</link>
+    <description>휴대폰·노트북 카메라나 사진·캡처 이미지로 QR코드를 읽어요. 이미지는 서버로 보내지 않고, 웹 주소는 열기 전에 어디로 가는지 먼저 보여 줘요. 와이파이 QR도 풀어 줘요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/qr-scan</guid>
+  </item>
+  <item>
+    <title>이모지 모음 — 한글로 검색해서 바로 복사, 하트·웃음·음식 이모티콘</title>
+    <link>https://dailyfreetoolbox.com/emoji</link>
+    <description>이모지를 분류별로 보거나 「하트」「축하」「커피」처럼 한글로 찾아 누르면 바로 복사돼요. 여러 개를 모아 한 번에 복사하고, 최근 쓴 이모지도 기억해요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/emoji</guid>
+  </item>
+  <item>
+    <title>카드 할부 계산기 — 할부 수수료·월 납입금·회차별 표, 무이자 비교</title>
+    <link>https://dailyfreetoolbox.com/installment</link>
+    <description>결제 금액, 할부 개월, 수수료율을 넣으면 매달 낼 돈과 총 할부 수수료를 회차별 표로 보여 줘요. 무이자 할부와 일시불 비교, 표 복사까지.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/installment</guid>
+  </item>
+  <item>
+    <title>중도상환수수료 계산기 — 남은 기간 비례 계산, 3년 지나면 면제 확인</title>
+    <link>https://dailyfreetoolbox.com/prepayment-fee</link>
+    <description>갚을 금액, 수수료율, 대출 받은 날·만기일·갚는 날을 넣으면 남은 기간에 비례한 중도상환수수료를 계산해요. 3년 뒤 면제와 면제 한도도 반영.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/prepayment-fee</guid>
+  </item>
+  <item>
+    <title>스도쿠 — 무료 온라인 스도쿠, 쉬움부터 아주 어려움까지 메모·힌트</title>
+    <link>https://dailyfreetoolbox.com/sudoku</link>
+    <description>9×9 스도쿠를 4단계 난이도로 무료로 풀어요. 매번 답이 하나뿐인 새 문제가 만들어지고, 메모·힌트·되돌리기·틀린 칸 표시가 있어요. 하던 판은 자동 저장돼요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/sudoku</guid>
+  </item>
+  <item>
+    <title>돌림판 — 온라인 룰렛 돌리기, 항목·비율 정하고 링크로 공유</title>
+    <link>https://dailyfreetoolbox.com/roulette</link>
+    <description>항목을 적고 돌리기를 누르면 원판이 돌아가 하나를 골라 줘요. 항목별 비율(칸 크기) 조절, 뽑힌 항목 빼기, 링크로 같은 돌림판 공유까지 무료.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/roulette</guid>
+  </item>
+  <item>
+    <title>별자리 찾기 — 생일로 내 별자리 확인, 12별자리 기간표·원소</title>
+    <link>https://dailyfreetoolbox.com/zodiac-sign</link>
+    <description>생일(양력)을 고르면 내 별자리와 기간, 불·흙·공기·물 원소, 재미로 보는 성격 풀이를 보여 줘요. 12별자리 날짜 표와 경계일 안내까지.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/zodiac-sign</guid>
+  </item>
+  <item>
+    <title>타로 카드 뽑기 — 오늘의 타로 1장·과거 현재 미래 3장, 카드 뜻 풀이</title>
+    <link>https://dailyfreetoolbox.com/tarot</link>
+    <description>카드를 섞어 오늘의 타로 1장 또는 과거·현재·미래 3장을 뽑고 눌러서 뒤집어 보세요. 메이저 아르카나 22장의 정방향·역방향 뜻을 쉬운 말로 풀어 줘요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/tarot</guid>
+  </item>
+  <item>
+    <title>메트로놈 — 무료 온라인 메트로놈, BPM 40~240·박자·탭 템포</title>
+    <link>https://dailyfreetoolbox.com/metronome</link>
+    <description>BPM 40~240 무료 온라인 메트로놈이에요. 2/4·3/4·4/4·6/8 박자 강세, 8분·셋잇단·16분 쪼개기, 탭 템포로 노래 빠르기 재기까지 설치 없이 바로 써요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/metronome</guid>
+  </item>
+  <item>
+    <title>평균 계산기 — 표준편차·중앙값·분산·가중평균 한 번에</title>
+    <link>https://dailyfreetoolbox.com/average</link>
+    <description>숫자를 붙여 넣으면 평균·중앙값·최빈값·표준편차(표본·모집단)·분산·사분위수를 한 번에 계산해요. 학점 같은 가중평균도 따로 구할 수 있어요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/average</guid>
+  </item>
+  <item>
+    <title>바코드 스캔 — 카메라·사진으로 바코드 숫자 읽기, 설치 없이</title>
+    <link>https://dailyfreetoolbox.com/barcode-scan</link>
+    <description>카메라나 사진으로 상품 바코드(EAN-13·UPC·Code 128 등)를 읽어 숫자를 보여 줘요. 검증 숫자 확인, 앞자리(880 등) 풀이, 네이버 검색까지. 이미지는 서버로 보내지 않아요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/barcode-scan</guid>
+  </item>
+  <item>
+    <title>PDF 압축 — 업로드 없이 PDF 용량 줄이기, 무료</title>
+    <link>https://dailyfreetoolbox.com/pdf-compress</link>
+    <description>PDF 용량을 브라우저 안에서 바로 줄여요. 파일을 서버에 올리지 않아 안전하고, 약하게·보통·강하게 세 단계로 고를 수 있어요. 압축 전후 용량을 보여 주고 바로 받아요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/pdf-compress</guid>
+  </item>
+  <item>
+    <title>오목 게임 — 무료 온라인 오목, 컴퓨터 대전·2인용·무르기</title>
+    <link>https://dailyfreetoolbox.com/gomoku</link>
+    <description>설치 없이 바로 두는 무료 온라인 오목이에요. 컴퓨터와 쉬움·보통·어려움으로 겨루거나, 한 기기에서 둘이서 번갈아 둘 수 있어요. 무르기와 전적 저장도 돼요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/gomoku</guid>
+  </item>
+  <item>
+    <title>이름 궁합 — 두 이름 획수로 보는 궁합 퍼센트 (재미용)</title>
+    <link>https://dailyfreetoolbox.com/name-match</link>
+    <description>두 사람 이름을 넣으면 글자 획수를 번갈아 더해 궁합 퍼센트를 계산해요. 계산 과정을 피라미드로 모두 보여 줘요. 학창 시절 하던 그 이름 궁합, 재미로만 봐 주세요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/name-match</guid>
+  </item>
+  <item>
+    <title>애착유형 테스트 — 20문항으로 보는 나의 애착 성향 (참고용)</title>
+    <link>https://dailyfreetoolbox.com/attachment-test</link>
+    <description>20개 질문으로 관계 불안과 친밀 회피 정도를 재서 안정형·불안형·회피형·혼란형 중 내 애착 성향을 알려 줘요. 유형별 특징과 관계 팁까지. 진단이 아닌 참고용이에요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/attachment-test</guid>
   </item>
   <item>
     <title>중국어 HSK 레벨 테스트 - 내 중국어 단어 수준 무료 진단</title>
@@ -363,13 +482,6 @@
     <description>유튜브·블로그 썸네일을 규격에 맞춰 만드는 무료 도구. 배경을 고르고 제목 글자에 외곽선·그림자를 넣어 PNG로 저장해요. 글자만 투명 PNG로 뽑을 수도 있고, 업로드 없이 내 기기에서 처리해요.</description>
     <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/thumbnail</guid>
-  </item>
-  <item>
-    <title>사이트 소개 - Daily Free Toolbox</title>
-    <link>https://dailyfreetoolbox.com/about</link>
-    <description>Daily Free Toolbox는 생활 계산기, 변환기, 게임·헬스·재테크 도구, 어학 학습 도구를 회원가입 없이 무료로 제공하는 사이트입니다.</description>
-    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/about</guid>
   </item>
   <item>
     <title>받아쓰기 연습기 - 영어 일본어 중국어 딕테이션 무료</title>
@@ -846,13 +958,6 @@
     <description>정해진 시간 동안 누른 횟수로 초당 클릭 수(CPS)를 재는 무료 CPS 테스트. 1초·5초·10초 가운데 골라 마우스 클릭 속도를 측정하고 내 최고 기록과 비교해 보세요.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/cps-test</guid>
-  </item>
-  <item>
-    <title>한글 타자연습·타자 속도 테스트 - 분당 타수·WPM 측정</title>
-    <link>https://dailyfreetoolbox.com/typing</link>
-    <description>한글·영문 예문을 따라 치며 타자연습을 하고 분당 타수(타/분)와 WPM, 정확도를 측정하는 무료 한글 타자연습 도구.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/typing</guid>
   </item>
   <item>
     <title>핸드폰 타자연습 - 모바일 타자연습·휴대폰 타자 속도 측정</title>

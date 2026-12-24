@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>이름 궁합 — 두 이름 획수로 보는 궁합 퍼센트 (재미용)</title>
+<meta name="description" content="두 사람 이름을 넣으면 글자 획수를 번갈아 더해 궁합 퍼센트를 계산해요. 계산 과정을 피라미드로 모두 보여 줘요. 학창 시절 하던 그 이름 궁합, 재미로만 봐 주세요.">
+<meta name="keywords" content="이름 궁합, 이름 궁합 테스트, 이름 궁합 보기, 이름 획수 궁합, 커플 이름 궁합, 연인 궁합, 이름점">
+<link rel="canonical" href="https://dailyfreetoolbox.com/name-match">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이름 궁합 — 두 이름 획수로 보는 궁합 퍼센트 (재미용)">
+<meta property="og:description" content="두 사람 이름을 넣으면 글자 획수를 번갈아 더해 궁합 퍼센트를 계산해요. 계산 과정을 피라미드로 모두 보여 줘요. 학창 시절 하던 그 이름 궁합, 재미로만 봐 주세요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/name-match">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-name-match.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "이름 궁합", "url": "https://dailyfreetoolbox.com/name-match", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "두 사람 이름을 넣으면 글자 획수를 번갈아 더해 궁합 퍼센트를 계산해요. 계산 과정을 피라미드로 모두 보여 줘요. 학창 시절 하던 그 이름 궁합, 재미로만 봐 주세요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.names{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.names .field{min-width:0}
+.names .heart{font-size:26px;padding-bottom:8px}
+.names input{font-size:20px;text-align:center;width:100%;box-sizing:border-box;min-width:0}
+.pyr{text-align:center;font-variant-numeric:tabular-nums;margin:14px 0;overflow-x:auto}
+.pyr .r{white-space:nowrap;margin:3px 0}
+.pyr span{display:inline-block;min-width:28px;padding:3px 0;margin:0 2px;border-radius:6px;background:#f1f3f7;font-weight:600}
+.pyr .ch span{background:none;font-size:18px}
+.pyr .r:last-child span{background:var(--accent);color:#fff;font-size:20px;min-width:38px}
+.pct{font-size:56px;font-weight:800;text-align:center;color:#e0457b;line-height:1.1}
+.cm{text-align:center;font-size:16px;margin-top:6px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "외자 이름이나 네 글자 이름도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 한 글자부터 다섯 글자까지 넣을 수 있고, 길이가 달라도 남는 글자를 뒤에 붙여 계산해요."}}, {"@type": "Question", "name": "영어 이름도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 완성된 한글 글자만 획수를 세요. 영어·숫자·자음만 있는 글자는 빼고 계산해요."}}, {"@type": "Question", "name": "결과가 다른 사이트와 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "자모 획수를 세는 기준과 글자를 놓는 순서가 사이트마다 달라서 그래요. 이 테스트의 기준은 위 설명에 모두 적어 두었어요."}}, {"@type": "Question", "name": "넣은 이름이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이름은 브라우저 안에서만 계산하고 어디에도 보내거나 저장하지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>이름 궁합</nav>
+  <h1><img class="h1ic" src="/icons/name-match.webp" width="32" height="32" alt="">이름 궁합 테스트 · 획수 계산</h1>
+  <p class="sub">두 이름을 넣고 궁합 보기를 누르세요. 재미로 보는 테스트예요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="names"><div class="field"><label for="a">이름 1</label><input id="a" value="" maxlength="5" placeholder="김하늘" autocomplete="off"></div><div class="heart">💗</div><div class="field"><label for="b">이름 2</label><input id="b" value="" maxlength="5" placeholder="이바다" autocomplete="off"></div></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">궁합 보기</button><button class="btn-ghost" id="swap" type="button">순서 바꾸기</button></div>
+    <p class="status" id="st"></p>
+  </div>
+  <div class="card hidden" id="res">
+    <div class="pct" id="pct"></div><p class="cm" id="cm"></p>
+    <div class="pyr" id="pyr"></div>
+    <p class="note">이름 1 → 이름 2 순서로 글자를 번갈아 놓고, 글자마다 획수를 센 뒤 이웃한 두 수를 더한 끝자리만 남기며 두 자리가 될 때까지 줄여요. 순서를 바꾸면 결과가 달라져요.</p>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="share" type="button">결과 복사</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/fortune"><img class="sic" src="/icons/fortune.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사주 보기 & 오늘의 운세·궁합</span></a><a href="/mbti-test"><img class="sic" src="/icons/mbti-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>간이 MBTI 테스트</span></a><a href="/tarot"><img class="sic" src="/icons/tarot.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>타로 카드</span></a><a href="/zodiac-sign"><img class="sic" src="/icons/zodiac-sign.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>별자리 찾기</span></a><a href="/roulette"><img class="sic" src="/icons/roulette.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>돌림판 룰렛</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>이름 궁합 계산 방법</h2>
+<p>두 이름의 글자를 첫 사람 첫 글자, 둘째 사람 첫 글자, 첫 사람 둘째 글자… 하는 식으로 번갈아 놓아요. 이름 길이가 다르면 남는 글자는 뒤에 그대로 붙여요. 글자마다 자음·모음의 획수를 더해 숫자로 바꾼 다음, 이웃한 두 수를 더해 끝자리만 남기는 일을 두 자리가 남을 때까지 되풀이해요. 마지막 두 자리가 궁합 퍼센트예요.</p>
+<h2>획수는 어떻게 세나요?</h2>
+<p>한글 자모 획수는 세는 사람마다 조금씩 달라요. 이 테스트는 ㄱ 2획, ㄴ 2획, ㄷ 3획, ㄹ 5획, ㅁ 4획, ㅂ 4획, ㅅ 2획, ㅇ 1획, ㅈ 3획, ㅊ 4획, ㅋ 3획, ㅌ 4획, ㅍ 4획, ㅎ 3획, ㅏ·ㅓ·ㅗ·ㅜ 2획, ㅡ·ㅣ 1획처럼 펜으로 쓸 때 흔히 세는 방식을 써요. 받침도 같은 방식으로 더해요. 그래서 다른 사이트와 결과가 다를 수 있어요.</p>
+<h2>순서를 바꾸면 왜 결과가 달라지나요?</h2>
+<p>누구 이름을 먼저 놓느냐에 따라 숫자 줄의 순서가 바뀌고, 이웃끼리 더하는 짝이 달라지기 때문이에요. 그래서 예전부터 「내가 먼저일 때」와 「상대가 먼저일 때」를 둘 다 보곤 했어요. 순서 바꾸기 버튼으로 바로 확인해 보세요.</p>
+<h2>재미로만 봐 주세요</h2>
+<p>이름 궁합은 과학적 근거가 없는 놀이예요. 숫자가 낮게 나와도 두 사람 사이와는 아무 상관이 없어요. 생년월일로 보는 궁합이 궁금하면 <a href="/fortune">사주·궁합</a>도 재미로 볼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>외자 이름이나 네 글자 이름도 되나요?</summary><p>네. 한 글자부터 다섯 글자까지 넣을 수 있고, 길이가 달라도 남는 글자를 뒤에 붙여 계산해요.</p></details><details><summary>영어 이름도 되나요?</summary><p>아니요. 완성된 한글 글자만 획수를 세요. 영어·숫자·자음만 있는 글자는 빼고 계산해요.</p></details><details><summary>결과가 다른 사이트와 달라요.</summary><p>자모 획수를 세는 기준과 글자를 놓는 순서가 사이트마다 달라서 그래요. 이 테스트의 기준은 위 설명에 모두 적어 두었어요.</p></details><details><summary>넣은 이름이 저장되나요?</summary><p>아니요. 이름은 브라우저 안에서만 계산하고 어디에도 보내거나 저장하지 않아요.</p></details></section>
+  <footer>재미용 테스트예요. 결과는 과학적 근거가 없어요. 이름은 저장하거나 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const CHO=[2,4,2,3,6,5,4,4,8,2,4,1,3,6,4,3,4,4,3]; // ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ
+const JUNG=[2,3,3,4,2,3,3,4,2,4,5,3,3,2,4,5,3,3,1,2,1]; // ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ
+const JONG=[0,2,4,4,2,5,5,3,5,7,9,9,7,9,9,8,4,4,6,2,4,1,3,4,3,4,4,3]; // 없음 ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ
+function strokes(ch){ const c=ch.charCodeAt(0)-0xAC00; if(c<0||c>11171) return null; return CHO[Math.floor(c/588)]+JUNG[Math.floor(c%588/28)]+JONG[c%28]; }
+function clean(s){ return [...s.replace(/\s/g,'')].filter(ch=>strokes(ch)!==null); }
+const COMMENTS=[[90,'둘도 없는 찰떡궁합! 💞'],[80,'아주 잘 맞는 사이예요 😍'],[70,'서로 잘 통하는 편이에요 😊'],[55,'노력하면 더 가까워질 수 있어요 🙂'],[40,'티격태격하면서 정드는 사이 😅'],[0,'이름은 이름일 뿐! 마음이 중요해요 🍀']];
+function run(){ const A=clean($('a').value), Bn=clean($('b').value);
+  if(!A.length||!Bn.length){ $('st').textContent='두 이름을 한글로 넣어 주세요. (완성된 한글 글자만 세요)'; $('res').classList.add('hidden'); return; }
+  $('st').textContent=''; const chars=[]; for(let i=0;i<Math.max(A.length,Bn.length);i++){ if(A[i]) chars.push(A[i]); if(Bn[i]) chars.push(Bn[i]); }
+  let row=chars.map(strokes); const rows=[row.slice()];
+  while(row.length>2){ const nx=[]; for(let i=0;i<row.length-1;i++) nx.push((row[i]+row[i+1])%10); row=nx; rows.push(row); }
+  if(row.length===1) row=[0,row[0]];
+  const pct=row[0]*10+row[1];
+  let h='<div class="r ch">'+chars.map(c=>'<span>'+c+'</span>').join('')+'</div>';
+  h+=rows.map(r=>'<div class="r">'+r.map(n=>'<span>'+n+'</span>').join('')+'</div>').join('');
+  $('pyr').innerHTML=h; $('pct').textContent=pct+'%'; $('cm').textContent=COMMENTS.find(c=>pct>=c[0])[1];
+  $('res').classList.remove('hidden');
+  if(typeof gtag==='function') gtag('event','name_match',{pct});
+}
+$('go').onclick=run; ['a','b'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') run(); }));
+$('swap').onclick=()=>{ const t=$('a').value; $('a').value=$('b').value; $('b').value=t; if(!$('res').classList.contains('hidden')) run(); };
+$('share').onclick=()=>{ const t=$('a').value.trim()+' 💗 '+$('b').value.trim()+' 이름 궁합 '+$('pct').textContent+' — '+$('cm').textContent+'\n'+location.origin+'/name-match'; navigator.clipboard.writeText(t).then(()=>{ $('share').textContent='복사했어요'; setTimeout(()=>$('share').textContent='결과 복사',1500); }); };
+</script>
+
+</body>
+</html>

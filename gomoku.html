@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>오목 게임 — 무료 온라인 오목, 컴퓨터 대전·2인용·무르기</title>
+<meta name="description" content="설치 없이 바로 두는 무료 온라인 오목이에요. 컴퓨터와 쉬움·보통·어려움으로 겨루거나, 한 기기에서 둘이서 번갈아 둘 수 있어요. 무르기와 전적 저장도 돼요.">
+<meta name="keywords" content="오목, 오목 게임, 온라인 오목, 오목 두기, 컴퓨터 오목, 2인용 오목, 오목 사이트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/gomoku">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오목 게임 — 무료 온라인 오목, 컴퓨터 대전·2인용·무르기">
+<meta property="og:description" content="설치 없이 바로 두는 무료 온라인 오목이에요. 컴퓨터와 쉬움·보통·어려움으로 겨루거나, 한 기기에서 둘이서 번갈아 둘 수 있어요. 무르기와 전적 저장도 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/gomoku">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-gomoku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "오목", "url": "https://dailyfreetoolbox.com/gomoku", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "설치 없이 바로 두는 무료 온라인 오목이에요. 컴퓨터와 쉬움·보통·어려움으로 겨루거나, 한 기기에서 둘이서 번갈아 둘 수 있어요. 무르기와 전적 저장도 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.gbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gbar select{padding:8px;border:1px solid #dfe3ea;border-radius:6px;font-family:inherit;font-size:14px}
+.turn{font-weight:700;font-size:15px}
+#bd{display:block;margin:0 auto;touch-action:manipulation;cursor:pointer;max-width:100%}
+.score{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:8px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "무르기는 몇 번까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 수까지 몇 번이든 물릴 수 있어요. 컴퓨터와 둘 때는 내 수와 컴퓨터 수를 함께 물러요."}}, {"@type": "Question", "name": "3·3 금수가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없어요. 흑·백 모두 금수 없는 자유 규칙이에요."}}, {"@type": "Question", "name": "전적은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "컴퓨터 상대 승·패가 이 기기 브라우저에 저장돼요."}}, {"@type": "Question", "name": "인터넷 상대와 둘 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 컴퓨터와 두거나 한 기기에서 둘이서 두는 방식만 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>오목</nav>
+  <h1><img class="h1ic" src="/icons/gomoku.webp" width="32" height="32" alt="">오목 게임 · 컴퓨터·2인용</h1>
+  <p class="sub">판 위 교차점을 눌러 돌을 놓으세요. 가로·세로·대각선으로 다섯 개를 먼저 이으면 이겨요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="gbar">
+      <select id="mode" aria-label="대국 방식"><option value="cpu">컴퓨터와</option><option value="pvp">둘이서 (한 기기)</option></select>
+      <select id="lv" aria-label="컴퓨터 난이도"><option value="1">쉬움</option><option value="2" selected>보통</option><option value="3">어려움</option></select>
+      <select id="side" aria-label="내 돌"><option value="1">내가 흑 (먼저)</option><option value="2">내가 백 (나중)</option></select>
+    </div>
+    <p class="turn" id="turn" aria-live="polite"></p>
+    <canvas id="bd" width="480" height="480" aria-label="오목판 15×15"></canvas>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 판</button><button class="btn-ghost" id="undo" type="button">무르기</button></div>
+    <p class="score" id="score"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>오목 규칙</h2>
+<p>15×15 판에서 흑이 먼저 두고 백과 번갈아 한 수씩 놓아요. 가로·세로·대각선 어느 쪽이든 같은 색 돌 다섯 개를 먼저 일렬로 이으면 이겨요. 이 게임은 금수(3·3 금지 등)가 없는 자유 규칙이고, 여섯 개 이상 이어도 이긴 것으로 봐요.</p>
+<h2>컴퓨터 난이도</h2>
+<ul><li><b>쉬움</b> — 좋은 수 몇 개 중에서 골고루 골라 둬요. 처음 배우는 분께 알맞아요.</li><li><b>보통</b> — 자기 공격과 내 공격 막기를 함께 따져 가장 좋은 쪽을 둬요.</li><li><b>어려움</b> — 수를 두기 전에 내가 받아칠 가장 센 수까지 한 번 더 따져요. 열린 3·4 를 놓치지 않아요.</li></ul>
+<h2>이기는 요령</h2>
+<p>양쪽이 모두 비어 있는 3(열린 3)은 상대가 바로 막지 않으면 4가 되어 막을 수 없게 돼요. 한 수로 열린 3 두 개를 동시에 만들거나(3·3), 4와 열린 3을 함께 만들면(4·3) 상대가 한 번에 둘 다 막을 수 없어요. 반대로 상대의 열린 3은 보이는 즉시 막는 것이 기본이에요. 흑이 먼저 두는 만큼 유리해서 컴퓨터를 이기기 어렵다면 내가 흑으로 시작해 보세요.</p>
+<h2>둘이서 두기</h2>
+<p>대국 방식에서 「둘이서」를 고르면 한 휴대폰이나 태블릿을 가운데 두고 흑·백을 번갈아 눌러 둘 수 있어요. 무르기는 한 수씩 물러요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>무르기는 몇 번까지 되나요?</summary><p>처음 수까지 몇 번이든 물릴 수 있어요. 컴퓨터와 둘 때는 내 수와 컴퓨터 수를 함께 물러요.</p></details><details><summary>3·3 금수가 있나요?</summary><p>없어요. 흑·백 모두 금수 없는 자유 규칙이에요.</p></details><details><summary>전적은 저장되나요?</summary><p>컴퓨터 상대 승·패가 이 기기 브라우저에 저장돼요.</p></details><details><summary>인터넷 상대와 둘 수 있나요?</summary><p>아니요. 컴퓨터와 두거나 한 기기에서 둘이서 두는 방식만 있어요.</p></details></section>
+  <footer>자유 규칙(금수 없음). 컴퓨터 수는 브라우저 안에서 계산해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const N=15, cv=$('bd'), cx=cv.getContext('2d');
+let B, hist, turn, over, last, busy=false, px=480, cell, pad;
+let rec={w:0,l:0,d:0}; try{ rec=Object.assign(rec,JSON.parse(localStorage.getItem('dtb_gomoku')||'{}')); }catch(e){}
+const DIRS=[[1,0],[0,1],[1,1],[1,-1]];
+function size(){ const w=Math.min(cv.parentElement.clientWidth-4,520); px=Math.max(260,w); const r=window.devicePixelRatio||1; cv.width=px*r; cv.height=px*r; cv.style.width=px+'px'; cv.style.height=px+'px'; cx.setTransform(r,0,0,r,0,0); pad=px/(N+1); cell=(px-2*pad)/(N-1); draw(); }
+function draw(){ cx.fillStyle='#e6b96a'; cx.fillRect(0,0,px,px); cx.strokeStyle='#5a4320'; cx.lineWidth=1;
+  for(let i=0;i<N;i++){ const p=pad+i*cell; cx.beginPath(); cx.moveTo(pad,p); cx.lineTo(px-pad,p); cx.stroke(); cx.beginPath(); cx.moveTo(p,pad); cx.lineTo(p,px-pad); cx.stroke(); }
+  cx.fillStyle='#5a4320'; [[3,3],[3,11],[11,3],[11,11],[7,7]].forEach(([x,y])=>{ cx.beginPath(); cx.arc(pad+x*cell,pad+y*cell,Math.max(2,cell*.1),0,7); cx.fill(); });
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(B[y][x]){ const X=pad+x*cell, Y=pad+y*cell, r=cell*.44; const g=cx.createRadialGradient(X-r/3,Y-r/3,r/6,X,Y,r);
+    if(B[y][x]===1){ g.addColorStop(0,'#666'); g.addColorStop(1,'#000'); } else { g.addColorStop(0,'#fff'); g.addColorStop(1,'#cfcfcf'); }
+    cx.fillStyle=g; cx.beginPath(); cx.arc(X,Y,r,0,7); cx.fill(); if(B[y][x]===2){ cx.strokeStyle='#999'; cx.stroke(); } }
+  if(last){ cx.fillStyle='#e33'; cx.beginPath(); cx.arc(pad+last[0]*cell,pad+last[1]*cell,cell*.12,0,7); cx.fill(); }
+  if(over&&over.line){ cx.strokeStyle='rgba(230,40,40,.8)'; cx.lineWidth=3; const a=over.line[0], b=over.line[over.line.length-1]; cx.beginPath(); cx.moveTo(pad+a[0]*cell,pad+a[1]*cell); cx.lineTo(pad+b[0]*cell,pad+b[1]*cell); cx.stroke(); cx.lineWidth=1; }
+}
+function inb(x,y){ return x>=0&&y>=0&&x<N&&y<N; }
+function five(x,y,c){ for(const [dx,dy] of DIRS){ const line=[[x,y]]; for(const s of [1,-1]){ let i=1; while(inb(x+dx*i*s,y+dy*i*s)&&B[y+dy*i*s][x+dx*i*s]===c){ line[s>0?'push':'unshift']([x+dx*i*s,y+dy*i*s]); i++; } } if(line.length>=5) return line; } return null; }
+const cpu=()=>$('mode').value==='cpu', me=()=>+$('side').value;
+function status(){ const nm=c=>c===1?'흑 ●':'백 ○';
+  if(over){ $('turn').textContent=over.win?(nm(over.win)+' 승리! '+(cpu()?(over.win===me()?'🎉 이겼어요':'컴퓨터가 이겼어요'):'')):'무승부예요'; }
+  else $('turn').textContent=nm(turn)+' 차례'+(cpu()?(turn===me()?' (나)':' (컴퓨터 생각 중…)'):'');
+  $('score').textContent=cpu()?'컴퓨터 상대 전적: '+rec.w+'승 '+rec.l+'패'+(rec.d?' '+rec.d+'무':''):'';
+}
+function place(x,y){ B[y][x]=turn; hist.push([x,y]); last=[x,y]; const ln=five(x,y,turn);
+  if(ln){ over={win:turn,line:ln}; if(cpu()){ if(turn===me()) rec.w++; else rec.l++; try{ localStorage.setItem('dtb_gomoku',JSON.stringify(rec)); }catch(e){} } if(typeof gtag==='function') gtag('event','gomoku_end',{mode:$('mode').value,level:$('lv').value,result:cpu()?(turn===me()?'win':'lose'):'pvp'}); }
+  else if(hist.length===N*N){ over={win:0}; if(cpu()){ rec.d++; try{ localStorage.setItem('dtb_gomoku',JSON.stringify(rec)); }catch(e){} } }
+  turn=3-turn; draw(); status(); }
+// --- 컴퓨터 ---
+function lineInfo(x,y,dx,dy,c){ let n=1, open=0;
+  for(const s of [1,-1]){ let i=1; while(inb(x+dx*i*s,y+dy*i*s)&&B[y+dy*i*s][x+dx*i*s]===c){ n++; i++; } const X=x+dx*i*s, Y=y+dy*i*s; if(inb(X,Y)&&B[Y][X]===0){ open++; // 한 칸 띄고 이어지는 돌
+      if(inb(X+dx*s,Y+dy*s)&&B[Y+dy*s][X+dx*s]===c) n+=.6; } }
+  return [n,open]; }
+function patt(n,open){ if(n>=5) return 1e6; if(n>=4.6) return open?6e4:1500; if(n>=4) return open===2?5e4:(open?3000:0); if(n>=3.6) return open===2?4000:600; if(n>=3) return open===2?2500:(open?300:0); if(n>=2.6) return open===2?400:60; if(n>=2) return open===2?150:(open?20:0); return open===2?10:(open?2:0); }
+function cellScore(x,y,c){ let s=0, big=0; for(const [dx,dy] of DIRS){ const [n,o]=lineInfo(x,y,dx,dy,c); const v=patt(n,o); s+=v; if(v>=2500) big++; } if(big>=2) s+=2e4; return s; }
+function cands(){ const out=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!B[y][x]){ let near=false; for(let dy=-2;dy<=2&&!near;dy++) for(let dx=-2;dx<=2;dx++){ if(inb(x+dx,y+dy)&&B[y+dy][x+dx]){ near=true; break; } } if(near) out.push([x,y]); } return out; }
+function evalMoves(c,lv){ const o=3-c, def=lv===1?.7:(lv===2?.95:1.1); return cands().map(([x,y])=>{ const a=cellScore(x,y,c), d=cellScore(x,y,o); return [x,y,(a>=1e6?2e6:a)+(d>=1e6?1.5e6:d*def)+(7-Math.max(Math.abs(x-7),Math.abs(y-7)))*.5]; }).sort((p,q)=>q[2]-p[2]); }
+function think(){ const c=turn, lv=+$('lv').value; if(!hist.length) return [7,7];
+  let m=evalMoves(c,lv); if(!m.length) return null;
+  if(lv===1){ if(m[0][2]>=1.5e6) return m[0]; const top=m.slice(0,6); return top[Math.floor(Math.random()*top.length)]; }
+  if(lv===2){ const top=m.filter(v=>v[2]>=m[0][2]*.9).slice(0,3); return top[Math.floor(Math.random()*top.length)]; }
+  if(m[0][2]>=1.5e6) return m[0];
+  let best=null, bv=-Infinity; // 어려움: 상대 응수 한 수 더 봄
+  for(const [x,y,v] of m.slice(0,10)){ B[y][x]=c; if(five(x,y,c)){ B[y][x]=0; return [x,y]; } const r=evalMoves(3-c,3); const rv=r.length?r[0][2]:0; B[y][x]=0; const sc=v-rv*.6; if(sc>bv){ bv=sc; best=[x,y]; } }
+  return best; }
+function cpuMove(){ if(over||!cpu()||turn===me()) return; busy=true; status(); setTimeout(()=>{ const m=think(); busy=false; if(m) place(m[0],m[1]); },250); }
+cv.addEventListener('click',e=>{ if(over||busy) return; if(cpu()&&turn!==me()) return; const r=cv.getBoundingClientRect(); const x=Math.round((e.clientX-r.left-pad)/cell), y=Math.round((e.clientY-r.top-pad)/cell); if(!inb(x,y)||B[y][x]) return; place(x,y); cpuMove(); });
+function reset(){ B=Array.from({length:N},()=>Array(N).fill(0)); hist=[]; turn=1; over=null; last=null; busy=false; $('lv').disabled=$('side').disabled=!cpu(); draw(); status(); cpuMove(); }
+$('undo').onclick=()=>{ if(busy||!hist.length) return; let k=cpu()?(turn===me()&&!over?2:1):1; if(cpu()&&over&&over.win===3-me()) k=2; if(cpu()&&over&&over.win===me()) k=1;
+  if(over&&over.win){ if(cpu()){ if(over.win===me()) rec.w--; else rec.l--; try{ localStorage.setItem('dtb_gomoku',JSON.stringify(rec)); }catch(e){} } }
+  over=null; for(let i=0;i<k&&hist.length;i++){ const [x,y]=hist.pop(); B[y][x]=0; turn=3-turn; } last=hist.length?hist[hist.length-1]:null;
+  if(cpu()&&turn!==me()) { draw(); cpuMove(); return; } draw(); status(); };
+$('new').onclick=reset; ['mode','side'].forEach(id=>$(id).onchange=reset);
+window.addEventListener('resize',size);
+B=Array.from({length:N},()=>Array(N).fill(0)); hist=[]; size(); reset();
+</script>
+
+</body>
+</html>

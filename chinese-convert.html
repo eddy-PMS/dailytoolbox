@@ -76,6 +76,7 @@
     <button class="dir-btn" data-from="cn" data-to="hk">간체 → 번체(홍콩)</button>
     <button class="dir-btn" data-from="tw" data-to="cn">번체 → 간체</button>
     <button class="dir-btn" data-from="twp" data-to="cn">번체(대만 용어) → 간체</button>
+    <button class="dir-btn" data-from="hk" data-to="cn">번체(홍콩) → 간체</button>
   </div>
 
   <div class="panes">
@@ -103,7 +104,7 @@
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>대만식과 홍콩식 번체가 다른가요?</summary><p>글자 모양이 몇 개 달라요(예: 裡/裏, 為/爲). 대만 자료면 tw, 홍콩 자료면 hk를 고르세요.</p></details><details><summary>일본 한자(신자체)로도 바꿀 수 있나요?</summary><p>이 도구는 중국어 간체·번체 전용이에요. 일본 신자체는 별도 규칙이 필요해 지원하지 않아요.</p></details><details><summary>입력한 글이 서버로 가나요?</summary><p>아니요. 변환 엔진(OpenCC)이 브라우저 안에서 동작해 어디에도 전송되지 않아요.</p></details></section>
 
-  <footer>변환 엔진은 오픈소스 OpenCC(opencc-js)를 사용하며 모든 처리는 브라우저 안에서 이루어져요.<br>일대다 대응 글자(예: 发→發/髮, 后→後/后)는 문맥에 따라 자동 선택되며, 드물게 다를 수 있습니다.<br><span class="version-tag" style="opacity:.75">v1.0 · 2026-09-16 업데이트</span></footer>
+  <footer>변환 엔진은 오픈소스 OpenCC(opencc-js)를 사용하며 모든 처리는 브라우저 안에서 이루어져요.<br>일대다 대응 글자(예: 发→發/髮, 后→後/后)는 문맥에 따라 자동 선택되며, 드물게 다를 수 있습니다.<br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-24 업데이트</span></footer>
 </main>
 
 <script>
@@ -116,6 +117,7 @@
     catch (e) { converter = null; $('status').textContent = '변환 엔진을 불러오지 못했어요. 새로고침 후 다시 시도해주세요.'; }
     $('inLabel').textContent = `입력 (${LABEL[from]})`;
     $('outLabel').textContent = `결과 (${LABEL[to]})`;
+    $('input').placeholder = from === 'cn' ? '예) 我喜欢学习汉语，软件工程很有意思。' : '예) 我喜歡學習漢語，軟體工程很有意思。';
     run();
   }
 

@@ -37,7 +37,7 @@
 <main>
   <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>동사 활용표</nav>
   <h1><img class="h1ic" src="/icons/jp-verb.webp" width="32" height="32" alt="">일본어 동사 활용표</h1>
-  <p class="sub">사전형이든 활용된 형태든 입력하면 동사 종류(5단·1단·불규칙)를 판별해 주요 활용형 11가지를 만들어 드려요.</p>
+  <p class="sub">사전형이든 활용된 형태든 입력하면 동사 종류(5단·1단·불규칙)를 판별해 주요 활용형 12가지를 만들어 드려요.</p>
   <div class="ad-slot" data-ad="top"></div>
 
   <div class="card">
@@ -58,7 +58,7 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>ある의 ない형이 이상하게 나와요.</summary><p>ある는 예외적으로 ない형이 "ない"예요(あらない 아님). 규칙 기반이라 이런 특수 활용은 다르게 나올 수 있어요.</p></details><details><summary>가능형과 수동형이 1단 동사에서 같아요.</summary><p>네. 1단 동사와 来る는 가능형·수동형이 둘 다 られる로 같아요. 회화에서는 가능형을 れる로 줄인 "ら抜き" 표현(食べれる)도 흔해요.</p></details><details><summary>경어(ます) 외에 존경·겸양 표현도 나오나요?</summary><p>현재는 기본 활용형만 지원해요. いらっしゃる·伺う 같은 경어 동사는 별도로 익혀야 해요.</p></details></section>
-  <footer>동사 종류 판별은 오픈소스 형태소 분석기 kuromoji를, 활용은 표준 문법 규칙을 사용해요. 존경어·특수 활용(いらっしゃる 등)과 ある의 ない형(ない) 같은 예외는 다르게 나올 수 있습니다.<br><span class="version-tag">v1.0 · 2026-09-16 업데이트</span></footer>
+  <footer>동사 종류 판별은 오픈소스 형태소 분석기 kuromoji를, 활용은 표준 문법 규칙을 사용해요. 존경어·특수 활용(いらっしゃる 등)과 ある의 ない형(ない) 같은 예외는 다르게 나올 수 있습니다.<br><span class="version-tag">v1.1 · 2026-12-24 업데이트</span></footer>
 </main>
 
 <script>
@@ -87,14 +87,27 @@ function conj(base, ct){
   Object.assign(F,{'사전형':base,'ます형':stem+i+'ます','ない형':stem+a+'ない','て형':stem+te,'た형':stem+ta,'가능형':stem+e+'る','의지형':stem+o+'う','명령형':stem+e,'조건형(ば)':stem+e+'ば','수동형':stem+a+'れる','사역형':stem+a+'せる','금지형':base+'な'});
   return {type:'5단 동사 ('+row+'행)',F};
 }
+// 활용된 꼴을 넣어도 사전형 읽기를 보여 준다(食べた→たべる, 行った→いく)
+function baseReading(v,base){
+  const IRR={'来る':'くる','する':'する'}; if(IRR[base]) return IRR[base];
+  const r=v.r&&v.r!=='*'?KATA2HIRA(v.r):''; if(!r) return '';
+  if(v.pos==='名詞') return r+'する';
+  if(v.s===base) return r;
+  const tail=w=>(w.match(/[\u3041-\u3096]*$/)||[''])[0];
+  const ts=tail(v.s), tb=tail(base);
+  if(v.s.slice(0,v.s.length-ts.length)!==base.slice(0,base.length-tb.length)||r.length<ts.length) return '';
+  return r.slice(0,r.length-ts.length)+tb;
+}
 function render(tokens){
-  const v=tokens.find(t=>t.pos==='動詞')||tokens.find(t=>t.pos==='名詞'&&tokens.some(x=>x.b==='する'));
+  const vi=tokens.findIndex(t=>t.pos==='動詞'); let v=vi>=0?tokens[vi]:tokens.find(t=>t.pos==='名詞'&&tokens.some(x=>x.b==='する'));
+  if(vi>0&&tokens[vi].b==='する'&&tokens[vi-1].pos==='名詞') v=tokens[vi-1];
   if(!v){ $('out').innerHTML='<div class="empty">동사를 찾지 못했어요. 사전형(예: 食べる)으로 입력해보세요.</div>'; return; }
   let base=v.b&&v.b!=='*'?v.b:v.s, ct=v.ct||'';
   if(v.pos==='名詞'){ base=v.s+'する'; ct='サ変・スル'; }
+  if(base==='する') ct='サ変・スル';
   const res=conj(base, ct);
   if(!res){ $('out').innerHTML='<div class="empty">이 동사의 활용 종류를 판별하지 못했어요.</div>'; return; }
-  const reading=v.r&&v.r!=='*'?KATA2HIRA(v.r):'';
+  const reading=baseReading(v,base);
   $('out').innerHTML=`<div class="card"><div class="big-result" style="font-size:24px">${base}<small>${reading} · ${res.type}</small></div>
     <table style="margin-top:12px"><tbody>${Object.entries(res.F).map(([k,f])=>`<tr><td style="width:36%">${k}</td><td><b style="font-size:16px">${f}</b></td></tr>`).join('')}</tbody></table></div>`;
   if(typeof gtag==='function') gtag('event','jp_verb_conjugated',{type:res.type});

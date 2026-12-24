@@ -255,9 +255,9 @@
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>뜻은 왜 비어 있나요?</summary><p>무료로 쓸 수 있는 영한·일한 사전 데이터가 없어 뜻 칸은 비워둬요. 단어장 앱의 자동 번역이나 사전으로 채우세요.</p></details><details><summary>중국어도 되나요?</summary><p>현재 영어·일본어만 지원해요. 중국어는 단어 경계 분리(분사)가 필요해 추후 검토 중이에요.</p></details><details><summary>CSV가 엑셀에서 깨져요.</summary><p>UTF-8 BOM 형식이라 엑셀에서 바로 열려요. 그래도 깨지면 "데이터 > 텍스트 가져오기"에서 UTF-8을 선택하세요.</p></details></section>
 
   <footer>
-    영어는 복수형·과거형 등이 별도 단어로 집계될 수 있어요(기본형 변환 미지원). 일본어는 형태소 분석(kuromoji)으로 기본형을 추출합니다.<br>
-    내려받은 CSV의 "뜻" 칸은 비어 있으니, 단어장 앱에 올리기 전에 채워주세요.
-  <br><span class="version-tag" style="opacity:.75">v1.0 · 2026-09-16 업데이트</span></footer>
+    영어는 복수형·과거형 등이 별도 단어로 집계될 수 있어요(기본형 변환 미지원). 일본어는 형태소 분석(kuromoji)으로 기본형을 추출하며, 사전 특성상 드물게 잘못 나뉠 수 있어요(예: 毎日本 → 毎 + 日本).<br>
+    내려받은 CSV는 첫 줄이 머리줄(단어·뜻 등)이고 "뜻" 칸은 비어 있으니, 단어장 앱에 올리기 전에 머리줄을 지우거나 건너뛰기로 설정하고 뜻을 채워주세요.
+  <br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-24 업데이트</span></footer>
 </main>
 
 <script>
@@ -347,6 +347,21 @@
   let pendingJa = null;
   function runJa(text) { jaWorker.postMessage({ type: 'tokenize', id: Date.now(), text }); }
 
+  // 활용형(読み)의 읽기에서 기본형(読む)의 읽기를 만든다: 끝 히라가나를 바꿔 붙임
+  function baseReading(t, base) {
+    if (!t.reading || t.reading === '*') return null;
+    const rd = katakanaToHiragana(t.reading);
+    if (t.surface === base) return { reading: rd, exact: true };
+    const IRR = { '来る': 'くる', '為る': 'する', 'する': 'する' };
+    if (IRR[base]) return { reading: IRR[base], exact: true };
+    const sTail = (t.surface.match(/[\u3041-\u3096]+$/) || [''])[0];
+    const bTail = (base.match(/[\u3041-\u3096]+$/) || [''])[0];
+    const sStem = t.surface.slice(0, t.surface.length - sTail.length);
+    const bStem = base.slice(0, base.length - bTail.length);
+    if (sStem && sStem === bStem && rd.endsWith(sTail)) return { reading: rd.slice(0, rd.length - sTail.length) + bTail, exact: false };
+    return null;
+  }
+
   function buildJaRows(tokens) {
     const minLen = parseInt(minLenInput.value, 10) || 1;
     const KEEP_POS = new Set(['名詞', '動詞', '形容詞', '副詞']);
@@ -359,9 +374,10 @@
       if (!base || /^[\s\d\p{P}\p{S}]+$/u.test(base)) continue;
       if (base.length < minLen) continue;
       if (skipStop.checked && JA_STOP.has(base)) continue;
-      const cur = counts.get(base) || { count: 0, reading: '' };
+      const cur = counts.get(base) || { count: 0, reading: '', exact: false };
       cur.count += 1;
-      if (!cur.reading && t.reading && t.reading !== '*') cur.reading = katakanaToHiragana(t.reading);
+      const r = baseReading(t, base);
+      if (r && (!cur.reading || (r.exact && !cur.exact))) { cur.reading = r.reading; cur.exact = r.exact; }
       counts.set(base, cur);
     }
     return [...counts.entries()]
@@ -410,13 +426,13 @@
   function downloadCsv(kind) {
     let lines;
     if (kind === 'freq') {
-      lines = lastRows.map(r => [r.word, r.count].map(csvCell).join(','));
+      lines = [['단어', '횟수'].join(',')].concat(lastRows.map(r => [r.word, r.count].map(csvCell).join(',')));
     } else if (lastLang === 'ja') {
       // 일본어·뜻·읽기(히라가나)
-      lines = lastRows.map(r => [r.word, '', r.reading].map(csvCell).join(','));
+      lines = [['일본어', '뜻', '읽기'].join(',')].concat(lastRows.map(r => [r.word, '', r.reading].map(csvCell).join(',')));
     } else {
       // 단어·뜻
-      lines = lastRows.map(r => [r.word, ''].map(csvCell).join(','));
+      lines = [['단어', '뜻'].join(',')].concat(lastRows.map(r => [r.word, ''].map(csvCell).join(',')));
     }
     const bom = '\uFEFF';
     const blob = new Blob([bom + lines.join('\n')], { type: 'text/csv;charset=utf-8' });

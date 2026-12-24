@@ -5,14 +5,203 @@
   <link>https://dailyfreetoolbox.com/</link>
   <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0900</lastBuildDate>
   <atom:link href="https://dailyfreetoolbox.com/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>맞춤법 검사기 — 띄어쓰기·오타 바로 고치기, 되/돼·안/않·며칠</title>
+    <link>https://dailyfreetoolbox.com/spell-check</link>
+    <description>글을 붙여 넣으면 자주 틀리는 맞춤법·띄어쓰기·외래어 표기를 찾아 고칠 말을 보여 줍니다. 되/돼, 안/않, 로서/로써, 며칠, 봬요까지. 글은 서버로 보내지 않고 내 브라우저에서만 검사합니다.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/spell-check</guid>
+  </item>
+  <item>
+    <title>영어 문장 구조 분석기 - 품사·주어·동사 색으로 표시</title>
+    <link>https://dailyfreetoolbox.com/sentence</link>
+    <description>영어 문장을 붙여넣으면 명사·동사·형용사·부사·전치사를 색으로 구분하고 주어와 동사를 짚어주는 무료 도구.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/sentence</guid>
+  </item>
+  <item>
+    <title>계산기 — 무료 온라인 계산기, 괄호·퍼센트·계산 기록까지</title>
+    <link>https://dailyfreetoolbox.com/calculator</link>
+    <description>설치 없이 바로 쓰는 무료 온라인 계산기. 사칙연산·괄호·퍼센트(%) 계산, 키보드 입력, 계산 기록 목록과 결과 복사까지 한 화면에서 돼요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/calculator</guid>
+  </item>
+  <item>
+    <title>공학용 계산기 — 온라인 sin·cos·log·거듭제곱·팩토리얼 계산</title>
+    <link>https://dailyfreetoolbox.com/sci-calc</link>
+    <description>설치 없이 쓰는 무료 온라인 공학용 계산기. 삼각함수(도·라디안), 역삼각함수, log·ln, 제곱·제곱근·거듭제곱, n!, π·e 와 괄호 식을 한 줄로 계산해요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/sci-calc</guid>
+  </item>
+  <item>
+    <title>온라인 타이머 — 1분·3분·5분·10분 타이머, 카운트다운 알람</title>
+    <link>https://dailyfreetoolbox.com/timer</link>
+    <description>무료 온라인 타이머. 1·3·5·10·30분 프리셋을 누르면 바로 시작하고, 끝나면 알림음이 울려요. 원하는 시각까지 남은 시간 카운트다운, 전체화면 큰 숫자, 반복까지 돼요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/timer</guid>
+  </item>
+  <item>
+    <title>스톱워치 — 온라인 초시계, 100분의 1초·랩 기록·CSV 복사</title>
+    <link>https://dailyfreetoolbox.com/stopwatch</link>
+    <description>무료 온라인 스톱워치(초시계). 100분의 1초까지 재고 랩(구간) 기록을 남겨요. 가장 빠른·느린 랩 표시, 평균, CSV 복사, 전체화면, 새로고침해도 기록 유지.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/stopwatch</guid>
+  </item>
+  <item>
+    <title>특수문자 모음 — 하트·별·화살표·괄호 특수기호 눌러서 복사</title>
+    <link>https://dailyfreetoolbox.com/special-chars</link>
+    <description>하트 ♥, 별 ★, 화살표 →, 괄호 「」, 원문자 ①, 단위 ㎡, 체크 ✔ 등 특수문자를 분류별로 모아 한 번 눌러 바로 복사해요. 최근 쓴 문자와 모아 담기 칸도 있어요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/special-chars</guid>
+  </item>
+  <item>
+    <title>세계시간 — 나라별 현재 시각과 한국 시차, 회의 시간 맞추기</title>
+    <link>https://dailyfreetoolbox.com/world-clock</link>
+    <description>뉴욕·런던·파리·도쿄·시드니 등 세계 도시의 지금 시각과 한국과의 시차를 한눈에. 서머타임 자동 반영, 도시 추가, 한국 시각별로 각 도시 몇 시인지 보는 회의 시간 표까지.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/world-clock</guid>
+  </item>
+  <item>
+    <title>시간 계산기 — 시간 더하기·빼기, 두 시각 사이 시간, 분↔시간 환산</title>
+    <link>https://dailyfreetoolbox.com/time-calc</link>
+    <description>시간 더하기·빼기(1시간 45분 + 2시간 30분), 출근·퇴근 두 시각 사이 시간에서 휴게시간 빼기, 시각에 몇 시간 더하면 몇 시인지, 135분은 몇 시간인지까지 한 번에 계산해요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/time-calc</guid>
+  </item>
+  <item>
+    <title>주사위 굴리기 — 온라인 주사위 1~6개, 동전 던지기 앞뒤 정하기</title>
+    <link>https://dailyfreetoolbox.com/dice</link>
+    <description>온라인 주사위를 1~6개 한 번에 굴리고 합계를 보여 줘요. 동전 던지기로 앞뒤를 정하고 10번 던지기와 앞·뒤 비율 기록까지. 보드게임·순서 정하기·내기에 바로 써요.</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/dice</guid>
+  </item>
   <item>
     <title>데일리 프리 툴박스 | 회원가입 없이 바로 쓰는 무료 웹 도구 모음</title>
     <link>https://dailyfreetoolbox.com/</link>
     <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
-    <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/</guid>
+  </item>
+  <item>
+    <title>중국어 HSK 레벨 테스트 - 내 중국어 단어 수준 무료 진단</title>
+    <link>https://dailyfreetoolbox.com/hsk-test</link>
+    <description>20개 단어로 알아보는 내 중국어 어휘 수준. HSK 1급부터 6급/실무까지, 무료로 바로 진단해보세요.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/hsk-test</guid>
+  </item>
+  <item>
+    <title>영어 지문 난이도 체커 - 토익/수능 지문 수준 무료 분석</title>
+    <link>https://dailyfreetoolbox.com/readability</link>
+    <description>영어 지문을 붙여넣으면 문장 길이와 어휘 수준을 분석해 난이도를 알려주는 무료 도구입니다.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/readability</guid>
+  </item>
+  <item>
+    <title>텍스트 단어장 추출기 - 지문에서 단어 뽑아 CSV 만들기</title>
+    <link>https://dailyfreetoolbox.com/wordlist</link>
+    <description>영어·일본어 지문을 붙여넣으면 자주 나오는 단어를 추출해 단어장 CSV로 다운로드할 수 있는 무료 도구입니다.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/wordlist</guid>
+  </item>
+  <item>
+    <title>영어 빈칸 문제 생성기 - 지문으로 빈칸 채우기 연습 만들기 무료</title>
+    <link>https://dailyfreetoolbox.com/cloze</link>
+    <description>영어 문장이나 지문을 붙여넣으면 핵심 단어를 빈칸으로 바꿔 암기 문제를 만들어주는 무료 도구. 바로 풀고 채점까지.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/cloze</guid>
+  </item>
+  <item>
+    <title>중국어 간체 번체 변환기 - 간체자 번체자 상호 변환 무료</title>
+    <link>https://dailyfreetoolbox.com/chinese-convert</link>
+    <description>간체자를 번체자로, 번체자를 간체자로 바꿔주는 무료 변환기. 대만·홍콩 표기와 지역 용어 변환도 지원합니다.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/chinese-convert</guid>
+  </item>
+  <item>
+    <title>만 나이 계산기 - 나이 계산기, 생년월일로 만 나이·연 나이·띠 계산</title>
+    <link>https://dailyfreetoolbox.com/age</link>
+    <description>생년월일을 넣으면 오늘 기준 만 나이와 연 나이, 한국 나이(세는 나이), 띠, 다음 생일까지 남은 날을 알려주는 무료 나이 계산기.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/age</guid>
+  </item>
+  <item>
+    <title>전산회계 1급 이론 모의고사 - 회계원리·원가·부가세 15문항 실전 연습</title>
+    <link>https://dailyfreetoolbox.com/accounting-1</link>
+    <description>전산회계 1급 이론(회계원리·원가회계·부가가치세)을 평가범위에 맞춰 새로 만든 문제로 풀어 보세요. 15문항 이론 점수와 합격에 필요한 실무 점수, 틀린 문제 해설까지 무료로.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/accounting-1</guid>
+  </item>
+  <item>
+    <title>일본어 동사 활용표 - ます형 て형 た형 ない형 자동 변환</title>
+    <link>https://dailyfreetoolbox.com/jp-verb</link>
+    <description>일본어 동사를 입력하면 ます형·て형·た형·ない형·가능형·의지형·명령형·조건형·수동·사역까지 자동으로 활용해주는 무료 도구.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/jp-verb</guid>
+  </item>
+  <item>
+    <title>숫자 순서 누르기 게임 - 1부터 30까지 몇 초? 랭킹 도전</title>
+    <link>https://dailyfreetoolbox.com/order</link>
+    <description>흩어진 숫자를 1부터 30까지 순서대로 빨리 누르는 집중력 게임. 기록을 초 단위로 재고 이번 주·전체 랭킹에 닉네임으로 등록해 친구와 겨뤄보세요. 무료, 설치 없음.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/order</guid>
+  </item>
+  <item>
+    <title>틀린 색 찾기 게임 - 60초 안에 몇 단계까지? 랭킹 도전</title>
+    <link>https://dailyfreetoolbox.com/color-find</link>
+    <description>같은 색 타일 중 살짝 다른 하나를 찾는 집중력 게임. 단계가 오를수록 차이가 줄어들어요. 60초 기록으로 이번 주·전체 랭킹에 도전하세요. 무료, 설치 없음.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/color-find</guid>
+  </item>
+  <item>
+    <title>기억력 테스트 - 숫자 외우기(Digit Span), 몇 자리까지 기억할까</title>
+    <link>https://dailyfreetoolbox.com/digit-span</link>
+    <description>숫자가 하나씩 나타났다 사라지면 순서대로(또는 거꾸로) 입력하는 무료 기억력 테스트. 작업기억을 재는 숫자 외우기 형식이고, 최대 자릿수로 랭킹에 도전할 수 있어요.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/digit-span</guid>
+  </item>
+  <item>
+    <title>강아지 사람 나이 계산기 - 강아지·고양이 나이 환산</title>
+    <link>https://dailyfreetoolbox.com/pet-age</link>
+    <description>강아지·고양이 나이를 사람 나이로 환산해주는 무료 계산기. 강아지는 크기별, 최신 연구 공식 반영.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/pet-age</guid>
+  </item>
+  <item>
+    <title>시급 월급 연봉 변환기 - 시급으로 월급, 연봉으로 시급 계산</title>
+    <link>https://dailyfreetoolbox.com/wage-convert</link>
+    <description>시급·일급·주급·월급·연봉 중 하나를 넣으면 나머지를 모두 변환해주는 무료 계산기. 주 40시간·월 209시간 기준.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/wage-convert</guid>
+  </item>
+  <item>
+    <title>실업급여 계산기 2026 - 구직급여 예상 수급액과 기간</title>
+    <link>https://dailyfreetoolbox.com/unemployment</link>
+    <description>퇴직 전 3개월 급여, 나이, 고용보험 가입기간을 넣으면 2026년 기준 1일 구직급여액과 지급일수, 총 예상 수급액을 계산하는 무료 도구.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/unemployment</guid>
+  </item>
+  <item>
+    <title>부동산 중개수수료·복비 계산기 &amp; 전월세 전환율 계산기</title>
+    <link>https://dailyfreetoolbox.com/rent</link>
+    <description>매매·전세·월세 부동산 중개수수료(복비) 상한을 계산하고, 전세↔월세 전환 금액을 법정 전월세 전환율로 계산하는 무료 도구.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/rent</guid>
+  </item>
+  <item>
+    <title>손익분기점 계산기 - 월 고정비·개당 이익으로 손익분기 매출 계산</title>
+    <link>https://dailyfreetoolbox.com/breakeven</link>
+    <description>고정비·판매가·변동비를 넣으면 손익분기 판매 수량과 매출, 목표 이익을 내기 위한 판매량을 계산하는 무료 손익분기점 계산기.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/breakeven</guid>
+  </item>
+  <item>
+    <title>ROAS 계산기 - 광고수익률·ROI·CPA·전환율 계산</title>
+    <link>https://dailyfreetoolbox.com/roas</link>
+    <description>광고비와 광고 매출을 넣으면 ROAS와 ROI를, 클릭·전환 수를 넣으면 CPC·CPA·전환율까지 계산하고 손익분기 ROAS를 알려주는 무료 광고 성과 계산기.</description>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/roas</guid>
   </item>
   <item>
     <title>중국어 병음 변환기 - 한자 발음 성조 표기 무료 도구</title>
@@ -181,13 +370,6 @@
     <description>Daily Free Toolbox는 생활 계산기, 변환기, 게임·헬스·재테크 도구, 어학 학습 도구를 회원가입 없이 무료로 제공하는 사이트입니다.</description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/about</guid>
-  </item>
-  <item>
-    <title>맞춤법 검사기 — 띄어쓰기·오타 바로 고치기, 되/돼·안/않·며칠</title>
-    <link>https://dailyfreetoolbox.com/spell-check</link>
-    <description>글을 붙여 넣으면 자주 틀리는 맞춤법·띄어쓰기·외래어 표기를 찾아 고칠 말을 보여 줍니다. 되/돼, 안/않, 로서/로써, 며칠, 봬요까지. 글은 서버로 보내지 않고 내 브라우저에서만 검사합니다.</description>
-    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/spell-check</guid>
   </item>
   <item>
     <title>받아쓰기 연습기 - 영어 일본어 중국어 딕테이션 무료</title>
@@ -435,13 +617,6 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/driving-test</guid>
   </item>
   <item>
-    <title>전산회계 1급 이론 모의고사 - 회계원리·원가·부가세 15문항 실전 연습</title>
-    <link>https://dailyfreetoolbox.com/accounting-1</link>
-    <description>전산회계 1급 이론(회계원리·원가회계·부가가치세)을 평가범위에 맞춰 새로 만든 문제로 풀어 보세요. 15문항 이론 점수와 합격에 필요한 실무 점수, 틀린 문제 해설까지 무료로.</description>
-    <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/accounting-1</guid>
-  </item>
-  <item>
     <title>텝스 모의고사 — 어휘·문법·독해 3회분 무료 | dailyfreetoolbox</title>
     <link>https://dailyfreetoolbox.com/teps-mock</link>
     <description>텝스 공개 문제 유형을 분석해 새로 만든 어휘·문법·독해 95문항 3회분. 전체 65분 또는 어휘·문법 25분·독해 40분으로 골라 풀고, 영역별·파트별 정답률과 틀린 문제 해설을 무료로 확인해요.</description>
@@ -582,27 +757,6 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/ipa</guid>
   </item>
   <item>
-    <title>중국어 HSK 레벨 테스트 - 내 중국어 단어 수준 무료 진단</title>
-    <link>https://dailyfreetoolbox.com/hsk-test</link>
-    <description>20개 단어로 알아보는 내 중국어 어휘 수준. HSK 1급부터 6급/실무까지, 무료로 바로 진단해보세요.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/hsk-test</guid>
-  </item>
-  <item>
-    <title>영어 지문 난이도 체커 - 토익/수능 지문 수준 무료 분석</title>
-    <link>https://dailyfreetoolbox.com/readability</link>
-    <description>영어 지문을 붙여넣으면 문장 길이와 어휘 수준을 분석해 난이도를 알려주는 무료 도구입니다.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/readability</guid>
-  </item>
-  <item>
-    <title>텍스트 단어장 추출기 - 지문에서 단어 뽑아 CSV 만들기</title>
-    <link>https://dailyfreetoolbox.com/wordlist</link>
-    <description>영어·일본어 지문을 붙여넣으면 자주 나오는 단어를 추출해 단어장 CSV로 다운로드할 수 있는 무료 도구입니다.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/wordlist</guid>
-  </item>
-  <item>
     <title>히라가나 가타카나 퀴즈 - 일본어 가나 암기 무료 테스트</title>
     <link>https://dailyfreetoolbox.com/kana-quiz</link>
     <description>히라가나·가타카나를 퀴즈로 외우는 무료 도구. 행별로 골라서 연습하고 점수를 확인해보세요.</description>
@@ -610,25 +764,11 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/kana-quiz</guid>
   </item>
   <item>
-    <title>영어 빈칸 문제 생성기 - 지문으로 빈칸 채우기 연습 만들기 무료</title>
-    <link>https://dailyfreetoolbox.com/cloze</link>
-    <description>영어 문장이나 지문을 붙여넣으면 핵심 단어를 빈칸으로 바꿔 암기 문제를 만들어주는 무료 도구. 바로 풀고 채점까지.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/cloze</guid>
-  </item>
-  <item>
     <title>영단어 암기 속도 측정기 - 암기력 테스트, 영어 단어 10개 외우는 시간</title>
     <link>https://dailyfreetoolbox.com/memory-speed</link>
     <description>영어 단어 10개를 외우고 테스트를 다 맞힐 때까지 걸린 시간을 재는 무료 암기력 테스트. 분당 암기 단어 수와 내 영단어 암기 속도를 확인해요. 중등·고등·토익 수준 선택.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/memory-speed</guid>
-  </item>
-  <item>
-    <title>중국어 간체 번체 변환기 - 간체자 번체자 상호 변환 무료</title>
-    <link>https://dailyfreetoolbox.com/chinese-convert</link>
-    <description>간체자를 번체자로, 번체자를 간체자로 바꿔주는 무료 변환기. 대만·홍콩 표기와 지역 용어 변환도 지원합니다.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/chinese-convert</guid>
   </item>
   <item>
     <title>연봉 실수령액 계산기 2026 - 월급 실수령액·4대보험 계산</title>
@@ -657,13 +797,6 @@
     <description>금액 하나만 넣으면 공급가액, 부가세(10%), 합계금액을 서로 변환해주는 무료 계산기. 세금계산서·견적서 작성에 유용.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/vat</guid>
-  </item>
-  <item>
-    <title>만 나이 계산기 - 나이 계산기, 생년월일로 만 나이·연 나이·띠 계산</title>
-    <link>https://dailyfreetoolbox.com/age</link>
-    <description>생년월일을 넣으면 오늘 기준 만 나이와 연 나이, 한국 나이(세는 나이), 띠, 다음 생일까지 남은 날을 알려주는 무료 나이 계산기.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/age</guid>
   </item>
   <item>
     <title>날짜 계산기·디데이 계산기 - D-day 남은 날짜, 날짜 더하기 빼기</title>
@@ -706,20 +839,6 @@
     <description>URL, 텍스트, 와이파이 접속 정보로 QR코드를 무료로 만들고 PNG로 저장하세요. 서버 전송 없이 브라우저에서 바로 생성되는 QR코드 생성기.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/qrcode</guid>
-  </item>
-  <item>
-    <title>영어 문장 구조 분석기 - 품사·주어·동사 색으로 표시</title>
-    <link>https://dailyfreetoolbox.com/sentence</link>
-    <description>영어 문장을 붙여넣으면 명사·동사·형용사·부사·전치사를 색으로 구분하고 주어와 동사를 짚어주는 무료 도구.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/sentence</guid>
-  </item>
-  <item>
-    <title>일본어 동사 활용표 - ます형 て형 た형 ない형 자동 변환</title>
-    <link>https://dailyfreetoolbox.com/jp-verb</link>
-    <description>일본어 동사를 입력하면 ます형·て형·た형·ない형·가능형·의지형·명령형·조건형·수동·사역까지 자동으로 활용해주는 무료 도구.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/jp-verb</guid>
   </item>
   <item>
     <title>CPS 테스트 - 마우스 클릭 속도 테스트, 초당 클릭 수 측정</title>
@@ -771,13 +890,6 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/military-savings</guid>
   </item>
   <item>
-    <title>숫자 순서 누르기 게임 - 1부터 30까지 몇 초? 랭킹 도전</title>
-    <link>https://dailyfreetoolbox.com/order</link>
-    <description>흩어진 숫자를 1부터 30까지 순서대로 빨리 누르는 집중력 게임. 기록을 초 단위로 재고 이번 주·전체 랭킹에 닉네임으로 등록해 친구와 겨뤄보세요. 무료, 설치 없음.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/order</guid>
-  </item>
-  <item>
     <title>2048 게임 - 설치 없이 바로 하는 무료 2048, 랭킹 도전</title>
     <link>https://dailyfreetoolbox.com/game2048</link>
     <description>같은 숫자 타일을 합쳐 2048을 만드는 퍼즐 게임. 키보드 방향키나 스와이프로 플레이하고, 점수를 이번 주·전체 랭킹에 닉네임으로 등록해보세요. 설치 없이 무료.</description>
@@ -806,25 +918,11 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/block-fill</guid>
   </item>
   <item>
-    <title>틀린 색 찾기 게임 - 60초 안에 몇 단계까지? 랭킹 도전</title>
-    <link>https://dailyfreetoolbox.com/color-find</link>
-    <description>같은 색 타일 중 살짝 다른 하나를 찾는 집중력 게임. 단계가 오를수록 차이가 줄어들어요. 60초 기록으로 이번 주·전체 랭킹에 도전하세요. 무료, 설치 없음.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/color-find</guid>
-  </item>
-  <item>
     <title>IQ 테스트 - 25문항 15분, 수리·언어·논리·공간 추정 (무료)</title>
     <link>https://dailyfreetoolbox.com/iq-test</link>
     <description>수리·언어·논리·공간 25문항을 15분 안에 풀고 추정 IQ와 영역별 강점을 확인하는 무료 온라인 IQ 테스트. 회원가입 없이 바로, 결과 공유 가능. 재미·참고용.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/iq-test</guid>
-  </item>
-  <item>
-    <title>기억력 테스트 - 숫자 외우기(Digit Span), 몇 자리까지 기억할까</title>
-    <link>https://dailyfreetoolbox.com/digit-span</link>
-    <description>숫자가 하나씩 나타났다 사라지면 순서대로(또는 거꾸로) 입력하는 무료 기억력 테스트. 작업기억을 재는 숫자 외우기 형식이고, 최대 자릿수로 랭킹에 도전할 수 있어요.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/digit-span</guid>
   </item>
   <item>
     <title>예상키 계산기 - 부모 키와 성장도표 백분위로 아이 예상 키 계산</title>
@@ -876,13 +974,6 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/pregnancy</guid>
   </item>
   <item>
-    <title>강아지 사람 나이 계산기 - 강아지·고양이 나이 환산</title>
-    <link>https://dailyfreetoolbox.com/pet-age</link>
-    <description>강아지·고양이 나이를 사람 나이로 환산해주는 무료 계산기. 강아지는 크기별, 최신 연구 공식 반영.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/pet-age</guid>
-  </item>
-  <item>
     <title>주휴수당 계산기·알바 급여 계산기 2026 - 야간수당 포함 월급</title>
     <link>https://dailyfreetoolbox.com/parttime</link>
     <description>시급과 근무시간을 넣으면 2026년 최저시급 기준 주휴수당·야간·연장수당을 반영한 주급·월급과 3.3% 공제 후 실수령액을 계산하는 무료 주휴수당 계산기.</description>
@@ -902,20 +993,6 @@
     <description>월 통상임금과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당을 계산해요. 209시간 기준 시간당·1일 통상임금과 일수별 금액표까지 한 번에. 무료, 설치 없음.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/leave-pay</guid>
-  </item>
-  <item>
-    <title>시급 월급 연봉 변환기 - 시급으로 월급, 연봉으로 시급 계산</title>
-    <link>https://dailyfreetoolbox.com/wage-convert</link>
-    <description>시급·일급·주급·월급·연봉 중 하나를 넣으면 나머지를 모두 변환해주는 무료 계산기. 주 40시간·월 209시간 기준.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/wage-convert</guid>
-  </item>
-  <item>
-    <title>실업급여 계산기 2026 - 구직급여 예상 수급액과 기간</title>
-    <link>https://dailyfreetoolbox.com/unemployment</link>
-    <description>퇴직 전 3개월 급여, 나이, 고용보험 가입기간을 넣으면 2026년 기준 1일 구직급여액과 지급일수, 총 예상 수급액을 계산하는 무료 도구.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/unemployment</guid>
   </item>
   <item>
     <title>내신 등급 계산기 - 석차·백분위로 9등급 5등급 계산</title>
@@ -953,13 +1030,6 @@
     <guid isPermaLink="true">https://dailyfreetoolbox.com/lotto</guid>
   </item>
   <item>
-    <title>부동산 중개수수료·복비 계산기 &amp; 전월세 전환율 계산기</title>
-    <link>https://dailyfreetoolbox.com/rent</link>
-    <description>매매·전세·월세 부동산 중개수수료(복비) 상한을 계산하고, 전세↔월세 전환 금액을 법정 전월세 전환율로 계산하는 무료 도구.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/rent</guid>
-  </item>
-  <item>
     <title>러닝 페이스 계산기 - 완주 시간·km당 페이스·스플릿 계산</title>
     <link>https://dailyfreetoolbox.com/pace</link>
     <description>거리와 목표 시간을 넣으면 km당 페이스와 속도를, 페이스를 넣으면 5km·10km·하프·풀 완주 예상 시간을 계산하는 무료 러닝 계산기.</description>
@@ -993,20 +1063,6 @@
     <description>현재 연봉과 새 연봉(또는 인상률)을 넣으면 인상률·월급 차이·실수령 변화를 계산하고, 매년 같은 인상률일 때 N년 뒤 연봉을 보여주는 무료 계산기.</description>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/raise</guid>
-  </item>
-  <item>
-    <title>손익분기점 계산기 - 월 고정비·개당 이익으로 손익분기 매출 계산</title>
-    <link>https://dailyfreetoolbox.com/breakeven</link>
-    <description>고정비·판매가·변동비를 넣으면 손익분기 판매 수량과 매출, 목표 이익을 내기 위한 판매량을 계산하는 무료 손익분기점 계산기.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/breakeven</guid>
-  </item>
-  <item>
-    <title>ROAS 계산기 - 광고수익률·ROI·CPA·전환율 계산</title>
-    <link>https://dailyfreetoolbox.com/roas</link>
-    <description>광고비와 광고 매출을 넣으면 ROAS와 ROI를, 클릭·전환 수를 넣으면 CPC·CPA·전환율까지 계산하고 손익분기 ROAS를 알려주는 무료 광고 성과 계산기.</description>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/roas</guid>
   </item>
   <item>
     <title>PDF 합치기 - 여러 PDF 파일 하나로 병합 (설치·업로드 없음)</title>

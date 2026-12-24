@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>주사위 굴리기 — 온라인 주사위 1~6개, 동전 던지기 앞뒤 정하기</title>
+<meta name="description" content="온라인 주사위를 1~6개 한 번에 굴리고 합계를 보여 줘요. 동전 던지기로 앞뒤를 정하고 10번 던지기와 앞·뒤 비율 기록까지. 보드게임·순서 정하기·내기에 바로 써요.">
+<meta name="keywords" content="주사위, 주사위 굴리기, 온라인 주사위, 동전 던지기, 동전 앞뒤, 랜덤 주사위">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주사위 굴리기 — 온라인 주사위 1~6개, 동전 던지기 앞뒤 정하기">
+<meta property="og:description" content="온라인 주사위를 1~6개 한 번에 굴리고 합계를 보여 줘요. 동전 던지기로 앞뒤를 정하고 10번 던지기와 앞·뒤 비율 기록까지. 보드게임·순서 정하기·내기에 바로 써요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dice">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "주사위·동전 던지기", "url": "https://dailyfreetoolbox.com/dice", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "온라인 주사위를 1~6개 한 번에 굴리고 합계를 보여 줘요. 동전 던지기로 앞뒤를 정하고 10번 던지기와 앞·뒤 비율 기록까지. 보드게임·순서 정하기·내기에 바로 써요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d6452f; --accent-deep:#a8321f; }
+.dice{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;min-height:90px;margin:8px 0 14px}
+.die{width:76px;height:76px;background:#fff;border:2px solid #1d2330;border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:9px;box-sizing:border-box;box-shadow:0 3px 0 #1d2330}
+.die i{width:13px;height:13px;border-radius:50%;background:#1d2330;margin:auto;visibility:hidden}
+.die i.on{visibility:visible}
+.die.one i.on{background:#d63a2f;width:17px;height:17px}
+.die.roll{animation:rl .5s ease-out}
+@keyframes rl{0%{transform:rotate(-30deg) scale(.8)}60%{transform:rotate(15deg) scale(1.05)}100%{transform:none}}
+.sum{text-align:center;font-size:20px;font-weight:700}
+.coin{width:110px;height:110px;border-radius:50%;margin:8px auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#5a4300;background:radial-gradient(circle at 35% 30%,#ffe79a,#e0b23a 70%,#b8891c);box-shadow:0 4px 0 #8f6a12}
+.coin.flip{animation:fp .7s ease-in-out}
+@keyframes fp{0%{transform:rotateY(0)}100%{transform:rotateY(1080deg)}}
+.hist{font-size:14px;color:#636b78;word-break:break-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주사위 결과를 조작할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 결과는 누를 때마다 브라우저 암호용 난수로 새로 정해지고, 서버를 거치지 않아요."}}, {"@type": "Question", "name": "주사위를 몇 개까지 굴릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번에 1~6개까지 굴리고, 2개 이상이면 합계를 함께 보여 줘요."}}, {"@type": "Question", "name": "동전 앞면이 연속으로 나왔는데 고장인가요?", "acceptedAnswer": {"@type": "Answer", "text": "무작위에서도 같은 면이 연달아 나오는 일은 자주 있어요. 10번 던지기를 여러 번 해 보면 전체 비율은 50% 에 가까워져요."}}, {"@type": "Question", "name": "기록은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 화면을 닫으면 사라져요. 동전 기록은 기록 지우기로 언제든 0 으로 돌릴 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d6452f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>주사위·동전 던지기</nav>
+  <h1><img class="h1ic" src="/icons/dice.webp" width="32" height="32" alt="">주사위 굴리기 · 동전 던지기</h1>
+  <p class="sub">굴리기를 누르면 주사위가 굴러가요. 동전은 던지기를 눌러 앞뒤를 정하세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card" style="text-align:center"><h2>주사위 굴리기</h2>
+    <div class="row" style="justify-content:center;margin:0 0 6px;gap:8px">주사위 <select id="n" aria-label="주사위 개수"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> 개</div>
+    <div class="dice" id="dice"></div>
+    <div class="sum" id="sum" aria-live="polite">굴려 보세요</div>
+    <div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn" id="roll">굴리기</button></div>
+    <p class="hist" id="dh"></p>
+  </div>
+  <div class="card" style="text-align:center"><h2>동전 던지기</h2>
+    <div class="coin" id="coin">?</div>
+    <div class="sum" id="cr" aria-live="polite">&nbsp;</div>
+    <div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn" id="flip">던지기</button><button class="btn-ghost" id="flip10">10번 던지기</button><button class="btn-ghost" id="creset">기록 지우기</button></div>
+    <p class="hist" id="ch"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/balance-game"><img class="sic" src="/icons/balance-game.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>밸런스 게임 생성기</span></a><a href="/worldcup"><img class="sic" src="/icons/worldcup.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이상형 월드컵</span></a><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>정말 무작위인가요?</h2>
+<p>주사위 눈과 동전 앞뒤는 브라우저의 암호용 난수(crypto.getRandomValues)로 정해요. 비밀번호를 만들 때 쓰는 것과 같은 난수라서 특정 숫자가 잘 나오도록 기울어지지 않아요. 한 번 굴릴 때 각 눈이 나올 확률은 6분의 1, 동전 앞면이 나올 확률은 2분의 1이에요.</p>
+<h2>주사위 두 개 합의 확률</h2>
+<p>주사위 두 개를 굴리면 나올 수 있는 경우는 6 × 6 = 36가지예요. 합이 7 이 되는 경우가 6가지로 가장 많고, 2 와 12 는 1가지씩으로 가장 적어요.</p>
+<table><thead><tr><th>합</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody>
+<tr><td>경우의 수</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+</tbody></table>
+<p>보드게임에서 7 근처 칸이 자주 걸리는 이유가 이거예요.</p>
+<h2>동전을 10번 던지면 꼭 5번씩 나올까?</h2>
+<p>아니에요. 10번 던지면 앞이 3번이나 7번 나오는 일도 흔해요. 던지는 횟수가 많아질수록 앞·뒤 비율이 50% 에 가까워지는데, 이것을 큰수의 법칙이라고 해요. 10번 던지기를 여러 번 눌러 보며 아래 비율이 50% 로 다가가는지 직접 확인해 보세요. 앞이 여러 번 연달아 나왔다고 다음에 뒤가 나올 확률이 높아지지도 않아요. 동전은 앞의 결과를 기억하지 않아요.</p>
+<h2>이럴 때 써요</h2>
+<p>주사위가 없을 때 보드게임, 순서 정하기, 술자리·벌칙 게임, 수학 시간 확률 실험에 써요. 사람 이름 중에서 뽑으려면 <a href="/random-pick">랜덤 뽑기</a>, 여러 명에게 결과를 나눠 주려면 <a href="/ladder">사다리타기</a>, 편을 가르려면 <a href="/team">팀 나누기</a>가 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>주사위 결과를 조작할 수 있나요?</summary><p>아니요. 결과는 누를 때마다 브라우저 암호용 난수로 새로 정해지고, 서버를 거치지 않아요.</p></details><details><summary>주사위를 몇 개까지 굴릴 수 있나요?</summary><p>한 번에 1~6개까지 굴리고, 2개 이상이면 합계를 함께 보여 줘요.</p></details><details><summary>동전 앞면이 연속으로 나왔는데 고장인가요?</summary><p>무작위에서도 같은 면이 연달아 나오는 일은 자주 있어요. 10번 던지기를 여러 번 해 보면 전체 비율은 50% 에 가까워져요.</p></details><details><summary>기록은 저장되나요?</summary><p>이 화면을 닫으면 사라져요. 동전 기록은 기록 지우기로 언제든 0 으로 돌릴 수 있어요.</p></details></section>
+  <footer>결과는 브라우저 암호용 난수로 정해요. 돈이 걸린 내기에는 쓰지 마세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function rnd(n){ const a=new Uint32Array(1), lim=Math.floor(4294967296/n)*n; let x; do{ crypto.getRandomValues(a); x=a[0]; }while(x>=lim); return x%n; }
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let dHist=[], heads=0, tails=0, cSeq=[], used={};
+function track(k){ if(!used[k]&&typeof gtag==='function'){ gtag('event',k,{}); used[k]=1; } }
+function die(v,anim){ const d=document.createElement('div'); d.className='die'+(v===1?' one':'')+(anim?' roll':''); d.setAttribute('role','img'); d.setAttribute('aria-label','주사위 '+v); for(let i=0;i<9;i++){ const p=document.createElement('i'); if(PIPS[v].includes(i)) p.className='on'; d.appendChild(p); } return d; }
+function roll(){ const n=+$('n').value; const vs=Array.from({length:n},()=>rnd(6)+1); const w=$('dice'); w.innerHTML=''; vs.forEach(v=>w.appendChild(die(v,true))); const s=vs.reduce((a,b)=>a+b,0); $('sum').textContent= n>1? vs.join(' + ')+' = '+s : '나온 눈 '+s; dHist.unshift(n>1? s+'('+vs.join(',')+')' : String(s)); dHist=dHist.slice(0,20); $('dh').textContent='최근: '+dHist.join(' · '); track('dice_rolled'); }
+function coinStat(){ const t=heads+tails; $('ch').textContent= t? '앞 '+heads+'번 ('+Math.round(heads/t*100)+'%) · 뒤 '+tails+'번 ('+Math.round(tails/t*100)+'%) · 총 '+t+'번'+(cSeq.length?' · 최근 '+cSeq.slice(0,20).join(''):'') : ''; }
+function flip(k){ const res=[]; for(let i=0;i<k;i++){ const h=rnd(2)===0; res.push(h); if(h) heads++; else tails++; cSeq.unshift(h?'앞':'뒤'); } cSeq=cSeq.slice(0,40); const last=res[res.length-1]; const c=$('coin'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); c.textContent=last?'앞':'뒤'; $('cr').textContent= k>1? '10번 중 앞 '+res.filter(x=>x).length+'번 · 뒤 '+res.filter(x=>!x).length+'번' : (last?'앞면':'뒷면')+'이 나왔어요'; coinStat(); track('coin_flipped'); }
+$('roll').onclick=roll; $('flip').onclick=()=>flip(1); $('flip10').onclick=()=>flip(10);
+$('creset').onclick=()=>{ heads=tails=0; cSeq=[]; $('coin').textContent='?'; $('cr').innerHTML='&nbsp;'; coinStat(); };
+$('n').onchange=()=>{ const w=$('dice'); w.innerHTML=''; for(let i=0;i<+$('n').value;i++) w.appendChild(die(rnd(6)+1,false)); $('sum').textContent='굴려 보세요'; };
+$('n').onchange();
+</script>
+
+</body>
+</html>

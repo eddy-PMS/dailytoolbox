@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>시간 계산기 — 시간 더하기·빼기, 두 시각 사이 시간, 분↔시간 환산</title>
+<meta name="description" content="시간 더하기·빼기(1시간 45분 + 2시간 30분), 출근·퇴근 두 시각 사이 시간에서 휴게시간 빼기, 시각에 몇 시간 더하면 몇 시인지, 135분은 몇 시간인지까지 한 번에 계산해요.">
+<meta name="keywords" content="시간 계산기, 시간 계산, 시간 더하기, 시간 빼기, 시간 차이 계산, 분 시간 환산, 근무시간 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/time-calc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시간 계산기 — 시간 더하기·빼기, 두 시각 사이 시간, 분↔시간 환산">
+<meta property="og:description" content="시간 더하기·빼기(1시간 45분 + 2시간 30분), 출근·퇴근 두 시각 사이 시간에서 휴게시간 빼기, 시각에 몇 시간 더하면 몇 시인지, 135분은 몇 시간인지까지 한 번에 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/time-calc">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "시간 계산기", "url": "https://dailyfreetoolbox.com/time-calc", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "시간 더하기·빼기(1시간 45분 + 2시간 30분), 출근·퇴근 두 시각 사이 시간에서 휴게시간 빼기, 시각에 몇 시간 더하면 몇 시인지, 135분은 몇 시간인지까지 한 번에 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.trow{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.trow select{width:64px}
+.trow input{width:70px;text-align:center}
+.trow .del{border:0;background:none;color:#9aa1ad;cursor:pointer;font-size:18px}
+.out{font-size:22px;font-weight:800;margin:10px 0 2px}
+.out small{font-size:14px;color:#636b78;font-weight:500}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1시간 30분은 몇 시간인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1.5시간이에요. 30분 ÷ 60 = 0.5 라서요. 분 ↔ 시간 환산 탭에서 90분을 넣어도 1.5시간이 나와요."}}, {"@type": "Question", "name": "밤 10시부터 아침 6시까지는 몇 시간인가요?", "acceptedAnswer": {"@type": "Answer", "text": "8시간이에요. 두 시각 사이 탭에 22:00, 06:00 을 넣으면 끝을 다음 날로 보고 계산해요."}}, {"@type": "Question", "name": "여러 날의 근무 시간을 합칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "시간 더하기·빼기 탭에서 줄 추가를 눌러 날마다 한 줄씩 넣으면 합계와 소수 시간이 함께 나와요."}}, {"@type": "Question", "name": "초 단위도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "시간 더하기·빼기 탭은 시·분·초를 모두 받아요. 운동 기록이나 영상 길이 합산에 쓸 수 있어요."}}, {"@type": "Question", "name": "결과의 소수 시간은 어떻게 반올림하나요?", "acceptedAnswer": {"@type": "Answer", "text": "소수 둘째 자리에서 반올림해 보여 줘요. 50분은 0.83시간으로 표시돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>시간 계산기</nav>
+  <h1><img class="h1ic" src="/icons/time-calc.webp" width="32" height="32" alt="">시간 계산기</h1>
+  <p class="sub">네 가지 시간 계산을 탭으로 골라 쓰세요. 입력하는 대로 바로 계산돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="tabs" role="tablist" aria-label="계산 종류"><button class="tab active" data-p="p1" type="button">시간 더하기·빼기</button><button class="tab" data-p="p2" type="button">두 시각 사이</button><button class="tab" data-p="p3" type="button">시각 + 시간</button><button class="tab" data-p="p4" type="button">분 ↔ 시간 환산</button></div>
+  <div class="card pane" id="p1"><h2>시간 더하기·빼기</h2>
+    <div id="rows"></div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn-ghost" id="addRow" type="button">+ 줄 추가</button><button class="btn-ghost" id="clrRows" type="button">비우기</button></div>
+    <div class="out" id="o1"></div>
+  </div>
+  <div class="card pane hidden" id="p2"><h2>두 시각 사이의 시간</h2>
+    <div class="trow">시작 <input type="time" id="a2" value="09:00" style="width:130px"> 끝 <input type="time" id="b2" value="18:00" style="width:130px"></div>
+    <div class="trow">빼는 시간(휴게 등) <input type="number" id="br2" value="60" min="0"> 분</div>
+    <div class="out" id="o2"></div>
+  </div>
+  <div class="card pane hidden" id="p3"><h2>시각에 시간 더하기·빼기</h2>
+    <div class="trow"><input type="time" id="a3" value="22:30" style="width:130px"> 에서 <select id="s3"><option value="1">+</option><option value="-1">−</option></select> <input type="number" id="h3" value="7" min="0"> 시간 <input type="number" id="m3" value="45" min="0"> 분</div>
+    <div class="out" id="o3"></div>
+  </div>
+  <div class="card pane hidden" id="p4"><h2>분 ↔ 시간 환산</h2>
+    <div class="trow"><input type="number" id="min4" value="135" min="0" step="any"> 분 =</div><div class="out" id="o4a" style="margin-top:0"></div>
+    <div class="trow" style="margin-top:14px"><input type="number" id="hr4" value="1.75" min="0" step="any"> 시간(소수) =</div><div class="out" id="o4b" style="margin-top:0"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>시간 계산이 헷갈리는 이유</h2>
+<p>시간은 10진법이 아니라 60진법이에요. 1시간 45분 + 2시간 30분을 그냥 더하면 3시간 75분이 되는데, 60분을 1시간으로 올려 <b>4시간 15분</b>이 맞아요. 계산기에 1.45 + 2.30 을 넣으면 3.75 가 나와서 틀리기 쉬워요. 이 페이지는 시·분·초를 따로 받아 자동으로 올림·내림해요.</p>
+<h2>네 가지 계산과 예시</h2>
+<table><thead><tr><th>탭</th><th>예시</th><th>결과</th></tr></thead><tbody>
+<tr><td>시간 더하기·빼기</td><td>1시간 45분 + 2시간 30분 − 50분</td><td>3시간 25분</td></tr>
+<tr><td>두 시각 사이</td><td>09:00 ~ 18:00, 휴게 60분</td><td>8시간</td></tr>
+<tr><td>시각 + 시간</td><td>22:30 + 7시간 45분</td><td>06:15 (다음 날)</td></tr>
+<tr><td>분 ↔ 시간 환산</td><td>135분 / 1.75시간</td><td>2시간 15분 / 1시간 45분</td></tr>
+</tbody></table>
+<h2>소수 시간과 시·분 바꾸기</h2>
+<p>근무표나 정산서에는 1.5시간처럼 소수로 적는 경우가 많아요. 소수 부분에 60을 곱하면 분이 돼요. 0.5시간 = 30분, 0.25시간 = 15분, 0.75시간 = 45분, 0.1시간 = 6분이에요. 반대로 분을 60으로 나누면 소수 시간이에요. 50분 = 0.83시간(반올림)이에요. 시급 × 소수 시간으로 급여를 계산할 때 이 환산을 많이 써요.</p>
+<h2>자정을 넘기는 계산</h2>
+<p>두 시각 사이 탭에서 끝 시각이 시작보다 이르면(예: 22:00 ~ 06:00) 끝을 다음 날로 보고 8시간으로 계산해요. 시각 + 시간 탭은 날짜가 바뀌면 "1일 뒤"처럼 알려 줘요. 야간 근무 시간, 비행시간, 수면 시간 계산에 쓰면 돼요.</p>
+<p>연장·야간 가산수당까지 보려면 <a href="/worktime">근무시간·야근 계산기</a>, 날짜 단위 계산은 <a href="/dday">D-day·날짜 계산기</a>, 다른 나라 시각은 <a href="/world-clock">세계시간</a>을 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>1시간 30분은 몇 시간인가요?</summary><p>1.5시간이에요. 30분 ÷ 60 = 0.5 라서요. 분 ↔ 시간 환산 탭에서 90분을 넣어도 1.5시간이 나와요.</p></details><details><summary>밤 10시부터 아침 6시까지는 몇 시간인가요?</summary><p>8시간이에요. 두 시각 사이 탭에 22:00, 06:00 을 넣으면 끝을 다음 날로 보고 계산해요.</p></details><details><summary>여러 날의 근무 시간을 합칠 수 있나요?</summary><p>시간 더하기·빼기 탭에서 줄 추가를 눌러 날마다 한 줄씩 넣으면 합계와 소수 시간이 함께 나와요.</p></details><details><summary>초 단위도 되나요?</summary><p>시간 더하기·빼기 탭은 시·분·초를 모두 받아요. 운동 기록이나 영상 길이 합산에 쓸 수 있어요.</p></details><details><summary>결과의 소수 시간은 어떻게 반올림하나요?</summary><p>소수 둘째 자리에서 반올림해 보여 줘요. 50분은 0.83시간으로 표시돼요.</p></details></section>
+  <footer>계산은 이 기기의 브라우저 안에서 해요. 하루는 24시간으로 계산하고 서머타임은 반영하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let used=false; function track(){ if(!used&&typeof gtag==='function'){ gtag('event','timecalc_used',{}); used=true; } }
+function hm(min,withSec){ const neg=min<0; min=Math.abs(min); const totalS=Math.round(min*60); const h=Math.floor(totalS/3600), m=Math.floor(totalS%3600/60), s=totalS%60; return (neg?'−':'')+h+'시간 '+m+'분'+(withSec&&s?' '+s+'초':''); }
+function dec(min){ return (Math.round(min/60*100)/100).toLocaleString()+'시간'; }
+function rowHTML(sign,h,m,s){ return '<select aria-label="더하기 빼기"><option value="1"'+(sign>0?' selected':'')+'>+</option><option value="-1"'+(sign<0?' selected':'')+'>−</option></select><input type="number" min="0" value="'+h+'" aria-label="시간"> 시간 <input type="number" min="0" value="'+m+'" aria-label="분"> 분 <input type="number" min="0" value="'+s+'" aria-label="초"> 초 <button class="del" type="button" aria-label="이 줄 지우기">×</button>'; }
+function addRow(sign,h,m,s){ const d=document.createElement('div'); d.className='trow'; d.innerHTML=rowHTML(sign,h,m,s); d.querySelector('.del').onclick=()=>{ d.remove(); c1(); }; d.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',c1)); $('rows').appendChild(d); }
+function c1(){ let t=0; $('rows').querySelectorAll('.trow').forEach(r=>{ const [sg]=r.querySelectorAll('select'); const [h,m,s]=r.querySelectorAll('input'); t+=(+sg.value)*((+h.value||0)*60+(+m.value||0)+(+s.value||0)/60); }); $('o1').innerHTML=hm(t,true)+'<br><small>= 총 '+(Math.round(t*100)/100).toLocaleString()+'분 · '+dec(t)+'</small>'; track(); }
+function toMin(v){ if(!v) return null; const [h,m]=v.split(':').map(Number); return h*60+m; }
+function c2(){ const a=toMin($('a2').value), b=toMin($('b2').value); if(a==null||b==null){ $('o2').textContent=''; return; } let d=b-a, next=false; if(d<0){ d+=1440; next=true; } const br=+$('br2').value||0; const w=d-br; $('o2').innerHTML=hm(w)+'<br><small>'+(next?'끝 시각을 다음 날로 보고 계산했어요 · ':'')+'빼기 전 '+hm(d)+' · '+dec(w)+'</small>'; track(); }
+function c3(){ const a=toMin($('a3').value); if(a==null){ $('o3').textContent=''; return; } const d=(+$('s3').value)*((+$('h3').value||0)*60+(+$('m3').value||0)); let t=a+d; const day=Math.floor(t/1440); t=((t%1440)+1440)%1440; const h=Math.floor(t/60), m=t%60; const ap=h<12?'오전':'오후', h12=h%12===0?12:h%12; const dd= day===0?'같은 날': day>0? day+'일 뒤' : (-day)+'일 전'; $('o3').innerHTML=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' <small>('+ap+' '+h12+'시 '+m+'분 · '+dd+')</small>'; track(); }
+function c4(){ const mn=+$('min4').value||0, hr=+$('hr4').value||0; $('o4a').innerHTML=hm(mn,true)+' <small>= '+(Math.round(mn/60*10000)/10000).toLocaleString()+'시간</small>'; $('o4b').innerHTML=hm(hr*60,true)+' <small>= '+(Math.round(hr*60*100)/100).toLocaleString()+'분</small>'; track(); }
+document.querySelectorAll('.tabs .tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.toggle('active',x===t)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('hidden',p.id!==t.dataset.p)); });
+$('addRow').onclick=()=>{ addRow(1,0,0,0); c1(); };
+$('clrRows').onclick=()=>{ $('rows').innerHTML=''; addRow(1,0,0,0); addRow(1,0,0,0); c1(); };
+['a2','b2','br2'].forEach(i=>$(i).addEventListener('input',c2)); ['a3','s3','h3','m3'].forEach(i=>$(i).addEventListener('input',c3)); ['min4','hr4'].forEach(i=>$(i).addEventListener('input',c4));
+addRow(1,1,45,0); addRow(1,2,30,0); addRow(-1,0,50,0);
+used=true; c1(); c2(); c3(); c4(); used=false;
+</script>
+
+</body>
+</html>

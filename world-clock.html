@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>세계시간 — 나라별 현재 시각과 한국 시차, 회의 시간 맞추기</title>
+<meta name="description" content="뉴욕·런던·파리·도쿄·시드니 등 세계 도시의 지금 시각과 한국과의 시차를 한눈에. 서머타임 자동 반영, 도시 추가, 한국 시각별로 각 도시 몇 시인지 보는 회의 시간 표까지.">
+<meta name="keywords" content="세계시간, 세계 시간, 시차 계산, 나라별 시간, 미국 시간, 뉴욕 시간, 런던 시간, 시차">
+<link rel="canonical" href="https://dailyfreetoolbox.com/world-clock">
+<meta property="og:type" content="website">
+<meta property="og:title" content="세계시간 — 나라별 현재 시각과 한국 시차, 회의 시간 맞추기">
+<meta property="og:description" content="뉴욕·런던·파리·도쿄·시드니 등 세계 도시의 지금 시각과 한국과의 시차를 한눈에. 서머타임 자동 반영, 도시 추가, 한국 시각별로 각 도시 몇 시인지 보는 회의 시간 표까지.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/world-clock">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "세계시간", "url": "https://dailyfreetoolbox.com/world-clock", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "뉴욕·런던·파리·도쿄·시드니 등 세계 도시의 지금 시각과 한국과의 시차를 한눈에. 서머타임 자동 반영, 도시 추가, 한국 시각별로 각 도시 몇 시인지 보는 회의 시간 표까지."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.clocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ck{border:1px solid #e6e9ef;border-radius:14px;padding:12px 14px;position:relative;background:#fff}
+.ck.home{border-color:var(--accent);background:#f4f8ff}
+.ck .city{font-weight:700}
+.ck .t{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0}
+.ck .d{font-size:13px;color:#636b78}
+.ck .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#9aa1ad;cursor:pointer;font-size:16px}
+.ck.night{background:#1d2330;color:#e8ecf3;border-color:#1d2330}
+.ck.night .d{color:#aab3c2}
+.plan td,.plan th{padding:6px 4px;font-size:13px;text-align:center;white-space:nowrap}
+.plan td.work{background:#e3f4e8}
+.plan td.sleep{background:#f1f2f5;color:#9aa1ad}
+.plan tr.sel td{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+.plan-wrap{overflow-x:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "미국은 시간대가 몇 개인가요?", "acceptedAnswer": {"@type": "Answer", "text": "본토에 동부·중부·산지·태평양 4개, 그리고 알래스카·하와이가 따로 있어요. 뉴욕(동부)과 로스앤젤레스(태평양)는 3시간 차이예요."}}, {"@type": "Question", "name": "서머타임은 자동으로 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 브라우저의 시간대 정보로 그날의 서머타임 여부를 계산해서 따로 설정할 필요가 없어요."}}, {"@type": "Question", "name": "중국은 시간대가 하나인가요?", "acceptedAnswer": {"@type": "Answer", "text": "중국은 나라 전체가 베이징 시간(UTC+8) 하나를 써요. 한국보다 1시간 느려요."}}, {"@type": "Question", "name": "내 컴퓨터 시계가 틀리면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 기기 시계를 기준으로 계산해요. 기기 시계가 틀리면 모든 도시 시각이 같은 만큼 틀려요. 시차 값 자체는 맞아요."}}, {"@type": "Question", "name": "추가한 도시는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기의 브라우저에 저장돼 다음에 열어도 그대로예요. 기본 도시로를 누르면 처음 목록으로 돌아가요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>세계시간</nav>
+  <h1><img class="h1ic" src="/icons/world-clock.webp" width="32" height="32" alt="">세계시간 · 시차 계산</h1>
+  <p class="sub">도시마다 지금 몇 시인지, 한국보다 몇 시간 빠르고 느린지 바로 보여요. 도시는 더하고 뺄 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row" style="margin:0 0 12px;gap:8px;flex-wrap:wrap"><select id="add" aria-label="도시 추가" style="max-width:220px"><option value="">+ 도시 추가</option></select><button class="btn-ghost" id="resetCities" type="button">기본 도시로</button></div>
+    <div class="clocks" id="clocks"></div>
+    <p class="note" style="margin:10px 0 0">기준은 서울(한국 시간)이에요. 서머타임(일광절약시간)은 날짜에 맞춰 자동으로 반영돼요.</p>
+  </div>
+  <div class="card"><h2>회의 시간 맞추기</h2>
+    <p class="note" style="margin:0 0 8px">한국 시각을 고르면 각 도시가 몇 시인지 보여 줘요. 초록 칸은 그 도시의 9~18시, 회색 칸은 0~6시예요.</p>
+    <div class="row" style="margin:0 0 8px;gap:8px"><input type="date" id="pday" style="width:160px" aria-label="날짜"></div>
+    <div class="plan-wrap"><table class="plan" id="plan"></table></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/exchange"><img class="sic" src="/icons/exchange.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>환율 계산기</span></a><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/lunar"><img class="sic" src="/icons/lunar.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>양력 음력 변환기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>시차 읽는 법</h2>
+<p>한국 시간은 UTC(세계 협정시)보다 9시간 빠른 <b>UTC+9</b> 이고 서머타임이 없어요. 다른 도시의 UTC 값과 9의 차이가 곧 한국과의 시차예요. 예를 들어 영국 런던은 겨울에 UTC+0 이라 한국보다 9시간 느리고, 서머타임 기간에는 UTC+1 이 되어 8시간 느려요.</p>
+<p>위 시계는 브라우저에 들어 있는 시간대 정보로 계산해서, 서머타임 시작·끝 날짜를 따로 외우지 않아도 그날에 맞는 시차를 보여 줘요.</p>
+<h2>서머타임이 있는 곳과 없는 곳</h2>
+<p>미국 대부분 지역, 캐나다, 유럽, 호주 남동부(시드니·멜버른), 뉴질랜드 등은 서머타임을 써서 1년에 두 번 한국과의 시차가 1시간씩 바뀌어요. 한국·일본·중국·대만·동남아 대부분, 인도, 아랍에미리트(두바이), 미국 하와이, 호주 브리즈번·퍼스는 서머타임이 없어 시차가 1년 내내 같아요. 남반구는 계절이 반대라 서머타임 기간도 반대예요.</p>
+<p>서머타임 시작·끝 규칙은 나라가 바꿀 수 있어요. 비행기·회의처럼 중요한 일정은 상대 쪽 공지로 한 번 더 확인하세요.</p>
+<h2>회의 시간 맞추기 표 쓰는 법</h2>
+<p>아래 표의 한 줄이 한국의 한 시각이에요. 같은 줄을 따라가면 그때 각 도시가 몇 시인지 보여요. 초록 칸은 그 도시의 오전 9시~오후 6시, 회색 칸은 자정~오전 6시라서, 모든 도시가 초록인 줄을 고르면 서로 일하는 시간에 회의할 수 있어요. +1 은 다음 날, −1 은 전날이에요. 날짜를 바꾸면 그날의 서머타임까지 반영해 다시 계산해요.</p>
+<h2>해외여행·해외 직구에 쓰기</h2>
+<p>현지 도착 시각을 계산하거나, 해외 쇼핑몰의 마감 시각·해외 경기 중계 시작 시각이 한국으로 몇 시인지 볼 때 써요. 해외 결제 금액은 <a href="/exchange">환율 계산기</a>, 출국까지 남은 날짜는 <a href="/dday">D-day 계산기</a>로 확인하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>미국은 시간대가 몇 개인가요?</summary><p>본토에 동부·중부·산지·태평양 4개, 그리고 알래스카·하와이가 따로 있어요. 뉴욕(동부)과 로스앤젤레스(태평양)는 3시간 차이예요.</p></details><details><summary>서머타임은 자동으로 바뀌나요?</summary><p>네. 브라우저의 시간대 정보로 그날의 서머타임 여부를 계산해서 따로 설정할 필요가 없어요.</p></details><details><summary>중국은 시간대가 하나인가요?</summary><p>중국은 나라 전체가 베이징 시간(UTC+8) 하나를 써요. 한국보다 1시간 느려요.</p></details><details><summary>내 컴퓨터 시계가 틀리면 어떻게 되나요?</summary><p>이 페이지는 기기 시계를 기준으로 계산해요. 기기 시계가 틀리면 모든 도시 시각이 같은 만큼 틀려요. 시차 값 자체는 맞아요.</p></details><details><summary>추가한 도시는 저장되나요?</summary><p>이 기기의 브라우저에 저장돼 다음에 열어도 그대로예요. 기본 도시로를 누르면 처음 목록으로 돌아가요.</p></details></section>
+  <footer>시차는 브라우저의 시간대 정보(IANA)로 계산해요. 나라가 서머타임 규칙을 바꾸면 브라우저 업데이트 뒤 반영돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const CITIES=[["서울", "Asia/Seoul"], ["도쿄", "Asia/Tokyo"], ["오사카", "Asia/Tokyo"], ["베이징", "Asia/Shanghai"], ["상하이", "Asia/Shanghai"], ["홍콩", "Asia/Hong_Kong"], ["타이베이", "Asia/Taipei"], ["마닐라", "Asia/Manila"], ["싱가포르", "Asia/Singapore"], ["쿠알라룸푸르", "Asia/Kuala_Lumpur"], ["방콕", "Asia/Bangkok"], ["하노이", "Asia/Ho_Chi_Minh"], ["호찌민", "Asia/Ho_Chi_Minh"], ["자카르타", "Asia/Jakarta"], ["발리", "Asia/Makassar"], ["뉴델리", "Asia/Kolkata"], ["두바이", "Asia/Dubai"], ["울란바토르", "Asia/Ulaanbaatar"], ["블라디보스토크", "Asia/Vladivostok"], ["모스크바", "Europe/Moscow"], ["이스탄불", "Europe/Istanbul"], ["런던", "Europe/London"], ["파리", "Europe/Paris"], ["베를린", "Europe/Berlin"], ["로마", "Europe/Rome"], ["마드리드", "Europe/Madrid"], ["암스테르담", "Europe/Amsterdam"], ["프라하", "Europe/Prague"], ["취리히", "Europe/Zurich"], ["카이로", "Africa/Cairo"], ["요하네스버그", "Africa/Johannesburg"], ["뉴욕", "America/New_York"], ["워싱턴 D.C.", "America/New_York"], ["토론토", "America/Toronto"], ["시카고", "America/Chicago"], ["댈러스", "America/Chicago"], ["덴버", "America/Denver"], ["로스앤젤레스", "America/Los_Angeles"], ["샌프란시스코", "America/Los_Angeles"], ["시애틀", "America/Los_Angeles"], ["밴쿠버", "America/Vancouver"], ["호놀룰루", "Pacific/Honolulu"], ["앵커리지", "America/Anchorage"], ["멕시코시티", "America/Mexico_City"], ["상파울루", "America/Sao_Paulo"], ["부에노스아이레스", "America/Argentina/Buenos_Aires"], ["시드니", "Australia/Sydney"], ["멜버른", "Australia/Melbourne"], ["브리즈번", "Australia/Brisbane"], ["퍼스", "Australia/Perth"], ["오클랜드", "Pacific/Auckland"], ["괌", "Pacific/Guam"], ["사이판", "Pacific/Saipan"]];
+const DEF=['서울','도쿄','베이징','방콕','두바이','런던','파리','뉴욕','로스앤젤레스','시드니'];
+let mine; try{ mine=JSON.parse(localStorage.getItem('dtb_wc')||'null'); }catch(e){} if(!Array.isArray(mine)||!mine.length) mine=DEF.slice();
+const ZONE=Object.fromEntries(CITIES);
+const pad=n=>String(n).padStart(2,'0');
+const partsCache={};
+function parts(ms,tz){ const f=partsCache[tz]||(partsCache[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',weekday:'short'})); const o={}; f.formatToParts(new Date(ms)).forEach(p=>o[p.type]=p.value); return o; }
+function offsetMin(ms,tz){ const p=parts(ms,tz); const u=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second); return Math.round((u-Math.floor(ms/1000)*1000)/60000); }
+const WD={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'};
+function diffText(m){ if(m===0) return '한국과 같은 시간'; const a=Math.abs(m), h=Math.floor(a/60), mm=a%60; return '한국보다 '+(h? h+'시간':'')+(mm? (h?' ':'')+mm+'분':'')+(m>0?' 빠름':' 느림'); }
+function utcText(m){ const s=m<0?'−':'+', a=Math.abs(m); return 'UTC'+s+Math.floor(a/60)+(a%60? ':'+pad(a%60):''); }
+function draw(){
+  const now=Date.now(), home=offsetMin(now,'Asia/Seoul'); const w=$('clocks'); w.innerHTML='';
+  mine.forEach((c,i)=>{ const tz=ZONE[c]; if(!tz) return; const p=parts(now,tz), off=offsetMin(now,tz); const h=+p.hour%24; const d=document.createElement('div'); d.className='ck'+(c==='서울'?' home':'')+((h<6||h>=20)&&c!=='서울'?' night':''); const hp=parts(now,'Asia/Seoul'); const dayDiff=(Date.UTC(+p.year,+p.month-1,+p.day)-Date.UTC(+hp.year,+hp.month-1,+hp.day))/864e5; const dd= dayDiff>0?' (내일)':dayDiff<0?' (어제)':'';
+    d.innerHTML='<div class="city"></div><div class="t">'+pad(h)+':'+pad(p.minute)+'<small style="font-size:16px;color:inherit;opacity:.6">:'+pad(p.second)+'</small></div><div class="d">'+p.month+'월 '+p.day+'일 ('+WD[p.weekday]+')'+dd+'<br>'+(c==='서울'?'기준 도시':diffText(off-home))+' · '+utcText(off)+'</div>';
+    d.querySelector('.city').textContent=c+(h<6||h>=20?' 🌙':' ☀️');
+    if(c!=='서울'){ const x=document.createElement('button'); x.className='x'; x.textContent='×'; x.title=c+' 빼기'; x.setAttribute('aria-label',c+' 빼기'); x.onclick=()=>{ mine.splice(i,1); save(); draw(); plan(); fillAdd(); }; d.appendChild(x); }
+    w.appendChild(d); });
+}
+function save(){ try{ localStorage.setItem('dtb_wc',JSON.stringify(mine)); }catch(e){} }
+function fillAdd(){ const s=$('add'); s.innerHTML='<option value="">+ 도시 추가</option>'; CITIES.forEach(([c])=>{ if(mine.includes(c)) return; const o=document.createElement('option'); o.value=c; o.textContent=c; s.appendChild(o); }); }
+$('add').onchange=e=>{ const c=e.target.value; if(!c) return; mine.push(c); save(); draw(); plan(); fillAdd(); if(typeof gtag==='function') gtag('event','worldclock_add',{city:c}); };
+$('resetCities').onclick=()=>{ mine=DEF.slice(); save(); draw(); plan(); fillAdd(); };
+let selH=null;
+function plan(){
+  const day=$('pday').value; if(!day) return; const [Y,M,D]=day.split('-').map(Number);
+  const cols=mine.filter(c=>ZONE[c]);
+  let h='<thead><tr><th>한국</th>'+cols.filter(c=>c!=='서울').map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>';
+  for(let k=0;k<24;k++){
+    const ms=Date.UTC(Y,M-1,D,k,0)-9*3600000; // 한국은 서머타임 없음(UTC+9)
+    h+='<tr data-h="'+k+'"'+(k===selH?' class="sel"':'')+'><td><b>'+pad(k)+':00</b></td>';
+    cols.forEach(c=>{ if(c==='서울') return; const p=parts(ms,ZONE[c]); const hh=+p.hour%24; const cls= hh>=9&&hh<18?'work': hh<6?'sleep':''; const hp=parts(ms,'Asia/Seoul'); const dd=Date.UTC(+p.year,+p.month-1,+p.day)-Date.UTC(+hp.year,+hp.month-1,+hp.day); h+='<td class="'+cls+'">'+pad(hh)+':'+pad(p.minute)+(dd>0?' <small>+1</small>':dd<0?' <small>−1</small>':'')+'</td>'; });
+    h+='</tr>';
+  }
+  $('plan').innerHTML=h+'</tbody>';
+  $('plan').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{ selH=+tr.dataset.h; plan(); });
+}
+const t0=parts(Date.now(),'Asia/Seoul'); $('pday').value=t0.year+'-'+pad(t0.month)+'-'+pad(t0.day); $('pday').onchange=plan;
+fillAdd(); draw(); plan(); setInterval(draw,1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>공학용 계산기 — 온라인 sin·cos·log·거듭제곱·팩토리얼 계산</title>
+<meta name="description" content="설치 없이 쓰는 무료 온라인 공학용 계산기. 삼각함수(도·라디안), 역삼각함수, log·ln, 제곱·제곱근·거듭제곱, n!, π·e 와 괄호 식을 한 줄로 계산해요.">
+<meta name="keywords" content="공학용 계산기, 온라인 공학용 계산기, 공학계산기, 삼각함수 계산기, 로그 계산기, 팩토리얼 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/sci-calc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공학용 계산기 — 온라인 sin·cos·log·거듭제곱·팩토리얼 계산">
+<meta property="og:description" content="설치 없이 쓰는 무료 온라인 공학용 계산기. 삼각함수(도·라디안), 역삼각함수, log·ln, 제곱·제곱근·거듭제곱, n!, π·e 와 괄호 식을 한 줄로 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/sci-calc">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "공학용 계산기", "url": "https://dailyfreetoolbox.com/sci-calc", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "설치 없이 쓰는 무료 온라인 공학용 계산기. 삼각함수(도·라디안), 역삼각함수, log·ln, 제곱·제곱근·거듭제곱, n!, π·e 와 괄호 식을 한 줄로 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.calc{max-width:520px;margin:0 auto}
+.disp{background:#1d2330;color:#fff;border-radius:14px;padding:14px 16px;text-align:right;margin-bottom:12px}
+.disp input{width:100%;background:transparent;border:0;color:#c9d2e3;font-size:18px;text-align:right;padding:0;outline:none;box-shadow:none}
+.disp .res{font-size:34px;font-weight:700;min-height:44px;word-break:break-all;font-variant-numeric:tabular-nums}
+.disp .err{font-size:15px;color:#ffb4a8;min-height:20px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{font-size:20px;padding:14px 0;border-radius:12px;border:1px solid var(--paper-deep,#e3e6ec);background:#fff;cursor:pointer;font-family:inherit;color:inherit}
+.keys button:active{transform:scale(.97)}
+.keys .op{background:#eef3ff;color:var(--accent-deep);font-weight:700}
+.keys .eq{background:var(--accent);color:#fff;font-weight:700;border-color:var(--accent)}
+.keys .fn{background:#f5f6f8;font-size:15px}
+.hist{max-height:260px;overflow:auto;margin:0;padding:0;list-style:none}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-top:1px solid #eef0f3;cursor:pointer;font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist li span:first-child{color:#636b78;word-break:break-all}
+.hist li b{white-space:nowrap}
+.keys button{font-size:17px;padding:12px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "sin(30) 이 0.5 가 아니라 이상한 값이 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "각도 단위가 RAD(라디안)로 되어 있을 거예요. 위의 DEG(도)를 누르면 sin(30) = 0.5 로 나와요."}}, {"@type": "Question", "name": "log 는 밑이 몇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "log 는 밑이 10 인 상용로그, ln 은 밑이 e(약 2.71828)인 자연로그예요. 다른 밑은 log(x)÷log(밑) 으로 구하면 돼요. 예: log(8)÷log(2) = 3."}}, {"@type": "Question", "name": "팩토리얼은 몇까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "0 이상 정수만 되고 170! 까지 계산해요. 그보다 크면 컴퓨터 숫자 범위를 넘어 오류로 알려 줘요."}}, {"@type": "Question", "name": "결과가 1e+20 처럼 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "아주 크거나 작은 수는 지수 표기로 보여 줘요. 1e+20 은 1 × 10²⁰ 이에요."}}, {"@type": "Question", "name": "시험장에서 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "시험 규정은 시험마다 달라요. 이 페이지는 공부·업무용 참고 계산기이니 시험에서 허용되는 계산기는 해당 시험 공고를 확인하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>공학용 계산기</nav>
+  <h1><img class="h1ic" src="/icons/sci-calc.webp" width="32" height="32" alt="">공학용 계산기</h1>
+  <p class="sub">식을 한 줄로 넣으면 바로 답이 보여요. 삼각함수는 도(DEG)·라디안(RAD)을 골라 계산해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card calc">
+    <div class="tabs" style="margin:0 0 10px" role="group" aria-label="각도 단위"><button class="tab active" id="degBtn" type="button">DEG(도)</button><button class="tab" id="radBtn" type="button">RAD(라디안)</button></div><div class="disp"><input id="expr" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="계산식" placeholder="식을 누르거나 입력하세요"><div class="res" id="res" aria-live="polite">0</div><div class="err" id="err"></div></div>
+
+  <div class="keys" style="grid-template-columns:repeat(5,1fr)">
+    <button class="fn" data-k="sin(">sin</button><button class="fn" data-k="cos(">cos</button><button class="fn" data-k="tan(">tan</button><button class="fn" data-k="ln(">ln</button><button class="fn" data-k="log(">log</button>
+    <button class="fn" data-k="asin(">sin⁻¹</button><button class="fn" data-k="acos(">cos⁻¹</button><button class="fn" data-k="atan(">tan⁻¹</button><button class="fn" data-k="π">π</button><button class="fn" data-k="e">e</button>
+    <button class="fn" data-k="^2">x²</button><button class="fn" data-k="^">xʸ</button><button class="fn" data-k="√(">√</button><button class="fn" data-k="!">n!</button><button class="fn" data-k="^(-1)">1/x</button>
+    <button class="fn" data-k="C">C</button><button class="fn" data-k="(">(</button><button class="fn" data-k=")">)</button><button class="fn" data-k="BS">⌫</button><button class="op" data-k="÷">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="fn" data-k="%">%</button><button class="op" data-k="×">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="fn" data-k="×10^(">EXP</button><button class="op" data-k="-">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="fn" data-k="ANS">Ans</button><button class="op" data-k="+">+</button>
+    <button class="fn" data-k="NEG">±</button><button data-k="0">0</button><button data-k=".">.</button><button class="eq" data-k="=" style="grid-column:span 2">=</button>
+  </div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn-ghost" id="copy">결과 복사</button></div>
+  </div>
+  <div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center">계산 기록 <button class="btn-ghost" id="clearHist" style="font-size:13px;padding:4px 10px">기록 지우기</button></h2><ul class="hist" id="hist"></ul><p class="note" style="margin:8px 0 0">기록은 이 기기의 브라우저에만 저장돼요(최근 30개).</p></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/pyeong"><img class="sic" src="/icons/pyeong.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평수 계산기</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/spell-check"><img class="sic" src="/icons/spell-check.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>맞춤법 검사기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>쓸 수 있는 함수와 쓰는 법</h2>
+<table><thead><tr><th>버튼</th><th>입력 예</th><th>결과</th></tr></thead><tbody>
+<tr><td>sin · cos · tan</td><td>sin(30) <small>(DEG)</small></td><td>0.5</td></tr>
+<tr><td>sin⁻¹ · cos⁻¹ · tan⁻¹</td><td>asin(0.5) <small>(DEG)</small></td><td>30</td></tr>
+<tr><td>log (상용로그, 밑 10)</td><td>log(1000)</td><td>3</td></tr>
+<tr><td>ln (자연로그, 밑 e)</td><td>ln(e)</td><td>1</td></tr>
+<tr><td>x² · xʸ</td><td>2^10</td><td>1,024</td></tr>
+<tr><td>√</td><td>√(2)</td><td>1.41421356237</td></tr>
+<tr><td>n!</td><td>5!</td><td>120</td></tr>
+<tr><td>EXP</td><td>3×10^(8)</td><td>300,000,000</td></tr>
+</tbody></table>
+<p>함수 버튼을 누르면 여는 괄호까지 함께 들어가요. 닫는 괄호를 빼먹어도 식 끝이면 닫힌 것으로 보고 계산해요. 2π, 3(4+1) 처럼 곱하기 기호를 생략해도 곱셈으로 계산해요.</p>
+<h2>DEG 와 RAD, 언제 무엇을?</h2>
+<p>각도를 30°, 45°, 90° 처럼 <b>도</b>로 쓰는 문제는 DEG, π/6 처럼 <b>라디안</b>으로 쓰는 문제는 RAD 를 고르세요. 180° 가 π 라디안이에요. 같은 sin(30) 도 DEG 에선 0.5, RAD 에선 약 −0.988 로 전혀 다른 값이 나오니 계산 전에 꼭 확인하세요. 고른 단위는 다음에 열 때도 유지돼요.</p>
+<p>DEG 에서 sin(180), cos(90) 처럼 0 이 되어야 하는 값은 0 으로 보여 줘요. tan(90°) 처럼 정의되지 않는 값은 오류로 알려 줘요.</p>
+<h2>계산 순서</h2>
+<p>괄호 → 함수 → 팩토리얼·퍼센트 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈 순이에요. 거듭제곱은 오른쪽부터 계산해 2^3^2 는 2^9 = 512 예요. −2^2 는 −(2²) = −4 이고, (−2)^2 처럼 괄호로 묶어야 4 가 나와요.</p>
+<h2>이런 계산에 써요</h2>
+<p>삼각비 숙제, 경사로 각도, 복리처럼 거듭제곱이 들어간 계산, 로그로 자릿수 세기, 경우의 수(n!) 계산에 써요. 예를 들어 원금 100만원이 연 4% 로 10년 복리면 1000000×1.04^10 ≈ 1,480,244 원이에요. 매달 넣는 적금은 <a href="/compound">복리·적금 계산기</a>가 세금까지 보여 줘요.</p>
+<p>단순 사칙연산은 버튼이 큰 <a href="/calculator">일반 계산기</a>가 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>sin(30) 이 0.5 가 아니라 이상한 값이 나와요.</summary><p>각도 단위가 RAD(라디안)로 되어 있을 거예요. 위의 DEG(도)를 누르면 sin(30) = 0.5 로 나와요.</p></details><details><summary>log 는 밑이 몇인가요?</summary><p>log 는 밑이 10 인 상용로그, ln 은 밑이 e(약 2.71828)인 자연로그예요. 다른 밑은 log(x)÷log(밑) 으로 구하면 돼요. 예: log(8)÷log(2) = 3.</p></details><details><summary>팩토리얼은 몇까지 되나요?</summary><p>0 이상 정수만 되고 170! 까지 계산해요. 그보다 크면 컴퓨터 숫자 범위를 넘어 오류로 알려 줘요.</p></details><details><summary>결과가 1e+20 처럼 나와요.</summary><p>아주 크거나 작은 수는 지수 표기로 보여 줘요. 1e+20 은 1 × 10²⁰ 이에요.</p></details><details><summary>시험장에서 써도 되나요?</summary><p>시험 규정은 시험마다 달라요. 이 페이지는 공부·업무용 참고 계산기이니 시험에서 허용되는 계산기는 해당 시험 공고를 확인하세요.</p></details></section>
+  <footer>계산은 이 기기의 브라우저 안에서 하고, 결과는 유효숫자 12자리에서 반올림해 보여 줘요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+// 계산식 해석기 — eval 을 쓰지 않는다. CALC.run(식, {deg, ans}) → 숫자 (틀리면 Error)
+const CALC=(function(){
+  const FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,ln:1,log:1,sqrt:1,cbrt:1,abs:1};
+  const CONST={pi:Math.PI,e:Math.E};
+  function tokens(src){
+    const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/,/g,'').replace(/\s+/g,'').toLowerCase();
+    const out=[]; let i=0;
+    while(i<s.length){
+      const c=s[i];
+      if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const t=s.slice(i,j); if((t.match(/\./g)||[]).length>1||t==='.') throw Error('숫자 형식'); out.push({k:'n',v:parseFloat(t)}); i=j; continue; }
+      if(/[a-z]/.test(c)){ let j=i; while(j<s.length&&/[a-z]/.test(s[j])) j++; out.push({k:'id',v:s.slice(i,j)}); i=j; continue; }
+      if('+-*/^()%!'.includes(c)){ out.push({k:c}); i++; continue; }
+      throw Error('알 수 없는 글자: '+c);
+    }
+    return out;
+  }
+  function run(src,opt){
+    opt=opt||{}; const t=tokens(src); let p=0;
+    const peek=()=>t[p], eat=k=>{ if(t[p]&&t[p].k===k){ p++; return true; } return false; };
+    const toRad=x=>opt.deg?x*Math.PI/180:x, fromRad=x=>opt.deg?x*180/Math.PI:x;
+    function trig(f,x){
+      if(opt.deg){ const m=((x%360)+360)%360; if(f==='tan'&&(m===90||m===270)) throw Error('tan 90°는 정의되지 않아요'); }
+      const r=Math[f](toRad(x)); return Math.abs(r)<1e-12?0:r;
+    }
+    function call(f,x){
+      switch(f){
+        case 'sin':case 'cos':case 'tan': return trig(f,x);
+        case 'asin':case 'acos': if(x<-1||x>1) throw Error('-1~1 사이만 돼요'); return fromRad(Math[f](x));
+        case 'atan': return fromRad(Math.atan(x));
+        case 'ln': if(x<=0) throw Error('0보다 큰 수만 돼요'); return Math.log(x);
+        case 'log': if(x<=0) throw Error('0보다 큰 수만 돼요'); return Math.log10(x);
+        case 'sqrt': if(x<0) throw Error('음수의 제곱근은 안 돼요'); return Math.sqrt(x);
+        case 'cbrt': return Math.cbrt(x);
+        case 'abs': return Math.abs(x);
+      }
+    }
+    function fact(x){ if(x<0||!Number.isInteger(x)) throw Error('n!은 0 이상 정수만 돼요'); if(x>170) throw Error('너무 커요'); let r=1; for(let i=2;i<=x;i++) r*=i; return r; }
+    function primary(){
+      const k=peek(); if(!k) throw Error('식이 덜 끝났어요');
+      if(k.k==='n'){ p++; return {v:k.v}; }
+      if(k.k==='('){ p++; const r=expr(); if(!eat(')')&&p<t.length) throw Error('괄호 짝'); return {v:r.v}; }
+      if(k.k==='id'){
+        p++;
+        if(k.v==='ans') return {v:+opt.ans||0};
+        if(k.v in CONST) return {v:CONST[k.v]};
+        if(k.v in FN){ const a=(peek()&&peek().k==='(')?primary():unary(); return {v:call(k.v,a.v)}; }
+        throw Error('모르는 이름: '+k.v);
+      }
+      throw Error('식 모양이 맞지 않아요');
+    }
+    function postfix(){
+      let r=primary();
+      for(;;){
+        if(eat('!')) r={v:fact(r.v)};
+        else if(eat('%')) r={v:r.v/100,pct:true};
+        else return r;
+      }
+    }
+    function power(){
+      const b=postfix();
+      if(eat('^')){ const e=unary(); const v=Math.pow(b.v,e.v); if(Number.isNaN(v)) throw Error('계산할 수 없어요'); return {v}; }
+      return b;
+    }
+    function unary(){
+      if(eat('-')){ const r=unary(); return {v:-r.v,pct:r.pct}; }
+      if(eat('+')) return unary();
+      return power();
+    }
+    function term(){
+      let l=unary();
+      for(;;){
+        const k=peek(); if(!k) return l;
+        if(k.k==='*'){ p++; l={v:l.v*unary().v}; }
+        else if(k.k==='/'){ p++; const r=unary().v; if(r===0) throw Error('0으로 나눌 수 없어요'); l={v:l.v/r}; }
+        else if(k.k==='n'||k.k==='id'||k.k==='('){ l={v:l.v*unary().v}; } // 2π, 3(4+1)
+        else return l;
+      }
+    }
+    function expr(){
+      let l=term();
+      for(;;){
+        if(eat('+')){ const r=term(); l={v:r.pct?l.v*(1+r.v):l.v+r.v}; }       // 200+10% = 220
+        else if(eat('-')){ const r=term(); l={v:r.pct?l.v*(1-r.v):l.v-r.v}; }
+        else return l;
+      }
+    }
+    if(!t.length) throw Error('식을 넣어 주세요');
+    const r=expr();
+    if(p<t.length) throw Error('식 모양이 맞지 않아요');
+    if(!Number.isFinite(r.v)) throw Error('너무 크거나 계산할 수 없어요');
+    return parseFloat(r.v.toPrecision(12));
+  }
+  function fmt(v){
+    if(Math.abs(v)>=1e15||(v!==0&&Math.abs(v)<1e-9)) return v.toExponential(8).replace(/\.?0+e/,'e');
+    const [a,b]=String(v).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');
+  }
+  return {run,fmt};
+})();
+
+const $=id=>document.getElementById(id);
+const ex=$('expr'), res=$('res'), err=$('err');
+let ans=0, justDone=false, used=false;
+const HK='dtb_sci_hist';
+let hist=[]; try{ hist=JSON.parse(localStorage.getItem(HK)||'[]'); }catch(e){}
+
+let deg=true; try{ deg=localStorage.getItem('dtb_sci_deg')!=='0'; }catch(e){}
+function isDeg(){ return deg; }
+function setDeg(v){ deg=v; document.getElementById('degBtn').classList.toggle('active',v); document.getElementById('radBtn').classList.toggle('active',!v); try{ localStorage.setItem('dtb_sci_deg',v?'1':'0'); }catch(e){} preview(); }
+document.getElementById('degBtn').onclick=()=>setDeg(true); document.getElementById('radBtn').onclick=()=>setDeg(false);
+function opts(){ return {deg: typeof isDeg==='function'?isDeg():true, ans}; }
+function preview(){
+  err.textContent='';
+  const s=ex.value.trim(); if(!s){ res.textContent='0'; return; }
+  try{ res.textContent=CALC.fmt(CALC.run(s,opts())); }catch(e){ res.textContent=''; }
+}
+function equal(){
+  const s=ex.value.trim(); if(!s) return;
+  try{
+    const v=CALC.run(s,opts()); ans=v; res.textContent=CALC.fmt(v);
+    hist.unshift([s,v]); hist=hist.slice(0,30); try{ localStorage.setItem(HK,JSON.stringify(hist)); }catch(e){}
+    drawHist(); ex.value=String(v); justDone=true;
+    if(!used&&typeof gtag==='function'){ gtag('event','scicalc_used',{}); used=true; }
+  }catch(e){ err.textContent=e.message; }
+}
+function put(t){
+  if(justDone){ if(/^[0-9.(π√a-z]/.test(t)) ex.value=''; justDone=false; }
+  const a=ex.selectionStart??ex.value.length, b=ex.selectionEnd??ex.value.length;
+  ex.value=ex.value.slice(0,a)+t+ex.value.slice(b); const c=a+t.length; ex.setSelectionRange(c,c); preview();
+}
+function back(){ justDone=false; const a=ex.selectionStart, b=ex.selectionEnd; if(a!==b){ ex.value=ex.value.slice(0,a)+ex.value.slice(b); ex.setSelectionRange(a,a); } else if(a>0){ ex.value=ex.value.slice(0,a-1)+ex.value.slice(a); ex.setSelectionRange(a-1,a-1); } preview(); }
+function clr(){ ex.value=''; justDone=false; err.textContent=''; preview(); }
+function neg(){ const s=ex.value; if(!s){ ex.value='-'; } else if(/^-\(.*\)$/.test(s)) ex.value=s.slice(2,-1); else ex.value='-('+s+')'; justDone=false; preview(); }
+function drawHist(){
+  const ul=$('hist'); ul.innerHTML='';
+  if(!hist.length){ ul.innerHTML='<li style="cursor:default"><span>계산하면 여기에 쌓여요. 누르면 식을 다시 불러와요.</span></li>'; return; }
+  hist.forEach(([s,v])=>{ const li=document.createElement('li'); const a=document.createElement('span'); a.textContent=s+' ='; const b=document.createElement('b'); b.textContent=CALC.fmt(v); li.append(a,b); li.onclick=()=>{ ex.value=s; justDone=false; preview(); ex.focus(); }; ul.appendChild(li); });
+}
+document.querySelectorAll('.keys button').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k;
+  if(k==='=') equal(); else if(k==='C') clr(); else if(k==='BS') back(); else if(k==='NEG') neg(); else if(k==='ANS') put('ans'); else put(k);
+}));
+ex.addEventListener('input',()=>{ justDone=false; preview(); });
+ex.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key==='='){ e.preventDefault(); equal(); } else if(e.key==='Escape'){ clr(); } });
+document.addEventListener('keydown',e=>{
+  if(e.target===ex||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(/^[0-9.+\-*/()%^!]$/.test(e.key)){ e.preventDefault(); put(e.key==='*'?'×':e.key==='/'?'÷':e.key); }
+  else if(e.key==='Enter'||e.key==='='){ e.preventDefault(); equal(); }
+  else if(e.key==='Backspace'){ e.preventDefault(); back(); }
+  else if(e.key==='Escape'||e.key==='Delete'){ clr(); }
+});
+$('copy').onclick=()=>{ const t=res.textContent.replace(/,/g,''); if(!t) return; navigator.clipboard.writeText(t).then(()=>{ $('copy').textContent='복사됨'; setTimeout(()=>$('copy').textContent='결과 복사',1200); }); };
+$('clearHist').onclick=()=>{ hist=[]; try{ localStorage.removeItem(HK); }catch(e){} drawHist(); };
+drawHist(); preview();
+</script>
+
+</body>
+</html>

@@ -52,7 +52,7 @@
   <div class="card hidden" id="paneB">
     <div class="grid2">
       <div class="field"><label>기준 날짜</label><input type="date" id="base"></div>
-      <div class="field"><label>더하거나 뺄 일수</label><div class="unit"><input type="number" id="n" value="100"><span>일</span></div></div>
+      <div class="field"><label>더하거나 뺄 일수</label><div class="unit"><input type="number" id="n" value="100" min="0" step="1" inputmode="numeric"><span>일</span></div></div>
     </div>
     <div id="resB" style="margin-top:12px"></div>
   </div>
@@ -88,7 +88,7 @@
 </section>
 <div class="ad-slot" data-ad="in-content"></div>
 <section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>D+와 D-의 차이는요?</summary><p>D-는 목표일까지 남은 날, D+는 목표일이 지난 뒤 경과한 날이에요. 목표일 당일은 D-Day로 표시됩니다.</p></details><details><summary>1000일은 언제인가요?</summary><p>첫날을 1일로 세면 999일 뒤가 1000일째예요. "날짜 더하기" 탭에 999를 넣어 확인하세요.</p></details><details><summary>시간대는 어떻게 되나요?</summary><p>기기의 오늘 날짜(자정 기준)를 사용해요. 해외에 있다면 그 지역 날짜로 계산됩니다.</p></details></section>
-  <footer>날짜는 기기의 오늘 날짜(자정 기준)를 사용합니다.<br><span class="version-tag">v1.0 · 2026-09-16 업데이트</span></footer>
+  <footer>날짜는 기기의 오늘 날짜(자정 기준)를 사용합니다.<br><span class="version-tag">v1.1 · 2026-12-25 업데이트</span></footer>
 </main>
 
 <script>
@@ -112,7 +112,7 @@ function calcA(){
   if(typeof gtag==='function') gtag('event','dday_calculated',{diff});
 }
 function calcB(){
-  const b=new Date($('base').value); if(isNaN(b)) return; const n=+$('n').value||0;
+  const b=new Date($('base').value); if(isNaN(b)) return; const n=Math.abs(Math.trunc(+$('n').value||0)); // 음수를 넣어도 후·전을 함께 보여 줌
   const plus=new Date(b); plus.setDate(plus.getDate()+n); const minus=new Date(b); minus.setDate(minus.getDate()-n);
   $('resB').innerHTML=`<table><tbody><tr><td>${n}일 후</td><td class="r">${fmt(plus)}</td></tr><tr><td>${n}일 전</td><td class="r">${fmt(minus)}</td></tr></tbody></table>
   <div class="note">100일 기념일은 사귄 날을 1일로 세어 "99일 후"가 100일째예요.</div>`;

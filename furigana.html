@@ -246,7 +246,7 @@
 
   <footer>
     형태소 분석 사전을 처음 불러올 때 몇 초 정도 걸릴 수 있어요. 다음자 한자는 문맥에 따라 다르게 표시될 수 있습니다.
-  <br><span class="version-tag" style="opacity:.75">v1.1 · 2026-12-25 업데이트</span></footer>
+  <br><span class="version-tag" style="opacity:.75">v1.2 · 2026-12-25 업데이트</span></footer>
 </main>
 
 <script>
@@ -349,10 +349,26 @@
     };
   }
 
-  // 숫자 + 時: 사전이 七·四·九를 なな·よん·きゅう로 읽어 しちじ·よじ·くじ로 고침
-  const TIME_FIX = { 'なな': 'しち', 'よん': 'よ', 'きゅう': 'く' };
+  // 숫자 + 세는 말: 사전이 숫자와 세는 말을 따로 읽어 よんにん·いちにん·よんにち처럼 나오는 것을 고침
+  // [숫자 읽기, 세는 말 읽기, 앞에 숫자가 오면 고치지 않음(十一人 じゅういちにん·十二日 じゅうににち)]
+  const COUNTER_FIX = {
+    '人': { def: 'にん', '一': ['ひと', 'り', 1], '二': ['ふた', 'り', 1], '四': ['よ', 'にん'] },
+    '年': { def: 'ねん', '四': ['よ', 'ねん'] },
+    '時': { def: 'じ', '四': ['よ', 'じ'], '七': ['しち', 'じ'], '九': ['く', 'じ'] },
+    '時間': { def: 'じかん', '四': ['よ', 'じかん'], '七': ['しち', 'じかん'], '九': ['く', 'じかん'] },
+    '日': { def: 'にち', '二': ['ふつ', 'か', 1], '三': ['みっ', 'か', 1], '四': ['よっ', 'か'], '五': ['いつ', 'か', 1], '六': ['むい', 'か', 1], '七': ['なの', 'か', 1], '八': ['よう', 'か', 1], '九': ['ここの', 'か', 1], '十': ['とお', 'か', 1] },
+    '分': { def: 'ふん', '一': ['いっ', 'ぷん'], '三': ['さん', 'ぷん'], '四': ['よん', 'ぷん'], '六': ['ろっ', 'ぷん'], '八': ['はっ', 'ぷん'] }
+  };
+  const NUM_KANJI = '〇一二三四五六七八九十百千万';
   function fixCounter(html) {
-    return html.replace(/<rt>(なな|よん|きゅう)<\/rt>(<rp>\)<\/rp><\/ruby><ruby>時<rp>)/g, (m, r, rest) => '<rt>' + TIME_FIX[r] + '</rt>' + rest);
+    const R = (k, r) => '<ruby>' + k + '<rp>(</rp><rt>' + r + '</rt><rp>)</rp></ruby>';
+    return html.replace(/<ruby>([一二三四五六七八九十])<rp>\(<\/rp><rt>([^<]*)<\/rt><rp>\)<\/rp><\/ruby><ruby>(人|年|時間|時|日|分)<rp>\(<\/rp><rt>([^<]*)<\/rt><rp>\)<\/rp><\/ruby>/g, (m, n, r1, c, r2, off, all) => {
+      const rule = COUNTER_FIX[c], fix = rule[n];
+      if (!fix || r2 !== rule.def) return m;
+      const prev = all.slice(Math.max(0, off - 80), off).match(/<ruby>(.)<rp>\(<\/rp><rt>[^<]*<\/rt><rp>\)<\/rp><\/ruby>$/);
+      if (fix[2] && prev && NUM_KANJI.includes(prev[1])) return m;
+      return R(n, fix[0]) + R(c, fix[1]);
+    });
   }
 
   function render() {

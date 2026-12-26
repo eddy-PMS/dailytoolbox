@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>빙고 만들기 — 단어·숫자 빙고판 만들기, 3×3~5×5, 체크·인쇄</title>
+<meta name="description" content="빙고 만들기로 단어나 숫자를 넣어 3×3·4×4·5×5 빙고판을 만드세요. 칸을 눌러 체크하면 빙고 줄 수를 세어 주고, 섞기·여러 장 인쇄로 모임·수업 레크리에이션에 바로 써요.">
+<meta name="keywords" content="빙고 만들기, 빙고판 만들기, 빙고 게임, 빙고판, 단어 빙고, 숫자 빙고, 빙고 인쇄">
+<link rel="canonical" href="https://dailyfreetoolbox.com/bingo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="빙고 만들기 — 단어·숫자 빙고판 만들기, 3×3~5×5, 체크·인쇄">
+<meta property="og:description" content="빙고 만들기로 단어나 숫자를 넣어 3×3·4×4·5×5 빙고판을 만드세요. 칸을 눌러 체크하면 빙고 줄 수를 세어 주고, 섞기·여러 장 인쇄로 모임·수업 레크리에이션에 바로 써요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/bingo">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-bingo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "빙고 만들기", "url": "https://dailyfreetoolbox.com/bingo", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "빙고 만들기로 단어나 숫자를 넣어 3×3·4×4·5×5 빙고판을 만드세요. 칸을 눌러 체크하면 빙고 줄 수를 세어 주고, 섞기·여러 장 인쇄로 모임·수업 레크리에이션에 바로 써요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:18px;min-height:28px;margin:8px 0}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+
+textarea{width:100%;min-height:110px;font-family:inherit;font-size:15px;padding:10px;border:1px solid #dfe3ea;border-radius:8px;box-sizing:border-box}
+.bg{display:grid;gap:4px;max-width:440px;margin:12px auto;aspect-ratio:1}
+.bg button{border:2px solid #333;border-radius:6px;background:#fff;font-family:inherit;font-size:clamp(11px,3.2vw,17px);font-weight:600;cursor:pointer;padding:2px;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2;position:relative}
+.bg button.on{background:#ffe08a}
+.bg button.on::after{content:'';position:absolute;inset:14%;border:3px solid #e0533d;border-radius:50%;opacity:.7}
+.bg button.ln{background:#ffb4a2}
+.cnt{text-align:center;font-size:22px;font-weight:800}
+#printArea{display:none}
+@media print{#printArea{display:block}.pp{page-break-inside:avoid;margin-bottom:12mm}.pp h3{text-align:center;margin:0 0 4mm}.pg{display:grid;gap:0;width:150mm;margin:0 auto;aspect-ratio:1;border:2px solid #000}.pg div{border:1px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13pt;padding:1mm;word-break:keep-all}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "단어가 칸 수보다 적으면요?", "acceptedAnswer": {"@type": "Answer", "text": "모자란다고 알려 줘요. 5×5 판에는 25개(가운데 FREE를 쓰면 24개)가 필요해요. 3×3·4×4로 바꾸거나 단어를 더 넣으세요."}}, {"@type": "Question", "name": "FREE 칸이 뭐예요?", "acceptedAnswer": {"@type": "Answer", "text": "가운데 칸을 처음부터 체크된 칸으로 두는 규칙이에요. 3×3·5×5처럼 홀수 판에서만 쓸 수 있어요."}}, {"@type": "Question", "name": "진행자가 부를 숫자도 뽑아 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 빙고판을 만드는 도구예요. 부를 숫자는 랜덤 뽑기나 룰렛 도구를 함께 쓰면 편해요."}}, {"@type": "Question", "name": "인쇄할 때 판마다 다르게 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 첫 장은 지금 화면의 판이고, 나머지는 같은 조건으로 새로 섞어서 만들어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>빙고 만들기</nav>
+  <h1><img class="h1ic" src="/icons/bingo.webp" width="32" height="32" alt="">빙고 만들기 · 빙고판 만들어 체크·인쇄</h1>
+  <p class="sub">단어나 숫자를 넣으면 빙고판을 만들어 줘요. 눌러서 체크하고, 여러 장 인쇄도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="sz">크기</label><select id="sz"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option></select></div>
+    <div class="field"><label for="kind">채울 것</label><select id="kind"><option value="num">숫자 1~N</option><option value="word">단어 직접 입력</option></select></div>
+    <div class="field" id="maxBox"><label for="mx">숫자 범위 1~</label><input type="number" id="mx" value="50" min="9" max="999"></div>
+    <div class="field"><label for="free">가운데 FREE</label><select id="free"><option value="0">안 씀</option><option value="1">씀(홀수 판)</option></select></div>
+    <div class="field"><label for="goal">빙고 목표 줄</label><select id="goal"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></div></div>
+    <div class="field hide" id="wordBox"><label for="words">단어(쉼표·줄바꿈으로 나눔, 칸 수보다 많으면 무작위로 골라요)</label><textarea id="words">사과, 바나나, 포도, 딸기, 수박, 참외, 복숭아, 자두, 귤, 배, 감, 키위, 망고, 체리, 레몬, 멜론, 파인애플, 블루베리, 석류, 무화과, 오렌지, 라임, 코코넛, 대추, 살구</textarea></div>
+    <div class="btn-row"><button class="btn" id="mk" type="button">빙고판 만들기·섞기</button><button class="btn-ghost" id="clr" type="button">체크 지우기</button></div>
+    <div class="bg" id="bg"></div>
+    <div class="cnt" id="cnt"></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row" style="justify-content:center"><div class="field" style="margin:0"><label for="np">인쇄 장수(장마다 다르게 섞음)</label><select id="np"><option>1</option><option>2</option><option selected>4</option><option>10</option><option>20</option><option>30</option></select></div><button class="btn-ghost" id="pr" type="button">인쇄·PDF</button></div>
+  </div>
+  <div id="printArea"></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/order"><img class="sic" src="/icons/order.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 순서 누르기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>빙고판 만드는 법</h2>
+<p>판 크기(3×3·4×4·5×5)를 고르고, 숫자로 채울지 단어를 직접 넣을지 정하세요. 숫자는 1부터 정한 범위 안에서 무작위로 골라 채우고, 단어는 쉼표나 줄바꿈으로 나눠 넣으면 칸 수만큼 무작위로 골라 섞어요. 「빙고판 만들기·섞기」를 누를 때마다 배치가 새로 바뀌어요.</p>
+<h2>빙고 하는 법</h2>
+<p>진행자가 숫자나 단어를 하나씩 부르면, 자기 판에 있는 칸을 눌러 동그라미를 쳐요. 가로·세로·대각선 한 줄이 모두 채워지면 1줄 빙고예요. 이 도구는 완성된 줄 수를 세어 주고, 목표 줄(예: 3줄)을 채우면 「빙고!」를 알려 줘요.</p>
+<h2>여러 장 인쇄하기</h2>
+<p>모임이나 수업에서 나눠 줄 때는 인쇄 장수를 고르고 「인쇄·PDF」를 누르세요. 장마다 다르게 섞인 빙고판이 한 장씩 나와요. 인쇄 창에서 대상 프린터를 「PDF로 저장」으로 바꾸면 파일로도 저장돼요. 영어 단어, 역사 인물, 친구 이름처럼 주제를 정해 단어 빙고로 쓰면 수업·레크리에이션에 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>단어가 칸 수보다 적으면요?</summary><p>모자란다고 알려 줘요. 5×5 판에는 25개(가운데 FREE를 쓰면 24개)가 필요해요. 3×3·4×4로 바꾸거나 단어를 더 넣으세요.</p></details><details><summary>FREE 칸이 뭐예요?</summary><p>가운데 칸을 처음부터 체크된 칸으로 두는 규칙이에요. 3×3·5×5처럼 홀수 판에서만 쓸 수 있어요.</p></details><details><summary>진행자가 부를 숫자도 뽑아 주나요?</summary><p>이 도구는 빙고판을 만드는 도구예요. 부를 숫자는 랜덤 뽑기나 룰렛 도구를 함께 쓰면 편해요.</p></details><details><summary>인쇄할 때 판마다 다르게 나오나요?</summary><p>네. 첫 장은 지금 화면의 판이고, 나머지는 같은 조건으로 새로 섞어서 만들어요.</p></details></section>
+  <footer>만든 빙고판은 저장되지 않아요. 필요하면 인쇄하거나 PDF로 저장하세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let cells=[], on=[], N=5, pool=[];
+function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function getPool(){ const k=N*N, free=$('free').value==='1'&&N%2; if($('kind').value==='num'){ const m=Math.max(k,Math.min(999,+$('mx').value||50)); return {list:Array.from({length:m},(_,i)=>String(i+1)),free}; }
+  const w=[...new Set($('words').value.split(/[,\n，、]/).map(s=>s.trim()).filter(Boolean))]; return {list:w,free}; }
+function oneBoard(){ const {list,free}=getPool(), need=N*N-(free?1:0); if(list.length<need) return null; const c=shuf(list).slice(0,need); if(free) c.splice((N*N-1)/2,0,'FREE'); return c; }
+function lines(){ const L=[]; for(let i=0;i<N;i++){ L.push([...Array(N)].map((_,j)=>i*N+j)); L.push([...Array(N)].map((_,j)=>j*N+i)); } L.push([...Array(N)].map((_,j)=>j*N+j)); L.push([...Array(N)].map((_,j)=>j*N+N-1-j)); return L; }
+function render(){ const L=lines().filter(l=>l.every(i=>on[i])), inL=new Set(L.flat()); $('bg').style.gridTemplateColumns=`repeat(${N},1fr)`;
+  $('bg').innerHTML=cells.map((c,i)=>`<button type="button" data-i="${i}" class="${on[i]?(inL.has(i)?'on ln':'on'):''}" aria-pressed="${!!on[i]}">${c.replace(/</g,'&lt;')}</button>`).join('');
+  const g=+$('goal').value; $('cnt').textContent=`빙고 ${L.length}줄`; $('msg').textContent= L.length>=g?`🎉 빙고! ${g}줄 달성`:''; }
+function make(){ N=+$('sz').value; const c=oneBoard(); if(!c){ $('msg').textContent=`단어가 모자라요. ${N}×${N} 판에는 ${N*N-($('free').value==='1'&&N%2?1:0)}개가 필요해요`; $('bg').innerHTML=''; $('cnt').textContent=''; return; }
+  cells=c; on=cells.map(x=>x==='FREE'); $('msg').textContent=''; render(); if(typeof gtag==='function') gtag('event','bingo_make',{n:N,kind:$('kind').value}); }
+$('bg').onclick=e=>{ const t=e.target.closest('button'); if(!t) return; const i=+t.dataset.i; if(cells[i]==='FREE') return; on[i]=!on[i]; render(); };
+$('mk').onclick=make; ['sz','free'].forEach(id=>$(id).onchange=make); $('goal').onchange=render;
+$('kind').onchange=()=>{ const w=$('kind').value==='word'; $('wordBox').classList.toggle('hide',!w); $('maxBox').classList.toggle('hide',w); make(); };
+$('mx').onchange=make;
+$('clr').onclick=()=>{ on=cells.map(x=>x==='FREE'); render(); };
+$('pr').onclick=()=>{ const n=+$('np').value; let h=''; for(let k=0;k<n;k++){ const c=k===0&&cells.length?cells:oneBoard(); if(!c) break; h+=`<div class="pp"><h3>빙고 ${k+1}</h3><div class="pg" style="grid-template-columns:repeat(${N},1fr)">${c.map(x=>`<div>${x.replace(/</g,'&lt;')}</div>`).join('')}</div></div>`; }
+  $('printArea').innerHTML=h; window.print(); };
+make();
+</script>
+
+</body>
+</html>

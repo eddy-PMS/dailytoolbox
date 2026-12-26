@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>주기율표 — 원소 118개 이름·기호·원자량, 외우기 퀴즈</title>
+<meta name="description" content="주기율표에서 원소 118개의 이름·기호·원자 번호·원자량·족·주기·상태를 눌러 보고, 이름이나 기호로 찾으세요. 바뀐 원소 이름(소듐·포타슘 등)과 외우기 퀴즈도 있어요.">
+<meta name="keywords" content="주기율표, 원소 주기율표, 주기율표 외우기, 원소 기호, 원자량, 원소 이름, 주기율표 퀴즈, 원소주기율표">
+<link rel="canonical" href="https://dailyfreetoolbox.com/periodic-table">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주기율표 — 원소 118개 이름·기호·원자량, 외우기 퀴즈">
+<meta property="og:description" content="주기율표에서 원소 118개의 이름·기호·원자 번호·원자량·족·주기·상태를 눌러 보고, 이름이나 기호로 찾으세요. 바뀐 원소 이름(소듐·포타슘 등)과 외우기 퀴즈도 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/periodic-table">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-periodic-table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "주기율표", "url": "https://dailyfreetoolbox.com/periodic-table", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "주기율표에서 원소 118개의 이름·기호·원자 번호·원자량·족·주기·상태를 눌러 보고, 이름이나 기호로 찾으세요. 바뀐 원소 이름(소듐·포타슘 등)과 외우기 퀴즈도 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b6cb0; --accent-deep:#1f4f86; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+
+.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:2px;min-width:640px}
+.pt .e{border-radius:4px;padding:2px 1px;text-align:center;cursor:pointer;line-height:1.1;border:1px solid rgba(0,0,0,.06);font-size:10px;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.pt .e b{font-size:14px;display:block}
+.pt .e i{font-style:normal;font-size:9px;opacity:.75;white-space:nowrap;overflow:hidden}
+.pt .e.dim{opacity:.18}
+.pt .e.sel{outline:3px solid #222;outline-offset:-1px}
+.pt .gap{grid-column:span 1}
+.pt .ph{font-size:9px;color:#888;display:flex;align-items:center;justify-content:center;border:1px dashed #ccc;border-radius:4px}
+.c-am{background:#ffd1d1}.c-ae{background:#ffe3c2}.c-tm{background:#fff1b8}.c-pt{background:#d9ecd0}.c-md{background:#cfeee8}.c-nm{background:#d4e6ff}.c-hl{background:#e3dcff}.c-ng{background:#f6d5f0}.c-la{background:#ffe0ea}.c-ac{background:#f3dcc9}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.leg button{border:1px solid #d8dde6;border-radius:14px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.leg button.on{outline:2px solid #333}
+.det{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+.det .big{border-radius:10px;text-align:center;padding:10px 4px}
+.det .big b{font-size:34px;display:block}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:14px}
+.det dt{color:var(--ink-soft)}.det dd{margin:0}
+.qz{font-size:44px;text-align:center;font-weight:700;margin:6px 0}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:12px 6px;font-size:16px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원자량이 [ ] 로 적힌 것은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "안정한 동위원소가 없는 원소예요. 대괄호 안 숫자는 가장 오래 사는 동위원소의 질량수로, 정해진 표준 원자량이 없어요."}}, {"@type": "Question", "name": "원자량 값은 어디 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "국제순수·응용화학연맹(IUPAC)의 표준 원자량을 소수 몇 자리로 줄인 값이에요. 교과서나 시험지에 적힌 반올림 값과 끝자리가 다를 수 있어요."}}, {"@type": "Question", "name": "수소는 왜 1족에 있는데 알칼리 금속이 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "수소는 바깥 전자가 1개라 1족 자리에 두지만, 상온에서 기체이고 성질이 금속과 달라 비금속으로 분류해요."}}, {"@type": "Question", "name": "113~118번 원소는 언제 이름이 생겼나요?", "acceptedAnswer": {"@type": "Answer", "text": "니호늄·모스코븀·테네신·오가네손은 2016년에 IUPAC 가 이름을 정했어요. 아주 짧은 시간만 존재해 상온 상태 등은 알려져 있지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b6cb0"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>주기율표</nav>
+  <h1><img class="h1ic" src="/icons/periodic-table.webp" width="32" height="32" alt="">주기율표 · 원소 118개 찾기·외우기</h1>
+  <p class="sub">원소를 누르면 자세히 보여요. 이름·기호·번호로 찾고, 퀴즈로 외워 보세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="q">원소 찾기 (이름·기호·번호, 옛 이름도 돼요)</label><input id="q" placeholder="예: 나트륨, Fe, 79" autocomplete="off"></div>
+    <div class="leg" id="leg"></div>
+    <div class="ptw"><div class="pt" id="pt"></div></div>
+    <p class="note">표가 화면보다 넓으면 옆으로 밀어 보세요. 원자량의 [ ] 는 안정한 동위원소가 없어 가장 오래 사는 동위원소의 질량수예요.</p>
+  </div>
+  <div class="card" id="detCard"><div class="det" id="det"></div></div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">외우기 퀴즈</h2>
+    <div class="row3">
+      <div class="field"><label for="qr">범위</label><select id="qr"><option value="20">1~20번</option><option value="36">1~36번</option><option value="54">1~54번</option><option value="118">전체 118개</option></select></div>
+      <div class="field"><label for="qm">문제</label><select id="qm"><option value="s2n">기호 보고 이름</option><option value="n2s">이름 보고 기호</option><option value="z2n">번호 보고 이름</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="qs">퀴즈 시작</button></div>
+    <div id="qa" class="hide"><div class="note" id="qp"></div><div class="qz" id="qq"></div><div class="ch" id="qc"></div><div class="msg" id="qmsg"></div></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/sentence"><img class="sic" src="/icons/sentence.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>문장 구조 분석</span></a><a href="/level-test"><img class="sic" src="/icons/level-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영어 레벨 테스트</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>주기율표 보는 법</h2>
+<p>주기율표는 원소를 원자 번호(양성자 수) 순서로 늘어놓고, 성질이 비슷한 원소가 같은 세로줄에 오도록 만든 표예요. 가로줄을 <b>주기</b>(1~7주기), 세로줄을 <b>족</b>(1~18족)이라고 해요. 같은 족 원소는 가장 바깥 전자 수가 같아 화학적 성질이 비슷해요. 예를 들어 1족(수소 빼고)은 물과 세게 반응하는 알칼리 금속, 18족은 거의 반응하지 않는 비활성 기체예요.</p>
+<h2>바뀐 원소 이름</h2>
+<p>대한화학회는 2014년 무렵 원소 이름을 국제 기준(IUPAC) 발음에 가깝게 바꿨어요. 나트륨→소듐, 칼륨→포타슘, 요오드→아이오딘, 망간→망가니즈, 크롬→크로뮴, 게르마늄→저마늄, 브롬→브로민 등이 대표적이에요. 교과서와 시험은 새 이름을 쓰니, 이 표도 새 이름을 먼저 적고 옛 이름을 함께 보여 줘요. 찾기 칸에 옛 이름을 넣어도 찾아져요.</p>
+<h2>주기율표 외우는 요령</h2>
+<p>처음에는 1~20번을 노래나 앞 글자로 외우는 경우가 많아요. 「수헬리베붕탄질산 플네나마알규인황 염아칼칼」처럼 외우되, 지금 교과서 이름(플루오린·소듐·포타슘)과 함께 기억해 두세요. 아래 퀴즈에서 범위를 1~20번부터 시작해 넓혀 가면 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>원자량이 [ ] 로 적힌 것은 무엇인가요?</summary><p>안정한 동위원소가 없는 원소예요. 대괄호 안 숫자는 가장 오래 사는 동위원소의 질량수로, 정해진 표준 원자량이 없어요.</p></details><details><summary>원자량 값은 어디 기준인가요?</summary><p>국제순수·응용화학연맹(IUPAC)의 표준 원자량을 소수 몇 자리로 줄인 값이에요. 교과서나 시험지에 적힌 반올림 값과 끝자리가 다를 수 있어요.</p></details><details><summary>수소는 왜 1족에 있는데 알칼리 금속이 아닌가요?</summary><p>수소는 바깥 전자가 1개라 1족 자리에 두지만, 상온에서 기체이고 성질이 금속과 달라 비금속으로 분류해요.</p></details><details><summary>113~118번 원소는 언제 이름이 생겼나요?</summary><p>니호늄·모스코븀·테네신·오가네손은 2016년에 IUPAC 가 이름을 정했어요. 아주 짧은 시간만 존재해 상온 상태 등은 알려져 있지 않아요.</p></details></section>
+  <footer>원자량은 IUPAC 표준 원자량을 줄여 적은 값이에요. 원소 이름은 대한화학회 이름을 따랐어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const RAW="H,수소,Hydrogen,1.008|He,헬륨,Helium,4.0026|Li,리튬,Lithium,6.94|Be,베릴륨,Beryllium,9.0122|B,붕소,Boron,10.81|C,탄소,Carbon,12.011|N,질소,Nitrogen,14.007|O,산소,Oxygen,15.999|F,플루오린,Fluorine,18.998,불소|Ne,네온,Neon,20.180|Na,소듐,Sodium,22.990,나트륨|Mg,마그네슘,Magnesium,24.305|Al,알루미늄,Aluminium,26.982|Si,규소,Silicon,28.085,실리콘|P,인,Phosphorus,30.974|S,황,Sulfur,32.06|Cl,염소,Chlorine,35.45|Ar,아르곤,Argon,39.95|K,포타슘,Potassium,39.098,칼륨|Ca,칼슘,Calcium,40.078|Sc,스칸듐,Scandium,44.956|Ti,타이타늄,Titanium,47.867,티타늄|V,바나듐,Vanadium,50.942|Cr,크로뮴,Chromium,51.996,크롬|Mn,망가니즈,Manganese,54.938,망간|Fe,철,Iron,55.845|Co,코발트,Cobalt,58.933|Ni,니켈,Nickel,58.693|Cu,구리,Copper,63.546|Zn,아연,Zinc,65.38|Ga,갈륨,Gallium,69.723|Ge,저마늄,Germanium,72.630,게르마늄|As,비소,Arsenic,74.922|Se,셀레늄,Selenium,78.971|Br,브로민,Bromine,79.904,브롬|Kr,크립톤,Krypton,83.798|Rb,루비듐,Rubidium,85.468|Sr,스트론튬,Strontium,87.62|Y,이트륨,Yttrium,88.906|Zr,지르코늄,Zirconium,91.224|Nb,나이오븀,Niobium,92.906,니오브|Mo,몰리브데넘,Molybdenum,95.95,몰리브덴|Tc,테크네튬,Technetium,[98]|Ru,루테늄,Ruthenium,101.07|Rh,로듐,Rhodium,102.91|Pd,팔라듐,Palladium,106.42|Ag,은,Silver,107.87|Cd,카드뮴,Cadmium,112.41|In,인듐,Indium,114.82|Sn,주석,Tin,118.71|Sb,안티모니,Antimony,121.76,안티몬|Te,텔루륨,Tellurium,127.60,텔루르|I,아이오딘,Iodine,126.90,요오드|Xe,제논,Xenon,131.29,크세논|Cs,세슘,Caesium,132.91|Ba,바륨,Barium,137.33|La,란타넘,Lanthanum,138.91,란탄|Ce,세륨,Cerium,140.12|Pr,프라세오디뮴,Praseodymium,140.91|Nd,네오디뮴,Neodymium,144.24|Pm,프로메튬,Promethium,[145]|Sm,사마륨,Samarium,150.36|Eu,유로퓸,Europium,151.96|Gd,가돌리늄,Gadolinium,157.25|Tb,터븀,Terbium,158.93,테르븀|Dy,디스프로슘,Dysprosium,162.50|Ho,홀뮴,Holmium,164.93|Er,어븀,Erbium,167.26,에르븀|Tm,툴륨,Thulium,168.93|Yb,이터븀,Ytterbium,173.05,이테르븀|Lu,루테튬,Lutetium,174.97|Hf,하프늄,Hafnium,178.49|Ta,탄탈럼,Tantalum,180.95,탄탈|W,텅스텐,Tungsten,183.84|Re,레늄,Rhenium,186.21|Os,오스뮴,Osmium,190.23|Ir,이리듐,Iridium,192.22|Pt,백금,Platinum,195.08|Au,금,Gold,196.97|Hg,수은,Mercury,200.59|Tl,탈륨,Thallium,204.38|Pb,납,Lead,207.2|Bi,비스무트,Bismuth,208.98,비스무스|Po,폴로늄,Polonium,[209]|At,아스타틴,Astatine,[210]|Rn,라돈,Radon,[222]|Fr,프랑슘,Francium,[223]|Ra,라듐,Radium,[226]|Ac,악티늄,Actinium,[227]|Th,토륨,Thorium,232.04|Pa,프로트악티늄,Protactinium,231.04|U,우라늄,Uranium,238.03|Np,넵투늄,Neptunium,[237]|Pu,플루토늄,Plutonium,[244]|Am,아메리슘,Americium,[243]|Cm,퀴륨,Curium,[247]|Bk,버클륨,Berkelium,[247]|Cf,캘리포늄,Californium,[251]|Es,아인슈타이늄,Einsteinium,[252]|Fm,페르뮴,Fermium,[257]|Md,멘델레븀,Mendelevium,[258]|No,노벨륨,Nobelium,[259]|Lr,로렌슘,Lawrencium,[266]|Rf,러더포듐,Rutherfordium,[267]|Db,더브늄,Dubnium,[268]|Sg,시보귬,Seaborgium,[269]|Bh,보륨,Bohrium,[270]|Hs,하슘,Hassium,[269]|Mt,마이트너륨,Meitnerium,[278]|Ds,다름슈타튬,Darmstadtium,[281]|Rg,뢴트게늄,Roentgenium,[282]|Cn,코페르니슘,Copernicium,[285]|Nh,니호늄,Nihonium,[286]|Fl,플레로븀,Flerovium,[289]|Mc,모스코븀,Moscovium,[290]|Lv,리버모륨,Livermorium,[293]|Ts,테네신,Tennessine,[294]|Og,오가네손,Oganesson,[294]";
+const CN={am:'알칼리 금속',ae:'알칼리 토금속',tm:'전이 금속',pt:'전이후 금속',md:'준금속',nm:'비금속',hl:'할로젠',ng:'비활성 기체',la:'란타넘족',ac:'악티늄족'};
+const S=(a)=>new Set(a);
+const NG=S([2,10,18,36,54,86,118]),HL=S([9,17,35,53,85,117]),AM=S([3,11,19,37,55,87]),AE=S([4,12,20,38,56,88]),MD=S([5,14,32,33,51,52]),NM=S([1,6,7,8,15,16,34]),PT=S([13,31,49,50,81,82,83,84,113,114,115,116]);
+const GAS=S([1,2,7,8,9,10,17,18,36,54,86]),LIQ=S([35,80]);
+function cat(z){return NG.has(z)?'ng':HL.has(z)?'hl':AM.has(z)?'am':AE.has(z)?'ae':MD.has(z)?'md':NM.has(z)?'nm':(z>=57&&z<=71)?'la':(z>=89&&z<=103)?'ac':PT.has(z)?'pt':'tm';}
+function pos(z){ // [row, col] 1-based; f-block rows 9,10
+  if(z===1) return [1,1]; if(z===2) return [1,18];
+  const P=[[3,10,2],[11,18,3]]; for(const [a,b,r] of P) if(z>=a&&z<=b){const i=z-a; return [r, i<2?i+1:i+11];}
+  if(z<=36) return [4,z-18]; if(z<=54) return [5,z-36];
+  for(const [s,r,fr] of [[55,6,9],[87,7,10]]){ if(z===s) return [r,1]; if(z===s+1) return [r,2]; if(z>=s+2&&z<=s+16) return [fr,z-s+1]; if(z>=s+17&&z<=s+31) return [r,z-s-13]; }
+}
+const E=RAW.split('|').map((t,i)=>{const [sym,ko,en,m,old]=t.split(','); const z=i+1, p=pos(z); return {z,sym,ko,en,m,old:old||'',c:cat(z),r:p[0],col:p[1],st:(z>=104?'알 수 없음':GAS.has(z)?'기체':LIQ.has(z)?'액체':'고체')};});
+const $=id=>document.getElementById(id); let sel=1, fcat='';
+function period(e){return e.c==='la'?6:e.c==='ac'?7:e.r;}
+function group(e){return (e.c==='la'||e.c==='ac')?'3족(f구역)':e.col+'족';}
+function build(){ const pt=$('pt'); let h='';
+  for(const e of E){ const row=e.r>=9?e.r+1:e.r; h+=`<div class="e c-${e.c}" data-z="${e.z}" style="grid-row:${row};grid-column:${e.col}" title="${e.ko}"><span>${e.z}</span><b>${e.sym}</b><i>${e.ko}</i></div>`; }
+  h+='<div class="ph" style="grid-row:6;grid-column:3">57–71</div><div class="ph" style="grid-row:7;grid-column:3">89–103</div><div style="grid-row:9;grid-column:1/-1;height:8px"></div>';
+  pt.innerHTML=h; pt.onclick=ev=>{const d=ev.target.closest('.e'); if(d){sel=+d.dataset.z; show();}};
+  $('leg').innerHTML=Object.entries(CN).map(([k,v])=>`<button class="c-${k}" data-c="${k}">${v}</button>`).join('');
+  $('leg').onclick=ev=>{const b=ev.target.closest('button'); if(!b) return; fcat=fcat===b.dataset.c?'':b.dataset.c; filt();};
+}
+function norm(s){return s.trim().toLowerCase();}
+function filt(){ const q=norm($('q').value); let first=null;
+  document.querySelectorAll('.pt .e').forEach(d=>{const e=E[d.dataset.z-1]; let ok=true;
+    if(q) ok=String(e.z)===q||e.sym.toLowerCase()===q||e.ko.includes(q)||e.old.includes(q)||e.en.toLowerCase().includes(q);
+    if(fcat&&e.c!==fcat) ok=false; d.classList.toggle('dim',!ok); if(ok&&q&&!first) first=e; });
+  document.querySelectorAll('#leg button').forEach(b=>b.classList.toggle('on',b.dataset.c===fcat));
+  if(first){sel=first.z; show();} }
+function show(){ const e=E[sel-1];
+  document.querySelectorAll('.pt .e').forEach(d=>d.classList.toggle('sel',+d.dataset.z===sel));
+  $('det').innerHTML=`<div class="big c-${e.c}"><small>${e.z}</small><b>${e.sym}</b>${e.ko}</div><dl><dt>이름</dt><dd>${e.ko}${e.old?` <small>(옛 이름 ${e.old})</small>`:''}</dd><dt>영어</dt><dd>${e.en}</dd><dt>원자 번호</dt><dd>${e.z}</dd><dt>원자량</dt><dd>${e.m}</dd><dt>분류</dt><dd>${CN[e.c]}</dd><dt>주기·족</dt><dd>${period(e)}주기 · ${group(e)}</dd><dt>상온 상태</dt><dd>${e.st}</dd></dl>`; }
+$('q').addEventListener('input',filt);
+// quiz
+let Q=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQ(){ const n=+$('qr').value; Q={pool:shuffle(E.slice(0,n)).slice(0,10),i:0,ok:0,mode:$('qm').value,n}; $('qa').classList.remove('hide'); nextQ(); }
+function nextQ(){ if(Q.i>=Q.pool.length){ $('qq').textContent=`${Q.ok} / ${Q.pool.length}`; $('qc').innerHTML=''; $('qmsg').textContent=Q.ok===Q.pool.length?'다 맞혔어요! 범위를 넓혀 보세요.':'다시 시작을 눌러 한 번 더 해 보세요.'; $('qp').textContent='끝'; if(typeof gtag==='function') gtag('event','pt_quiz',{score:Q.ok}); return; }
+  const e=Q.pool[Q.i]; const m=Q.mode; $('qp').textContent=`${Q.i+1} / ${Q.pool.length} · 맞힌 수 ${Q.ok}`;
+  $('qq').textContent=m==='s2n'?e.sym:m==='n2s'?e.ko:e.z;
+  const others=shuffle(E.slice(0,Q.n).filter(x=>x!==e)).slice(0,3); const opts=shuffle([e,...others]);
+  $('qc').innerHTML=opts.map(o=>`<button data-z="${o.z}">${m==='n2s'?o.sym:o.ko}</button>`).join(''); $('qmsg').textContent='';
+  $('qc').onclick=ev=>{const b=ev.target.closest('button'); if(!b||$('qc').dataset.lock) return; $('qc').dataset.lock=1;
+    const good=+b.dataset.z===e.z; if(good) Q.ok++; b.classList.add(good?'ok':'no');
+    if(!good) $('qc').querySelector(`[data-z="${e.z}"]`).classList.add('ok');
+    $('qmsg').textContent=good?'맞아요!':`정답: ${e.z}번 ${e.sym} ${e.ko}`;
+    setTimeout(()=>{delete $('qc').dataset.lock; Q.i++; nextQ();},good?700:1500); }; }
+$('qs').onclick=startQ;
+build(); show();
+window.__pt={E};
+</script>
+
+</body>
+</html>

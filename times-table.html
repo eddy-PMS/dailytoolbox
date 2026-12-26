@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>구구단 연습 — 구구단표 보기, 단 골라 문제 풀고 틀린 문제 다시</title>
+<meta name="description" content="구구단표(2~9단, 19단까지)를 보고, 외우고 싶은 단을 골라 문제를 풀어 보세요. 걸린 시간과 맞힌 수를 보여 주고 틀린 문제만 다시 풀 수 있어 아이 구구단 연습에 좋아요.">
+<meta name="keywords" content="구구단, 구구단 연습, 구구단표, 구구단 외우기, 구구단 게임, 19단, 구구단 문제, 구구단 테스트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/times-table">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구구단 연습 — 구구단표 보기, 단 골라 문제 풀고 틀린 문제 다시">
+<meta property="og:description" content="구구단표(2~9단, 19단까지)를 보고, 외우고 싶은 단을 골라 문제를 풀어 보세요. 걸린 시간과 맞힌 수를 보여 주고 틀린 문제만 다시 풀 수 있어 아이 구구단 연습에 좋아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/times-table">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-times-table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "구구단 연습", "url": "https://dailyfreetoolbox.com/times-table", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "구구단표(2~9단, 19단까지)를 보고, 외우고 싶은 단을 골라 문제를 풀어 보세요. 걸린 시간과 맞힌 수를 보여 주고 틀린 문제만 다시 풀 수 있어 아이 구구단 연습에 좋아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e67e22; --accent-deep:#b35f12; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+
+.dans{display:flex;flex-wrap:wrap;gap:6px}
+.dans label{border:1px solid #e3d5c6;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:15px;user-select:none}
+.dans input{margin-right:4px}
+.prob{font-size:42px;font-weight:700;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.ans{display:flex;gap:8px;justify-content:center}
+.ans input{width:130px;font-size:28px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:10px auto 0}
+.pad button{padding:12px 0;font-size:22px;border:1px solid #e3d5c6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit}
+.tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.tt div{border:1px solid #f0e3d6;border-radius:10px;padding:8px;font-size:14px;background:#fffaf5;font-variant-numeric:tabular-nums}
+.tt div b{display:block;color:var(--accent-deep);margin-bottom:2px}
+.flash{animation:fl .35s}@keyframes fl{0%{background:#d9f2de}100%{background:transparent}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "몇 초 안에 풀면 잘하는 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 기준은 없어요. 한 문제를 2~3초 안에 막힘없이 답하면 잘 외운 편이에요. 빠르기보다 틀리지 않는 것을 먼저 연습하세요."}}, {"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "다 맞힌 최고 기록만 이 기기 브라우저에 문제 수별로 저장돼요. 서버로 보내지 않아요."}}, {"@type": "Question", "name": "휴대폰에서 키보드가 가려요.", "acceptedAnswer": {"@type": "Answer", "text": "화면의 숫자 버튼으로 입력하면 키보드를 열지 않아도 돼요."}}, {"@type": "Question", "name": "1단은 왜 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "1을 곱하면 그대로라서 보통 2단부터 연습해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e67e22"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>구구단 연습</nav>
+  <h1><img class="h1ic" src="/icons/times-table.webp" width="32" height="32" alt="">구구단 연습 · 구구단표와 문제 풀기</h1>
+  <p class="sub">단을 골라 문제를 풀어요. 틀린 문제는 다시 풀 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label>연습할 단</label><div class="dans" id="dans"></div></div>
+    <div class="row3">
+      <div class="field"><label for="cnt">문제 수</label><select id="cnt"><option>10</option><option selected>20</option><option>30</option><option value="0">고른 단 전부</option></select></div>
+      <div class="field"><label for="ord">순서</label><select id="ord"><option value="r">섞어서</option><option value="s">차례대로</option></select></div>
+      <div class="field"><label for="big">범위</label><select id="big"><option value="9">2~9단</option><option value="19">2~19단</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="go">시작</button></div>
+    <div id="play" class="hide">
+      <div class="note" id="prog"></div>
+      <div class="prob" id="prob"></div>
+      <div class="ans"><input id="in" inputmode="numeric" autocomplete="off" aria-label="답"><button class="btn" id="ok">확인</button></div>
+      <div class="pad" id="pad"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div id="done" class="hide"><div class="kv" id="sum"></div><div class="msg" id="wrong"></div><div class="btn-row"><button class="btn" id="again">틀린 문제 다시</button><button class="btn-ghost" id="restart">처음부터</button></div></div>
+  </div>
+  <div class="card"><h2 style="margin-top:0;font-size:18px">구구단표</h2><div class="tt" id="tt"></div></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/sentence"><img class="sic" src="/icons/sentence.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>문장 구조 분석</span></a><a href="/level-test"><img class="sic" src="/icons/level-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영어 레벨 테스트</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>구구단 쉽게 외우는 순서</h2>
+<p>처음에는 규칙이 쉬운 2단·5단부터 시작하는 경우가 많아요. 5단은 끝자리가 5와 0이 번갈아 나오고, 9단은 십의 자리가 하나씩 늘면 일의 자리가 하나씩 줄어요(9, 18, 27…). 그다음 3단·4단, 마지막으로 헷갈리기 쉬운 6·7·8단을 연습하면 좋아요.</p>
+<h2>곱셈은 순서를 바꿔도 같아요</h2>
+<p>7×3과 3×7은 답이 같아요. 이것만 알아도 외울 양이 거의 절반으로 줄어요. 3단을 외웠다면 7단의 7×3은 이미 아는 셈이에요. 틀린 문제만 다시 풀기로 약한 칸을 집중해서 연습해 보세요.</p>
+<h2>19단은 언제 하나요</h2>
+<p>19단은 학교에서 꼭 배우는 것은 아니지만, 두 자리 곱셈과 암산에 도움이 돼요. 범위를 2~19단으로 바꾸면 표와 문제에 함께 나와요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>몇 초 안에 풀면 잘하는 건가요?</summary><p>정해진 기준은 없어요. 한 문제를 2~3초 안에 막힘없이 답하면 잘 외운 편이에요. 빠르기보다 틀리지 않는 것을 먼저 연습하세요.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p>다 맞힌 최고 기록만 이 기기 브라우저에 문제 수별로 저장돼요. 서버로 보내지 않아요.</p></details><details><summary>휴대폰에서 키보드가 가려요.</summary><p>화면의 숫자 버튼으로 입력하면 키보드를 열지 않아도 돼요.</p></details><details><summary>1단은 왜 없나요?</summary><p>1을 곱하면 그대로라서 보통 2단부터 연습해요.</p></details></section>
+  <footer>기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id); let P=null;
+function dans(){ const max=+$('big').value; const prev=new Set([...document.querySelectorAll('#dans input:checked')].map(x=>+x.value));
+  $('dans').innerHTML=Array.from({length:max-1},(_,i)=>i+2).map(d=>`<label><input type="checkbox" value="${d}" ${(prev.size?prev.has(d):d<=9)?'checked':''}>${d}단</label>`).join('');
+  $('tt').innerHTML=Array.from({length:max-1},(_,i)=>i+2).map(d=>`<div><b>${d}단</b>${Array.from({length:9},(_,j)=>`${d} × ${j+1} = ${d*(j+1)}`).join('<br>')}</div>`).join(''); }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(list){ P={list,i:0,ok:0,wrong:[],t0:Date.now()}; $('play').classList.remove('hide'); $('done').classList.add('hide'); next(); }
+function build(){ const ds=[...document.querySelectorAll('#dans input:checked')].map(x=>+x.value); if(!ds.length){ alert('단을 하나 이상 골라 주세요'); return null; }
+  let all=[]; ds.forEach(d=>{for(let j=1;j<=9;j++) all.push([d,j]);}); if($('ord').value==='r') shuffle(all);
+  const n=+$('cnt').value; if(n&&n<all.length) all=all.slice(0,n); return all; }
+function next(){ if(P.i>=P.list.length) return finish(); const [a,b]=P.list[P.i]; $('prob').textContent=`${a} × ${b} = ?`; $('in').value=''; $('prog').textContent=`${P.i+1} / ${P.list.length} · 맞힌 수 ${P.ok}`; $('msg').textContent=''; if(!matchMedia('(pointer:coarse)').matches) $('in').focus(); }
+function check(){ if(!P||P.i>=P.list.length) return; const v=$('in').value.trim(); if(v==='') return; const [a,b]=P.list[P.i];
+  if(+v===a*b){ P.ok++; $('prob').classList.remove('flash'); void $('prob').offsetWidth; $('prob').classList.add('flash'); }
+  else { P.wrong.push([a,b]); $('prob').classList.remove('shake'); void $('prob').offsetWidth; $('prob').classList.add('shake'); $('msg').textContent=`${a} × ${b} = ${a*b}`; }
+  P.i++; setTimeout(next,+v===a*b?250:1100); }
+function finish(){ const s=(Date.now()-P.t0)/1000; $('play').classList.add('hide'); $('done').classList.remove('hide');
+  const key='tt-best-'+P.list.length; const best=+localStorage.getItem(key)||0; let nb=false;
+  if(P.ok===P.list.length&&(!best||s<best)){ localStorage.setItem(key,s.toFixed(1)); nb=true; }
+  $('sum').innerHTML=`<div><b>${P.ok} / ${P.list.length}</b><small>맞힌 수</small></div><div><b>${s.toFixed(1)}초</b><small>걸린 시간</small></div><div><b>${(s/P.list.length).toFixed(1)}초</b><small>한 문제 평균</small></div>${best||nb?`<div><b>${nb?s.toFixed(1):best}초</b><small>${nb?'새 최고 기록!':'다 맞힌 최고 기록'}</small></div>`:''}`;
+  $('wrong').innerHTML=P.wrong.length?'틀린 문제: '+P.wrong.map(([a,b])=>`${a}×${b}=${a*b}`).join(', '):'다 맞혔어요! 👏';
+  $('again').classList.toggle('hide',!P.wrong.length); if(typeof gtag==='function') gtag('event','times_table',{score:P.ok,total:P.list.length}); }
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'지움',0,'확인'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('pad').onclick=e=>{const k=e.target.closest('button')?.dataset.k; if(k==null) return; if(k==='지움') $('in').value=$('in').value.slice(0,-1); else if(k==='확인') check(); else $('in').value+=k; };
+$('in').addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+$('ok').onclick=check; $('go').onclick=()=>{const l=build(); if(l) start(l);}; $('restart').onclick=()=>{const l=build(); if(l) start(l);};
+$('again').onclick=()=>start(shuffle(P.wrong.slice())); $('big').onchange=dans;
+dans();
+</script>
+
+</body>
+</html>

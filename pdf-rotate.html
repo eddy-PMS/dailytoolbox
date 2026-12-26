@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>PDF 회전·페이지 삭제 — PDF 페이지 돌리기, 지우기, 순서 바꾸기 무료</title>
+<meta name="description" content="PDF 페이지 회전과 PDF 페이지 삭제를 한 화면에서 하세요. 전체나 고른 페이지만 90·180·270도로 돌리고, 필요 없는 페이지를 지우거나 순서를 바꿔 새 PDF로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta name="keywords" content="PDF 회전, PDF 페이지 삭제, PDF 페이지 회전, PDF 돌리기, PDF 페이지 순서 바꾸기, PDF 페이지 지우기, PDF 정리, PDF 편집 무료">
+<link rel="canonical" href="https://dailyfreetoolbox.com/pdf-rotate">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 회전·페이지 삭제 — PDF 페이지 돌리기, 지우기, 순서 바꾸기 무료">
+<meta property="og:description" content="PDF 페이지 회전과 PDF 페이지 삭제를 한 화면에서 하세요. 전체나 고른 페이지만 90·180·270도로 돌리고, 필요 없는 페이지를 지우거나 순서를 바꿔 새 PDF로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/pdf-rotate">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-pdf-rotate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF 회전·페이지 정리", "url": "https://dailyfreetoolbox.com/pdf-rotate", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "PDF 페이지 회전과 PDF 페이지 삭제를 한 화면에서 하세요. 전체나 고른 페이지만 90·180·270도로 돌리고, 필요 없는 페이지를 지우거나 순서를 바꿔 새 PDF로 저장해요. 파일은 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d35400; --accent-deep:#a04000; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.bar button{padding:8px 12px;border:1px solid #d8dde6;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.pc{border:1px solid #e3e7ee;border-radius:10px;padding:8px;background:#fff;text-align:center}
+.pc.del{opacity:.4}.pc.del .th{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#fbe3dc 6px,#fbe3dc 12px)}
+.th{width:110px;height:110px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:#f6f8fb;border-radius:6px;overflow:hidden}
+.th canvas{max-width:100%;max-height:100%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.th span{font-size:26px;color:#aab;transition:transform .2s}
+.pn{font-size:13px;margin:4px 0}.pn small{color:var(--ink-soft)}
+.ac{display:flex;gap:3px;justify-content:center}
+.ac button{flex:1;padding:6px 0;border:1px solid #e3e7ee;border-radius:6px;background:#fff;cursor:pointer;font-size:14px;font-family:inherit}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PDF 파일이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 작업이 이 기기 브라우저 안에서 이뤄지고 파일은 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "돌리면 화질이 나빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 페이지의 회전 정보만 바꾸기 때문에 화질과 글자는 그대로예요."}}, {"@type": "Question", "name": "암호가 걸린 PDF도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "열기 암호가 걸린 PDF는 열 수 없어요. 먼저 암호를 풀고 넣어 주세요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰 브라우저에서도 파일을 골라 돌리고 저장할 수 있어요. 페이지가 아주 많으면 미리보기가 느릴 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d35400"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>PDF 회전·페이지 정리</nav>
+  <h1><img class="h1ic" src="/icons/pdf-rotate.webp" width="32" height="32" alt="">PDF 회전 · 페이지 삭제·순서 바꾸기</h1>
+  <p class="sub">PDF를 넣으면 페이지 미리보기가 나와요. 돌리고 지우고 옮긴 뒤 저장하세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <div class="card">
+    <label class="drop" id="drop" for="file">📄 PDF 파일을 눌러서 고르거나 여기로 끌어 놓으세요<br><small>파일은 이 기기 브라우저 안에서만 처리하고 서버로 보내지 않아요</small><input type="file" id="file" accept="application/pdf,.pdf" class="hidden"></label>
+    <div id="ed" class="hide">
+      <div class="note" id="info"></div>
+      <div class="bar"><b>전체</b><button data-all="270">↺ 왼쪽 90°</button><button data-all="90">↻ 오른쪽 90°</button><button data-all="180">180°</button><button id="reset">처음대로</button></div>
+      <div class="row3">
+        <div class="field"><label for="rg">고를 페이지 (예: 1-3, 5)</label><input id="rg" placeholder="1-3, 5"></div>
+        <div class="field"><label for="ang">돌릴 방향</label><select id="ang"><option value="90">오른쪽 90°</option><option value="180">180°</option><option value="270">왼쪽 90°</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn-ghost" id="apRg">고른 페이지 돌리기</button><button class="btn-ghost" id="delRg">고른 페이지 지우기</button></div>
+      <p class="note">페이지마다 ↺ ↻ 돌리기, ◀ ▶ 순서 옮기기, ✕ 지우기(한 번 더 누르면 되살리기)를 할 수 있어요.</p>
+      <div class="pg" id="grid"></div>
+      <div class="btn-row"><button class="btn" id="save">새 PDF로 저장</button><button class="btn-ghost" id="other">다른 파일</button></div>
+      <div class="msg" id="st"></div>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/pdf-merge"><img class="sic" src="/icons/pdf-merge.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 합치기</span></a><a href="/pdf-split"><img class="sic" src="/icons/pdf-split.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 분할하기</span></a><a href="/pdf-compress"><img class="sic" src="/icons/pdf-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 압축</span></a><a href="/pdf-to-jpg"><img class="sic" src="/icons/pdf-to-jpg.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF JPG 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>PDF 페이지 회전, 이렇게 해요</h2>
+<p>스캔한 문서가 옆으로 누워 있거나 거꾸로 들어간 페이지가 있을 때 쓰세요. 전체 버튼으로 모든 페이지를 한 번에 돌리거나, 페이지 칸의 ↺ ↻ 버튼으로 한 쪽씩 돌릴 수 있어요. ‘고를 페이지’ 칸에 2, 4-6 처럼 적으면 여러 쪽을 한꺼번에 돌릴 수도 있어요.</p>
+<h2>PDF 페이지 삭제·순서 바꾸기</h2>
+<p>빈 페이지나 필요 없는 페이지는 ✕를 눌러 빼면 돼요. 잘못 지웠으면 ↩를 눌러 되살릴 수 있어요. ◀ ▶ 버튼으로 페이지를 앞뒤로 옮겨 순서를 바꿀 수 있고, 저장하면 바뀐 순서대로 새 PDF가 만들어져요. 원본 파일은 그대로 남아요.</p>
+<h2>화질은 그대로예요</h2>
+<p>페이지를 그림으로 바꾸지 않고 PDF 안의 회전 값만 바꾸기 때문에 글자와 그림의 화질이 떨어지지 않아요. 글자 검색·복사도 원래대로 돼요. 여러 PDF를 하나로 합치려면 PDF 합치기, 일부만 따로 빼려면 PDF 분할하기를 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>PDF 파일이 서버로 올라가나요?</summary><p>아니요. 모든 작업이 이 기기 브라우저 안에서 이뤄지고 파일은 어디에도 보내지 않아요.</p></details><details><summary>돌리면 화질이 나빠지나요?</summary><p>아니요. 페이지의 회전 정보만 바꾸기 때문에 화질과 글자는 그대로예요.</p></details><details><summary>암호가 걸린 PDF도 되나요?</summary><p>열기 암호가 걸린 PDF는 열 수 없어요. 먼저 암호를 풀고 넣어 주세요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>네. 휴대폰 브라우저에서도 파일을 골라 돌리고 저장할 수 있어요. 페이지가 아주 많으면 미리보기가 느릴 수 있어요.</p></details></section>
+  <footer>PDF 처리는 pdf-lib, 미리보기는 pdf.js 를 써서 브라우저 안에서만 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function dl(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function kb(n){ return n>1048576?(n/1048576).toFixed(2)+'MB':Math.max(1,Math.round(n/1024))+'KB'; }
+function dropify(drop,input,cb){ ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on');}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on');}));
+  drop.addEventListener('drop',e=>cb([...e.dataTransfer.files])); input.addEventListener('change',()=>{cb([...input.files]); input.value='';}); }
+
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+let bytes=null, fname='', pages=[], canv={}, orig={};
+function parseRange(s,n){ const out=new Set(); for(const part of String(s).split(',')){ const t=part.trim(); if(!t) continue; const m=t.match(/^(\d+)\s*[-~]\s*(\d+)$/);
+  if(m){ let a=+m[1],b=+m[2]; if(a>b)[a,b]=[b,a]; for(let i=a;i<=b;i++) if(i>=1&&i<=n) out.add(i-1); } else if(/^\d+$/.test(t)){ const i=+t; if(i>=1&&i<=n) out.add(i-1); } }
+  return [...out].sort((a,b)=>a-b); }
+function draw(){ const g=$('grid'); g.innerHTML='';
+  pages.forEach((p,k)=>{ const d=document.createElement('div'); d.className='pc'+(p.del?' del':'');
+    d.innerHTML=`<div class="th"></div><div class="pn">${k+1}쪽${p.i!==k?` <small>(원래 ${p.i+1})</small>`:''}${p.rot?` <small>· ${p.rot}°</small>`:''}</div><div class="ac"><button data-a="l" data-k="${k}" title="왼쪽으로 돌리기">↺</button><button data-a="r" data-k="${k}" title="오른쪽으로 돌리기">↻</button><button data-a="u" data-k="${k}" title="앞으로">◀</button><button data-a="d" data-k="${k}" title="뒤로">▶</button><button data-a="x" data-k="${k}" title="${p.del?'되살리기':'지우기'}">${p.del?'↩':'✕'}</button></div>`;
+    const th=d.querySelector('.th'); let el=canv[p.i]; if(!el){ el=document.createElement('span'); el.textContent='📄'; }
+    el.style.transform=`rotate(${p.rot}deg)`; th.appendChild(el); g.appendChild(d); });
+  const left=pages.filter(p=>!p.del).length; $('info').innerHTML=`<b>${fname}</b> — 원래 ${pages.length}쪽 · 저장할 페이지 ${left}쪽`; }
+$('grid').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const k=+b.dataset.k, a=b.dataset.a, p=pages[k];
+  if(a==='l') p.rot=(p.rot+270)%360; else if(a==='r') p.rot=(p.rot+90)%360; else if(a==='x') p.del=!p.del;
+  else if(a==='u'&&k>0) [pages[k-1],pages[k]]=[pages[k],pages[k-1]]; else if(a==='d'&&k<pages.length-1) [pages[k+1],pages[k]]=[pages[k],pages[k+1]];
+  draw(); };
+document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{ const r=+b.dataset.all; pages.forEach(p=>p.rot=(p.rot+r)%360); draw(); });
+$('reset').onclick=()=>{ pages=pages.map((_,i)=>({i,rot:0,del:false})); pages.sort((a,b)=>a.i-b.i); draw(); };
+function pick(){ const idx=parseRange($('rg').value,pages.length); if(!idx.length){ $('st').textContent='고를 페이지를 1-3, 5 처럼 적어 주세요.'; return null; } $('st').textContent=''; return idx; }
+$('apRg').onclick=()=>{ const idx=pick(); if(!idx) return; const r=+$('ang').value; idx.forEach(k=>pages[k].rot=(pages[k].rot+r)%360); draw(); };
+$('delRg').onclick=()=>{ const idx=pick(); if(!idx) return; idx.forEach(k=>pages[k].del=true); draw(); };
+async function load(f){ if(!f) return; if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){ alert('PDF 파일만 넣을 수 있어요.'); return; }
+  if(!window.PDFLib){ alert('PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'); return; }
+  fname=f.name; bytes=new Uint8Array(await f.arrayBuffer()); canv={};
+  let n; try{ const d=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true}); n=d.getPageCount(); d.getPages().forEach((pg,i)=>orig[i]=pg.getRotation().angle); }
+  catch(e){ alert('PDF를 열 수 없어요. 손상됐거나 암호가 걸린 파일일 수 있어요.'); return; }
+  pages=Array.from({length:n},(_,i)=>({i,rot:0,del:false})); $('drop').classList.add('hide'); $('ed').classList.remove('hide'); $('st').textContent=''; draw(); thumbs(n);
+  if(typeof gtag==='function') gtag('event','pdf_rotate_load',{pages:n}); }
+async function thumbs(n){ if(!window.pdfjsLib) return; try{ const doc=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise; const my=bytes;
+  for(let i=0;i<Math.min(n,300);i++){ if(my!==bytes) return; const pg=await doc.getPage(i+1); const v0=pg.getViewport({scale:1}); const sc=220/Math.max(v0.width,v0.height); const v=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas'); c.width=Math.round(v.width); c.height=Math.round(v.height); await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise; canv[i]=c;
+    const k=pages.findIndex(p=>p.i===i); const th=$('grid').children[k]&&$('grid').children[k].querySelector('.th'); if(th){ c.style.transform=`rotate(${pages[k].rot}deg)`; th.innerHTML=''; th.appendChild(c); } } }catch(e){} }
+async function build(){ const src=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true}); const out=await PDFLib.PDFDocument.create(); const keep=pages.filter(p=>!p.del);
+  const cp=await out.copyPages(src,keep.map(p=>p.i)); cp.forEach((pg,j)=>{ pg.setRotation(PDFLib.degrees((pg.getRotation().angle+keep[j].rot)%360)); out.addPage(pg); }); return out.save(); }
+$('save').onclick=async()=>{ if(!pages.filter(p=>!p.del).length){ $('st').textContent='남은 페이지가 없어요. 한 쪽 이상 남겨 주세요.'; return; }
+  $('st').textContent='만드는 중…'; try{ const b=await build(); dl(new Blob([b],{type:'application/pdf'}),fname.replace(/\.pdf$/i,'')+'_정리.pdf'); $('st').textContent=`저장했어요 (${kb(b.length)}). 다운로드 폴더를 확인하세요.`;
+  if(typeof gtag==='function') gtag('event','pdf_rotate_save'); }catch(e){ $('st').textContent='저장하지 못했어요: '+e.message; } };
+$('other').onclick=()=>{ bytes=null; $('ed').classList.add('hide'); $('drop').classList.remove('hide'); };
+dropify($('drop'),$('file'),fs=>load(fs[0]));
+window.__pr={pages:()=>pages,build,parseRange};
+</script>
+
+</body>
+</html>

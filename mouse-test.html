@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>마우스 테스트 — 마우스 버튼, 휠, 더블클릭 오작동(채터링) 확인</title>
+<meta name="description" content="마우스 테스트로 왼쪽·오른쪽·가운데 버튼과 뒤로·앞으로 옆 버튼, 휠 위아래가 잘 되는지 확인하세요. 한 번 눌렀는데 두 번 눌리는 더블클릭 오작동도 시간으로 잡아내고 클릭 간격도 보여 드려요.">
+<meta name="keywords" content="마우스 테스트, 마우스 더블클릭 테스트, 마우스 오작동, 마우스 채터링, 마우스 휠 테스트, 마우스 버튼 테스트, 마우스 클릭 테스트, 옆버튼 테스트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/mouse-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마우스 테스트 — 마우스 버튼, 휠, 더블클릭 오작동(채터링) 확인">
+<meta property="og:description" content="마우스 테스트로 왼쪽·오른쪽·가운데 버튼과 뒤로·앞으로 옆 버튼, 휠 위아래가 잘 되는지 확인하세요. 한 번 눌렀는데 두 번 눌리는 더블클릭 오작동도 시간으로 잡아내고 클릭 간격도 보여 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/mouse-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-mouse-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "마우스 테스트", "url": "https://dailyfreetoolbox.com/mouse-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "마우스 테스트로 왼쪽·오른쪽·가운데 버튼과 뒤로·앞으로 옆 버튼, 휠 위아래가 잘 되는지 확인하세요. 한 번 눌렀는데 두 번 눌리는 더블클릭 오작동도 시간으로 잡아내고 클릭 간격도 보여 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#34495e; --accent-deep:#22303d; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.ms{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.mouse{position:relative;width:130px;height:200px;border:3px solid #34495e;border-radius:65px 65px 60px 60px;background:#fff;overflow:visible}
+.mouse .b{position:absolute;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;transition:background .1s}
+.mouse .L{left:0;top:0;width:62px;height:80px;border-right:2px solid #34495e;border-bottom:2px solid #34495e;border-radius:62px 0 0 0}
+.mouse .R{right:0;top:0;width:62px;height:80px;border-bottom:2px solid #34495e;border-radius:0 62px 0 0}
+.mouse .M{left:53px;top:18px;width:20px;height:40px;border:2px solid #34495e;border-radius:10px;background:#eef1f5;z-index:2}
+.mouse .B5{left:-14px;top:92px;width:12px;height:26px;border:2px solid #34495e;border-radius:4px 0 0 4px;background:#eef1f5}
+.mouse .B4{left:-14px;top:124px;width:12px;height:26px;border:2px solid #34495e;border-radius:4px 0 0 4px;background:#eef1f5}
+.mouse .b.on{background:#f39c12!important}.mouse .b.done{background:#c8f0d2}
+.wh{font-size:28px;line-height:1.1;text-align:center;color:#ccc}.wh .on{color:#f39c12}
+#pad{margin-top:12px;height:220px;border:2px dashed #b8c2d0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-soft);user-select:none;background:#fafbfd;touch-action:none}
+#pad.warn{background:#fff1e0;border-color:#e67e22}
+.log{font-size:13px;background:#f6f8fb;border-radius:8px;padding:8px 10px;margin-top:10px;min-height:60px;font-variant-numeric:tabular-nums}
+.log div.w{color:#c0392b;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "옆 버튼을 누르면 페이지가 뒤로 가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "점선 상자 안에서 누르면 뒤로 가기를 막아 둬요. 상자 밖에서 누르면 브라우저가 뒤로 갈 수 있으니 상자 안에서 눌러 주세요."}}, {"@type": "Question", "name": "옆 버튼이 안 잡혀요.", "acceptedAnswer": {"@type": "Answer", "text": "일부 마우스는 옆 버튼에 전용 프로그램의 다른 기능이 지정돼 있으면 브라우저에 신호가 오지 않아요. 마우스 설정 프로그램에서 기본값(뒤로·앞으로)으로 바꿔 보세요."}}, {"@type": "Question", "name": "오작동 기준 간격은 어떻게 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 80ms는 사람이 일부러 누르기 어려운 짧은 간격이에요. 더 엄격하게 보려면 100ms, 느슨하게 보려면 50ms로 바꾸세요."}}, {"@type": "Question", "name": "휠 클릭과 휠 굴리기는 따로 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휠을 눌러서 누르는 것은 가운데 버튼으로, 굴리는 것은 휠 위로·아래로로 따로 세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#34495e"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>마우스 테스트</nav>
+  <h1><img class="h1ic" src="/icons/mouse-test.webp" width="32" height="32" alt="">마우스 테스트 · 버튼·휠·더블클릭 오작동 확인</h1>
+  <p class="sub">아래 상자 안에서 마우스 버튼과 휠을 하나씩 써 보세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="ms">
+      <div class="mouse"><div class="b L" id="b0">왼쪽</div><div class="b R" id="b2">오른쪽</div><div class="b M" id="b1"></div><div class="b B5" id="b4" title="앞으로"></div><div class="b B4" id="b3" title="뒤로"></div></div>
+      <div class="wh"><div id="wu">▲</div><small style="font-size:12px;color:#888">휠</small><div id="wd">▼</div></div>
+    </div>
+    <div id="pad" tabindex="0">이 상자 안에서 클릭·휠·옆 버튼을 눌러 보세요<br><small>오른쪽 클릭 메뉴와 뒤로 가기는 이 상자 안에서 막아 둬요</small></div>
+    <div class="kv">
+      <div><b id="c0">0</b><small>왼쪽</small></div><div><b id="c2">0</b><small>오른쪽</small></div><div><b id="c1">0</b><small>가운데(휠 클릭)</small></div>
+      <div><b id="c3">0</b><small>뒤로(옆 버튼)</small></div><div><b id="c4">0</b><small>앞으로(옆 버튼)</small></div>
+      <div><b id="cu">0</b><small>휠 위로</small></div><div><b id="cd">0</b><small>휠 아래로</small></div>
+      <div><b id="cdb">0</b><small>더블클릭</small></div><div><b id="giv">-</b><small>마지막 클릭 간격(ms)</small></div><div><b id="cch" style="color:#c0392b">0</b><small>오작동 의심</small></div>
+    </div>
+    <div class="row3" style="margin-top:10px">
+      <div class="field"><label for="th">오작동으로 볼 간격</label><select id="th"><option value="50">50ms 이하</option><option value="80" selected>80ms 이하</option><option value="100">100ms 이하</option></select></div>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="btn-row"><button class="btn-ghost" id="rs">처음부터</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/dead-pixel"><img class="sic" src="/icons/dead-pixel.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>불량화소 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>마우스 테스트 하는 법</h2>
+<p>점선 상자 안에서 왼쪽·오른쪽·가운데(휠 클릭) 버튼을 하나씩 눌러 보세요. 그림 속 버튼이 주황색으로 켜지고, 한 번이라도 눌린 버튼은 초록색으로 남아요. 게이밍 마우스의 옆 버튼(뒤로·앞으로)과 휠 위아래도 같은 방법으로 확인할 수 있어요.</p>
+<h2>더블클릭 오작동(채터링)이란</h2>
+<p>오래 쓴 마우스는 버튼 안의 스위치가 닳아서 한 번 눌렀는데 두 번 눌린 것으로 들어가기도 해요. 이를 흔히 채터링이라고 불러요. 사람이 일부러 빠르게 두 번 눌러도 보통 100ms 안팎이 걸리기 때문에, 같은 버튼이 아주 짧은 간격(기본 80ms 이하)으로 다시 눌리면 오작동으로 의심해 빨간 글씨로 알려 드려요.</p>
+<h2>오작동이 나올 때</h2>
+<p>천천히 한 번씩 눌렀는데도 경고가 자주 뜨면 스위치 문제일 가능성이 커요. 다른 USB 단자에 꽂아 보거나 무선 마우스라면 배터리를 바꿔 보고, 그래도 계속되면 제조사 서비스 센터에 문의해 보세요. 키보드도 함께 확인하려면 키보드 테스트를 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>옆 버튼을 누르면 페이지가 뒤로 가지 않나요?</summary><p>점선 상자 안에서 누르면 뒤로 가기를 막아 둬요. 상자 밖에서 누르면 브라우저가 뒤로 갈 수 있으니 상자 안에서 눌러 주세요.</p></details><details><summary>옆 버튼이 안 잡혀요.</summary><p>일부 마우스는 옆 버튼에 전용 프로그램의 다른 기능이 지정돼 있으면 브라우저에 신호가 오지 않아요. 마우스 설정 프로그램에서 기본값(뒤로·앞으로)으로 바꿔 보세요.</p></details><details><summary>오작동 기준 간격은 어떻게 정하나요?</summary><p>기본 80ms는 사람이 일부러 누르기 어려운 짧은 간격이에요. 더 엄격하게 보려면 100ms, 느슨하게 보려면 50ms로 바꾸세요.</p></details><details><summary>휠 클릭과 휠 굴리기는 따로 세나요?</summary><p>네. 휠을 눌러서 누르는 것은 가운데 버튼으로, 굴리는 것은 휠 위로·아래로로 따로 세요.</p></details></section>
+  <footer>브라우저가 받은 마우스 신호를 그대로 보여 주는 점검 도구예요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const NM=['왼쪽','가운데','오른쪽','뒤로','앞으로'];
+let C, last, lines=[];
+function reset(){ C={b:[0,0,0,0,0],up:0,dn:0,dbl:0,ch:0,iv:null}; last=[-1e9,-1e9,-1e9,-1e9,-1e9]; lines=[]; for(let i=0;i<5;i++) $('b'+i).classList.remove('done'); $('pad').classList.remove('warn'); paint(); }
+function log(s,w){ lines.unshift({s,w}); lines=lines.slice(0,8); $('log').innerHTML=lines.map(l=>`<div class="${l.w?'w':''}">${l.s}</div>`).join(''); }
+function paint(){ for(let i=0;i<5;i++) $('c'+i).textContent=C.b[i]; $('cu').textContent=C.up; $('cd').textContent=C.dn; $('cdb').textContent=C.dbl; $('cch').textContent=C.ch; $('giv').textContent=C.iv==null?'-':Math.round(C.iv); if(!lines.length) $('log').innerHTML='<div>아직 누른 버튼이 없어요.</div>'; }
+function press(b,t){ if(b<0||b>4) return; C.b[b]++; const gap=t-last[b]; last[b]=t; if(b===0) C.iv=gap<1e8?gap:null;
+  const el=$('b'+b); el.classList.add('on','done');
+  if(gap>=0&&gap<=+$("th").value){ C.ch++; $('pad').classList.add('warn'); log(`⚠ ${NM[b]} 버튼이 ${Math.round(gap)}ms 만에 다시 눌렸어요 — 한 번 눌렀다면 더블클릭 오작동이 의심돼요`,1); }
+  else log(`${NM[b]} 버튼 눌림${gap<1e8?` · 앞 클릭과 ${Math.round(gap)}ms`:''}`); paint(); }
+function release(b){ const el=$('b'+b); if(el) el.classList.remove('on'); }
+const pad=$('pad');
+pad.addEventListener('mousedown',e=>{ e.preventDefault(); pad.focus(); press(e.button,e.timeStamp||performance.now()); });
+pad.addEventListener('mouseup',e=>{ if(e.button>=3) e.preventDefault(); release(e.button); });
+window.addEventListener('mouseup',e=>release(e.button));
+pad.addEventListener('auxclick',e=>e.preventDefault());
+pad.addEventListener('contextmenu',e=>e.preventDefault());
+pad.addEventListener('dblclick',e=>{ C.dbl++; paint(); });
+pad.addEventListener('wheel',e=>{ e.preventDefault(); const up=e.deltaY<0; if(up) C.up++; else if(e.deltaY>0) C.dn++; const el=$(up?'wu':'wd'); el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),150); paint(); },{passive:false});
+$('rs').onclick=reset; reset();
+window.__mt={press,state:()=>C};
+</script>
+
+</body>
+</html>

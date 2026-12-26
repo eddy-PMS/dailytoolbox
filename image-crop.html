@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>이미지 자르기 — 사진 자르기 1:1·4:3·16:9, 회전·뒤집기 무료</title>
+<meta name="description" content="사진 자르기를 브라우저에서 바로 하세요. 자유 비율이나 1:1·4:3·16:9·9:16 비율로 자를 곳을 끌어 정하고, 90도 회전과 좌우·상하 뒤집기까지 한 뒤 JPG·PNG로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta name="keywords" content="이미지 자르기, 사진 자르기, 사진 잘라내기, 이미지 크롭, 사진 비율 자르기, 1:1 사진 자르기, 사진 회전, 사진 뒤집기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/image-crop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이미지 자르기 — 사진 자르기 1:1·4:3·16:9, 회전·뒤집기 무료">
+<meta property="og:description" content="사진 자르기를 브라우저에서 바로 하세요. 자유 비율이나 1:1·4:3·16:9·9:16 비율로 자를 곳을 끌어 정하고, 90도 회전과 좌우·상하 뒤집기까지 한 뒤 JPG·PNG로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/image-crop">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-image-crop.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "이미지 자르기", "url": "https://dailyfreetoolbox.com/image-crop", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사진 자르기를 브라우저에서 바로 하세요. 자유 비율이나 1:1·4:3·16:9·9:16 비율로 자를 곳을 끌어 정하고, 90도 회전과 좌우·상하 뒤집기까지 한 뒤 JPG·PNG로 저장해요. 파일은 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#27ae60; --accent-deep:#1e8449; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tb button{padding:8px 12px;border:1px solid #d8dde6;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px}
+.stw{text-align:center;background:#eef1f5;border-radius:10px;padding:10px}
+#stg{position:relative;display:inline-block;max-width:100%;overflow:hidden;touch-action:none;user-select:none;vertical-align:top}
+#cv{display:block;max-width:100%;max-height:62vh}
+#box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move;box-sizing:border-box}
+#box:before,#box:after{content:'';position:absolute;border:1px dashed rgba(255,255,255,.6);pointer-events:none}
+#box:before{left:33.3%;right:33.3%;top:0;bottom:0;border-top:0;border-bottom:0}
+#box:after{top:33.3%;bottom:33.3%;left:0;right:0;border-left:0;border-right:0}
+#box i{position:absolute;width:22px;height:22px;background:#fff;border:2px solid var(--accent);border-radius:50%;box-sizing:border-box}
+#box i[data-h=nw]{left:-11px;top:-11px;cursor:nwse-resize}#box i[data-h=ne]{right:-11px;top:-11px;cursor:nesw-resize}
+#box i[data-h=sw]{left:-11px;bottom:-11px;cursor:nesw-resize}#box i[data-h=se]{right:-11px;bottom:-11px;cursor:nwse-resize}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 자르기와 저장은 모두 이 기기 브라우저 안에서 해요."}}, {"@type": "Question", "name": "자르면 화질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "자른 부분은 원본 픽셀 그대로 써요. JPG로 저장할 때만 약간 압축돼요. 화질이 중요하면 PNG로 저장하세요."}}, {"@type": "Question", "name": "휴대폰에서도 손가락으로 끌 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 네모 안이나 모서리 손잡이를 손가락으로 끌면 돼요."}}, {"@type": "Question", "name": "사진 위치 정보(EXIF)도 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 새로 그린 그림으로 저장하기 때문에 촬영 위치 같은 정보는 빠져요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#27ae60"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>이미지 자르기</nav>
+  <h1><img class="h1ic" src="/icons/image-crop.webp" width="32" height="32" alt="">이미지 자르기 · 사진 자르기·회전·뒤집기</h1>
+  <p class="sub">사진을 넣고 네모 모서리를 끌어 자를 곳을 정하세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <label class="drop" id="drop" for="file">✂️ 사진을 눌러서 고르거나 끌어 놓으세요<br><small>파일은 이 기기 브라우저 안에서만 처리하고 서버로 보내지 않아요</small><input type="file" id="file" accept="image/*" class="hidden"></label>
+    <div id="ed" class="hide">
+      <div class="chipb" id="rt"><button data-r="0" class="on">자유</button><button data-r="1">1:1</button><button data-r="1.3333333">4:3</button><button data-r="0.75">3:4</button><button data-r="1.7777778">16:9</button><button data-r="0.5625">9:16</button><button data-r="1.5">3:2</button></div>
+      <div class="tb"><button id="rl">↺ 왼쪽 90°</button><button id="rr">↻ 오른쪽 90°</button><button id="fx">⇋ 좌우 뒤집기</button><button id="fy">⇅ 상하 뒤집기</button><button id="all">전체 선택</button></div>
+      <div class="stw"><div id="stg"><canvas id="cv"></canvas><div id="box"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+      <div class="note" id="sz"></div>
+      <div class="row3">
+        <div class="field"><label for="fmt">저장 형식</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn" id="save">잘라서 저장</button><button class="btn-ghost" id="other">다른 사진</button></div>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/mosaic"><img class="sic" src="/icons/mosaic.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사진 모자이크</span></a><a href="/photo-merge"><img class="sic" src="/icons/photo-merge.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사진 합치기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진 자르기 방법</h2>
+<p>사진을 넣으면 가운데에 자를 영역이 나와요. 네모 안을 끌면 위치가 옮겨지고, 네 모서리의 동그란 손잡이를 끌면 크기가 바뀌어요. 아래에 잘린 사진의 실제 픽셀 크기가 함께 나와서 원하는 크기를 맞추기 쉬워요.</p>
+<h2>비율 고르기</h2>
+<p>프로필 사진은 1:1, 일반 사진은 4:3이나 3:2, 유튜브 썸네일·가로 영상은 16:9, 숏폼·스토리는 9:16이 많이 쓰여요. 비율을 고르면 모서리를 끌어도 그 비율이 유지돼요. 자유를 고르면 마음대로 자를 수 있어요.</p>
+<h2>회전·뒤집기</h2>
+<p>옆으로 누운 사진은 90도 회전으로 바로 세우고, 셀카처럼 좌우가 바뀐 사진은 좌우 뒤집기로 고칠 수 있어요. 자른 뒤 정확한 픽셀 크기로 맞추려면 이미지 크기 조절을 이어서 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 자르기와 저장은 모두 이 기기 브라우저 안에서 해요.</p></details><details><summary>자르면 화질이 떨어지나요?</summary><p>자른 부분은 원본 픽셀 그대로 써요. JPG로 저장할 때만 약간 압축돼요. 화질이 중요하면 PNG로 저장하세요.</p></details><details><summary>휴대폰에서도 손가락으로 끌 수 있나요?</summary><p>네. 네모 안이나 모서리 손잡이를 손가락으로 끌면 돼요.</p></details><details><summary>사진 위치 정보(EXIF)도 남나요?</summary><p>아니요. 새로 그린 그림으로 저장하기 때문에 촬영 위치 같은 정보는 빠져요.</p></details></section>
+  <footer>사진은 브라우저 안에서만 처리하고 어디에도 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function dl(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function kb(n){ return n>1048576?(n/1048576).toFixed(2)+'MB':Math.max(1,Math.round(n/1024))+'KB'; }
+function dropify(drop,input,cb){ ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on');}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on');}));
+  drop.addEventListener('drop',e=>cb([...e.dataTransfer.files])); input.addEventListener('change',()=>{cb([...input.files]); input.value='';}); }
+
+let img=null, fname='', rot=0, fx=false, fy=false, src=document.createElement('canvas'), crop={x:0,y:0,w:0,h:0}, ratio=0;
+const cv=$('cv'), box=$('box');
+function rebuild(){ const w=img.naturalWidth,h=img.naturalHeight, sw=rot%180?h:w, sh=rot%180?w:h; src.width=sw; src.height=sh; const x=src.getContext('2d');
+  x.save(); x.translate(sw/2,sh/2); x.rotate(rot*Math.PI/180); x.scale(fx?-1:1,fy?-1:1); x.drawImage(img,-w/2,-h/2); x.restore();
+  cv.width=sw; cv.height=sh; cv.getContext('2d').drawImage(src,0,0); setRatio(ratio); }
+function setRatio(r){ ratio=r; const W=src.width,H=src.height; let w=W*.9,h=H*.9; if(r){ if(w/h>r) w=h*r; else h=w/r; } crop={x:(W-w)/2,y:(H-h)/2,w,h}; show(); }
+function k(){ return cv.getBoundingClientRect().width/src.width||1; }
+function show(){ const s=k(); Object.assign(box.style,{left:crop.x*s+'px',top:crop.y*s+'px',width:crop.w*s+'px',height:crop.h*s+'px'});
+  $('sz').innerHTML=`원본 ${src.width}×${src.height}px · 자를 크기 <b>${Math.round(crop.w)}×${Math.round(crop.h)}px</b>`; }
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function dragTo(h,s,dx,dy){ const W=src.width,H=src.height, M=10;
+  if(h==='m'){ crop={x:cl(s.x+dx,0,W-s.w),y:cl(s.y+dy,0,H-s.h),w:s.w,h:s.h}; return crop; }
+  let L=s.x,T=s.y,R=s.x+s.w,B=s.y+s.h;
+  if(h.includes('w')) L=cl(L+dx,0,R-M); if(h.includes('e')) R=cl(R+dx,L+M,W); if(h.includes('n')) T=cl(T+dy,0,B-M); if(h.includes('s')) B=cl(B+dy,T+M,H);
+  if(ratio){ let w=R-L, hh=w/ratio;
+    if(h.includes('n')){ T=B-hh; if(T<0){ T=0; hh=B; w=hh*ratio; if(h.includes('w')) L=R-w; else R=L+w; } }
+    else { B=T+hh; if(B>H){ B=H; hh=H-T; w=hh*ratio; if(h.includes('w')) L=R-w; else R=L+w; } } }
+  crop={x:L,y:T,w:R-L,h:B-T}; return crop; }
+let drag=null;
+$('stg').addEventListener('pointerdown',e=>{ const h=e.target.dataset.h||(e.target===box?'m':null); if(!h) return; e.preventDefault(); drag={h,s:{...crop},px:e.clientX,py:e.clientY}; $('stg').setPointerCapture(e.pointerId); });
+$('stg').addEventListener('pointermove',e=>{ if(!drag) return; const s=k(); dragTo(drag.h,drag.s,(e.clientX-drag.px)/s,(e.clientY-drag.py)/s); show(); });
+['pointerup','pointercancel'].forEach(t=>$('stg').addEventListener(t,()=>drag=null));
+window.addEventListener('resize',()=>{ if(img) show(); });
+$('rt').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; [...$('rt').children].forEach(x=>x.classList.toggle('on',x===b)); setRatio(+b.dataset.r); };
+$('rl').onclick=()=>{ rot=(rot+270)%360; rebuild(); }; $('rr').onclick=()=>{ rot=(rot+90)%360; rebuild(); };
+$('fx').onclick=()=>{ if(rot%180) fy=!fy; else fx=!fx; rebuild(); }; $('fy').onclick=()=>{ if(rot%180) fx=!fx; else fy=!fy; rebuild(); };
+$('all').onclick=()=>{ [...$('rt').children].forEach((x,i)=>x.classList.toggle('on',i===0)); ratio=0; crop={x:0,y:0,w:src.width,h:src.height}; show(); };
+function out(){ const x=Math.round(crop.x),y=Math.round(crop.y),w=Math.round(crop.w),h=Math.round(crop.h); const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+  const t=$('fmt').value; if(t==='image/jpeg'){ g.fillStyle='#fff'; g.fillRect(0,0,w,h); } g.drawImage(src,x,y,w,h,0,0,w,h); return c; }
+$('save').onclick=()=>{ const t=$('fmt').value, c=out(); c.toBlob(b=>{ dl(b,fname.replace(/\.[^.]+$/,'')+'_crop.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[t])); },t,.92);
+  if(typeof gtag==='function') gtag('event','image_crop',{ratio:String(ratio)}); };
+function load(f){ if(!f||!/^image\//.test(f.type)) return; fname=f.name; const im=new Image(); im.onload=()=>{ img=im; rot=0; fx=fy=false; $('drop').classList.add('hide'); $('ed').classList.remove('hide'); rebuild(); requestAnimationFrame(show); };
+  im.onerror=()=>alert('이 사진은 열 수 없어요. JPG·PNG·WEBP 파일을 넣어 주세요.'); im.src=URL.createObjectURL(f); }
+$('other').onclick=()=>{ $('ed').classList.add('hide'); $('drop').classList.remove('hide'); };
+dropify($('drop'),$('file'),fs=>load(fs[0]));
+window.__ic={crop:()=>crop,src:()=>[src.width,src.height],setRatio,dragTo,out:()=>{const c=out();return [c.width,c.height];}};
+</script>
+
+</body>
+</html>

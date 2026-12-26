@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>솔리테어 — 클래식 카드 게임, 1장·3장 뽑기, 되돌리기, 기록</title>
+<meta name="description" content="솔리테어(클론다이크) 카드 게임을 설치 없이 즐기세요. 7줄 카드를 정리해 무늬별로 A부터 K까지 쌓으면 이겨요. 1장·3장 뽑기, 되돌리기, 자동 올리기, 시간·이동 수 기록이 있어요.">
+<meta name="keywords" content="솔리테어, 솔리테어 게임, 카드 게임, 클론다이크, 무료 솔리테어, 카드 솔리테어, 혼자 하는 카드 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/solitaire">
+<meta property="og:type" content="website">
+<meta property="og:title" content="솔리테어 — 클래식 카드 게임, 1장·3장 뽑기, 되돌리기, 기록">
+<meta property="og:description" content="솔리테어(클론다이크) 카드 게임을 설치 없이 즐기세요. 7줄 카드를 정리해 무늬별로 A부터 K까지 쌓으면 이겨요. 1장·3장 뽑기, 되돌리기, 자동 올리기, 시간·이동 수 기록이 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/solitaire">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-solitaire.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "솔리테어", "url": "https://dailyfreetoolbox.com/solitaire", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "솔리테어(클론다이크) 카드 게임을 설치 없이 즐기세요. 7줄 카드를 정리해 무늬별로 A부터 K까지 쌓으면 이겨요. 1장·3장 뽑기, 되돌리기, 자동 올리기, 시간·이동 수 기록이 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:17px;min-height:26px;margin:8px 0}
+
+#sol{--cw:min(12.6vw,86px);--ch:calc(var(--cw)*1.4);--gap:calc(var(--cw)*0.14);user-select:none;-webkit-user-select:none;background:#1f7a4d;border-radius:12px;padding:10px;margin-top:8px;overflow:hidden}
+.top,.tab{display:grid;grid-template-columns:repeat(7,var(--cw));gap:var(--gap);justify-content:center}
+.tab{margin-top:14px;min-height:calc(var(--ch)*3)}
+.slot{width:var(--cw);height:var(--ch);border-radius:8px;border:2px dashed rgba(255,255,255,.35);position:relative;box-sizing:border-box}
+.slot.f::after{content:attr(data-s);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.4);color:rgba(255,255,255,.35)}
+.col{position:relative;width:var(--cw)}
+.cd{position:absolute;left:0;width:var(--cw);height:var(--ch);border-radius:8px;background:#fff;border:1px solid #bbb;box-sizing:border-box;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:700;font-size:calc(var(--cw)*.27);line-height:1;padding:3px 4px}
+.cd .c{position:absolute;right:4px;bottom:4px;font-size:calc(var(--cw)*.5)}
+.cd.r{color:#d0392b}.cd.b{color:#1d1d1f}
+.cd.back{background:repeating-linear-gradient(45deg,#2b5fd9 0 6px,#3a6fe6 6px 12px);border:2px solid #fff}
+.cd.sel{outline:3px solid #ffd54a;outline-offset:-1px;transform:translateY(-3px)}
+.wtop{position:relative}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "모든 판을 이길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 카드 배치에 따라 어떻게 해도 풀 수 없는 판이 있어요. 막히면 새 게임을 시작하세요."}}, {"@type": "Question", "name": "되돌리기는 몇 번까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 판 안에서 300수까지 되돌릴 수 있어요."}}, {"@type": "Question", "name": "기록은 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "이긴 판 수와 시작한 판 수가 이 기기 브라우저에 저장돼요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 카드를 눌러 고른 뒤 놓을 곳을 누르면 돼요. 가로 화면이 더 편해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>솔리테어</nav>
+  <h1><img class="h1ic" src="/icons/solitaire.webp" width="32" height="32" alt="">솔리테어 카드 게임</h1>
+  <p class="sub">카드를 눌러 고르고 옮길 곳을 누르세요. 두 번 누르면 올릴 수 있는 곳으로 바로 가요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="draw">뽑기</label><select id="draw"><option value="1" selected>1장씩(쉬움)</option><option value="3">3장씩(어려움)</option></select></div></div>
+    <div class="stat" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div id="sol"><div class="top" id="top"></div><div class="tab" id="tab"></div></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 게임</button><button class="btn-ghost" id="undo" type="button">되돌리기</button><button class="btn-ghost" id="auto" type="button">자동 올리기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>솔리테어 규칙</h2>
+<p>카드 52장으로 혼자 하는 카드 게임이에요. 아래 7줄(테이블)에 카드가 1장부터 7장까지 놓이고 맨 위 카드만 앞면이에요. 목표는 위 오른쪽 네 칸(파운데이션)에 무늬별로 A, 2, 3 … K 순서로 모두 쌓는 거예요. 테이블에서는 빨강과 검정을 번갈아 숫자가 하나씩 작아지게 겹쳐 놓을 수 있어요(예: 검정 7 위에 빨강 6). 빈 줄에는 K(또는 K로 시작하는 묶음)만 놓을 수 있어요.</p>
+<h2>조작법</h2>
+<p>옮길 카드를 누르면 노랗게 표시되고, 놓을 줄이나 칸을 누르면 옮겨져요. 앞면 카드 여러 장을 한꺼번에 옮기려면 묶음의 가장 위쪽(깊은) 카드를 누르세요. 카드를 빠르게 두 번 누르면 올릴 수 있는 곳(파운데이션 먼저)으로 바로 가요. 왼쪽 위 뒷면 더미를 누르면 카드를 뽑고, 더미가 비면 ↻ 를 눌러 버린 카드를 다시 뒤집어요.</p>
+<h2>1장 뽑기와 3장 뽑기</h2>
+<p>1장 뽑기는 더미에서 한 장씩 넘겨 쉬워요. 3장 뽑기는 세 장을 한꺼번에 넘기고 맨 위 한 장만 쓸 수 있어 훨씬 어려워요. 막히면 「되돌리기」로 몇 수 전으로 돌아가 다른 길을 찾아보세요. 모든 카드가 앞면이 되면 「자동 올리기」로 한 번에 마무리할 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>모든 판을 이길 수 있나요?</summary><p>아니요. 카드 배치에 따라 어떻게 해도 풀 수 없는 판이 있어요. 막히면 새 게임을 시작하세요.</p></details><details><summary>되돌리기는 몇 번까지 되나요?</summary><p>한 판 안에서 300수까지 되돌릴 수 있어요.</p></details><details><summary>기록은 어디에 남나요?</summary><p>이긴 판 수와 시작한 판 수가 이 기기 브라우저에 저장돼요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>네. 카드를 눌러 고른 뒤 놓을 곳을 누르면 돼요. 가로 화면이 더 편해요.</p></details></section>
+  <footer>기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SU=['♠','♥','♦','♣'], RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+let S, hist=[], sel=null, t0=0, tm=null, moves=0, won=false, rec=JSON.parse(localStorage.getItem('sol-rec')||'{"w":0,"p":0}');
+const red=c=>c.s===1||c.s===2;
+function deal(){ const d=[]; for(let s=0;s<4;s++) for(let r=1;r<=13;r++) d.push({s,r,up:false}); for(let i=51;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; }
+  const T=[]; for(let i=0;i<7;i++){ T.push(d.splice(0,i+1)); T[i][i].up=true; } return {stock:d,waste:[],F:[[],[],[],[]],T}; }
+const clone=o=>JSON.parse(JSON.stringify(o));
+function save(){ hist.push(JSON.stringify({S,moves})); if(hist.length>300) hist.shift(); }
+function canF(c,f){ const p=S.F[f]; return p.length? (p[p.length-1].s===c.s&&p[p.length-1].r===c.r-1) : (c.r===1); }
+function canT(c,t){ const p=S.T[t]; if(!p.length) return c.r===13; const l=p[p.length-1]; return l.up&&red(l)!==red(c)&&l.r===c.r+1; }
+function src(sel){ if(sel.from==='w') return [S.waste[S.waste.length-1]]; if(sel.from==='f') return [S.F[sel.i][S.F[sel.i].length-1]]; return S.T[sel.i].slice(sel.k); }
+function take(sel){ if(sel.from==='w') S.waste.pop(); else if(sel.from==='f') S.F[sel.i].pop(); else { S.T[sel.i].splice(sel.k); const p=S.T[sel.i]; if(p.length&&!p[p.length-1].up) p[p.length-1].up=true; } }
+function tryMove(sel,to){ const cs=src(sel); if(!cs.length||!cs[0]) return false;
+  if(to.type==='f'){ if(cs.length!==1||!canF(cs[0],to.i)) return false; save(); take(sel); S.F[to.i].push(cs[0]); }
+  else { if(sel.from==='t'&&sel.i===to.i) return false; if(!canT(cs[0],to.i)) return false; save(); take(sel); S.T[to.i].push(...cs); }
+  moves++; start(); return true; }
+function start(){ if(!t0){ t0=Date.now(); tm=setInterval(stat,1000); } }
+function autoDest(sel){ const cs=src(sel); if(cs.length===1) for(let f=0;f<4;f++) if(canF(cs[0],f)) return {type:'f',i:f}; for(let t=0;t<7;t++) if(!(sel.from==='t'&&sel.i===t)&&canT(cs[0],t)){ if(cs[0].r===13&&sel.from==='t'&&sel.k===0) continue; return {type:'t',i:t}; } return null; }
+function drawStock(){ save(); if(!S.stock.length){ if(!S.waste.length){ hist.pop(); return; } S.stock=S.waste.reverse().map(c=>({...c,up:false})); S.waste=[]; }
+  else { const n=+$('draw').value; for(let i=0;i<n&&S.stock.length;i++){ const c=S.stock.pop(); c.up=true; S.waste.push(c); } } moves++; start(); sel=null; render(); }
+function card(c,style,attrs){ if(!c.up) return `<div class="cd back" style="${style}" ${attrs}></div>`; return `<div class="cd ${red(c)?'r':'b'}" style="${style}" ${attrs} aria-label="${SU[c.s]}${RK[c.r]}">${RK[c.r]}${SU[c.s]}<span class="c">${SU[c.s]}</span></div>`; }
+function isSel(from,i,k){ return sel&&sel.from===from&&sel.i===i&&(from!=='t'||k>=sel.k); }
+function render(){ const cw=$('sol').querySelector('.top').offsetWidth? parseFloat(getComputedStyle($('sol')).getPropertyValue('--cw')) : 60;
+  let h=`<div class="slot" data-a="stock">${S.stock.length?card({up:false},'top:0','data-a="stock"'):'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:24px" data-a="stock">↻</span>'}</div>`;
+  const n=+$('draw').value, show=S.waste.slice(-(n===3?3:1)); h+=`<div class="slot wtop" data-a="wslot" style="border-color:transparent">${show.map((c,j)=>card(c,`top:0;left:${j*22}%`, j===show.length-1?`data-a="w" class="${isSel('w')?'sel':''}"`:'')).join('').replace(/class="cd ([^"]*)" style="([^"]*)" data-a="w" class="sel"/,'class="cd $1 sel" style="$2" data-a="w"').replace(/ class=""/g,'')}</div><div></div>`;
+  for(let f=0;f<4;f++){ const p=S.F[f], c=p[p.length-1]; h+=`<div class="slot f" data-a="f" data-i="${f}" data-s="${SU[f]}">${c?card(c,'top:0',`data-a="f" data-i="${f}"`).replace('class="cd ',`class="cd ${isSel('f',f)?'sel ':''}`):''}</div>`; }
+  $('top').innerHTML=h;
+  let t=''; const ch=getComputedStyle($('sol')).getPropertyValue('--ch');
+  for(let i=0;i<7;i++){ const p=S.T[i]; let y=0, cards=''; p.forEach((c,k)=>{ cards+=card(c,`top:${y}px`,`data-a="t" data-i="${i}" data-k="${k}"`).replace('class="cd ',`class="cd ${c.up&&isSel('t',i,k)?'sel ':''}`); y+= c.up? Math.max(18,($('sol').clientWidth/7)*0.34): Math.max(8,($('sol').clientWidth/7)*0.14); });
+    t+=`<div class="col" data-a="t" data-i="${i}" style="height:calc(${ch} + ${y}px)"><div class="slot" data-a="t" data-i="${i}" style="position:absolute;top:0"></div>${cards}</div>`; }
+  $('tab').innerHTML=t; stat(); checkWin(); }
+function stat(){ const s=t0?Math.floor(((won||Date.now())-t0)/1000):0; $('stat').innerHTML=`<span>⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}</span><span>이동 ${moves}</span><span>승 ${rec.w} / ${rec.p}판</span>`; }
+function checkWin(){ if(won) return; if(S.F.every(f=>f.length===13)){ won=Date.now(); clearInterval(tm); rec.w++; localStorage.setItem('sol-rec',JSON.stringify(rec)); stat(); $('msg').textContent=`🎉 성공! ${moves}번 이동`; if(typeof gtag==='function') gtag('event','solitaire_win',{draw:$('draw').value,moves}); }
+  else if(!S.stock.length&&S.T.every(p=>p.every(c=>c.up))) $('msg').textContent='모든 카드가 열렸어요. 「자동 올리기」를 눌러 마무리하세요'; }
+let lastTap={t:0,key:''};
+$('sol').addEventListener('click',e=>{ if(won) return; const el=e.target.closest('[data-a]'); if(!el){ sel=null; render(); return; } const a=el.dataset.a, i=+el.dataset.i, k=+el.dataset.k;
+  if(a==='stock'){ drawStock(); return; }
+  let hit=null; if(a==='w'&&S.waste.length) hit={from:'w'}; else if(a==='f'&&S.F[i].length) hit={from:'f',i}; else if(a==='t'&&!isNaN(k)&&S.T[i][k].up) hit={from:'t',i,k};
+  const key=JSON.stringify(hit), now=Date.now();
+  if(hit&&key===lastTap.key&&now-lastTap.t<400){ const d=autoDest(hit); if(d){ tryMove(hit,d); sel=null; } lastTap={t:0,key:''}; render(); return; }
+  lastTap={t:now,key};
+  if(sel){ const to= a==='f'||a==='wslot'&&false? {type:'f',i} : (a==='t'?{type:'t',i}:null); if(to&&tryMove(sel,to)){ sel=null; render(); return; } }
+  sel= hit&&!(sel&&JSON.stringify(sel)===key)? hit : null; render(); });
+$('sol').addEventListener('dblclick',e=>e.preventDefault());
+function autoAll(){ let moved=true, n=0; while(moved&&n<60){ moved=false; n++; const cand=[]; if(S.waste.length) cand.push({from:'w'}); for(let i=0;i<7;i++) if(S.T[i].length) cand.push({from:'t',i,k:S.T[i].length-1});
+    for(const c of cand){ const cs=src(c); for(let f=0;f<4;f++) if(canF(cs[0],f)){ tryMove(c,{type:'f',i:f}); moved=true; break; } if(moved) break; } } sel=null; render(); }
+function newGame(){ S=deal(); hist=[]; sel=null; moves=0; won=false; t0=0; clearInterval(tm); rec.p++; localStorage.setItem('sol-rec',JSON.stringify(rec)); $('msg').textContent=''; render(); }
+$('new').onclick=newGame; $('draw').onchange=newGame; $('auto').onclick=autoAll;
+$('undo').onclick=()=>{ if(!hist.length||won) return; const h=JSON.parse(hist.pop()); S=h.S; moves=h.moves; sel=null; $('msg').textContent=''; render(); };
+addEventListener('resize',()=>render());
+newGame();
+</script>
+
+</body>
+</html>

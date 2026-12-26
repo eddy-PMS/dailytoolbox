@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>체스 게임 — 컴퓨터 대전(3단계)·2인 대전, 캐슬링·앙파상·승진 규칙, 되돌리기</title>
+<meta name="description" content="체스 게임을 설치 없이 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 두세요. 캐슬링·앙파상·폰 승진·체크메이트·스테일메이트까지 정식 규칙을 지키고, 둘 수 있는 칸 표시와 되돌리기가 있어요.">
+<meta name="keywords" content="체스, 체스 게임, 무료 체스, 체스 두기, 컴퓨터 체스, 2인 체스, 체스 규칙">
+<link rel="canonical" href="https://dailyfreetoolbox.com/chess">
+<meta property="og:type" content="website">
+<meta property="og:title" content="체스 게임 — 컴퓨터 대전(3단계)·2인 대전, 캐슬링·앙파상·승진 규칙, 되돌리기">
+<meta property="og:description" content="체스 게임을 설치 없이 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 두세요. 캐슬링·앙파상·폰 승진·체크메이트·스테일메이트까지 정식 규칙을 지키고, 둘 수 있는 칸 표시와 되돌리기가 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/chess">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-chess.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "체스", "url": "https://dailyfreetoolbox.com/chess", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "체스 게임을 설치 없이 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 두세요. 캐슬링·앙파상·폰 승진·체크메이트·스테일메이트까지 정식 규칙을 지키고, 둘 수 있는 칸 표시와 되돌리기가 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:17px;min-height:26px;margin:8px 0}
+
+.bd{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);box-sizing:border-box;aspect-ratio:1;margin:8px auto;border:3px solid #5b3a1e;border-radius:4px;user-select:none}
+.bd div{display:flex;align-items:center;justify-content:center;font-size:min(9.5vw,52px);line-height:1;cursor:pointer;position:relative}
+.bd .l{background:#f0d9b5}.bd .d{background:#b58863}
+.bd .s{background:#f6f669!important}
+.bd .lm{box-shadow:inset 0 0 0 100px rgba(255,230,80,.35)}
+.bd .ck{background:radial-gradient(circle,#ff5b5b 0,#e03a3a 40%,transparent 75%)!important}
+.bd .mv::after{content:'';width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.22);position:absolute}
+.bd .cap::after{content:'';position:absolute;inset:6%;border-radius:50%;border:4px solid rgba(0,0,0,.22)}
+.bd .w{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000,0 1px 2px #000}
+.bd .b{color:#111}
+.bd .co{position:absolute;font-size:10px;left:2px;top:1px;color:rgba(0,0,0,.45)}
+.prom{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.prom button{font-size:34px;width:56px;height:56px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer}
+.hist{font-size:13px;max-height:90px;overflow-y:auto;background:#f7f8fa;border-radius:8px;padding:6px 8px;font-family:ui-monospace,Consolas,monospace}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "캐슬링은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "킹을 누른 뒤 룩 쪽으로 두 칸 옆 칸을 누르면 룩이 함께 옮겨져요. 조건이 안 맞으면 그 칸에 점이 나오지 않아요."}}, {"@type": "Question", "name": "기보는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면 아래에 기보(SAN 표기)가 적히지만 저장되지는 않아요. 필요하면 복사해 두세요."}}, {"@type": "Question", "name": "어려움 단계가 오래 생각해요.", "acceptedAnswer": {"@type": "Answer", "text": "어려움은 한 수에 최대 2~3초쯤 계산해요. 오래된 휴대폰에서는 조금 더 걸릴 수 있어요."}}, {"@type": "Question", "name": "친구와 온라인으로 둘 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 2인 대전은 한 화면에서 번갈아 두는 방식이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>체스</nav>
+  <h1><img class="h1ic" src="/icons/chess.webp" width="32" height="32" alt="">체스 게임 · 컴퓨터·2인 대전</h1>
+  <p class="sub">말을 누르면 갈 수 있는 칸이 점으로 보여요. 그 칸을 누르면 옮겨져요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="mode">상대</label><select id="mode"><option value="1">컴퓨터 · 쉬움</option><option value="2" selected>컴퓨터 · 보통</option><option value="3">컴퓨터 · 어려움</option><option value="0">친구와 2인</option></select></div>
+    <div class="field"><label for="side">내 색(컴퓨터 대전)</label><select id="side"><option value="w">백(먼저 둠)</option><option value="b">흑</option></select></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="bd" id="bd" aria-label="체스판"></div>
+    <div class="prom hide" id="prom"></div>
+    <div class="hist" id="hist"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 게임</button><button class="btn-ghost" id="undo" type="button">되돌리기</button><button class="btn-ghost" id="flip" type="button">판 돌리기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>체스 두는 법</h2>
+<p>체스는 8×8 판에서 백과 흑이 번갈아 말을 하나씩 움직여 상대 킹을 잡으러 가는 게임이에요. 말을 누르면 갈 수 있는 칸에 점이, 잡을 수 있는 말에는 동그라미가 보여요. 그 칸을 누르면 옮겨져요. 상대 킹이 공격받아 피할 방법이 전혀 없으면 <b>체크메이트</b>로 이겨요.</p>
+<h2>특별한 규칙</h2>
+<p><b>캐슬링</b>: 킹과 룩이 한 번도 움직이지 않았고 사이가 비어 있으며, 킹이 체크 중이 아니고 지나가는 칸이 공격받지 않으면 킹을 룩 쪽으로 두 칸 옮기고 룩을 킹 반대편에 붙여요. 킹을 두 칸 옆으로 누르면 돼요. <b>앙파상</b>: 상대 폰이 처음 두 칸 전진해 내 폰 바로 옆에 오면, 바로 다음 수에 한 칸 지나친 자리로 가서 그 폰을 잡을 수 있어요. <b>승진</b>: 폰이 끝 줄에 닿으면 퀸·룩·비숍·나이트 중 하나로 바뀌어요. 둘 곳이 없는데 체크가 아니면 <b>스테일메이트</b>로 무승부예요. 50수 동안 폰 이동이나 잡기가 없을 때, 같은 국면이 세 번 나올 때, 킹만 남는 등 메이트가 불가능할 때도 무승부예요.</p>
+<h2>난이도</h2>
+<p><b>쉬움</b>은 한 수 앞만 보고 가끔 아무 수나 둬요. <b>보통</b>은 두 수 앞까지, <b>어려움</b>은 최대 네 수 앞까지 계산하고 잡고 잡히는 교환을 끝까지 따져요. 처음이라면 쉬움부터 시작하고, 막히면 「되돌리기」로 다시 둬 보세요. 컴퓨터 대전에서 되돌리기는 내 수와 컴퓨터 수를 함께 무릅니다.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>캐슬링은 어떻게 하나요?</summary><p>킹을 누른 뒤 룩 쪽으로 두 칸 옆 칸을 누르면 룩이 함께 옮겨져요. 조건이 안 맞으면 그 칸에 점이 나오지 않아요.</p></details><details><summary>기보는 저장되나요?</summary><p>화면 아래에 기보(SAN 표기)가 적히지만 저장되지는 않아요. 필요하면 복사해 두세요.</p></details><details><summary>어려움 단계가 오래 생각해요.</summary><p>어려움은 한 수에 최대 2~3초쯤 계산해요. 오래된 휴대폰에서는 조금 더 걸릴 수 있어요.</p></details><details><summary>친구와 온라인으로 둘 수 있나요?</summary><p>아니요. 2인 대전은 한 화면에서 번갈아 두는 방식이에요.</p></details></section>
+  <footer>게임은 이 기기 안에서만 돌아가요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// 판: 0..63, a8=0 … h1=63. 말: 'P','N','B','R','Q','K' 백 / 소문자 흑
+const GLY={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const VAL={P:100,N:320,B:330,R:500,Q:900,K:0};
+let G, hist=[], sel=null, flip=false, lastMv=null, busy=false, pendingProm=null, sanList=[];
+const isW=p=>p&&p===p.toUpperCase(), col=p=>p?(isW(p)?'w':'b'):null, fl=i=>i%8, rk=i=>Math.floor(i/8);
+function init(){ const b=Array(64).fill(null), back='rnbqkbnr'; for(let i=0;i<8;i++){ b[i]=back[i]; b[8+i]='p'; b[48+i]='P'; b[56+i]=back[i].toUpperCase(); }
+  return {b,turn:'w',cs:{K:true,Q:true,k:true,q:true},ep:-1,half:0,rep:{}}; }
+const N8=[-17,-15,-10,-6,6,10,15,17], KD=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+function attacked(b,sq,by){ // by 색이 sq 를 공격하는가
+  const f=fl(sq), r=rk(sq);
+  const pr= by==='w'? r+1 : r-1; if(pr>=0&&pr<8) for(const df of [-1,1]){ const ff=f+df; if(ff>=0&&ff<8){ const p=b[pr*8+ff]; if(p===(by==='w'?'P':'p')) return true; } }
+  for(const [dr,df] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){ const rr=r+dr, ff=f+df; if(rr>=0&&rr<8&&ff>=0&&ff<8){ const p=b[rr*8+ff]; if(p===(by==='w'?'N':'n')) return true; } }
+  for(const [dr,df] of KD){ const rr=r+dr, ff=f+df; if(rr>=0&&rr<8&&ff>=0&&ff<8){ const p=b[rr*8+ff]; if(p===(by==='w'?'K':'k')) return true; } }
+  for(const [dr,df] of KD){ const diag=dr&&df; let rr=r+dr, ff=f+df; while(rr>=0&&rr<8&&ff>=0&&ff<8){ const p=b[rr*8+ff]; if(p){ if(col(p)===by){ const u=p.toUpperCase(); if(u==='Q'||(diag&&u==='B')||(!diag&&u==='R')) return true; } break; } rr+=dr; ff+=df; } }
+  return false; }
+function kingSq(b,c){ return b.indexOf(c==='w'?'K':'k'); }
+function inCheck(g,c){ return attacked(g.b,kingSq(g.b,c),c==='w'?'b':'w'); }
+function pseudo(g){ const b=g.b, c=g.turn, M=[];
+  for(let i=0;i<64;i++){ const p=b[i]; if(!p||col(p)!==c) continue; const u=p.toUpperCase(), f=fl(i), r=rk(i);
+    if(u==='P'){ const d=c==='w'?-1:1, r1=r+d; if(r1>=0&&r1<8){ const t=r1*8+f; if(!b[t]){ add(i,t); const r2=r+2*d; if((c==='w'&&r===6||c==='b'&&r===1)&&!b[r2*8+f]) M.push({f:i,t:r2*8+f,dbl:true}); }
+        for(const df of [-1,1]){ const ff=f+df; if(ff<0||ff>7) continue; const t2=r1*8+ff; if(b[t2]&&col(b[t2])!==c) add(i,t2); else if(t2===g.ep) M.push({f:i,t:t2,ep:true}); } } }
+    else if(u==='N'){ for(const [dr,df] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){ const rr=r+dr, ff=f+df; if(rr>=0&&rr<8&&ff>=0&&ff<8){ const t=rr*8+ff; if(!b[t]||col(b[t])!==c) M.push({f:i,t}); } } }
+    else if(u==='K'){ for(const [dr,df] of KD){ const rr=r+dr, ff=f+df; if(rr>=0&&rr<8&&ff>=0&&ff<8){ const t=rr*8+ff; if(!b[t]||col(b[t])!==c) M.push({f:i,t}); } }
+      const o=c==='w'?'b':'w', home=c==='w'?60:4; if(i===home&&!attacked(b,i,o)){ const K=c==='w'?'K':'k', Q=c==='w'?'Q':'q', R=c==='w'?'R':'r';
+        if(g.cs[K]&&b[i+3]===R&&!b[i+1]&&!b[i+2]&&!attacked(b,i+1,o)&&!attacked(b,i+2,o)) M.push({f:i,t:i+2,castle:'K'});
+        if(g.cs[Q]&&b[i-4]===R&&!b[i-1]&&!b[i-2]&&!b[i-3]&&!attacked(b,i-1,o)&&!attacked(b,i-2,o)) M.push({f:i,t:i-2,castle:'Q'}); } }
+    else { const dirs= u==='B'?KD.filter(d=>d[0]&&d[1]): u==='R'?KD.filter(d=>!(d[0]&&d[1])):KD; for(const [dr,df] of dirs){ let rr=r+dr, ff=f+df; while(rr>=0&&rr<8&&ff>=0&&ff<8){ const t=rr*8+ff; if(b[t]){ if(col(b[t])!==c) M.push({f:i,t}); break; } M.push({f:i,t}); rr+=dr; ff+=df; } } }
+    function add(a,t){ const tr=rk(t); if(tr===0||tr===7){ for(const pp of 'QRBN') M.push({f:a,t,pr:pp}); } else M.push({f:a,t}); } }
+  return M; }
+function make(g,m){ const b=g.b.slice(), p=b[m.f], c=g.turn, cs={...g.cs}; const cap=b[m.t]||(m.ep?(c==='w'?'p':'P'):null);
+  b[m.t]=p; b[m.f]=null; if(m.ep) b[m.t+(c==='w'?8:-8)]=null;
+  if(m.pr) b[m.t]=c==='w'?m.pr:m.pr.toLowerCase();
+  if(m.castle){ if(m.castle==='K'){ b[m.f+1]=b[m.f+3]; b[m.f+3]=null; } else { b[m.f-1]=b[m.f-4]; b[m.f-4]=null; } }
+  if(p==='K'){ cs.K=cs.Q=false; } if(p==='k'){ cs.k=cs.q=false; }
+  for(const [sq,k] of [[63,'K'],[56,'Q'],[7,'k'],[0,'q']]) if(m.f===sq||m.t===sq) cs[k]=false;
+  return {b,turn:c==='w'?'b':'w',cs,ep:m.dbl?(m.f+m.t)/2:-1,half:(p.toUpperCase()==='P'||cap)?0:g.half+1,rep:g.rep,cap}; }
+function legal(g){ return pseudo(g).filter(m=>{ const n=make(g,m); return !inCheck(n,g.turn); }); }
+function key(g){ return g.b.map(x=>x||'.').join('')+g.turn+Object.entries(g.cs).filter(e=>e[1]).map(e=>e[0]).join('')+g.ep; }
+const sqName=i=>'abcdefgh'[fl(i)]+(8-rk(i));
+function san(g,m,all){ const p=g.b[m.f].toUpperCase(); if(m.castle) return m.castle==='K'?'O-O':'O-O-O'; const cap=g.b[m.t]||m.ep; let s='';
+  if(p==='P'){ s=(cap?'abcdefgh'[fl(m.f)]+'x':'')+sqName(m.t)+(m.pr?'='+m.pr:''); }
+  else { const amb=all.filter(o=>o.t===m.t&&o.f!==m.f&&g.b[o.f]===g.b[m.f]); let d=''; if(amb.length){ d= amb.some(o=>fl(o.f)===fl(m.f))? (amb.some(o=>rk(o.f)===rk(m.f))?sqName(m.f):String(8-rk(m.f))) : 'abcdefgh'[fl(m.f)]; } s=p+d+(cap?'x':'')+sqName(m.t); }
+  const n=make(g,m); if(inCheck(n,n.turn)) s+= legal(n).length?'+':'#'; return s; }
+// --- 평가·탐색 ---
+const PST_P=[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0];
+const PST_N=[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
+const PST_B=[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20];
+const PST_K=[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20];
+const PST={P:PST_P,N:PST_N,B:PST_B,R:Array(64).fill(0).map((_,i)=>rk(i)===1?10:(fl(i)===3||fl(i)===4)&&rk(i)===7?5:0),Q:Array(64).fill(0).map((_,i)=>(fl(i)>1&&fl(i)<6&&rk(i)>1&&rk(i)<6)?5:0),K:PST_K};
+function evalB(b){ let s=0; for(let i=0;i<64;i++){ const p=b[i]; if(!p) continue; const u=p.toUpperCase(); if(isW(p)) s+=VAL[u]+PST[u][i]; else s-=VAL[u]+PST[u][(7-rk(i))*8+fl(i)]; } return s; }
+function order(g,ms){ return ms.map(m=>({m,s:(g.b[m.t]?VAL[g.b[m.t].toUpperCase()]*10-VAL[g.b[m.f].toUpperCase()]:0)+(m.pr==='Q'?800:0)})).sort((a,b)=>b.s-a.s).map(x=>x.m); }
+let nodes=0, deadline=0;
+function qs(g,a,bb,ply){ nodes++; const sgn=g.turn==='w'?1:-1, sp=sgn*evalB(g.b); if(sp>=bb) return sp; if(sp>a) a=sp; if(ply>6) return sp;
+  const caps=order(g,legal(g).filter(m=>g.b[m.t]||m.ep||m.pr==='Q')); for(const m of caps){ const v=-qs(make(g,m),-bb,-a,ply+1); if(v>=bb) return v; if(v>a) a=v; } return a; }
+function ab(g,d,a,bb,ply){ nodes++; if((nodes&1023)===0&&Date.now()>deadline) throw 'T'; const ms=legal(g);
+  if(!ms.length) return inCheck(g,g.turn)?-100000+ply:0; if(g.half>=100) return 0; if(d<=0) return qs(g,a,bb,0);
+  for(const m of order(g,ms)){ const v=-ab(make(g,m),d-1,-bb,-a,ply+1); if(v>=bb) return v; if(v>a) a=v; } return a; }
+function think(g,lv){ const ms=order(g,legal(g)); if(lv===1&&Math.random()<0.35) return ms[Math.floor(Math.random()*ms.length)];
+  const maxD= lv===1?1: lv===2?2:4; deadline=Date.now()+(lv===3?2500:1200); let best=ms[0];
+  for(let d=1;d<=maxD;d++){ try{ let a=-1e9, bm=null, sc=[]; for(const m of (best?[best,...ms.filter(x=>x!==best)]:ms)){ const v=-ab(make(g,m),d-1,-1e9,-a,1)+(lv===1?Math.random()*60:lv===2?Math.random()*12:0); if(v>a){ a=v; bm=m; } } best=bm; }catch(e){ if(e!=='T') throw e; break; } }
+  return best; }
+// --- 화면 ---
+function human(){ const m=+$('mode').value; return m===0||G.turn===$('side').value; }
+function status(){ const ms=legal(G), chk=inCheck(G,G.turn), who=G.turn==='w'?'백':'흑'; let end=null;
+  if(!ms.length) end= chk?`체크메이트! ${G.turn==='w'?'흑':'백'} 승리`:'스테일메이트 — 무승부';
+  else if(G.half>=100) end='50수 규칙 — 무승부';
+  else if((G.rep[key(G)]||0)>=3) end='같은 국면 3번 — 무승부';
+  else { const pcs=G.b.filter(Boolean).map(p=>p.toUpperCase()).sort().join(''); if(pcs==='KK'||pcs==='BKK'||pcs==='KKN') end='기물 부족 — 무승부'; }
+  $('msg').textContent= end || `${who} 차례${chk?' · 체크!':''}${!human()?' · 컴퓨터 생각 중…':''}`; return end; }
+function render(){ const ms=sel!==null?legal(G).filter(m=>m.f===sel):[], chkSq=inCheck(G,G.turn)?kingSq(G.b,G.turn):-1; let h='';
+  for(let v=0;v<64;v++){ const i=flip?63-v:v, p=G.b[i], light=(fl(i)+rk(i))%2===0, t=ms.find(m=>m.t===i);
+    const cls=[light?'l':'d', i===sel?'s':'', lastMv&&(i===lastMv.f||i===lastMv.t)?'lm':'', i===chkSq?'ck':'', t?(p||t.ep?'cap':'mv'):''].join(' ');
+    const coord=(flip?rk(i)===0:rk(i)===7)?`<span class="co" style="left:auto;right:2px;top:auto;bottom:1px">${'abcdefgh'[fl(i)]}</span>`:'';
+    const rl=(flip?fl(i)===7:fl(i)===0)?`<span class="co">${8-rk(i)}</span>`:'';
+    h+=`<div class="${cls}" data-i="${i}" aria-label="${sqName(i)} ${p||''}">${rl}${coord}${p?`<span class="${isW(p)?'w':'b'}">${GLY[p]}</span>`:''}</div>`; }
+  $('bd').innerHTML=h; let s=''; for(let k=0;k<sanList.length;k+=2) s+=`${k/2+1}. ${sanList[k]} ${sanList[k+1]||''}  `; $('hist').textContent=s||'기보가 여기에 적혀요'; $('hist').scrollTop=1e9; }
+function doMove(m){ const all=legal(G); sanList.push(san(G,m,all)); hist.push({G,lastMv,sanLen:sanList.length-1}); G=make(G,m); G.rep={...G.rep,[key(G)]:(G.rep[key(G)]||0)+1}; lastMv=m; sel=null; render(); const end=status();
+  if(end){ if(typeof gtag==='function') gtag('event','chess_end',{mode:$('mode').value,result:end.slice(0,10)}); return; }
+  if(!human()) setTimeout(cpu,60); }
+function cpu(){ if(human()||status()) return; busy=true; render(); setTimeout(()=>{ const m=think(G,+$('mode').value); busy=false; if(m) doMove(m); },30); }
+$('bd').onclick=e=>{ if(busy||pendingProm||!human()||status()) return; const d=e.target.closest('[data-i]'); if(!d) return; const i=+d.dataset.i, p=G.b[i];
+  if(sel!==null){ const ms=legal(G).filter(m=>m.f===sel&&m.t===i); if(ms.length){ if(ms.length>1&&ms[0].pr){ pendingProm=ms; const c=G.turn; $('prom').innerHTML=['Q','R','B','N'].map(x=>`<button type="button" data-p="${x}" aria-label="${x}">${GLY[c==='w'?x:x.toLowerCase()]}</button>`).join(''); $('prom').classList.remove('hide'); $('msg').textContent='승진할 말을 고르세요'; return; } doMove(ms[0]); return; } }
+  sel= p&&col(p)===G.turn&&sel!==i? i : null; render(); };
+$('prom').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const m=pendingProm.find(x=>x.pr===b.dataset.p); pendingProm=null; $('prom').classList.add('hide'); doMove(m); };
+function newGame(){ G=init(); G.rep={[key(G)]:1}; hist=[]; sanList=[]; sel=null; lastMv=null; pendingProm=null; $('prom').classList.add('hide'); flip= +$('mode').value!==0&&$('side').value==='b'; render(); status(); if(!human()) setTimeout(cpu,300); }
+$('new').onclick=newGame; $('mode').onchange=newGame; $('side').onchange=newGame; $('flip').onclick=()=>{ flip=!flip; render(); };
+$('undo').onclick=()=>{ if(busy||!hist.length) return; let n= +$('mode').value===0?1:2; if(hist.length<n) n=hist.length; for(let k=0;k<n;k++){ const h=hist.pop(); G=h.G; lastMv=h.lastMv; sanList.length=h.sanLen; } if(!human()&&hist.length){ const h=hist.pop(); G=h.G; lastMv=h.lastMv; sanList.length=h.sanLen; } sel=null; pendingProm=null; $('prom').classList.add('hide'); render(); status(); if(!human()) setTimeout(cpu,300); };
+window.__chess={legal:()=>legal(G),G:()=>G,doMove:m=>doMove(m),perft:(d)=>{ const pf=(g,d)=>{ if(!d) return 1; let n=0; for(const m of legal(g)) n+=pf(make(g,m),d-1); return n; }; return pf(G,d); },setFen:(fen)=>{ const [pos,t,c,ep]=fen.split(' '); const b=[]; for(const ch of pos.replace(/\//g,'')){ if(/\d/.test(ch)) for(let k=0;k<+ch;k++) b.push(null); else b.push(ch); } G={b,turn:t,cs:{K:c.includes('K'),Q:c.includes('Q'),k:c.includes('k'),q:c.includes('q')},ep:ep==='-'?-1:('abcdefgh'.indexOf(ep[0])+(8-+ep[1])*8),half:0,rep:{}}; render(); status(); }};
+newGame();
+</script>
+
+</body>
+</html>

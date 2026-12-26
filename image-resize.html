@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>이미지 크기 조절 — 사진 크기 줄이기, 픽셀 바꾸기, 여러 장 한 번에</title>
+<meta name="description" content="사진 크기 조절을 픽셀·퍼센트로 정확하게 하세요. 비율을 지키며 가로나 세로를 맞추거나 1080×1080처럼 정해진 크기로 바꾸고, 여러 장을 한 번에 JPG·PNG·WEBP로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta name="keywords" content="이미지 크기 조절, 사진 크기 조절, 사진 크기 줄이기, 이미지 리사이즈, 사진 픽셀 변경, 이미지 사이즈 변경, 사진 해상도 줄이기, 여러 장 크기 변경">
+<link rel="canonical" href="https://dailyfreetoolbox.com/image-resize">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이미지 크기 조절 — 사진 크기 줄이기, 픽셀 바꾸기, 여러 장 한 번에">
+<meta property="og:description" content="사진 크기 조절을 픽셀·퍼센트로 정확하게 하세요. 비율을 지키며 가로나 세로를 맞추거나 1080×1080처럼 정해진 크기로 바꾸고, 여러 장을 한 번에 JPG·PNG·WEBP로 저장해요. 파일은 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/image-resize">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-image-resize.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "이미지 크기 조절", "url": "https://dailyfreetoolbox.com/image-resize", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사진 크기 조절을 픽셀·퍼센트로 정확하게 하세요. 비율을 지키며 가로나 세로를 맞추거나 1080×1080처럼 정해진 크기로 바꾸고, 여러 장을 한 번에 JPG·PNG·WEBP로 저장해요. 파일은 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e86de; --accent-deep:#1b5fa8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.ol{display:grid;gap:8px;margin-top:12px}
+.oi{display:flex;gap:10px;align-items:center;border:1px solid #e3e7ee;border-radius:10px;padding:8px;background:#fff}
+.oi img{width:64px;height:64px;object-fit:contain;background:#f1f3f7;border-radius:6px;flex:none}
+.oi div{flex:1;min-width:0;font-size:14px;word-break:break-all}
+.oi small{color:var(--ink-soft)}
+.oi button{flex:none;padding:8px 12px;border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);cursor:pointer;font-family:inherit}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 크기 바꾸기는 이 기기 브라우저 안에서만 하고 사진은 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "여러 장을 한 번에 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 여러 장을 한꺼번에 고르면 같은 설정으로 모두 바꾸고, 2장 이상이면 ZIP으로 한 번에 받을 수 있어요."}}, {"@type": "Question", "name": "작은 사진을 크게 키우면 선명해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 없는 픽셀을 채워 넣는 것이라 흐려 보일 수 있어요. 그래서 기본으로 원본보다 키우지 않게 해 두었어요."}}, {"@type": "Question", "name": "PNG 투명 배경은 유지되나요?", "acceptedAnswer": {"@type": "Answer", "text": "PNG나 WEBP로 저장하면 유지돼요. JPG는 투명을 지원하지 않아 흰색으로 채워져요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e86de"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>이미지 크기 조절</nav>
+  <h1><img class="h1ic" src="/icons/image-resize.webp" width="32" height="32" alt="">이미지 크기 조절 · 사진 픽셀 크기 바꾸기</h1>
+  <p class="sub">사진을 넣고 바꿀 크기를 고르세요. 여러 장도 한 번에 바꿔요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <div class="card">
+    <label class="drop" id="drop" for="file">🖼️ 사진을 눌러서 고르거나 끌어 놓으세요 (여러 장 가능)<br><small>파일은 이 기기 브라우저 안에서만 처리하고 서버로 보내지 않아요</small><input type="file" id="file" accept="image/*" multiple class="hidden"></label>
+    <div class="note" id="info">아직 고른 사진이 없어요.</div>
+    <div class="field"><label>자주 쓰는 크기</label><div class="chipb" id="pre"><button data-w="1920" data-h="1080">1920×1080 (FHD)</button><button data-w="1280" data-h="720">1280×720 (유튜브 썸네일)</button><button data-w="1080" data-h="1080">1080×1080 (정사각)</button><button data-w="1080" data-h="1350">1080×1350 (세로 4:5)</button><button data-w="1080" data-h="1920">1080×1920 (세로 9:16)</button><button data-p="50">절반(50%)</button></div></div>
+    <div class="row3">
+      <div class="field"><label for="md">기준</label><select id="md"><option value="w">가로 폭 맞추기(비율 유지)</option><option value="h">세로 높이 맞추기(비율 유지)</option><option value="long">긴 변 맞추기(비율 유지)</option><option value="pct">퍼센트</option><option value="box">가로×세로 정확히</option></select></div>
+      <div class="field" id="fW"><label for="w">가로(px)</label><input id="w" type="number" min="1" value="1080" inputmode="numeric"></div>
+      <div class="field hide" id="fH"><label for="h">세로(px)</label><input id="h" type="number" min="1" value="1080" inputmode="numeric"></div>
+      <div class="field hide" id="fP"><label for="pct">퍼센트(%)</label><input id="pct" type="number" min="1" max="400" value="50" inputmode="numeric"></div>
+      <div class="field hide" id="fF"><label for="fit">비율이 다르면</label><select id="fit"><option value="contain">여백 넣기(다 보이게)</option><option value="cover">잘라서 채우기</option><option value="stretch">늘리기(비율 무시)</option></select></div>
+      <div class="field hide" id="fB"><label for="bg">여백 색</label><input id="bg" type="color" value="#ffffff"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="fmt">저장 형식</label><select id="fmt"><option value="same">원래 형식</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+      <div class="field"><label for="q">화질(JPG·WEBP) <span id="qv">90</span></label><input id="q" type="range" min="50" max="100" value="90"></div>
+      <div class="field"><label><input type="checkbox" id="noup" checked> 원본보다 키우지 않기</label></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="go" disabled>크기 바꾸기</button><button class="btn-ghost hide" id="zip">ZIP으로 모두 저장</button></div>
+    <div class="msg" id="st"></div>
+    <div class="ol" id="ol"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/id-photo"><img class="sic" src="/icons/id-photo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>증명사진 규격 맞추기</span></a><a href="/thumbnail"><img class="sic" src="/icons/thumbnail.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>썸네일 만들기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진 크기 조절 방법</h2>
+<p>사진을 넣고 기준을 고르세요. ‘가로 폭 맞추기’는 가로만 정하면 세로가 비율에 맞게 따라와요. 블로그·쇼핑몰처럼 가로 폭이 정해진 곳에 올릴 때 편해요. ‘긴 변 맞추기’는 가로 사진과 세로 사진이 섞여 있을 때 긴 쪽을 같은 길이로 맞춰 줘요.</p>
+<h2>정해진 크기로 바꾸기</h2>
+<p>1080×1080이나 1280×720처럼 정확한 크기가 필요하면 ‘가로×세로 정확히’를 고르세요. 사진 비율이 다르면 여백을 넣어 다 보이게 하거나, 가운데를 기준으로 잘라서 꽉 채우거나, 비율을 무시하고 늘릴 수 있어요. 원하는 부분만 골라 자르려면 이미지 자르기를 먼저 쓰세요.</p>
+<h2>용량 줄이기와 다른 점</h2>
+<p>이 도구는 픽셀 크기를 정확히 맞추는 데 집중해요. 크기는 그대로 두고 파일 용량만 줄이고 싶다면 이미지 용량 줄이기가 더 알맞아요. 픽셀 수가 줄면 용량도 함께 줄어들고, JPG·WEBP는 화질 값을 낮추면 더 작아져요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 크기 바꾸기는 이 기기 브라우저 안에서만 하고 사진은 어디에도 보내지 않아요.</p></details><details><summary>여러 장을 한 번에 바꿀 수 있나요?</summary><p>네. 여러 장을 한꺼번에 고르면 같은 설정으로 모두 바꾸고, 2장 이상이면 ZIP으로 한 번에 받을 수 있어요.</p></details><details><summary>작은 사진을 크게 키우면 선명해지나요?</summary><p>아니요. 없는 픽셀을 채워 넣는 것이라 흐려 보일 수 있어요. 그래서 기본으로 원본보다 키우지 않게 해 두었어요.</p></details><details><summary>PNG 투명 배경은 유지되나요?</summary><p>PNG나 WEBP로 저장하면 유지돼요. JPG는 투명을 지원하지 않아 흰색으로 채워져요.</p></details></section>
+  <footer>사진은 브라우저 안에서만 처리해요. ZIP 묶기는 JSZip 을 써요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function dl(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function kb(n){ return n>1048576?(n/1048576).toFixed(2)+'MB':Math.max(1,Math.round(n/1024))+'KB'; }
+function dropify(drop,input,cb){ ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on');}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on');}));
+  drop.addEventListener('drop',e=>cb([...e.dataTransfer.files])); input.addEventListener('change',()=>{cb([...input.files]); input.value='';}); }
+
+let files=[], outs=[];
+function dims(w0,h0,o){ let W,H; const m=o.md;
+  if(m==='w'){ W=o.w; H=h0*o.w/w0; } else if(m==='h'){ H=o.h; W=w0*o.h/h0; }
+  else if(m==='long'){ const s=o.w/Math.max(w0,h0); W=w0*s; H=h0*s; } else if(m==='pct'){ W=w0*o.pct/100; H=h0*o.pct/100; }
+  else { W=o.w; H=o.h; const f=o.fit; let s, dw, dh;
+    if(f==='stretch') return {W,H,dx:0,dy:0,dw:W,dh:H};
+    s=f==='contain'?Math.min(W/w0,H/h0):Math.max(W/w0,H/h0); if(o.noup&&f==='contain') s=Math.min(s,1);
+    dw=Math.round(w0*s); dh=Math.round(h0*s); return {W,H,dx:Math.round((W-dw)/2),dy:Math.round((H-dh)/2),dw,dh}; }
+  if(o.noup&&W>w0){ W=w0; H=h0; } W=Math.max(1,Math.round(W)); H=Math.max(1,Math.round(H)); return {W,H,dx:0,dy:0,dw:W,dh:H}; }
+function opts(){ return {md:$('md').value,w:+$('w').value||1,h:+$('h').value||1,pct:+$('pct').value||100,fit:$('fit').value,noup:$('noup').checked}; }
+function ui(){ const m=$('md').value; $('fW').classList.toggle('hide',m==='h'||m==='pct'); $('fH').classList.toggle('hide',!(m==='h'||m==='box')); $('fP').classList.toggle('hide',m!=='pct');
+  $('fF').classList.toggle('hide',m!=='box'); $('fB').classList.toggle('hide',!(m==='box'&&$('fit').value==='contain')); $('fW').querySelector('label').textContent=m==='long'?'긴 변(px)':'가로(px)'; }
+$('md').onchange=ui; $('fit').onchange=ui; $('q').oninput=()=>$('qv').textContent=$('q').value;
+$('pre').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.p){ $('md').value='pct'; $('pct').value=b.dataset.p; } else { $('md').value='box'; $('w').value=b.dataset.w; $('h').value=b.dataset.h; } ui(); };
+function add(fs){ fs=fs.filter(f=>/^image\//.test(f.type)); if(!fs.length) return; files=fs; outs=[]; $('ol').innerHTML=''; $('zip').classList.add('hide');
+  $('info').innerHTML=`<b>${fs.length}장</b> 골랐어요 — `+fs.slice(0,3).map(f=>f.name).join(', ')+(fs.length>3?' …':''); $('go').disabled=false; }
+function loadImg(f){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error('그림을 열 수 없어요')); im.src=URL.createObjectURL(f); }); }
+async function one(f,o){ const im=await loadImg(f); const w0=im.naturalWidth,h0=im.naturalHeight, d=dims(w0,h0,o);
+  let type=$('fmt').value; if(type==='same') type=/png|webp|jpeg/.test(f.type)?f.type:'image/png';
+  const c=document.createElement('canvas'); c.width=d.W; c.height=d.H; const x=c.getContext('2d'); x.imageSmoothingQuality='high';
+  if(type==='image/jpeg'||(o.md==='box'&&o.fit==='contain')){ x.fillStyle=(o.md==='box'&&o.fit==='contain')?$('bg').value:'#fff'; x.fillRect(0,0,d.W,d.H); }
+  x.drawImage(im,d.dx,d.dy,d.dw,d.dh); URL.revokeObjectURL(im.src);
+  const blob=await new Promise(r=>c.toBlob(r,type,+$('q').value/100)); const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type]||'png';
+  return {blob,name:f.name.replace(/\.[^.]+$/,'')+`_${d.W}x${d.H}.${ext}`,w0,h0,W:d.W,H:d.H,size0:f.size}; }
+$('go').onclick=async()=>{ const o=opts(); outs=[]; $('ol').innerHTML=''; $('st').textContent='바꾸는 중…';
+  for(let i=0;i<files.length;i++){ try{ const r=await one(files[i],o); outs.push(r); const el=document.createElement('div'); el.className='oi';
+      el.innerHTML=`<img alt="" src="${URL.createObjectURL(r.blob)}"><div>${r.name}<br><small>${r.w0}×${r.h0} → <b>${r.W}×${r.H}</b> · ${kb(r.size0)} → ${kb(r.blob.size)}</small></div><button data-i="${outs.length-1}">저장</button>`; $('ol').appendChild(el);
+    }catch(e){ const el=document.createElement('div'); el.className='oi'; el.textContent=files[i].name+' — '+e.message; $('ol').appendChild(el); } }
+  $('st').textContent=`${outs.length}장 바꿨어요. 저장 버튼을 누르세요.`; $('zip').classList.toggle('hide',outs.length<2||!window.JSZip);
+  if(outs.length===1) dl(outs[0].blob,outs[0].name); if(typeof gtag==='function') gtag('event','image_resize',{count:outs.length}); };
+$('ol').onclick=e=>{ const b=e.target.closest('button'); if(b) dl(outs[+b.dataset.i].blob,outs[+b.dataset.i].name); };
+$('zip').onclick=async()=>{ const z=new JSZip(); const used={}; outs.forEach(r=>{ let n=r.name; if(used[n]) n=n.replace(/(\.\w+)$/,`_${used[n]}$1`); used[r.name]=(used[r.name]||0)+1; z.file(n,r.blob); });
+  dl(await z.generateAsync({type:'blob'}),'resized_images.zip'); };
+dropify($('drop'),$('file'),add); ui();
+window.__ir={dims,outs:()=>outs.map(r=>[r.W,r.H,r.name])};
+</script>
+
+</body>
+</html>

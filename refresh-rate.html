@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>모니터 주사율 테스트 — 내 모니터 Hz 확인, 60·144·240Hz 측정</title>
+<meta name="description" content="모니터 주사율 테스트로 지금 화면이 몇 Hz로 움직이는지 바로 확인하세요. 브라우저의 화면 갱신 간격을 재서 60·120·144·240Hz 가운데 가장 가까운 값을 알려 주고, 움직이는 막대로 끊김도 눈으로 볼 수 있어요.">
+<meta name="keywords" content="모니터 주사율 테스트, 주사율 확인, 모니터 Hz 확인, 주사율 테스트, 144Hz 확인, 모니터 주사율 측정, 화면 주사율, 240Hz 테스트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/refresh-rate">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모니터 주사율 테스트 — 내 모니터 Hz 확인, 60·144·240Hz 측정">
+<meta property="og:description" content="모니터 주사율 테스트로 지금 화면이 몇 Hz로 움직이는지 바로 확인하세요. 브라우저의 화면 갱신 간격을 재서 60·120·144·240Hz 가운데 가장 가까운 값을 알려 주고, 움직이는 막대로 끊김도 눈으로 볼 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/refresh-rate">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-refresh-rate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "모니터 주사율 테스트", "url": "https://dailyfreetoolbox.com/refresh-rate", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "모니터 주사율 테스트로 지금 화면이 몇 Hz로 움직이는지 바로 확인하세요. 브라우저의 화면 갱신 간격을 재서 60·120·144·240Hz 가운데 가장 가까운 값을 알려 주고, 움직이는 막대로 끊김도 눈으로 볼 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#8e44ad; --accent-deep:#6c3483; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.hz{text-align:center;margin:6px 0}
+.hz b{font-size:64px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.hz span{font-size:22px}
+.near{text-align:center;font-size:18px}
+#strip{width:100%;height:90px;display:block;background:#111;border-radius:10px;margin-top:12px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "측정값이 143.9Hz처럼 딱 떨어지지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "모니터의 실제 주사율은 143.86Hz처럼 소수점이 붙기도 하고 재는 오차도 있어요. 그래서 가장 가까운 표준 값을 함께 알려 드려요."}}, {"@type": "Question", "name": "휴대폰도 잴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰 브라우저에서 열면 그 화면의 주사율이 나와요. 절전 모드에서는 60Hz로 낮아질 수 있어요."}}, {"@type": "Question", "name": "다른 탭으로 갔다 오면 값이 바뀌어요.", "acceptedAnswer": {"@type": "Answer", "text": "보이지 않는 탭은 브라우저가 화면을 그리지 않아서, 돌아오면 처음부터 다시 재요."}}, {"@type": "Question", "name": "가변 주사율(G-SYNC·FreeSync) 모니터는요?", "acceptedAnswer": {"@type": "Answer", "text": "가변 주사율은 화면 내용에 따라 값이 바뀔 수 있어요. 이 도구는 브라우저가 그리는 그 순간의 간격을 보여 줘요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#8e44ad"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>모니터 주사율 테스트</nav>
+  <h1><img class="h1ic" src="/icons/refresh-rate.webp" width="32" height="32" alt="">모니터 주사율 테스트 · Hz 측정</h1>
+  <p class="sub">페이지를 열면 바로 재기 시작해요. 몇 초만 기다려 주세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="hz"><b id="hz">--</b><span> Hz</span></div>
+    <div class="near" id="near">재는 중이에요…</div>
+    <div class="kv">
+      <div><b id="ft">-</b><small>프레임 간격(ms)</small></div>
+      <div><b id="nf">0</b><small>잰 프레임 수</small></div>
+      <div><b id="dr">0</b><small>늦게 온 프레임</small></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="re">다시 재기</button></div>
+    <h3 style="margin:16px 0 4px;font-size:17px">움직이는 막대로 보기</h3>
+    <div class="row3"><div class="field"><label for="sp">속도</label><select id="sp"><option value="480">느리게</option><option value="960" selected>보통</option><option value="1440">빠르게</option></select></div></div>
+    <canvas id="strip"></canvas>
+    <p class="note">주사율이 높을수록 막대가 덜 번지고 매끄럽게 움직여요. 값은 브라우저가 화면을 다시 그리는 간격으로 잰 추정값이에요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/dead-pixel"><img class="sic" src="/icons/dead-pixel.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>불량화소 테스트</span></a><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>주사율(Hz)이란</h2>
+<p>주사율은 모니터가 1초에 화면을 몇 번 새로 그리는지를 뜻해요. 60Hz는 1초에 60번, 144Hz는 144번이에요. 숫자가 클수록 마우스 커서나 게임 화면이 부드럽게 움직여요. 1000을 주사율로 나누면 한 번 그리는 데 걸리는 시간이 나와요(60Hz는 약 16.7ms, 144Hz는 약 6.9ms).</p>
+<h2>값이 생각보다 낮게 나올 때</h2>
+<p>144Hz 모니터인데 60Hz로 나오면 컴퓨터 설정에서 주사율이 60Hz로 잡혀 있는 경우가 많아요. 윈도우는 설정 → 디스플레이 → 고급 디스플레이에서 바꿀 수 있어요. 케이블(HDMI 버전·DP)이 높은 주사율을 못 받쳐 주거나, 노트북 절전 모드·배터리 사용 중에도 낮아질 수 있어요. 모니터를 여러 대 쓰면 이 창이 떠 있는 모니터의 값이 나와요.</p>
+<h2>정확도 안내</h2>
+<p>이 도구는 브라우저가 화면을 다시 그리는 간격을 재서 주사율을 추정해요. 다른 프로그램이 무겁게 돌거나 창을 옮기는 중이면 값이 흔들릴 수 있어요. 몇 초 가만히 두면 값이 안정되고, ‘늦게 온 프레임’이 많으면 화면 끊김이 있다는 뜻이에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>측정값이 143.9Hz처럼 딱 떨어지지 않아요.</summary><p>모니터의 실제 주사율은 143.86Hz처럼 소수점이 붙기도 하고 재는 오차도 있어요. 그래서 가장 가까운 표준 값을 함께 알려 드려요.</p></details><details><summary>휴대폰도 잴 수 있나요?</summary><p>네. 휴대폰 브라우저에서 열면 그 화면의 주사율이 나와요. 절전 모드에서는 60Hz로 낮아질 수 있어요.</p></details><details><summary>다른 탭으로 갔다 오면 값이 바뀌어요.</summary><p>보이지 않는 탭은 브라우저가 화면을 그리지 않아서, 돌아오면 처음부터 다시 재요.</p></details><details><summary>가변 주사율(G-SYNC·FreeSync) 모니터는요?</summary><p>가변 주사율은 화면 내용에 따라 값이 바뀔 수 있어요. 이 도구는 브라우저가 그리는 그 순간의 간격을 보여 줘요.</p></details></section>
+  <footer>측정값은 브라우저 화면 갱신 간격으로 계산한 추정값이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const STD=[30,48,50,60,72,75,90,100,120,144,165,170,175,180,200,240,280,300,360,480,500];
+function median(a){ const s=a.slice().sort((x,y)=>x-y); const n=s.length; return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0; }
+function nearest(hz){ return STD.reduce((b,v)=>Math.abs(v-hz)<Math.abs(b-hz)?v:b,STD[0]); }
+function estimate(iv){ const a=iv.filter(x=>x>0&&x<100); if(a.length<10) return null; const m=median(a); const hz=1000/m; return {hz,ms:m,near:nearest(hz),late:a.filter(x=>x>m*1.5).length,n:a.length}; }
+let iv=[], prev=0, x=0, lastT=0;
+const cv=$('strip'), g=cv.getContext('2d');
+function size(){ const d=window.devicePixelRatio||1; cv.width=Math.round(cv.clientWidth*d); cv.height=Math.round(90*d); }
+function loop(t){ if(prev){ iv.push(t-prev); if(iv.length>300) iv.shift(); } prev=t;
+  const dt=lastT?Math.min(50,t-lastT):0; lastT=t; const d=window.devicePixelRatio||1; x=(x+(+$('sp').value)*d*dt/1000)%(cv.width+60*d);
+  g.fillStyle='#111'; g.fillRect(0,0,cv.width,cv.height); g.fillStyle='#333'; for(let i=0;i<cv.width;i+=40*d) g.fillRect(i,0,1,cv.height);
+  g.fillStyle='#f1c40f'; g.fillRect(x-60*d,15*d,40*d,60*d);
+  if(iv.length%15===0) paint(); requestAnimationFrame(loop); }
+function paint(){ const r=estimate(iv); $('nf').textContent=iv.length; if(!r) return; $('hz').textContent=r.hz.toFixed(1); $('ft').textContent=r.ms.toFixed(2); $('dr').textContent=r.late;
+  $('near').innerHTML=`가장 가까운 주사율: <b>${r.near}Hz</b>`+(iv.length<120?' <small>(재는 중)</small>':''); }
+function reset(){ iv=[]; prev=0; $('hz').textContent='--'; $('near').textContent='재는 중이에요…'; $('dr').textContent='0'; $('ft').textContent='-'; }
+$('re').onclick=reset; document.addEventListener('visibilitychange',reset); window.addEventListener('resize',size); size(); requestAnimationFrame(loop);
+setTimeout(()=>{ const r=estimate(iv); if(r&&typeof gtag==='function') gtag('event','refresh_rate',{hz:r.near}); },4000);
+window.__rr={estimate,nearest,median};
+</script>
+
+</body>
+</html>

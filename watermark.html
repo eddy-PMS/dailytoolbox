@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>워터마크 넣기 — 사진에 글자·로고 워터마크, 투명도·바둑판 반복, 업로드 없이</title>
+<meta name="description" content="워터마크 넣기로 사진에 글자나 로고를 넣으세요. 투명도·크기·기울기·위치를 고르고 바둑판처럼 반복해 넣을 수 있어요. 신분증 사본·작품 사진 보호에 쓰고, 사진은 서버에 올리지 않아요.">
+<meta name="keywords" content="워터마크 넣기, 워터마크 만들기, 사진 워터마크, 신분증 워터마크, 로고 워터마크, 워터마크 사이트, 사진 글자 넣기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/watermark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="워터마크 넣기 — 사진에 글자·로고 워터마크, 투명도·바둑판 반복, 업로드 없이">
+<meta property="og:description" content="워터마크 넣기로 사진에 글자나 로고를 넣으세요. 투명도·크기·기울기·위치를 고르고 바둑판처럼 반복해 넣을 수 있어요. 신분증 사본·작품 사진 보호에 쓰고, 사진은 서버에 올리지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/watermark">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-watermark.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "워터마크 넣기", "url": "https://dailyfreetoolbox.com/watermark", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "워터마크 넣기로 사진에 글자나 로고를 넣으세요. 투명도·크기·기울기·위치를 고르고 바둑판처럼 반복해 넣을 수 있어요. 신분증 사본·작품 사진 보호에 쓰고, 사진은 서버에 올리지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.drop input{display:none}
+.cv{width:100%;height:auto;display:block;border-radius:8px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;touch-action:none}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사진과 로고는 브라우저 안에서만 합치고 저장해요. 신분증 사본처럼 민감한 사진도 밖으로 나가지 않아요."}}, {"@type": "Question", "name": "저장한 사진 화질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "원래 크기 그대로 저장해요(긴 변 4,000px이 넘으면 4,000px로 줄여요). JPG 사진은 JPG로, 나머지는 PNG로 저장돼요."}}, {"@type": "Question", "name": "여러 장에 같은 워터마크를 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "「다른 사진에 같은 설정」을 누르고 다음 사진을 고르면 글자·크기·위치 설정이 그대로 적용돼요. 한 장씩 내려받으면 돼요."}}, {"@type": "Question", "name": "한글 글꼴이 이상하게 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "이 기기에 설치된 기본 한글 글꼴로 그려요. 기기마다 글꼴 모양이 조금 다를 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>워터마크 넣기</nav>
+  <h1><img class="h1ic" src="/icons/watermark.webp" width="32" height="32" alt="">워터마크 넣기 · 사진에 글자·로고</h1>
+  <p class="sub">사진을 고르고 글자나 로고를 넣으세요. 투명도·크기·기울기를 맞추고 바둑판 반복도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><b>워터마크를 넣을 사진 고르기</b><br><small class="note">끌어다 놓거나 눌러서 고르세요. 파일은 이 기기 안에서만 처리하고 어디에도 올리지 않아요.</small></label>
+    <div id="ed" class="hide" style="margin-top:10px">
+      <div class="seg" style="margin-bottom:8px"><button id="kT" class="on" type="button">글자</button><button id="kI" type="button">로고 이미지</button></div>
+      <div id="tBox" class="row3"><div class="field" style="grid-column:1/-1"><label for="tx">워터마크 글자</label><input id="tx" value="© dailyfreetoolbox.com" maxlength="60"></div><div class="field"><label for="co">글자 색</label><input type="color" id="co" value="#ffffff"></div><div class="field"><label for="sh">테두리</label><select id="sh"><option value="1" selected>그림자 넣기</option><option value="0">없음</option></select></div></div>
+      <div id="iBox" class="hide"><label class="btn-ghost" style="display:inline-block;cursor:pointer">로고 파일 고르기 (투명 PNG 추천)<input type="file" id="logo" accept="image/*" style="display:none"></label> <span class="note" id="lgn"></span></div>
+      <div class="row3" style="margin-top:8px">
+        <div class="field"><label for="sz">크기 <span id="szv"></span></label><input type="range" id="sz" min="2" max="60" value="12"></div>
+        <div class="field"><label for="op">투명도 <span id="opv"></span></label><input type="range" id="op" min="5" max="100" value="45"></div>
+        <div class="field"><label for="rt">기울기 <span id="rtv"></span></label><input type="range" id="rt" min="-90" max="90" value="0"></div>
+        <div class="field"><label for="ps">위치</label><select id="ps"><option value="tile">바둑판 반복</option><option value="mc">가운데</option><option value="br" selected>오른쪽 아래</option><option value="bl">왼쪽 아래</option><option value="tr">오른쪽 위</option><option value="tl">왼쪽 위</option><option value="bc">아래 가운데</option><option value="tc">위 가운데</option></select></div>
+        <div class="field" id="gBox"><label for="gp">반복 간격 <span id="gpv"></span></label><input type="range" id="gp" min="20" max="300" value="80"></div>
+      </div>
+      <canvas id="cv" class="cv"></canvas>
+      <div class="btn-row"><button class="btn" id="save" type="button">내려받기</button><button class="btn-ghost" id="other" type="button">다른 사진에 같은 설정</button></div>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>워터마크 넣는 법</h2>
+<p>사진을 고르고 넣을 글자를 쓰거나 로고 이미지를 고르세요. 크기·투명도·기울기를 움직이면 화면에 바로 보이고, 위치는 오른쪽 아래 같은 한 곳 또는 사진 전체를 덮는 바둑판 반복 중에서 고를 수 있어요. 마음에 들면 「내려받기」로 원래 크기 그대로 저장해요.</p>
+<h2>신분증 사본에는 바둑판 반복을</h2>
+<p>신분증·통장 사본을 보낼 때는 「○○ 제출용, 2026-12-25」처럼 쓰는 곳과 날짜를 적고 바둑판 반복으로 사진 전체에 넣는 방법이 많이 쓰여요. 한 귀퉁이에만 넣으면 그 부분만 잘라 다른 곳에 쓸 수 있기 때문이에요. 기울기를 30° 안팎으로 주고 투명도를 40~60%로 두면 내용은 읽히면서 워터마크도 지우기 어려워요.</p>
+<h2>작품·상품 사진 보호</h2>
+<p>블로그·쇼핑몰에 올리는 사진에는 오른쪽 아래에 이름이나 주소를 작게 넣는 경우가 많아요. 로고는 배경이 투명한 PNG를 쓰면 사진 위에 깔끔하게 얹혀요. 워터마크는 무단 사용을 줄이는 표시일 뿐, 완전히 막지는 못해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 사진과 로고는 브라우저 안에서만 합치고 저장해요. 신분증 사본처럼 민감한 사진도 밖으로 나가지 않아요.</p></details><details><summary>저장한 사진 화질이 떨어지나요?</summary><p>원래 크기 그대로 저장해요(긴 변 4,000px이 넘으면 4,000px로 줄여요). JPG 사진은 JPG로, 나머지는 PNG로 저장돼요.</p></details><details><summary>여러 장에 같은 워터마크를 넣을 수 있나요?</summary><p>「다른 사진에 같은 설정」을 누르고 다음 사진을 고르면 글자·크기·위치 설정이 그대로 적용돼요. 한 장씩 내려받으면 돼요.</p></details><details><summary>한글 글꼴이 이상하게 보여요.</summary><p>이 기기에 설치된 기본 한글 글꼴로 그려요. 기기마다 글꼴 모양이 조금 다를 수 있어요.</p></details></section>
+  <footer>사진은 이 기기 안에서만 처리하고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let img=null, logo=null, kind='text', type='image/png', name='watermark'; const cv=$('cv'), ctx=cv.getContext('2d');
+
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{ if(e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]); });
+$('file').addEventListener('change',e=>{ if(e.target.files.length) onFiles([...e.target.files]); e.target.value=''; });
+function loadImg(f){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error('이미지를 열 수 없어요')); im.src=u; }); }
+function saveCanvas(cv,name,type){ const t=type==='image/jpeg'?'image/jpeg':'image/png'; cv.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name+(t==='image/jpeg'?'.jpg':'.png'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },t,0.92); }
+
+async function onFiles(fs){ const f=fs[0]; if(!f||!f.type.startsWith('image/')) return; img=await loadImg(f); type=f.type; name=(f.name.replace(/\.[^.]+$/,'')||'photo')+'-wm';
+  const s=Math.min(1,4000/Math.max(img.naturalWidth,img.naturalHeight)); cv.width=Math.round(img.naturalWidth*s); cv.height=Math.round(img.naturalHeight*s); $('ed').classList.remove('hide'); draw(); }
+$('logo').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; logo=await loadImg(f); $('lgn').textContent=f.name; draw(); });
+function lbl(){ $('szv').textContent=$('sz').value+'%'; $('opv').textContent=$('op').value+'%'; $('rtv').textContent=$('rt').value+'°'; $('gpv').textContent=$('gp').value+'%'; $('gBox').classList.toggle('hide',$('ps').value!=='tile'); }
+function stamp(w,h){ // 워터마크 한 개를 (0,0) 중심에 그림
+  if(kind==='text'){ ctx.fillText($('tx').value,0,0); }
+  else if(logo){ ctx.drawImage(logo,-w/2,-h/2,w,h); }
+}
+function draw(){ lbl(); if(!img) return; const W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H); ctx.drawImage(img,0,0,W,H);
+  const base=Math.min(W,H), szp=+$('sz').value/100, ang=+$('rt').value*Math.PI/180, pos=$('ps').value; let w,h;
+  ctx.save(); ctx.globalAlpha=+$('op').value/100;
+  if(kind==='text'){ const fs=Math.max(8,base*szp*0.5); ctx.font=`700 ${fs}px "Pretendard","Noto Sans KR",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=$('co').value;
+    if($('sh').value==='1'){ ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=fs*0.12; ctx.shadowOffsetX=fs*0.04; ctx.shadowOffsetY=fs*0.04; }
+    w=ctx.measureText($('tx').value).width; h=fs; }
+  else { if(!logo){ ctx.restore(); return; } w=base*szp*1.5; h=w*logo.naturalHeight/logo.naturalWidth; }
+  const m=base*0.04;
+  if(pos==='tile'){ const g=+$('gp').value/100, sx=w*(1+g), sy=h*(1+g)*2.2, R=Math.hypot(W,H);
+    ctx.translate(W/2,H/2); ctx.rotate(ang);
+    for(let y=-R,row=0;y<=R;y+=sy,row++) for(let x=-R+(row%2?sx/2:0);x<=R;x+=sx){ ctx.save(); ctx.translate(x,y); stamp(w,h); ctx.restore(); } }
+  else { const cx= pos[1]==='l'? m+w/2 : pos[1]==='r'? W-m-w/2 : W/2, cy= pos[0]==='t'? m+h/2 : pos[0]==='b'? H-m-h/2 : H/2; ctx.translate(cx,cy); ctx.rotate(ang); stamp(w,h); }
+  ctx.restore();
+}
+function setKind(k){ kind=k; $('kT').classList.toggle('on',k==='text'); $('kI').classList.toggle('on',k==='image'); $('tBox').classList.toggle('hide',k!=='text'); $('iBox').classList.toggle('hide',k!=='image'); draw(); }
+$('kT').onclick=()=>setKind('text'); $('kI').onclick=()=>setKind('image');
+['tx','co','sh','sz','op','rt','ps','gp'].forEach(id=>$(id).addEventListener('input',draw));
+$('save').onclick=()=>{ saveCanvas(cv,name,type); if(typeof gtag==='function') gtag('event','watermark_saved',{kind,pos:$('ps').value}); };
+$('other').onclick=()=>$('file').click();
+lbl();
+</script>
+
+</body>
+</html>

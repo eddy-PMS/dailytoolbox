@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>사진 모자이크 — 얼굴·번호판·개인정보 모자이크·블러 처리, 업로드 없이</title>
+<meta name="description" content="사진 모자이크로 얼굴·차 번호판·주소 같은 개인정보를 손가락으로 문질러 가리세요. 모자이크와 흐림(블러) 중 고르고 붓 크기·세기를 맞출 수 있어요. 사진은 서버에 올리지 않아요.">
+<meta name="keywords" content="사진 모자이크, 모자이크 처리, 얼굴 모자이크, 번호판 모자이크, 사진 블러, 모자이크 사이트, 개인정보 가리기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/mosaic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사진 모자이크 — 얼굴·번호판·개인정보 모자이크·블러 처리, 업로드 없이">
+<meta property="og:description" content="사진 모자이크로 얼굴·차 번호판·주소 같은 개인정보를 손가락으로 문질러 가리세요. 모자이크와 흐림(블러) 중 고르고 붓 크기·세기를 맞출 수 있어요. 사진은 서버에 올리지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/mosaic">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-mosaic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 모자이크", "url": "https://dailyfreetoolbox.com/mosaic", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사진 모자이크로 얼굴·차 번호판·주소 같은 개인정보를 손가락으로 문질러 가리세요. 모자이크와 흐림(블러) 중 고르고 붓 크기·세기를 맞출 수 있어요. 사진은 서버에 올리지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.drop input{display:none}
+.cv{width:100%;height:auto;display:block;border-radius:8px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;touch-action:none}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "모자이크한 사진을 되돌려 원본을 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "내려받은 파일에는 덮은 결과만 저장돼 원본으로 되돌릴 수 없어요. 다만 칸이 크지 않은 모자이크는 글자를 짐작할 수 있으니 세기를 충분히 올리세요."}}, {"@type": "Question", "name": "사진 전체를 한 번에 흐리게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "「사진 전체에 적용」을 누르면 지금 고른 방식(모자이크·흐림)으로 사진 전체를 덮어요."}}, {"@type": "Question", "name": "휴대폰에서 문지를 때 화면이 같이 움직여요.", "acceptedAnswer": {"@type": "Answer", "text": "사진 위에서는 스크롤이 멈추도록 해 두었어요. 그래도 움직이면 사진 바깥을 잡고 화면을 옮긴 뒤 다시 문질러 보세요."}}, {"@type": "Question", "name": "어떤 사진 형식을 열 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저가 여는 JPG·PNG·WebP·GIF(첫 장면)를 쓸 수 있어요. 아이폰 HEIC는 사파리에서만 열릴 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>사진 모자이크</nav>
+  <h1><img class="h1ic" src="/icons/mosaic.webp" width="32" height="32" alt="">사진 모자이크 · 얼굴·번호판 가리기</h1>
+  <p class="sub">사진을 고르고 가릴 곳을 문지르세요. 모자이크와 흐림 중 고를 수 있고, 사진은 이 기기 안에서만 처리해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><b>모자이크할 사진 고르기</b><br><small class="note">끌어다 놓거나 눌러서 고르세요. 파일은 이 기기 안에서만 처리하고 어디에도 올리지 않아요.</small></label>
+    <div id="ed" class="hide" style="margin-top:10px">
+      <div class="seg" style="margin-bottom:8px"><button id="mP" class="on" type="button">▦ 모자이크</button><button id="mB" type="button">◌ 흐림(블러)</button><button id="mE" type="button">↺ 지우개(원래대로)</button></div>
+      <div class="row3"><div class="field"><label for="bs">붓 크기 <span id="bsv"></span></label><input type="range" id="bs" min="10" max="150" value="40"></div><div class="field"><label for="st">세기 <span id="stv"></span></label><input type="range" id="st" min="1" max="10" value="5"></div></div>
+      <canvas id="cv" class="cv" aria-label="모자이크 편집 화면. 손가락이나 마우스로 문질러 가리세요"></canvas>
+      <div class="btn-row"><button class="btn-ghost" id="undo" type="button">되돌리기</button><button class="btn-ghost" id="all" type="button">사진 전체에 적용</button><button class="btn" id="save" type="button">내려받기</button></div>
+      <p class="note">가릴 곳(얼굴·차 번호판·주소·이름 등)을 손가락이나 마우스로 문지르세요. 내려받은 파일에는 원래 내용이 남지 않아요.</p>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진 모자이크 하는 법</h2>
+<p>사진을 고르면 편집 화면이 열려요. 위에서 모자이크(네모 칸)나 흐림(블러)을 고르고, 가릴 곳을 손가락이나 마우스로 문지르세요. 붓 크기는 화면에 보이는 크기 기준이라 사진이 커도 똑같이 쓸 수 있고, 세기를 올리면 모자이크 칸이 커지거나 더 많이 흐려져요. 잘못 문질렀으면 「되돌리기」나 「지우개」로 원래대로 돌리면 돼요.</p>
+<h2>개인정보를 확실히 가리려면</h2>
+<p>얼굴·차 번호판·택배 송장·주소·전화번호를 올리기 전에 가리는 경우가 많아요. 칸이 작은 모자이크나 약한 흐림은 글자가 짐작될 수 있으니, 글자는 세기를 높여 완전히 알아볼 수 없을 때까지 덮으세요. 내려받은 파일에는 가려진 픽셀만 남고 원래 내용은 들어 있지 않아요.</p>
+<h2>사진이 서버로 가지 않아요</h2>
+<p>사진은 브라우저 안 캔버스에서만 처리하고 어디에도 올리지 않아요. 아주 큰 사진은 긴 변 2,400px로 줄여서 편집해요. 내려받을 때는 JPG로 연 사진은 JPG로, 나머지는 PNG로 저장돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>모자이크한 사진을 되돌려 원본을 볼 수 있나요?</summary><p>내려받은 파일에는 덮은 결과만 저장돼 원본으로 되돌릴 수 없어요. 다만 칸이 크지 않은 모자이크는 글자를 짐작할 수 있으니 세기를 충분히 올리세요.</p></details><details><summary>사진 전체를 한 번에 흐리게 할 수 있나요?</summary><p>「사진 전체에 적용」을 누르면 지금 고른 방식(모자이크·흐림)으로 사진 전체를 덮어요.</p></details><details><summary>휴대폰에서 문지를 때 화면이 같이 움직여요.</summary><p>사진 위에서는 스크롤이 멈추도록 해 두었어요. 그래도 움직이면 사진 바깥을 잡고 화면을 옮긴 뒤 다시 문질러 보세요.</p></details><details><summary>어떤 사진 형식을 열 수 있나요?</summary><p>브라우저가 여는 JPG·PNG·WebP·GIF(첫 장면)를 쓸 수 있어요. 아이폰 HEIC는 사파리에서만 열릴 수 있어요.</p></details></section>
+  <footer>사진은 이 기기 안에서만 처리하고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let mode='pix', orig=null, fx=null, cv=$('cv'), ctx=cv.getContext('2d'), undo=[], type='image/png', name='mosaic';
+
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{ if(e.dataTransfer.files.length) onFiles([...e.dataTransfer.files]); });
+$('file').addEventListener('change',e=>{ if(e.target.files.length) onFiles([...e.target.files]); e.target.value=''; });
+function loadImg(f){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error('이미지를 열 수 없어요')); im.src=u; }); }
+function saveCanvas(cv,name,type){ const t=type==='image/jpeg'?'image/jpeg':'image/png'; cv.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name+(t==='image/jpeg'?'.jpg':'.png'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },t,0.92); }
+
+async function onFiles(fs){ const f=fs[0]; if(!f||!f.type.startsWith('image/')) return; const im=await loadImg(f);
+  type=f.type; name=(f.name.replace(/\.[^.]+$/,'')||'photo')+'-mosaic';
+  const s=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)); cv.width=Math.round(im.naturalWidth*s); cv.height=Math.round(im.naturalHeight*s);
+  orig=document.createElement('canvas'); orig.width=cv.width; orig.height=cv.height; orig.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  ctx.drawImage(orig,0,0); undo=[]; $('ed').classList.remove('hide'); makeFx(); lbl(); }
+function makeFx(){ if(!orig) return; const W=cv.width,H=cv.height, s=+$('st').value; fx=document.createElement('canvas'); fx.width=W; fx.height=H; const fc=fx.getContext('2d');
+  if(mode==='pix'){ const blk=Math.max(4,Math.round(Math.max(W,H)/(130-s*11))), t=document.createElement('canvas'); t.width=Math.ceil(W/blk); t.height=Math.ceil(H/blk); const tc=t.getContext('2d'); tc.imageSmoothingEnabled=true;
+    // 원본을 blk 격자로 줄였다가 계단 모양 그대로 키움
+    tc.drawImage(orig,0,0,W/blk,H/blk); fc.imageSmoothingEnabled=false; fc.drawImage(t,0,0,t.width,t.height,0,0,t.width*blk,t.height*blk); }
+  else if(mode==='blur'){ let src=orig; const k=1+s*0.6; let w=W,h=H; for(let i=0;i<k;i++){ const t=document.createElement('canvas'); w=Math.max(2,Math.round(w/2)); h=Math.max(2,Math.round(h/2)); t.width=w; t.height=h; t.getContext('2d').drawImage(src,0,0,w,h); src=t; } fc.imageSmoothingEnabled=true; fc.imageSmoothingQuality='high'; fc.drawImage(src,0,0,W,H); }
+  else fc.drawImage(orig,0,0);
+}
+function lbl(){ $('bsv').textContent=$('bs').value+'px'; $('stv').textContent=$('st').value; }
+function scale(){ return cv.width/cv.getBoundingClientRect().width; }
+function pos(e){ const r=cv.getBoundingClientRect(), s=cv.width/r.width; return [(e.clientX-r.left)*s,(e.clientY-r.top)*s]; }
+function dab(x,y){ const r=+$('bs').value/2*scale(); ctx.save(); ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.clip(); ctx.drawImage(fx,0,0); ctx.restore(); }
+let drawing=false, last=null;
+cv.addEventListener('pointerdown',e=>{ if(!orig) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing=true; undo.push(ctx.getImageData(0,0,cv.width,cv.height)); if(undo.length>15) undo.shift(); last=pos(e); dab(...last); });
+cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e), r=+$('bs').value/2*scale(), dx=p[0]-last[0], dy=p[1]-last[1], d=Math.hypot(dx,dy), n=Math.max(1,Math.ceil(d/(r/3))); for(let i=1;i<=n;i++) dab(last[0]+dx*i/n,last[1]+dy*i/n); last=p; });
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{ drawing=false; }));
+function setMode(m){ mode=m; $('mP').classList.toggle('on',m==='pix'); $('mB').classList.toggle('on',m==='blur'); $('mE').classList.toggle('on',m==='orig'); makeFx(); }
+$('mP').onclick=()=>setMode('pix'); $('mB').onclick=()=>setMode('blur'); $('mE').onclick=()=>setMode('orig');
+$('st').oninput=()=>{ lbl(); makeFx(); }; $('bs').oninput=lbl;
+$('undo').onclick=()=>{ const d=undo.pop(); if(d) ctx.putImageData(d,0,0); };
+$('all').onclick=()=>{ if(!orig) return; undo.push(ctx.getImageData(0,0,cv.width,cv.height)); ctx.drawImage(fx,0,0); };
+$('save').onclick=()=>{ saveCanvas(cv,name,type); if(typeof gtag==='function') gtag('event','mosaic_saved',{mode}); };
+lbl();
+</script>
+
+</body>
+</html>

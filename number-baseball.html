@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>숫자야구 게임 — 스트라이크·볼로 숨은 숫자 맞히기, 3·4자리, 최고 기록</title>
+<meta name="description" content="숫자야구 게임으로 컴퓨터가 숨긴 서로 다른 숫자를 맞혀 보세요. 숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼. 3·4·5자리를 고르고 몇 번 만에 맞혔는지 최고 기록이 남아요.">
+<meta name="keywords" content="숫자야구, 숫자야구 게임, 숫자 야구, 불스 앤 카우, 숫자 맞히기 게임, 추리 게임, 두뇌 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/number-baseball">
+<meta property="og:type" content="website">
+<meta property="og:title" content="숫자야구 게임 — 스트라이크·볼로 숨은 숫자 맞히기, 3·4자리, 최고 기록">
+<meta property="og:description" content="숫자야구 게임으로 컴퓨터가 숨긴 서로 다른 숫자를 맞혀 보세요. 숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼. 3·4·5자리를 고르고 몇 번 만에 맞혔는지 최고 기록이 남아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/number-baseball">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-number-baseball.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "숫자야구", "url": "https://dailyfreetoolbox.com/number-baseball", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "숫자야구 게임으로 컴퓨터가 숨긴 서로 다른 숫자를 맞혀 보세요. 숫자와 자리가 맞으면 스트라이크, 숫자만 맞으면 볼. 3·4·5자리를 고르고 몇 번 만에 맞혔는지 최고 기록이 남아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:18px;min-height:28px;margin:8px 0}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+
+.inp{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.inp input{width:170px;text-align:center;font-size:26px;letter-spacing:8px;font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:320px;margin:8px auto}
+.pad button{padding:12px 0;font-size:20px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit}
+.pad button.x{background:#eee;color:#bbb;text-decoration:line-through}
+.log{max-height:300px;overflow-y:auto;border:1px solid #e3e7ee;border-radius:10px;margin-top:10px}
+.log div{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #f0f2f5;font-variant-numeric:tabular-nums}
+.log b{letter-spacing:4px;font-size:18px}
+.s{color:#1a8a4a;font-weight:700}.bb{color:#d68910;font-weight:700}.out{color:#d0392b;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "같은 숫자가 두 번 나올 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 정답도, 넣는 숫자도 모두 서로 다른 숫자여야 해요."}}, {"@type": "Question", "name": "0으로 시작해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "「0 넣기」를 켜 두면 0도 쓰고 맨 앞자리에 와도 돼요. 0 없이 하려면 「빼기(1~9)」를 고르세요."}}, {"@type": "Question", "name": "최고 기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 다른 사람과 겨루는 순위표는 없어요."}}, {"@type": "Question", "name": "메모판은 무슨 역할이에요?", "acceptedAnswer": {"@type": "Answer", "text": "아닌 숫자를 눌러 줄을 그어 두는 메모용이에요. 게임 결과에는 영향이 없어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>숫자야구</nav>
+  <h1><img class="h1ic" src="/icons/number-baseball.webp" width="32" height="32" alt="">숫자야구 게임</h1>
+  <p class="sub">컴퓨터가 숨긴 서로 다른 숫자를 스트라이크(S)·볼(B) 힌트로 맞혀요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="len">자릿수</label><select id="len"><option>3</option><option selected>4</option><option>5</option></select></div>
+    <div class="field"><label for="zero">0 넣기</label><select id="zero"><option value="1" selected>넣음(0~9)</option><option value="0">빼기(1~9)</option></select></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="inp"><input id="g" inputmode="numeric" autocomplete="off" aria-label="추측 숫자"><button class="btn" id="go" type="button">확인</button></div>
+    <div class="pad" id="pad" aria-label="메모용 숫자판: 눌러서 지움 표시"></div>
+    <p class="note" style="text-align:center">아래 숫자판은 메모용이에요. 아닌 숫자를 눌러 지워 두세요.</p>
+    <div class="stat" id="stat"></div>
+    <div class="log" id="log"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="new" type="button">새 게임</button><button class="btn-ghost" id="give" type="button">정답 보기(포기)</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>숫자야구 규칙</h2>
+<p>컴퓨터가 서로 다른 숫자 몇 개(기본 4자리)를 숨겨요. 같은 자릿수의 숫자를 넣으면 힌트가 나와요. 숫자와 자리가 모두 맞으면 <b>스트라이크(S)</b>, 숫자는 있지만 자리가 다르면 <b>볼(B)</b>, 하나도 없으면 <b>아웃</b>이에요. 예를 들어 정답이 4719 일 때 1749 를 넣으면 4와 9가 자리까지 맞아 2S, 1과 7은 자리만 달라 2B 예요. 힌트를 모아 모든 자리가 스트라이크가 되면 이겨요.</p>
+<h2>빨리 맞히는 요령</h2>
+<p>처음에는 겹치지 않는 숫자 묶음(예: 0123, 4567)을 넣어 어떤 숫자가 들어 있는지부터 찾아요. 아웃이 나오면 그 숫자들을 메모판에서 모두 지우세요. 들어 있는 숫자를 알면 자리를 바꿔 가며 스트라이크를 늘려요. 4자리는 잘하면 6~7번 안쪽에 맞힐 수 있어요.</p>
+<h2>최고 기록</h2>
+<p>몇 번 만에 맞혔는지가 자릿수·0 포함 여부별로 이 기기에 최고 기록으로 남아요. 3자리로 익숙해지면 4자리, 5자리에 도전해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>같은 숫자가 두 번 나올 수 있나요?</summary><p>아니요. 정답도, 넣는 숫자도 모두 서로 다른 숫자여야 해요.</p></details><details><summary>0으로 시작해도 되나요?</summary><p>「0 넣기」를 켜 두면 0도 쓰고 맨 앞자리에 와도 돼요. 0 없이 하려면 「빼기(1~9)」를 고르세요.</p></details><details><summary>최고 기록은 어디에 저장되나요?</summary><p>이 기기 브라우저에만 저장돼요. 다른 사람과 겨루는 순위표는 없어요.</p></details><details><summary>메모판은 무슨 역할이에요?</summary><p>아닌 숫자를 눌러 줄을 그어 두는 메모용이에요. 게임 결과에는 영향이 없어요.</p></details></section>
+  <footer>최고 기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let ans, n, tries, done, best=JSON.parse(localStorage.getItem('nb-best')||'{}');
+function bk(){ return n+($('zero').value==='1'?'':'nz'); }
+function stat(){ const v=best[bk()]; $('stat').innerHTML=`<span>시도 ${tries}번</span><span>최고 기록(${n}자리${$('zero').value==='1'?'':'·0 없음'}): ${v?v+'번':'없음'}</span>`; }
+function start(){ n=+$('len').value; const pool=$('zero').value==='1'?[...'0123456789']:[...'123456789']; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; } ans=pool.slice(0,n).join('');
+  tries=0; done=false; $('log').innerHTML=''; $('g').value=''; $('g').maxLength=n; $('g').disabled=false; $('go').disabled=false; $('msg').textContent=`서로 다른 숫자 ${n}개를 맞혀 보세요`;
+  $('pad').innerHTML=[...'1234567890'].map(d=>`<button type="button" data-d="${d}" ${d==='0'&&$('zero').value==='0'?'class="x"':''}>${d}</button>`).join(''); stat(); $('g').focus(); }
+function guess(){ if(done) return; const g=$('g').value.trim();
+  if(!new RegExp(`^\\d{${n}}$`).test(g)){ $('msg').textContent=`숫자 ${n}자리를 넣어 주세요`; return; }
+  if(new Set(g).size!==n){ $('msg').textContent='서로 다른 숫자로 넣어 주세요(같은 숫자 두 번 안 돼요)'; return; }
+  if($('zero').value==='0'&&g.includes('0')){ $('msg').textContent='0 빼기 모드예요. 1~9로 넣어 주세요'; return; }
+  let s=0,b=0; for(let i=0;i<n;i++){ if(g[i]===ans[i]) s++; else if(ans.includes(g[i])) b++; } tries++;
+  const res= s===0&&b===0?'<span class="out">아웃</span>':`${s?`<span class="s">${s}S</span> `:''}${b?`<span class="bb">${b}B</span>`:''}`;
+  const row=document.createElement('div'); row.innerHTML=`<span>${tries}</span><b>${g}</b><span>${res}</span>`; $('log').prepend(row); $('g').value='';
+  if(s===n){ done=true; $('g').disabled=true; $('go').disabled=true; const k=bk(), nb=!best[k]||tries<best[k]; if(nb){ best[k]=tries; localStorage.setItem('nb-best',JSON.stringify(best)); }
+    $('msg').textContent=`🎉 ${tries}번 만에 맞혔어요! 정답 ${ans}${nb?' · 최고 기록!':''}`; if(typeof gtag==='function') gtag('event','nb_win',{len:n,tries}); }
+  else $('msg').textContent= s===0&&b===0?'아웃 — 그 숫자들은 하나도 없어요':`${s} 스트라이크 ${b} 볼`;
+  stat(); $('g').focus(); }
+$('go').onclick=guess; $('g').addEventListener('keydown',e=>{ if(e.key==='Enter') guess(); }); $('g').addEventListener('input',()=>{ $('g').value=$('g').value.replace(/\D/g,'').slice(0,n); });
+$('pad').onclick=e=>{ const t=e.target.closest('button'); if(t) t.classList.toggle('x'); };
+$('new').onclick=start; $('len').onchange=start; $('zero').onchange=start;
+$('give').onclick=()=>{ if(done) return; done=true; $('g').disabled=true; $('go').disabled=true; $('msg').textContent=`정답은 ${ans} 이었어요. 「새 게임」으로 다시 해 보세요`; };
+start();
+</script>
+
+</body>
+</html>

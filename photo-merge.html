@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>사진 합치기 — 사진 여러 장을 가로·세로·격자로 한 장에, 업로드 없이</title>
+<meta name="description" content="사진 합치기로 여러 장의 사진을 가로로 이어 붙이거나 세로로 길게, 또는 격자로 한 장에 모으세요. 순서·간격·배경색을 고르고 내려받아요. 사진은 서버에 올리지 않아요.">
+<meta name="keywords" content="사진 합치기, 사진합치기, 사진 이어 붙이기, 이미지 합치기, 사진 세로로 합치기, 사진 콜라주, 사진 붙이기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/photo-merge">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사진 합치기 — 사진 여러 장을 가로·세로·격자로 한 장에, 업로드 없이">
+<meta property="og:description" content="사진 합치기로 여러 장의 사진을 가로로 이어 붙이거나 세로로 길게, 또는 격자로 한 장에 모으세요. 순서·간격·배경색을 고르고 내려받아요. 사진은 서버에 올리지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/photo-merge">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-photo-merge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 합치기", "url": "https://dailyfreetoolbox.com/photo-merge", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사진 합치기로 여러 장의 사진을 가로로 이어 붙이거나 세로로 길게, 또는 격자로 한 장에 모으세요. 순서·간격·배경색을 고르고 내려받아요. 사진은 서버에 올리지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+.drop input{display:none}
+.frames{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.fr{flex:0 0 auto;width:92px;border:1px solid #e3e7ee;border-radius:8px;padding:4px;text-align:center;background:#fff}
+.fr img{width:82px;height:62px;object-fit:contain;background:#f4f5f8;border-radius:4px;display:block}
+.fr .b{display:flex;justify-content:space-between;margin-top:4px}
+.fr .b button{border:0;background:#f1f3f7;border-radius:5px;width:26px;height:24px;cursor:pointer;font-size:13px}
+#cv{width:100%;height:auto;display:block;margin-top:10px;border-radius:8px;border:1px solid #e3e7ee;max-height:70vh;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사진은 브라우저 안에서만 합치고 저장해요."}}, {"@type": "Question", "name": "격자에서 사진이 잘려요.", "acceptedAnswer": {"@type": "Answer", "text": "격자는 칸을 꽉 채우려고 사진 가운데를 기준으로 잘라요. 자르지 않으려면 가로·세로 배치를 쓰세요."}}, {"@type": "Question", "name": "몇 장까지 합칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번에 30장까지예요. 크기를 크게 하고 장수가 많으면 휴대폰에서 느릴 수 있어요."}}, {"@type": "Question", "name": "간격 없이 딱 붙일 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "간격을 0으로 내리면 사이 여백 없이 붙어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>사진 합치기</nav>
+  <h1><img class="h1ic" src="/icons/photo-merge.webp" width="32" height="32" alt="">사진 합치기 · 가로·세로·격자로 한 장에</h1>
+  <p class="sub">사진을 여러 장 고르고 배치를 고르면 한 장으로 합쳐 줘요. 사진은 이 기기 안에서만 처리해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple><b>합칠 사진 고르기 (최대 30장)</b><br><small class="note">끌어다 놓거나 눌러서 고르세요. 사진은 이 기기 안에서만 처리해요.</small></label>
+    <div class="frames" id="frames"></div>
+    <div class="seg"><button data-l="h" class="on" type="button">↔ 가로로</button><button data-l="v" type="button">↕ 세로로</button><button data-l="g" type="button">▦ 격자</button></div>
+    <div class="row3" style="margin-top:10px">
+      <div class="field" id="colBox"><label for="cols">격자 칸 수(가로)</label><select id="cols"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div class="field"><label for="gap">간격 <span id="gv"></span></label><input type="range" id="gap" min="0" max="60" value="10"></div>
+      <div class="field"><label for="bg">배경색</label><input type="color" id="bg" value="#ffffff"></div>
+      <div class="field"><label for="sz">크기 맞춤</label><select id="sz"><option value="800">작게(800px)</option><option value="1200" selected>보통(1200px)</option><option value="2000">크게(2000px)</option></select></div>
+      <div class="field"><label for="fmt">저장 형식</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    </div>
+    <canvas id="cv"></canvas>
+    <div class="btn-row"><button class="btn" id="save" type="button">내려받기</button><button class="btn-ghost" id="clr" type="button">모두 지우기</button></div>
+    <p class="note" id="info"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/gif-maker"><img class="sic" src="/icons/gif-maker.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>GIF 만들기</span></a><a href="/watermark"><img class="sic" src="/icons/watermark.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>워터마크 넣기</span></a><a href="/mosaic"><img class="sic" src="/icons/mosaic.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사진 모자이크</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진 합치는 법</h2>
+<p>합칠 사진을 여러 장 고르면 아래에 순서대로 놓여요. ◀ ▶ 로 순서를 바꾸고 ✕ 로 뺄 수 있어요. 배치를 고르면 바로 미리보기가 나오고, 간격·배경색·크기를 바꾼 뒤 「내려받기」를 누르면 한 장의 사진으로 저장돼요.</p>
+<h2>배치 고르기</h2>
+<p><b>가로로</b>는 모든 사진의 높이를 같게 맞춰 옆으로 이어 붙여요. 전후 비교 사진에 좋아요. <b>세로로</b>는 너비를 같게 맞춰 아래로 길게 이어 붙여요. 대화 캡처나 여러 장 스크린샷을 한 장으로 만들 때 써요. <b>격자</b>는 같은 크기 네모 칸에 나눠 담아요. 칸 비율과 다른 사진은 가운데를 기준으로 잘라 채워요.</p>
+<h2>파일 크기</h2>
+<p>JPG가 파일이 작아 메신저·게시판에 올리기 좋고, 글자 캡처처럼 또렷해야 하면 PNG를 고르세요. 세로로 아주 많이 이어 붙이면 길이가 12,000px을 넘지 않게 전체를 줄여요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 사진은 브라우저 안에서만 합치고 저장해요.</p></details><details><summary>격자에서 사진이 잘려요.</summary><p>격자는 칸을 꽉 채우려고 사진 가운데를 기준으로 잘라요. 자르지 않으려면 가로·세로 배치를 쓰세요.</p></details><details><summary>몇 장까지 합칠 수 있나요?</summary><p>한 번에 30장까지예요. 크기를 크게 하고 장수가 많으면 휴대폰에서 느릴 수 있어요.</p></details><details><summary>간격 없이 딱 붙일 수 있나요?</summary><p>간격을 0으로 내리면 사이 여백 없이 붙어요.</p></details></section>
+  <footer>사진은 이 기기 안에서만 처리하고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let imgs=[], lay='h'; const cv=$('cv'), ctx=cv.getContext('2d');
+function loadImg(f){ return new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src=URL.createObjectURL(f); }); }
+async function onFiles(fs){ for(const f of fs){ if(!f.type.startsWith('image/')||imgs.length>=30) continue; try{ imgs.push(await loadImg(f)); }catch(e){} } list(); draw(); }
+const drop=$('drop'); ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');})); ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>onFiles([...e.dataTransfer.files])); $('file').addEventListener('change',e=>{ onFiles([...e.target.files]); e.target.value=''; });
+function list(){ $('frames').innerHTML=imgs.map((im,i)=>`<div class="fr"><img src="${im.src}" alt=""><div class="b"><button data-a="l" data-i="${i}" type="button" aria-label="앞으로">◀</button><button data-a="x" data-i="${i}" type="button" aria-label="빼기">✕</button><button data-a="r" data-i="${i}" type="button" aria-label="뒤로">▶</button></div></div>`).join(''); }
+$('frames').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; if(b.dataset.a==='x') imgs.splice(i,1); else { const j=b.dataset.a==='l'?i-1:i+1; if(j<0||j>=imgs.length) return; [imgs[i],imgs[j]]=[imgs[j],imgs[i]]; } list(); draw(); };
+function draw(){ const g=+$('gap').value, S=+$('sz').value; $('gv').textContent=g+'px'; $('colBox').classList.toggle('hide',lay!=='g');
+  if(!imgs.length){ cv.width=cv.height=0; $('info').textContent='사진을 2장 이상 고르면 미리보기가 나와요.'; return; }
+  const ar=imgs.map(im=>im.naturalWidth/im.naturalHeight); let W,H,pos=[];
+  if(lay==='h'){ H=S; let x=g; imgs.forEach((im,i)=>{ const w=Math.round(H*ar[i]); pos.push([x,g,w,H]); x+=w+g; }); W=x; H=H+g*2; }
+  else if(lay==='v'){ W=S; let y=g; imgs.forEach((im,i)=>{ const h=Math.round(W/ar[i]); pos.push([g,y,W,h]); y+=h+g; }); H=y; W=W+g*2; }
+  else { const c=Math.min(+$('cols').value,imgs.length), cell=Math.round((S-g*(c+1))/c), rows=Math.ceil(imgs.length/c); W=S; H=rows*cell+(rows+1)*g;
+    imgs.forEach((im,i)=>{ const cx=g+(i%c)*(cell+g), cy=g+Math.floor(i/c)*(cell+g); pos.push([cx,cy,cell,cell,'cover']); }); }
+  const lim=12000, k=Math.min(1,lim/Math.max(W,H)); cv.width=Math.round(W*k); cv.height=Math.round(H*k); ctx.setTransform(k,0,0,k,0,0);
+  ctx.fillStyle=$('bg').value; ctx.fillRect(0,0,W,H); ctx.imageSmoothingQuality='high';
+  imgs.forEach((im,i)=>{ const [x,y,w,h,mode]=pos[i]; if(mode==='cover'){ const iw=im.naturalWidth, ih=im.naturalHeight, s=Math.max(w/iw,h/ih), sw=w/s, sh=h/s; ctx.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h); } else ctx.drawImage(im,x,y,w,h); });
+  ctx.setTransform(1,0,0,1,0,0); $('info').textContent=`${imgs.length}장 → ${cv.width}×${cv.height}px${lay==='g'?' · 격자는 칸에 맞게 가운데를 잘라요':''}`; }
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ lay=b.dataset.l; document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b)); draw(); });
+['cols','gap','bg','sz'].forEach(id=>$(id).addEventListener('input',draw));
+$('clr').onclick=()=>{ imgs=[]; list(); draw(); };
+$('save').onclick=()=>{ if(!imgs.length) return; const t=$('fmt').value; cv.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='merged.'+(t==='image/png'?'png':'jpg'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },t,0.92); if(typeof gtag==='function') gtag('event','photo_merge_saved',{layout:lay,n:imgs.length}); };
+draw();
+</script>
+
+</body>
+</html>

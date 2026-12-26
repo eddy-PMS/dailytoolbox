@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>바코드 만들기 — EAN-13·EAN-8·Code128 바코드 생성, PNG·SVG 저장</title>
+<meta name="description" content="바코드 만들기로 숫자나 글자를 넣어 EAN-13·EAN-8·Code128 바코드 이미지를 만드세요. 체크 숫자를 자동으로 붙이고 잘못된 숫자는 알려 줘요. PNG·SVG로 내려받을 수 있어요.">
+<meta name="keywords" content="바코드 만들기, 바코드 생성, 바코드 생성기, 바코드 만들기 사이트, EAN-13 바코드, Code128 바코드, 바코드 이미지">
+<link rel="canonical" href="https://dailyfreetoolbox.com/barcode">
+<meta property="og:type" content="website">
+<meta property="og:title" content="바코드 만들기 — EAN-13·EAN-8·Code128 바코드 생성, PNG·SVG 저장">
+<meta property="og:description" content="바코드 만들기로 숫자나 글자를 넣어 EAN-13·EAN-8·Code128 바코드 이미지를 만드세요. 체크 숫자를 자동으로 붙이고 잘못된 숫자는 알려 줘요. PNG·SVG로 내려받을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/barcode">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-barcode.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "바코드 만들기", "url": "https://dailyfreetoolbox.com/barcode", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "바코드 만들기로 숫자나 글자를 넣어 EAN-13·EAN-8·Code128 바코드 이미지를 만드세요. 체크 숫자를 자동으로 붙이고 잘못된 숫자는 알려 줘요. PNG·SVG로 내려받을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+#svgBox{background:#fff;border:1px solid #e3e7ee;border-radius:10px;padding:16px;text-align:center;margin-top:10px;overflow-x:auto}
+#svgBox svg{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "체크 숫자가 뭐예요?", "acceptedAnswer": {"@type": "Answer", "text": "EAN 바코드의 마지막 한 자리로, 앞 숫자들로 계산해 잘못 읽힌 것을 걸러 내요. 12자리만 넣으면 자동으로 계산해 붙여요."}}, {"@type": "Question", "name": "한글도 바코드로 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Code128·EAN 은 한글을 담지 못해요. 한글이나 긴 글은 QR코드 만들기를 쓰세요."}}, {"@type": "Question", "name": "만든 바코드를 상품에 붙여 팔아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판매용 상품 번호는 GS1 Korea(유통물류진흥원)에서 업체 코드를 받아야 해요. 이 도구는 이미지만 그려요."}}, {"@type": "Question", "name": "바코드가 스캐너로 안 읽혀요.", "acceptedAnswer": {"@type": "Answer", "text": "양옆 흰 여백이 잘렸거나 너무 작게 인쇄됐을 수 있어요. 굵기를 올리고 여백을 남긴 채 다시 인쇄해 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>바코드 만들기</nav>
+  <h1><img class="h1ic" src="/icons/barcode.webp" width="32" height="32" alt="">바코드 만들기 · EAN-13·Code128</h1>
+  <p class="sub">형식을 고르고 숫자나 글자를 넣으면 바코드가 바로 만들어져요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="ty">형식</label><select id="ty"><option value="ean13">EAN-13 (상품, 13자리)</option><option value="ean8">EAN-8 (작은 상품, 8자리)</option><option value="c128">Code128 (영문·숫자 자유)</option></select></div>
+    <div class="field" style="grid-column:span 2"><label for="tx" id="txl">숫자 12자리(13번째 체크 숫자는 자동)</label><input id="tx" value="880123456789" inputmode="numeric" autocomplete="off"></div></div>
+    <div class="row3" style="margin-top:6px"><div class="field"><label for="mw">막대 굵기</label><select id="mw"><option value="2">가늘게</option><option value="3" selected>보통</option><option value="4">굵게</option></select></div><div class="field"><label for="hh">높이</label><select id="hh"><option value="60">낮게</option><option value="90" selected>보통</option><option value="130">높게</option></select></div><div class="field"><label for="sh">아래 숫자</label><select id="sh"><option value="1">보이기</option><option value="0">숨기기</option></select></div></div>
+    <p class="note" id="msg"></p>
+    <div id="svgBox"></div>
+    <div class="btn-row"><button class="btn" id="png" type="button">PNG 내려받기</button><button class="btn-ghost" id="svg" type="button">SVG 내려받기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/barcode-scan"><img class="sic" src="/icons/barcode-scan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>바코드 스캔</span></a><a href="/qr-scan"><img class="sic" src="/icons/qr-scan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 스캔</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>바코드 형식 고르기</h2>
+<p><b>EAN-13</b>은 마트 상품에 붙은 13자리 바코드예요. 우리나라 상품은 880으로 시작해요. 12자리를 넣으면 마지막 체크 숫자를 계산해 붙이고, 13자리를 넣으면 체크 숫자가 맞는지 검사해요. <b>EAN-8</b>은 작은 상품용 8자리, <b>Code128</b>은 영문·숫자·기호를 자유롭게 넣을 수 있어 재고 관리·택배·사내 물품 표시에 많이 써요.</p>
+<h2>진짜 상품 바코드를 쓰려면</h2>
+<p>판매용 상품의 EAN-13 번호는 아무 숫자나 쓰면 안 되고, 대한상공회의소 유통물류진흥원(GS1 Korea)에 회원으로 가입해 업체 코드를 받아야 해요. 이 도구는 번호를 이미지로 그려 줄 뿐 번호를 발급하지 않아요. 연습·사내용·시험용으로는 자유롭게 쓸 수 있어요.</p>
+<h2>잘 읽히게 인쇄하려면</h2>
+<p>바코드 양옆의 흰 여백(콰이어트 존)을 자르지 마세요. 너무 작게 인쇄하면 막대가 뭉개져 안 읽히니 '보통' 이상 굵기를 쓰고, 프린터 해상도가 낮으면 '굵게'를 고르세요. 인쇄용으로는 SVG가 확대해도 깨지지 않아 좋아요. 만든 바코드는 바코드 스캔 도구로 바로 읽어 볼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>체크 숫자가 뭐예요?</summary><p>EAN 바코드의 마지막 한 자리로, 앞 숫자들로 계산해 잘못 읽힌 것을 걸러 내요. 12자리만 넣으면 자동으로 계산해 붙여요.</p></details><details><summary>한글도 바코드로 만들 수 있나요?</summary><p>Code128·EAN 은 한글을 담지 못해요. 한글이나 긴 글은 QR코드 만들기를 쓰세요.</p></details><details><summary>만든 바코드를 상품에 붙여 팔아도 되나요?</summary><p>판매용 상품 번호는 GS1 Korea(유통물류진흥원)에서 업체 코드를 받아야 해요. 이 도구는 이미지만 그려요.</p></details><details><summary>바코드가 스캐너로 안 읽혀요.</summary><p>양옆 흰 여백이 잘렸거나 너무 작게 인쇄됐을 수 있어요. 굵기를 올리고 여백을 남긴 채 다시 인쇄해 보세요.</p></details></section>
+  <footer>바코드 번호를 발급하지 않아요. 이미지는 이 기기에서만 만들어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+const R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+const PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function chk(d){ let s=0; for(let i=d.length-1,w=3;i>=0;i--,w=4-w) s+=+d[i]*w; return (10-s%10)%10; }
+function ean(v,n){ // n=13 또는 8 → {bits,text,parts}
+  const need=n-1; if(!new RegExp(`^\\d{${need}}\\d?$`).test(v)) return {err:`숫자 ${need}자리(또는 체크 숫자까지 ${n}자리)를 넣어 주세요`};
+  const b=v.slice(0,need), c=chk(b); if(v.length===n&&+v[n-1]!==c) return {err:`체크 숫자가 맞지 않아요. 마지막 자리는 ${c} 이어야 해요(${b}${c})`};
+  const d=(b+c).split('').map(Number); let bits='101';
+  if(n===13){ for(let i=0;i<6;i++) bits+=(PAR[d[0]][i]==='L'?L:G)[d[i+1]]; bits+='01010'; for(let i=7;i<13;i++) bits+=R[d[i]]; }
+  else { for(let i=0;i<4;i++) bits+=L[d[i]]; bits+='01010'; for(let i=4;i<8;i++) bits+=R[d[i]]; }
+  bits+='101'; return {bits,code:b+c,auto:v.length===need?c:null};
+}
+function c128(v){ if(!v.length) return {err:'글자를 넣어 주세요'}; if(v.length>60) return {err:'60글자까지 넣을 수 있어요'};
+  let codes; if(/^\d+$/.test(v)&&v.length%2===0&&v.length>=4){ codes=[105]; for(let i=0;i<v.length;i+=2) codes.push(+v.substr(i,2)); }
+  else { if(!/^[\x20-\x7e]+$/.test(v)) return {err:'Code128 은 영문·숫자·기호(키보드 기본 글자)만 넣을 수 있어요. 한글은 QR코드를 쓰세요'}; codes=[104]; for(const ch of v) codes.push(ch.charCodeAt(0)-32); }
+  let s=codes[0]; for(let i=1;i<codes.length;i++) s+=codes[i]*i; codes.push(s%103); codes.push(106);
+  let bits=''; for(const c of codes){ const p=C128[c]; for(let k=0;k<p.length;k++) bits+=(k%2?'0':'1').repeat(+p[k]); }
+  return {bits,code:v};
+}
+let last=null;
+function draw(){ const ty=$('ty').value, v=$('tx').value.trim(), m=+$('mw').value, h=+$('hh').value, show=$('sh').value==='1';
+  const r= ty==='c128'?c128(v): ean(v.replace(/[\s-]/g,''), ty==='ean13'?13:8);
+  if(r.err){ $('msg').textContent='⚠️ '+r.err; $('svgBox').innerHTML=''; last=null; return; }
+  $('msg').textContent= r.auto!=null&&r.auto!==undefined?`체크 숫자 ${r.auto} 를 붙였어요 → ${r.code}`:'바코드를 만들었어요.';
+  const q=(ty==='c128'?10:ty==='ean13'?11:7)*m, W=r.bits.length*m+q*2, fs=Math.max(12,m*6), H=h+(show?fs+8:0)+20;
+  let rects=''; for(let i=0;i<r.bits.length;){ if(r.bits[i]==='1'){ let j=i; while(r.bits[j]==='1') j++; rects+=`<rect x="${q+i*m}" y="10" width="${(j-i)*m}" height="${h}"/>`; i=j; } else i++; }
+  const text=show?`<text x="${W/2}" y="${h+10+fs+2}" font-family="Consolas,Menlo,monospace" font-size="${fs}" text-anchor="middle">${r.code.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`:'';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#fff"/><g fill="#000">${rects}</g>${text}</svg>`;
+  $('svgBox').innerHTML=svg; last={svg,W,H,name:`barcode-${r.code.replace(/[^\w-]/g,'_').slice(0,30)}`};
+}
+function dl(href,name){ const a=document.createElement('a'); a.href=href; a.download=name; a.click(); }
+$('svg').onclick=()=>{ if(!last) return; const u=URL.createObjectURL(new Blob([last.svg],{type:'image/svg+xml'})); dl(u,last.name+'.svg'); setTimeout(()=>URL.revokeObjectURL(u),4000); };
+$('png').onclick=()=>{ if(!last) return; const im=new Image(), s=2; im.onload=()=>{ const c=document.createElement('canvas'); c.width=last.W*s; c.height=last.H*s; const x=c.getContext('2d'); x.imageSmoothingEnabled=false; x.drawImage(im,0,0,c.width,c.height); c.toBlob(b=>{ const u=URL.createObjectURL(b); dl(u,last.name+'.png'); setTimeout(()=>URL.revokeObjectURL(u),4000); }); };
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(last.svg); if(typeof gtag==='function') gtag('event','barcode_made',{type:$('ty').value}); };
+$('ty').onchange=()=>{ const t=$('ty').value; $('txl').textContent= t==='ean13'?'숫자 12자리(13번째 체크 숫자는 자동)': t==='ean8'?'숫자 7자리(8번째 체크 숫자는 자동)':'영문·숫자·기호 (예: ABC-123)'; $('tx').value= t==='ean13'?'880123456789': t==='ean8'?'1234567':'DAILY-2026'; $('tx').inputMode= t==='c128'?'text':'numeric'; draw(); };
+['tx','mw','hh','sh'].forEach(id=>$(id).addEventListener('input',draw)); draw();
+</script>
+
+</body>
+</html>

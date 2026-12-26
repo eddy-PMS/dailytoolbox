@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>키보드 테스트 — 키보드 키 입력 확인, 고장 키·동시 입력 수 테스트</title>
+<meta name="description" content="키보드 테스트로 누른 키를 화면 자판에서 바로 확인하세요. 한 번 눌린 키는 초록색으로 남아 고장 난 키를 찾기 쉽고, 동시 입력(키 롤오버) 수와 키 코드도 보여 줘요.">
+<meta name="keywords" content="키보드 테스트, 키보드테스트, 키보드 입력 확인, 키보드 고장 확인, 키 롤오버 테스트, 동시입력 테스트, 키보드 체크">
+<link rel="canonical" href="https://dailyfreetoolbox.com/keyboard-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키보드 테스트 — 키보드 키 입력 확인, 고장 키·동시 입력 수 테스트">
+<meta property="og:description" content="키보드 테스트로 누른 키를 화면 자판에서 바로 확인하세요. 한 번 눌린 키는 초록색으로 남아 고장 난 키를 찾기 쉽고, 동시 입력(키 롤오버) 수와 키 코드도 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/keyboard-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-keyboard-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "키보드 테스트", "url": "https://dailyfreetoolbox.com/keyboard-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "키보드 테스트로 누른 키를 화면 자판에서 바로 확인하세요. 한 번 눌린 키는 초록색으로 남아 고장 난 키를 찾기 쉽고, 동시 입력(키 롤오버) 수와 키 코드도 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.kb{display:inline-flex;flex-direction:column;gap:4px;min-width:720px;user-select:none}
+.kr{display:flex;gap:4px}
+.k{height:40px;min-width:40px;border:1px solid #cfd5df;border-radius:6px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.1;color:#333;box-shadow:0 2px 0 #cfd5df;transition:background .05s}
+.k small{font-size:11px;color:#8a93a3}
+.k.done{background:#dff5e3;border-color:#7cc68a;box-shadow:0 2px 0 #7cc68a}
+.k.down{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:none;transform:translateY(2px)}
+.k.down small{color:#e6ecff}
+.gap{width:14px}
+.kstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.kstat div{border:1px solid #e3e7ee;border-radius:10px;padding:8px;text-align:center}
+.kstat b{display:block;font-size:20px}
+.kstat small{color:var(--ink-soft)}
+#trap{position:absolute;left:-9999px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "한/영 키나 한자 키가 초록색이 안 돼요.", "acceptedAnswer": {"@type": "Answer", "text": "운영체제나 키보드에 따라 한/영·한자 키가 브라우저에 다른 이름으로 전달되거나 아예 전달되지 않아요. 아래 안내 줄에 key·code 값이 나오면 신호는 온 거예요."}}, {"@type": "Question", "name": "누를 때 페이지가 스크롤되거나 다른 동작을 해요.", "acceptedAnswer": {"@type": "Answer", "text": "스페이스·방향키·Tab 등은 기본 동작을 막아 두었어요. 다만 F5(새로고침)·F11(전체 화면)·F12(개발자 도구)는 막지 않았으니 누를 때 주의하세요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "블루투스·USB로 연결한 실물 키보드는 확인할 수 있어요. 화면에 뜨는 가상 키보드는 키 신호 방식이 달라 이 테스트에 맞지 않아요."}}, {"@type": "Question", "name": "맥 키보드도 확인할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Command·Option 키는 화면 자판의 Win·Alt 자리로 표시돼요. 나머지 키는 같은 자리에서 확인하면 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>키보드 테스트</nav>
+  <h1><img class="h1ic" src="/icons/keyboard-test.webp" width="32" height="32" alt="">키보드 테스트 · 고장 키 찾기</h1>
+  <p class="sub">화면을 한 번 누른 뒤 키보드를 눌러 보세요. 눌린 키는 파랗게, 확인된 키는 초록색으로 남아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="kstat"><div><b id="cnt">0</b><small>확인한 키</small></div><div><b id="now">0</b><small>지금 동시에 누름</small></div><div><b id="max">0</b><small>최대 동시 입력</small></div><div><b id="last">-</b><small>마지막 키</small></div></div>
+    <div class="kbwrap"><div class="kb" id="kb"></div></div>
+    <div class="btn-row"><button class="btn-ghost" id="ko" type="button">한글 자모 표시 켜기</button><button class="btn-ghost" id="rs" type="button">처음부터</button></div>
+    <p class="note" id="info">이 화면을 누른 뒤 키보드의 키를 하나씩 눌러 보세요. 눌린 키는 파랗게, 한 번이라도 눌린 키는 초록색으로 남아요. 초록이 안 되는 키가 있으면 그 키가 신호를 보내지 않는 거예요.</p>
+    <input id="trap" aria-hidden="true" tabindex="-1">
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>키보드 테스트 하는 법</h2>
+<p>이 페이지를 연 채로 키보드의 키를 왼쪽 위부터 차례로 눌러 보세요. 누르는 동안은 파란색, 뗀 뒤에는 초록색으로 남아서 아직 안 눌러 본 키와 신호가 안 오는 키를 한눈에 구분할 수 있어요. 위쪽 숫자는 확인한 키 개수, 지금 동시에 누르고 있는 키 수, 지금까지 가장 많이 동시에 눌린 수예요.</p>
+<h2>동시 입력(키 롤오버) 확인</h2>
+<p>게임이나 빠른 타자에서는 여러 키를 한꺼번에 눌러도 모두 인식되는지가 중요해요. 손가락으로 여러 키를 동시에 눌렀을 때 '최대 동시 입력' 숫자가 누른 개수보다 작으면 그 조합에서 일부 키가 무시된 거예요. 저렴한 키보드는 특정 조합에서 2~3개까지만 인식되기도 하고, 게이밍 키보드는 대부분 그보다 많이 인식해요.</p>
+<h2>안 눌리는 키가 있을 때</h2>
+<p>한 키만 초록색이 안 되면 그 키 스위치나 키캡 밑 이물질이 원인인 경우가 많아요. 줄 전체가 안 되면 연결이나 회로 문제일 수 있어요. 노트북은 Fn 키와 함께 눌러야 동작하는 키가 있고, Win·한/영·PrtSc처럼 운영체제가 먼저 가져가는 키는 브라우저까지 신호가 오지 않을 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>한/영 키나 한자 키가 초록색이 안 돼요.</summary><p>운영체제나 키보드에 따라 한/영·한자 키가 브라우저에 다른 이름으로 전달되거나 아예 전달되지 않아요. 아래 안내 줄에 key·code 값이 나오면 신호는 온 거예요.</p></details><details><summary>누를 때 페이지가 스크롤되거나 다른 동작을 해요.</summary><p>스페이스·방향키·Tab 등은 기본 동작을 막아 두었어요. 다만 F5(새로고침)·F11(전체 화면)·F12(개발자 도구)는 막지 않았으니 누를 때 주의하세요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>블루투스·USB로 연결한 실물 키보드는 확인할 수 있어요. 화면에 뜨는 가상 키보드는 키 신호 방식이 달라 이 테스트에 맞지 않아요.</p></details><details><summary>맥 키보드도 확인할 수 있나요?</summary><p>Command·Option 키는 화면 자판의 Win·Alt 자리로 표시돼요. 나머지 키는 같은 자리에서 확인하면 돼요.</p></details></section>
+  <footer>키 신호는 브라우저가 받는 keydown·keyup 기준이에요. 서버로 아무것도 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// [code, 표시, 너비(배수), 한글]
+const ROWS=[
+ [['Escape','Esc'],['gap'],['F1','F1'],['F2','F2'],['F3','F3'],['F4','F4'],['gap'],['F5','F5'],['F6','F6'],['F7','F7'],['F8','F8'],['gap'],['F9','F9'],['F10','F10'],['F11','F11'],['F12','F12']],
+ [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Backspace',2]],
+ [['Tab','Tab',1.5],['KeyQ','Q',1,'ㅂ'],['KeyW','W',1,'ㅈ'],['KeyE','E',1,'ㄷ'],['KeyR','R',1,'ㄱ'],['KeyT','T',1,'ㅅ'],['KeyY','Y',1,'ㅛ'],['KeyU','U',1,'ㅕ'],['KeyI','I',1,'ㅑ'],['KeyO','O',1,'ㅐ'],['KeyP','P',1,'ㅔ'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.5]],
+ [['CapsLock','Caps',1.8],['KeyA','A',1,'ㅁ'],['KeyS','S',1,'ㄴ'],['KeyD','D',1,'ㅇ'],['KeyF','F',1,'ㄹ'],['KeyG','G',1,'ㅎ'],['KeyH','H',1,'ㅗ'],['KeyJ','J',1,'ㅓ'],['KeyK','K',1,'ㅏ'],['KeyL','L',1,'ㅣ'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+ [['ShiftLeft','Shift',2.4],['KeyZ','Z',1,'ㅋ'],['KeyX','X',1,'ㅌ'],['KeyC','C',1,'ㅊ'],['KeyV','V',1,'ㅍ'],['KeyB','B',1,'ㅠ'],['KeyN','N',1,'ㅜ'],['KeyM','M',1,'ㅡ'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.8]],
+ [['ControlLeft','Ctrl',1.4],['MetaLeft','Win',1.2],['AltLeft','Alt',1.2],['Lang2','한자',1.2],['Space','Space',5.2],['Lang1','한/영',1.4],['AltRight','Alt',1.2],['ContextMenu','Menu',1.2],['ControlRight','Ctrl',1.4]],
+ [['Insert','Ins'],['Home','Home'],['PageUp','PgUp'],['gap'],['Delete','Del'],['End','End'],['PageDown','PgDn'],['gap'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→'],['gap'],['PrintScreen','PrtSc'],['ScrollLock','ScrLk'],['Pause','Pause']],
+ [['NumLock','Num'],['NumpadDivide','/'],['NumpadMultiply','*'],['NumpadSubtract','-'],['NumpadAdd','+'],['NumpadEnter','Enter',1.4],['NumpadDecimal','.'],['Numpad0','0'],['Numpad1','1'],['Numpad2','2'],['Numpad3','3'],['Numpad4','4'],['Numpad5','5'],['Numpad6','6'],['Numpad7','7'],['Numpad8','8'],['Numpad9','9']]
+];
+let ko=false; const el={}, done=new Set(), down=new Set(); let max=0;
+function build(){
+  $('kb').innerHTML=ROWS.map(r=>'<div class="kr">'+r.map(k=>k[0]==='gap'?'<span class="gap"></span>':`<div class="k" data-c="${k[0]}" style="width:${(k[2]||1)*40+((k[2]||1)-1)*4}px">${ko&&k[3]?k[3]+'<small>'+k[1]+'</small>':k[1]}</div>`).join('')+'</div>').join('');
+  document.querySelectorAll('.k').forEach(e=>{ el[e.dataset.c]=e; if(done.has(e.dataset.c)) e.classList.add('done'); });
+}
+function stat(){ $('cnt').textContent=done.size; $('now').textContent=down.size; $('max').textContent=max; }
+function kd(e){
+  const c=e.code||e.key; if(!c) return;
+  if(!['F5','F11','F12'].includes(c)) e.preventDefault();
+  down.add(c); done.add(c); max=Math.max(max,down.size);
+  if(el[c]){ el[c].classList.add('down','done'); }
+  $('last').textContent= e.key===' '?'Space':(e.key.length>8?e.key.slice(0,8):e.key);
+  $('info').textContent=`key: ${e.key===' '?'(space)':e.key} · code: ${e.code||'-'} · keyCode: ${e.keyCode}${el[c]?'':' · 화면 자판에 없는 키예요'}`;
+  stat();
+}
+function ku(e){ const c=e.code||e.key; down.delete(c); if(el[c]) el[c].classList.remove('down'); if(c==='PrintScreen'&&el[c]){ done.add(c); el[c].classList.add('done'); } stat(); }
+window.addEventListener('keydown',kd); window.addEventListener('keyup',ku);
+window.addEventListener('blur',()=>{ down.forEach(c=>el[c]&&el[c].classList.remove('down')); down.clear(); stat(); });
+$('ko').onclick=()=>{ ko=!ko; $('ko').textContent= ko?'한글 자모 표시 끄기':'한글 자모 표시 켜기'; build(); };
+$('rs').onclick=()=>{ done.clear(); down.clear(); max=0; build(); stat(); $('last').textContent='-'; };
+build(); stat();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>불량화소 테스트 — 모니터·휴대폰 화면 데드픽셀 찾기, 전체화면 단색</title>
+<meta name="description" content="불량화소 테스트로 모니터·노트북·휴대폰 화면을 검정·흰색·빨강·초록·파랑 단색으로 가득 채워 데드픽셀과 핫픽셀을 찾으세요. 누르거나 방향키로 색을 넘겨요.">
+<meta name="keywords" content="불량화소 테스트, 불량화소, 데드픽셀 테스트, 모니터 불량화소, 핫픽셀 테스트, 모니터 테스트, 화면 불량 확인">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dead-pixel">
+<meta property="og:type" content="website">
+<meta property="og:title" content="불량화소 테스트 — 모니터·휴대폰 화면 데드픽셀 찾기, 전체화면 단색">
+<meta property="og:description" content="불량화소 테스트로 모니터·노트북·휴대폰 화면을 검정·흰색·빨강·초록·파랑 단색으로 가득 채워 데드픽셀과 핫픽셀을 찾으세요. 누르거나 방향키로 색을 넘겨요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dead-pixel">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-dead-pixel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "불량화소 테스트", "url": "https://dailyfreetoolbox.com/dead-pixel", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "불량화소 테스트로 모니터·노트북·휴대폰 화면을 검정·흰색·빨강·초록·파랑 단색으로 가득 채워 데드픽셀과 핫픽셀을 찾으세요. 누르거나 방향키로 색을 넘겨요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+#fs{position:fixed;inset:0;z-index:99999;cursor:none;display:none}
+#fs.on{display:block}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:opacity .6s;z-index:100000;text-align:center;pointer-events:none}
+.cols{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cols span{width:34px;height:34px;border-radius:6px;border:1px solid #ccc}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "휴대폰 화면도 테스트할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰에서 시작하면 화면 전체가 단색으로 바뀌고 화면을 눌러 색을 넘길 수 있어요. 아이폰 사파리는 전체화면을 지원하지 않아 주소창이 남을 수 있으니, 화면을 가로로 돌려 보세요."}}, {"@type": "Question", "name": "먼지와 불량화소는 어떻게 구별하나요?", "acceptedAnswer": {"@type": "Answer", "text": "천으로 닦아도 그대로이고, 색을 바꿔도 같은 자리에 있으면 불량화소일 가능성이 높아요. 먼지는 닦으면 없어지거나 보는 각도에 따라 달라 보여요."}}, {"@type": "Question", "name": "불량화소를 고칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "데드픽셀은 대개 고칠 수 없어요. 핫픽셀은 색을 빠르게 바꾸는 영상으로 풀린다는 이야기도 있지만 확실하지 않아요. 보증 기간이면 교환·수리를 먼저 알아보세요."}}, {"@type": "Question", "name": "검정 화면 가장자리가 밝아요.", "acceptedAnswer": {"@type": "Answer", "text": "LCD 모니터의 빛샘일 수 있어요. 어두운 방에서 밝기를 최대로 하면 더 잘 보여요. 어느 정도 빛샘은 LCD 특성으로 정상 범위로 보기도 해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>불량화소 테스트</nav>
+  <h1><img class="h1ic" src="/icons/dead-pixel.webp" width="32" height="32" alt="">불량화소 테스트 · 모니터 데드픽셀 찾기</h1>
+  <p class="sub">「시작」을 누르면 화면이 단색으로 가득 차요. 누르거나 → 키로 다음 색으로 넘기세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="cols" id="cols" aria-hidden="true"></div>
+    <div class="row3" style="margin-top:12px"><div class="field"><label for="auto">자동 넘기기</label><select id="auto"><option value="0">안 함(눌러서 넘김)</option><option value="3">3초마다</option><option value="5">5초마다</option></select></div></div>
+    <div class="btn-row"><button class="btn" id="go" type="button">전체화면으로 시작</button></div>
+    <p class="note">화면을 깨끗이 닦고, 각 색에서 화면 구석구석을 천천히 보세요. 끝내려면 Esc 를 누르거나 화면을 길게(1초) 누르세요.</p>
+  </div>
+  <div id="fs" role="dialog" aria-label="단색 테스트 화면"></div><div id="hint" style="opacity:0"></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>불량화소 찾는 법</h2>
+<p>화면을 부드러운 천으로 닦아 먼지를 없앤 뒤 「전체화면으로 시작」을 누르세요. 화면이 한 가지 색으로 가득 차면 구석까지 천천히 훑어보세요. 화면을 누르거나 → 키를 누르면 다음 색으로, 왼쪽 끝을 누르거나 ← 키를 누르면 이전 색으로 가요. 끝낼 때는 Esc 를 누르거나 화면을 1초 길게 누르면 돼요.</p>
+<h2>무엇을 찾나요</h2>
+<p><b>데드픽셀</b>은 늘 꺼져 있어 흰색·밝은 색 화면에서 검은 점으로 보여요. <b>핫픽셀(스턱픽셀)</b>은 늘 켜져 있어 검정 화면에서 밝은 점이나 빨강·초록·파랑 점으로 보여요. 검정 화면에서 가장자리가 뿌옇게 밝으면 빛샘, 회색 화면에서 얼룩이 보이면 밝기 고르지 않음(멍)일 수 있어요.</p>
+<h2>찾았다면</h2>
+<p>새로 산 모니터·노트북이라면 사진을 찍어 두고 판매처·제조사의 불량화소 교환 기준을 확인하세요. 기준(몇 개부터 교환)은 제조사와 제품 등급마다 달라요. 핫픽셀은 시간이 지나며 저절로 풀리기도 해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>휴대폰 화면도 테스트할 수 있나요?</summary><p>네. 휴대폰에서 시작하면 화면 전체가 단색으로 바뀌고 화면을 눌러 색을 넘길 수 있어요. 아이폰 사파리는 전체화면을 지원하지 않아 주소창이 남을 수 있으니, 화면을 가로로 돌려 보세요.</p></details><details><summary>먼지와 불량화소는 어떻게 구별하나요?</summary><p>천으로 닦아도 그대로이고, 색을 바꿔도 같은 자리에 있으면 불량화소일 가능성이 높아요. 먼지는 닦으면 없어지거나 보는 각도에 따라 달라 보여요.</p></details><details><summary>불량화소를 고칠 수 있나요?</summary><p>데드픽셀은 대개 고칠 수 없어요. 핫픽셀은 색을 빠르게 바꾸는 영상으로 풀린다는 이야기도 있지만 확실하지 않아요. 보증 기간이면 교환·수리를 먼저 알아보세요.</p></details><details><summary>검정 화면 가장자리가 밝아요.</summary><p>LCD 모니터의 빛샘일 수 있어요. 어두운 방에서 밝기를 최대로 하면 더 잘 보여요. 어느 정도 빛샘은 LCD 특성으로 정상 범위로 보기도 해요.</p></details></section>
+  <footer>화면 색만 바꾸는 도구예요. 아무 정보도 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=[['#000000','검정','밝게 빛나는 점(핫픽셀·빛샘)'],['#ffffff','흰색','검은 점(데드픽셀)·얼룩'],['#ff0000','빨강','검은 점이나 다른 색 점'],['#00ff00','초록','검은 점이나 다른 색 점'],['#0000ff','파랑','검은 점이나 다른 색 점'],['#808080','회색','얼룩·밝기 차이'],['#00ffff','청록','다른 색 점'],['#ff00ff','자홍','다른 색 점'],['#ffff00','노랑','다른 색 점']];
+let i=0, on=false, at=null, ht=null, press=null;
+$('cols').innerHTML=C.map(c=>`<span style="background:${c[0]}" title="${c[1]}"></span>`).join('');
+function hint(t){ $('hint').textContent=t; $('hint').style.opacity=1; clearTimeout(ht); ht=setTimeout(()=>$('hint').style.opacity=0,2200); }
+function show(){ $('fs').style.background=C[i][0]; hint(`${i+1}/${C.length} ${C[i][1]} — ${C[i][2]} 찾기 · 누르거나 → 로 다음, Esc 로 끝`); }
+function next(d=1){ i=(i+d+C.length)%C.length; show(); }
+function open(){ on=true; i=0; $('fs').classList.add('on'); show(); const el=document.documentElement; (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el); const a=+$('auto').value; if(a) at=setInterval(()=>next(),a*1000); if(typeof gtag==='function') gtag('event','dead_pixel_start',{}); }
+function close(){ if(!on) return; on=false; clearInterval(at); $('fs').classList.remove('on'); $('hint').style.opacity=0; if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+$('go').onclick=open;
+$('fs').addEventListener('pointerdown',e=>{ press=setTimeout(()=>{ press=null; close(); },1000); });
+$('fs').addEventListener('pointerup',e=>{ if(press){ clearTimeout(press); press=null; next(e.clientX<innerWidth*0.25?-1:1); } });
+document.addEventListener('keydown',e=>{ if(!on) return; if(e.key==='Escape') close(); else if(['ArrowRight',' ','Enter','ArrowDown'].includes(e.key)){ e.preventDefault(); next(); } else if(['ArrowLeft','ArrowUp'].includes(e.key)){ e.preventDefault(); next(-1); } });
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&on) close(); });
+</script>
+
+</body>
+</html>

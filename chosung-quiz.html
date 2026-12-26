@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>초성퀴즈 — 음식·동물·속담·사자성어 초성 문제, 내 문제 만들어 공유</title>
+<meta name="description" content="초성퀴즈로 ㄱㅊㅉㄱ 처럼 초성만 보고 단어를 맞혀 보세요. 음식·동물·나라·속담·사자성어 주제별 문제와 힌트, 시간 제한이 있고, 내가 만든 문제를 링크로 친구에게 보낼 수 있어요.">
+<meta name="keywords" content="초성퀴즈, 초성 퀴즈, 초성게임, 초성 문제, 초성퀴즈 만들기, 속담 초성퀴즈, 사자성어 초성퀴즈">
+<link rel="canonical" href="https://dailyfreetoolbox.com/chosung-quiz">
+<meta property="og:type" content="website">
+<meta property="og:title" content="초성퀴즈 — 음식·동물·속담·사자성어 초성 문제, 내 문제 만들어 공유">
+<meta property="og:description" content="초성퀴즈로 ㄱㅊㅉㄱ 처럼 초성만 보고 단어를 맞혀 보세요. 음식·동물·나라·속담·사자성어 주제별 문제와 힌트, 시간 제한이 있고, 내가 만든 문제를 링크로 친구에게 보낼 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/chosung-quiz">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-chosung-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "초성퀴즈", "url": "https://dailyfreetoolbox.com/chosung-quiz", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "초성퀴즈로 ㄱㅊㅉㄱ 처럼 초성만 보고 단어를 맞혀 보세요. 음식·동물·나라·속담·사자성어 주제별 문제와 힌트, 시간 제한이 있고, 내가 만든 문제를 링크로 친구에게 보낼 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:18px;min-height:28px;margin:8px 0}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+
+.q{font-size:clamp(30px,10vw,52px);font-weight:800;text-align:center;letter-spacing:6px;margin:14px 0 6px;word-break:keep-all;line-height:1.3}
+.q.sm{font-size:clamp(20px,6vw,30px);letter-spacing:3px}
+.hint{text-align:center;color:var(--ink-soft);min-height:22px}
+.bar{height:8px;background:#e9edf3;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent);transition:width .2s linear}
+.ans{display:flex;gap:8px;margin-top:10px}.ans input{flex:1;min-width:0;font-size:18px}
+textarea{width:100%;min-height:120px;font-family:inherit;font-size:15px;padding:10px;border:1px solid #dfe3ea;border-radius:8px;box-sizing:border-box}
+.share{display:flex;gap:6px;margin-top:8px}.share input{flex:1;min-width:0;font-size:13px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "띄어쓰기를 틀리면 오답인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 띄어쓰기는 빼고 글자만 비교해요. 속담도 붙여 써도 정답이에요."}}, {"@type": "Question", "name": "공유 링크에 문제가 서버에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 문제는 링크 주소(# 뒤)에 담겨 있고 서버로 보내지 않아요. 링크를 받은 사람만 볼 수 있어요."}}, {"@type": "Question", "name": "내 문제는 몇 개까지 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "100개까지 넣을 수 있어요. 문제 수에서 고른 개수만큼 무작위로 나와요."}}, {"@type": "Question", "name": "영어 단어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "초성은 한글에만 있어서 한글 단어로 넣어 주세요. 한글이 없는 줄은 빼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>초성퀴즈</nav>
+  <h1><img class="h1ic" src="/icons/chosung-quiz.webp" width="32" height="32" alt="">초성퀴즈 · 초성 보고 단어 맞히기</h1>
+  <p class="sub">초성만 보고 단어를 맞혀요. 주제를 고르거나 직접 문제를 만들어 공유할 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card" id="setup">
+    <div class="row3"><div class="field"><label for="topic">주제</label><select id="topic"><option>음식</option><option>동물</option><option>나라</option><option>속담</option><option>사자성어</option><option>과일·채소</option><option value="__all">전체 섞기</option><option value="__mine">내가 만든 문제</option></select></div>
+    <div class="field"><label for="cnt">문제 수</label><select id="cnt"><option>5</option><option selected>10</option><option>20</option></select></div>
+    <div class="field"><label for="sec">문제당 시간</label><select id="sec"><option value="0">제한 없음</option><option value="15">15초</option><option value="30" selected>30초</option><option value="60">60초</option></select></div></div>
+    <div id="mineBox" class="hide"><div class="field"><label for="mine">내 문제(한 줄에 하나, 띄어쓰기 그대로 · 힌트는 | 뒤에. 예: 비빔밥|밥 위에 나물)</label><textarea id="mine" placeholder="세종대왕|한글을 만든 왕&#10;이순신|거북선"></textarea></div>
+      <div class="btn-row"><button class="btn-ghost" id="mkLink" type="button">공유 링크 만들기</button></div><div class="share hide" id="shareBox"><input id="link" readonly aria-label="공유 링크"><button class="btn-ghost" id="cp" type="button">복사</button></div></div>
+    <div class="btn-row"><button class="btn" id="start" type="button">시작</button></div>
+  </div>
+  <div class="card hide" id="play">
+    <div class="stat" id="stat"></div>
+    <div class="bar"><i id="tb"></i></div>
+    <div class="q" id="q"></div>
+    <div class="hint" id="hint"></div>
+    <div class="ans"><input id="a" autocomplete="off" aria-label="정답 입력" placeholder="정답 입력 후 Enter"><button class="btn" id="ok" type="button">확인</button></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="hb" type="button">힌트</button><button class="btn-ghost" id="skip" type="button">넘기기</button><button class="btn-ghost" id="quit" type="button">그만하기</button></div>
+  </div>
+  <div class="card hide" id="end"><div class="msg" id="score"></div><div id="review" class="note"></div><div class="btn-row" style="justify-content:center"><button class="btn" id="re" type="button">다시 하기</button></div></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/sentence"><img class="sic" src="/icons/sentence.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>문장 구조 분석</span></a><a href="/level-test"><img class="sic" src="/icons/level-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영어 레벨 테스트</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>초성퀴즈 하는 법</h2>
+<p>주제와 문제 수, 문제당 시간을 고르고 「시작」을 누르면 단어의 초성(첫 자음)만 나와요. 예를 들어 「ㄱㅊㅉㄱ」는 김치찌개예요. 정답을 입력하고 Enter 를 누르면 바로 채점해요. 띄어쓰기는 틀려도 괜찮아요. 막히면 「힌트」를 눌러 앞 글자부터 한 글자씩 열 수 있고, 힌트 없이 맞히면 10점, 힌트를 쓰면 5점이에요.</p>
+<h2>내 문제 만들어 공유하기</h2>
+<p>주제에서 「내가 만든 문제」를 고르고 한 줄에 하나씩 단어를 넣으세요. 「세종대왕|한글을 만든 왕」처럼 | 뒤에 힌트를 붙일 수 있어요. 「공유 링크 만들기」를 누르면 문제가 담긴 주소가 만들어져요. 이 주소를 카톡으로 보내면 친구가 열자마자 같은 문제로 퀴즈를 풀 수 있어요. 문제는 주소 안에만 담기고 서버에 저장하지 않아요.</p>
+<h2>수업·모임에서 쓰기</h2>
+<p>속담·사자성어 주제는 국어 공부에, 나라·동물 주제는 아이들 놀이에 좋아요. 화면을 TV나 프로젝터에 띄우고 시간 제한을 걸면 팀 대항 게임으로도 할 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>띄어쓰기를 틀리면 오답인가요?</summary><p>아니요. 띄어쓰기는 빼고 글자만 비교해요. 속담도 붙여 써도 정답이에요.</p></details><details><summary>공유 링크에 문제가 서버에 저장되나요?</summary><p>아니요. 문제는 링크 주소(# 뒤)에 담겨 있고 서버로 보내지 않아요. 링크를 받은 사람만 볼 수 있어요.</p></details><details><summary>내 문제는 몇 개까지 넣을 수 있나요?</summary><p>100개까지 넣을 수 있어요. 문제 수에서 고른 개수만큼 무작위로 나와요.</p></details><details><summary>영어 단어도 되나요?</summary><p>초성은 한글에만 있어서 한글 단어로 넣어 주세요. 한글이 없는 줄은 빼요.</p></details></section>
+  <footer>내 문제는 이 기기와 링크 주소에만 담겨요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const QUIZ={"음식": ["김치찌개", "된장찌개", "떡볶이", "비빔밥", "불고기", "삼겹살", "짜장면", "짬뽕", "탕수육", "냉면", "김밥", "라면", "순대", "만두", "갈비탕", "삼계탕", "부대찌개", "제육볶음", "계란말이", "잡채", "떡국", "칼국수", "수제비", "감자탕", "닭갈비", "족발", "보쌈", "치킨", "피자", "햄버거", "스파게티", "돈가스", "초밥", "우동", "카레", "샌드위치", "아이스크림", "팥빙수", "호떡", "붕어빵"], "동물": ["호랑이", "사자", "코끼리", "기린", "원숭이", "고양이", "강아지", "토끼", "거북이", "다람쥐", "고슴도치", "너구리", "여우", "늑대", "코알라", "판다", "펭귄", "돌고래", "고래", "상어", "문어", "오징어", "낙타", "하마", "코뿔소", "얼룩말", "캥거루", "수달", "부엉이", "독수리", "참새", "비둘기", "앵무새", "공작", "개구리", "악어", "카멜레온", "햄스터", "사슴", "염소"], "나라": ["대한민국", "일본", "중국", "미국", "캐나다", "멕시코", "브라질", "아르헨티나", "영국", "프랑스", "독일", "이탈리아", "스페인", "포르투갈", "네덜란드", "스위스", "스웨덴", "노르웨이", "핀란드", "러시아", "인도", "베트남", "태국", "필리핀", "인도네시아", "말레이시아", "싱가포르", "호주", "뉴질랜드", "이집트", "튀르키예", "그리스", "몽골", "칠레", "페루", "쿠바", "케냐", "덴마크", "폴란드", "오스트리아"], "속담": ["가는 말이 고와야 오는 말이 곱다", "낮말은 새가 듣고 밤말은 쥐가 듣는다", "발 없는 말이 천 리 간다", "세 살 버릇 여든까지 간다", "소 잃고 외양간 고친다", "원숭이도 나무에서 떨어진다", "티끌 모아 태산", "고래 싸움에 새우 등 터진다", "하늘이 무너져도 솟아날 구멍이 있다", "백지장도 맞들면 낫다", "빈 수레가 요란하다", "등잔 밑이 어둡다", "우물 안 개구리", "금강산도 식후경", "누워서 떡 먹기", "돌다리도 두들겨 보고 건너라", "호랑이도 제 말 하면 온다", "꿩 먹고 알 먹고", "까마귀 날자 배 떨어진다", "그림의 떡"], "사자성어": ["일석이조", "동문서답", "작심삼일", "전화위복", "유비무환", "우왕좌왕", "오리무중", "이심전심", "일취월장", "자업자득", "각골난망", "감언이설", "고진감래", "과유불급", "금상첨화", "다다익선", "대기만성", "동병상련", "사필귀정", "새옹지마", "십중팔구", "어부지리", "역지사지", "온고지신", "우공이산", "죽마고우", "청출어람", "침소봉대", "타산지석", "형설지공"], "과일·채소": ["사과", "바나나", "딸기", "수박", "포도", "복숭아", "참외", "자두", "체리", "블루베리", "파인애플", "오렌지", "레몬", "키위", "망고", "석류", "감귤", "배추", "시금치", "양배추", "브로콜리", "당근", "감자", "고구마", "양파", "마늘", "오이", "호박", "가지", "토마토", "버섯", "고추", "상추", "옥수수", "콩나물", "연근", "우엉", "아스파라거스", "파프리카", "대파"]};
+
+const $=id=>document.getElementById(id);
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(c=>{ const k=c.charCodeAt(0)-0xAC00; return k>=0&&k<11172?CHO[Math.floor(k/588)]:c; }).join('');
+const norm=s=>s.replace(/\s+/g,'');
+let qs=[], qi=0, score=0, hints=0, tm=null, left=0, log=[], shown=0;
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64d(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return decodeURIComponent(escape(atob(s))); }
+function mineList(){ return $('mine').value.split('\n').map(l=>l.trim()).filter(l=>/[가-힣]/.test(l)).slice(0,100).map(l=>{ const [w,h]=l.split('|'); return {w:w.trim(),h:(h||'').trim()}; }).filter(x=>x.w); }
+function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function build(){ const t=$('topic').value; let list;
+  if(t==='__mine') list=mineList(); else if(t==='__all') list=Object.entries(QUIZ).flatMap(([k,v])=>v.map(w=>({w,t:k}))); else list=QUIZ[t].map(w=>({w,t}));
+  return shuf(list).slice(0,+$('cnt').value); }
+function show(){ const x=qs[qi]; shown=0; $('q').textContent=cho(x.w); $('q').classList.toggle('sm',x.w.length>8); $('hint').textContent= x.t?`주제: ${x.t} · ${norm(x.w).length}글자`:`${norm(x.w).length}글자`;
+  $('a').value=''; $('msg').textContent=''; $('a').focus(); $('stat').innerHTML=`<span>${qi+1} / ${qs.length}</span><span>점수 ${score}</span>`;
+  clearInterval(tm); const s=+$('sec').value; if(s){ left=s*10; $('tb').style.width='100%'; tm=setInterval(()=>{ left--; $('tb').style.width=(left/(s*10)*100)+'%'; if(left<=0){ clearInterval(tm); next(false,'시간 끝'); } },100); } else $('tb').style.width='0'; }
+function next(ok,why){ clearInterval(tm); const x=qs[qi]; log.push({w:x.w,ok}); if(ok){ score+= shown?5:10; }
+  $('msg').innerHTML= ok?'⭕ 정답!':`❌ ${why||''} 정답은 <b>${x.w}</b>`; qi++; setTimeout(()=>{ if(qi>=qs.length) end(); else show(); }, ok?700:1500); }
+function check(){ const v=norm($('a').value); if(!v) return; if(v===norm(qs[qi].w)) next(true); else { $('msg').textContent='❌ 아니에요. 다시 해 보세요'; $('a').select(); } }
+function end(){ $('play').classList.add('hide'); $('end').classList.remove('hide'); const c=log.filter(l=>l.ok).length;
+  $('score').textContent=`${qs.length}문제 중 ${c}개 정답 · ${score}점`; $('review').innerHTML=log.map(l=>`${l.ok?'⭕':'❌'} ${cho(l.w)} → ${l.w}`).join('<br>'); if(typeof gtag==='function') gtag('event','chosung_end',{topic:$('topic').value,correct:c}); }
+function start(){ qs=build(); if(qs.length<1){ alert('문제가 없어요. 내 문제 칸에 한 줄에 하나씩 단어를 넣어 주세요.'); return; } qi=0; score=0; log=[]; $('setup').classList.add('hide'); $('end').classList.add('hide'); $('play').classList.remove('hide'); show(); }
+$('start').onclick=start; $('re').onclick=()=>{ $('end').classList.add('hide'); $('setup').classList.remove('hide'); };
+$('ok').onclick=check; $('a').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing) check(); });
+$('skip').onclick=()=>next(false,'넘김 ·'); $('quit').onclick=()=>{ clearInterval(tm); end(); };
+$('hb').onclick=()=>{ const x=qs[qi], w=x.w; shown++; const k=Math.min(shown,Math.max(1,norm(w).length-1)); let n=0; $('q').textContent=[...w].map(c=>c===' '?' ':(n++<k?c:cho(c))).join(''); if(x.h) $('hint').textContent='힌트: '+x.h; };
+$('topic').onchange=()=>$('mineBox').classList.toggle('hide',$('topic').value!=='__mine');
+$('mkLink').onclick=()=>{ const l=mineList(); if(!l.length){ alert('문제를 먼저 넣어 주세요'); return; } const u=location.origin+location.pathname.replace(/\.html$/,'')+'#q='+b64e(l.map(x=>x.h?x.w+'|'+x.h:x.w).join('\n')); $('link').value=u; $('shareBox').classList.remove('hide'); };
+$('cp').onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText($('link').value).then(()=>{ $('cp').textContent='복사됨'; }); };
+(function(){ const m=location.hash.match(/#q=([\w-]+)/); if(!m) return; try{ $('mine').value=b64d(m[1]); $('topic').value='__mine'; $('mineBox').classList.remove('hide'); $('cnt').value= String([5,10,20].find(v=>v>=mineList().length)||20); }catch(e){} })();
+</script>
+
+</body>
+</html>

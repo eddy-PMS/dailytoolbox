@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>원고지 작성기 — 글을 원고지 칸에 맞춰 옮기기, 200·400자, 인쇄·PDF</title>
+<meta name="description" content="원고지 작성기로 쓴 글을 원고지 칸에 바로 옮겨 보세요. 문단 첫 칸 비우기, 줄 첫 칸 띄어쓰기 생략, 끝 칸 문장 부호, 숫자·영어 두 자 한 칸 같은 원고지 쓰는 법을 맞춰 200자·400자 원고지로 보여 주고 인쇄할 수 있어요.">
+<meta name="keywords" content="원고지 작성기, 원고지, 원고지 쓰는 법, 원고지 사용법, 원고지 인쇄, 400자 원고지, 원고지 양식">
+<link rel="canonical" href="https://dailyfreetoolbox.com/manuscript-paper">
+<meta property="og:type" content="website">
+<meta property="og:title" content="원고지 작성기 — 글을 원고지 칸에 맞춰 옮기기, 200·400자, 인쇄·PDF">
+<meta property="og:description" content="원고지 작성기로 쓴 글을 원고지 칸에 바로 옮겨 보세요. 문단 첫 칸 비우기, 줄 첫 칸 띄어쓰기 생략, 끝 칸 문장 부호, 숫자·영어 두 자 한 칸 같은 원고지 쓰는 법을 맞춰 200자·400자 원고지로 보여 주고 인쇄할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/manuscript-paper">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-manuscript-paper.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "원고지 작성기", "url": "https://dailyfreetoolbox.com/manuscript-paper", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "원고지 작성기로 쓴 글을 원고지 칸에 바로 옮겨 보세요. 문단 첫 칸 비우기, 줄 첫 칸 띄어쓰기 생략, 끝 칸 문장 부호, 숫자·영어 두 자 한 칸 같은 원고지 쓰는 법을 맞춰 200자·400자 원고지로 보여 주고 인쇄할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.msg{text-align:center;font-weight:700;font-size:18px;min-height:28px;margin:8px 0}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+
+textarea{width:100%;min-height:150px;font-family:inherit;font-size:15px;padding:10px;border:1px solid #dfe3ea;border-radius:8px;box-sizing:border-box;line-height:1.6}
+.pages{margin-top:12px;overflow-x:auto}
+.pg{display:grid;grid-template-columns:repeat(20,1fr);border:2px solid #d26b5c;width:100%;min-width:320px;max-width:640px;margin:0 auto 14px;background:#fff}
+.pg div{aspect-ratio:1;border-right:1px solid #e7a79d;border-bottom:1px solid #e7a79d;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2.6vw,19px);line-height:1;position:relative;font-family:"Nanum Myeongjo","Batang",serif}
+.pg div:nth-child(20n){border-right:0}
+.pg div.rowgap{border-bottom:5px solid #f6dcd7}
+.pg div.p{justify-content:flex-start;padding-left:8%}
+.pg div.p2 span:last-child{position:absolute;right:4%;bottom:6%;font-size:.8em}
+.pgh{text-align:center;font-size:13px;color:var(--ink-soft);margin-bottom:4px}
+.sum{text-align:center;font-weight:700}
+@media print{body *{visibility:hidden}#pages,#pages *{visibility:visible}#pages{position:absolute;left:0;top:0;width:100%}.pg{page-break-after:always;max-width:none;width:180mm;border-color:#c0392b}.pgh{color:#000}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "따옴표는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "따옴표는 한 칸에 써요. 이 도구는 여는 따옴표와 닫는 따옴표를 번갈아 넣어 줘요."}}, {"@type": "Question", "name": "원고지 매수가 글자수 세기와 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 문단 첫 칸, 띄어쓰기 칸, 줄 끝 빈칸까지 실제로 칸을 채워 세서 단순 글자 수로 나눈 값보다 장수가 많을 수 있어요."}}, {"@type": "Question", "name": "대회마다 규칙이 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "원고지 쓰는 법은 큰 틀은 같지만 세부(대화문 줄 바꿈, 숫자 쓰기 등)는 학교·대회마다 다를 수 있어요. 안내문을 우선하세요."}}, {"@type": "Question", "name": "쓴 글이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 글은 이 화면에서만 원고지로 옮기고 어디에도 보내지 않아요. 창을 닫기 전에 인쇄하거나 PDF로 저장하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>원고지 작성기</nav>
+  <h1><img class="h1ic" src="/icons/manuscript-paper.webp" width="32" height="32" alt="">원고지 작성기 · 원고지에 옮겨 쓰기·인쇄</h1>
+  <p class="sub">글을 넣으면 원고지 쓰는 법에 맞춰 칸에 옮겨 줘요. 원고지 매수만 필요하면 글자수 세기를 쓰세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="tx">원고지에 옮길 글(줄을 바꾸면 새 문단)</label><textarea id="tx">우리 동네에는 오래된 느티나무가 있다. 여름이면 사람들이 그늘 아래 모여 이야기를 나눈다.
+할머니께서는 "이 나무는 내가 어릴 때도 이만했단다."라고 말씀하셨다. 나는 그 말이 참 신기했다! 2026년 겨울, 나무는 여전히 그 자리에 서 있다.</textarea></div>
+    <div class="row3"><div class="field"><label for="sz">원고지</label><select id="sz"><option value="200">200자(20×10)</option><option value="400" selected>400자(20×20)</option></select></div>
+    <div class="field"><label for="title">제목(첫 장 맨 위, 비우면 없음)</label><input id="title" value="느티나무"></div>
+    <div class="field"><label for="nm">이름(제목 다음 줄 오른쪽)</label><input id="nm" value=""></div></div>
+    <div class="sum" id="sum"></div>
+    <div class="btn-row"><button class="btn" id="pr" type="button">인쇄·PDF 저장</button></div>
+    <div class="pages" id="pages"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/readability"><img class="sic" src="/icons/readability.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지문 난이도 체커</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/sentence"><img class="sic" src="/icons/sentence.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>문장 구조 분석</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>원고지 쓰는 법 — 이 도구가 맞춰 주는 것</h2>
+<p><b>문단 첫 칸 비우기</b>: 새 문단은 첫 칸을 한 칸 비우고 써요. 글에서 줄을 바꾸면 새 문단으로 봐요. <b>띄어쓰기</b>: 띄어 쓴 자리는 한 칸을 비우고, 줄 첫 칸에 띄어쓰기가 오면 비우지 않고 바로 써요. <b>문장 부호</b>: 마침표·쉼표는 한 칸에 쓰고 그 뒤 칸은 비우지 않아요. 물음표·느낌표 뒤에는 한 칸 띄워요. 문장 부호가 줄의 첫 칸에 오게 되면 앞 줄 마지막 칸에 글자와 함께 써요. <b>숫자·영어 소문자</b>는 두 자를 한 칸에, 대문자는 한 자를 한 칸에 써요. <b>제목</b>은 첫 줄 가운데에, 이름은 다음 줄 오른쪽에 써요.</p>
+<h2>200자·400자 원고지</h2>
+<p>400자 원고지(20칸×20줄)가 가장 흔히 쓰이고, 200자 원고지(20칸×10줄)는 짧은 글이나 학교 과제에 써요. 글이 길면 원고지가 여러 장으로 나뉘어 보여요. 「인쇄·PDF 저장」을 누르면 원고지 칸 그대로 한 장씩 인쇄하거나 PDF로 저장할 수 있어요.</p>
+<h2>글자수 세기와 다른 점</h2>
+<p>원고지 매수만 빨리 알고 싶다면 글자수 세기 도구가 편해요. 이 도구는 실제 원고지 칸에 글자를 하나씩 옮겨 보여 줘서, 원고지에 손으로 옮겨 쓰기 전에 어디서 줄이 바뀌는지 미리 보거나 원고지 모양으로 바로 내야 할 때 써요. 학교·대회마다 세부 규칙이 조금씩 다를 수 있으니 안내문을 함께 확인하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>따옴표는 어떻게 쓰나요?</summary><p>따옴표는 한 칸에 써요. 이 도구는 여는 따옴표와 닫는 따옴표를 번갈아 넣어 줘요.</p></details><details><summary>원고지 매수가 글자수 세기와 달라요.</summary><p>이 도구는 문단 첫 칸, 띄어쓰기 칸, 줄 끝 빈칸까지 실제로 칸을 채워 세서 단순 글자 수로 나눈 값보다 장수가 많을 수 있어요.</p></details><details><summary>대회마다 규칙이 달라요.</summary><p>원고지 쓰는 법은 큰 틀은 같지만 세부(대화문 줄 바꿈, 숫자 쓰기 등)는 학교·대회마다 다를 수 있어요. 안내문을 우선하세요.</p></details><details><summary>쓴 글이 저장되나요?</summary><p>아니요. 글은 이 화면에서만 원고지로 옮기고 어디에도 보내지 않아요. 창을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p></details></section>
+  <footer>글은 이 기기 안에서만 처리해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), COLS=20;
+const PUNCT='.,·:;?!…';
+function layout(text,title,name){ const cells=[]; // 각 칸: {t:문자열, k:'p'|'p2'|''}
+  const pad=()=>{ while(cells.length%COLS) cells.push({t:''}); };
+  if(title.trim()){ const t=[...title.trim()]; const st=Math.max(2,Math.floor((COLS-t.length*1)/2)); for(let i=0;i<st;i++) cells.push({t:''}); t.forEach(c=>cells.push({t:c===' '?'':c})); pad(); }
+  if(name.trim()){ const n=[...name.trim()]; const st=Math.max(0,COLS-n.length-2); for(let i=0;i<st;i++) cells.push({t:''}); n.forEach(c=>cells.push({t:c===' '?'':c})); pad(); if(title.trim()) { for(let i=0;i<COLS;i++) cells.push({t:''}); } }
+  const paras=text.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean);
+  for(const p of paras){ pad(); cells.push({t:''}); // 문단 첫 칸 비움
+    const ch=[...p];
+    for(let i=0;i<ch.length;i++){ let c=ch[i];
+      if(c===' '){ const prev=ch[i-1]; if(cells.length%COLS===0) continue; if(prev&&'.,'.includes(prev)) continue; if(ch[i+1]===' ') continue; cells.push({t:''}); continue; }
+      if(/[0-9a-z]/.test(c)&&/[0-9a-z]/.test(ch[i+1]||'')){ cells.push({t:c+ch[i+1],k:'two'}); i++; continue; }
+      if(PUNCT.includes(c)){ if(cells.length%COLS===0&&cells.length){ const last=cells[cells.length-1]; last.t+=c; last.k='p2'; continue; } cells.push({t:c,k:'p'}); if('?!'.includes(c)&&ch[i+1]===' '){ cells.push({t:''}); i++; } continue; }
+      if(c==='“'||c==='"'){ const open=(cells.filter(x=>x.q).length%2)===0; cells.push({t:open?'“':'”',q:1}); continue; }
+      cells.push({t:c}); }
+  }
+  pad(); return cells; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function render(){ const per=+$('sz').value, rows=per/COLS, cells=layout($('tx').value,$('title').value,$('nm').value), pages=Math.max(1,Math.ceil(cells.length/per));
+  const chars=[...$('tx').value.replace(/\s/g,'')].length; let h='';
+  for(let p=0;p<pages;p++){ let g=''; for(let i=0;i<per;i++){ const c=cells[p*per+i]||{t:''}; const cls=[c.k==='p'?'p':'', c.k==='p2'?'p2':'', (Math.floor(i/COLS)<rows-1)?'rowgap':''].join(' ').trim();
+      if(c.k==='p2'){ const base=esc(c.t.slice(0,-1)), pu=esc(c.t.slice(-1)); g+=`<div class="${cls}"><span>${base}</span><span>${pu}</span></div>`; } else g+=`<div class="${cls}">${esc(c.t)}</div>`; }
+    h+=`<div class="pgh">${p+1} / ${pages}장 · ${per}자 원고지</div><div class="pg">${g}</div>`; }
+  $('pages').innerHTML=h; $('sum').textContent=`${per}자 원고지 ${pages}장 · 글자 수(공백 뺌) ${chars}자 · 사용 칸 ${cells.filter(c=>c.t).length}칸`; }
+['tx','sz','title','nm'].forEach(id=>$(id).addEventListener('input',render));
+$('pr').onclick=()=>{ window.print(); if(typeof gtag==='function') gtag('event','manuscript_print',{size:$('sz').value}); };
+render();
+</script>
+
+</body>
+</html>

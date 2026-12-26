@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>화면 녹화 — 설치 없이 브라우저로 PC 화면·창 녹화, 마이크 소리 포함</title>
+<meta name="description" content="화면 녹화를 프로그램 설치 없이 브라우저에서 바로 하세요. 전체 화면·창·탭을 골라 녹화하고 마이크 목소리도 함께 담아 파일로 내려받아요. 영상은 서버로 보내지 않아요.">
+<meta name="keywords" content="화면 녹화, 화면녹화, 컴퓨터 화면 녹화, 화면 녹화 프로그램, pc 화면 녹화, 무료 화면 녹화, 브라우저 화면 녹화">
+<link rel="canonical" href="https://dailyfreetoolbox.com/screen-record">
+<meta property="og:type" content="website">
+<meta property="og:title" content="화면 녹화 — 설치 없이 브라우저로 PC 화면·창 녹화, 마이크 소리 포함">
+<meta property="og:description" content="화면 녹화를 프로그램 설치 없이 브라우저에서 바로 하세요. 전체 화면·창·탭을 골라 녹화하고 마이크 목소리도 함께 담아 파일로 내려받아요. 영상은 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/screen-record">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-screen-record.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "화면 녹화", "url": "https://dailyfreetoolbox.com/screen-record", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "화면 녹화를 프로그램 설치 없이 브라우저에서 바로 하세요. 전체 화면·창·탭을 골라 녹화하고 마이크 목소리도 함께 담아 파일로 내려받아요. 영상은 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+.rec{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e0533d;margin-right:6px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+#time{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;margin:10px 0}
+video{width:100%;border-radius:10px;background:#000;margin-top:10px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "녹화한 영상이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 영상은 브라우저 안에서만 만들어지고 내려받기 전까지 이 기기 메모리에만 있어요. 페이지를 닫으면 사라지니 꼭 내려받으세요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰 브라우저는 화면 공유 기능을 지원하지 않아 쓸 수 없어요. 아이폰은 제어 센터의 화면 기록, 안드로이드는 빠른 설정의 화면 녹화를 쓰세요."}}, {"@type": "Question", "name": "녹화 시간 제한이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 제한은 없지만 영상이 메모리에 쌓여서 아주 길게(수십 분 넘게) 녹화하면 브라우저가 느려질 수 있어요. 긴 녹화는 여러 번 나눠 하세요."}}, {"@type": "Question", "name": "webm 파일을 mp4로 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 브라우저가 지원하는 형식으로만 저장해요. 사파리에서는 mp4로 저장되기도 해요. 필요하면 영상 변환 프로그램을 쓰세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>화면 녹화</nav>
+  <h1><img class="h1ic" src="/icons/screen-record.webp" width="32" height="32" alt="">화면 녹화 · 설치 없이 브라우저로</h1>
+  <p class="sub">「녹화 시작」을 누르고 녹화할 화면·창·탭을 고르세요. 영상은 이 기기에만 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="mic">마이크 소리</label><select id="mic"><option value="1">넣기</option><option value="0">안 넣기</option></select></div>
+    <div class="field"><label for="sys">화면 소리(탭·시스템)</label><select id="sys"><option value="1">넣기(가능할 때)</option><option value="0">안 넣기</option></select></div>
+    <div class="field"><label for="q">화질</label><select id="q"><option value="2500000">보통</option><option value="6000000" selected>높음</option><option value="1000000">낮음(작은 파일)</option></select></div></div>
+    <div id="time">00:00</div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">● 녹화 시작</button><button class="btn-ghost hide" id="pause" type="button">일시정지</button><button class="btn-ghost hide" id="stop" type="button">■ 끝내기</button></div>
+    <p class="note" id="st">PC 의 크롬·엣지·파이어폭스에서 쓸 수 있어요. 휴대폰 브라우저는 화면 녹화를 지원하지 않아요(휴대폰 기본 화면 녹화 기능을 쓰세요).</p>
+    <div id="out"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/gif-maker"><img class="sic" src="/icons/gif-maker.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>GIF 만들기</span></a><a href="/stopwatch"><img class="sic" src="/icons/stopwatch.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 스톱워치</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>화면 녹화 하는 법</h2>
+<p>「녹화 시작」을 누르면 브라우저가 녹화할 대상을 물어요. 전체 화면, 특정 프로그램 창, 크롬 탭 중 하나를 고르고 「공유」를 누르면 녹화가 시작돼요. 끝내려면 「끝내기」나 브라우저가 띄운 「공유 중지」를 누르세요. 녹화한 영상은 바로 아래에서 다시 보고 내려받을 수 있어요.</p>
+<h2>소리 넣기</h2>
+<p>마이크를 넣으면 설명하는 목소리가 함께 녹음돼요. 화면 소리는 크롬·엣지에서 「탭」을 고르고 「탭 오디오 공유」를 켜면 들어가고, 윈도우에서는 전체 화면을 고를 때 「시스템 오디오 공유」를 켤 수 있어요. 맥에서는 브라우저가 시스템 소리를 담지 못해요.</p>
+<h2>파일 형식</h2>
+<p>크롬·엣지·파이어폭스는 webm 파일로 저장해요. 대부분의 영상 플레이어·유튜브에서 바로 열리지만, 일부 편집 프로그램이나 카카오톡에서 안 열리면 영상 변환기로 mp4로 바꿔 쓰세요. 1분 녹화는 화질 '높음'에서 대략 수십 MB예요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>녹화한 영상이 서버로 올라가나요?</summary><p>아니요. 영상은 브라우저 안에서만 만들어지고 내려받기 전까지 이 기기 메모리에만 있어요. 페이지를 닫으면 사라지니 꼭 내려받으세요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>휴대폰 브라우저는 화면 공유 기능을 지원하지 않아 쓸 수 없어요. 아이폰은 제어 센터의 화면 기록, 안드로이드는 빠른 설정의 화면 녹화를 쓰세요.</p></details><details><summary>녹화 시간 제한이 있나요?</summary><p>정해진 제한은 없지만 영상이 메모리에 쌓여서 아주 길게(수십 분 넘게) 녹화하면 브라우저가 느려질 수 있어요. 긴 녹화는 여러 번 나눠 하세요.</p></details><details><summary>webm 파일을 mp4로 바꿀 수 있나요?</summary><p>이 페이지는 브라우저가 지원하는 형식으로만 저장해요. 사파리에서는 mp4로 저장되기도 해요. 필요하면 영상 변환 프로그램을 쓰세요.</p></details></section>
+  <footer>영상은 이 기기에만 저장되고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+function pickMime(kind){ const c= kind==='video'?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']:['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; for(const m of c) if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)) return m; return ''; }
+function extOf(m){ return m.includes('mp4')?'mp4':m.includes('ogg')?'ogg':'webm'; }
+function mmss(s){ s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function errMsg(e){ const n=e&&e.name; if(n==='NotAllowedError') return '권한이 거부됐어요. 주소창 왼쪽 자물쇠(사이트 설정)에서 허용으로 바꾼 뒤 다시 눌러 주세요.'; if(n==='NotFoundError') return '장치를 찾지 못했어요. 연결됐는지 확인해 주세요.'; if(n==='NotReadableError') return '다른 프로그램이 장치를 쓰고 있어요. 화상회의 앱 등을 닫고 다시 해 보세요.'; return '시작하지 못했어요: '+(e&&e.message||e); }
+
+const $=id=>document.getElementById(id);
+let rec=null, chunks=[], streams=[], t0=0, acc=0, tm=null, actx=null;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){ $('go').disabled=true; $('st').textContent='이 브라우저는 화면 녹화를 지원하지 않아요. PC 의 크롬·엣지·파이어폭스에서 열어 주세요. 휴대폰은 기기의 기본 화면 녹화 기능을 쓰세요.'; }
+function tick(){ $('time').innerHTML=(rec&&rec.state==='recording'?'<span class="rec"></span>':'')+mmss((acc+(rec&&rec.state==='recording'?Date.now()-t0:0))/1000); }
+async function start(){
+  $('out').innerHTML='';
+  try{
+    const disp=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:$('sys').value==='1'}); streams=[disp];
+    let tracks=[...disp.getVideoTracks()], auds=[];
+    if(disp.getAudioTracks().length) auds.push(new MediaStream(disp.getAudioTracks()));
+    if($('mic').value==='1'){ try{ const m=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); streams.push(m); auds.push(m); }catch(e){ $('st').textContent='마이크 없이 녹화해요 — '+errMsg(e); } }
+    if(auds.length===1) tracks.push(...auds[0].getAudioTracks());
+    else if(auds.length>1){ actx=new AudioContext(); const dst=actx.createMediaStreamDestination(); auds.forEach(s=>actx.createMediaStreamSource(s).connect(dst)); tracks.push(...dst.stream.getAudioTracks()); }
+    const mime=pickMime('video'); rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime||undefined,videoBitsPerSecond:+$('q').value}); chunks=[];
+    rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    rec.onstop=done; disp.getVideoTracks()[0].addEventListener('ended',()=>{ if(rec&&rec.state!=='inactive') rec.stop(); });
+    rec.start(1000); acc=0; t0=Date.now(); tm=setInterval(tick,250); tick();
+    $('go').classList.add('hide'); $('pause').classList.remove('hide'); $('stop').classList.remove('hide'); $('st').textContent='녹화 중이에요. 브라우저 위쪽 「공유 중지」를 눌러도 끝나요.';
+    if(typeof gtag==='function') gtag('event','screen_record_start',{mic:$('mic').value});
+  }catch(e){ streams.forEach(s=>s.getTracks().forEach(t=>t.stop())); if(e.name==='NotAllowedError') $('st').textContent='화면 고르기를 취소했거나 권한이 거부됐어요. 다시 눌러 녹화할 화면을 골라 주세요.'; else $('st').textContent=errMsg(e); }
+}
+function done(){ clearInterval(tm); streams.forEach(s=>s.getTracks().forEach(t=>t.stop())); if(actx) actx.close(); actx=null;
+  if(rec.state!=='inactive') return; acc+= 0; const type=rec.mimeType||'video/webm', blob=new Blob(chunks,{type}), url=URL.createObjectURL(blob), mb=(blob.size/1048576).toFixed(1);
+  const d=new Date(), nm=`screen-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.${extOf(type)}`;
+  $('out').innerHTML=`<video src="${url}" controls playsinline></video><p class="note" style="text-align:center">${mb}MB · ${extOf(type)} 파일</p><div class="btn-row" style="justify-content:center"><a class="btn" href="${url}" download="${nm}">내려받기</a></div>`;
+  $('go').classList.remove('hide'); $('pause').classList.add('hide'); $('stop').classList.add('hide'); $('pause').textContent='일시정지'; $('st').textContent='녹화를 끝냈어요. 내려받기 전에 페이지를 닫으면 영상이 사라져요.'; tick(); }
+$('go').onclick=start;
+$('stop').onclick=()=>{ if(rec&&rec.state!=='inactive'){ if(rec.state==='recording') acc+=Date.now()-t0; rec.stop(); } };
+$('pause').onclick=()=>{ if(!rec) return; if(rec.state==='recording'){ rec.pause(); acc+=Date.now()-t0; $('pause').textContent='이어서 녹화'; } else if(rec.state==='paused'){ rec.resume(); t0=Date.now(); $('pause').textContent='일시정지'; } tick(); };
+</script>
+
+</body>
+</html>

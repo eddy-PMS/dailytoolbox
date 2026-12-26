@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>틱택토 게임 — 컴퓨터 대전(쉬움·보통·어려움)·2인 대전, 전적 기록</title>
+<meta name="description" content="틱택토(삼목) 게임을 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 즐기세요. 먼저 한 줄 세 칸을 채우면 이겨요. 승·무·패 전적이 이 기기에 저장돼요.">
+<meta name="keywords" content="틱택토, 틱택토 게임, 삼목 게임, tic tac toe, 오엑스 게임, 2인 게임, 컴퓨터 대전">
+<link rel="canonical" href="https://dailyfreetoolbox.com/tic-tac-toe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="틱택토 게임 — 컴퓨터 대전(쉬움·보통·어려움)·2인 대전, 전적 기록">
+<meta property="og:description" content="틱택토(삼목) 게임을 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 즐기세요. 먼저 한 줄 세 칸을 채우면 이겨요. 승·무·패 전적이 이 기기에 저장돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/tic-tac-toe">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-tic-tac-toe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "틱택토", "url": "https://dailyfreetoolbox.com/tic-tac-toe", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "틱택토(삼목) 게임을 컴퓨터와 세 단계 난이도로, 또는 친구와 한 화면에서 즐기세요. 먼저 한 줄 세 칸을 채우면 이겨요. 승·무·패 전적이 이 기기에 저장돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.stat span{background:#f3f5f9;border-radius:8px;padding:6px 10px}
+.msg{text-align:center;font-weight:700;font-size:18px;min-height:28px;margin:8px 0}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:10px auto;aspect-ratio:1}
+.board button{border:0;border-radius:12px;background:#f1f4f9;font-size:min(16vw,64px);font-weight:800;cursor:pointer;font-family:inherit;line-height:1;color:#2b5fd9}
+.board button.o{color:#e0533d}
+.board button.win{background:#ffe9a8}
+.board button:disabled{cursor:default}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어려움 단계는 이길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 어려움은 모든 경우를 계산해 두기 때문에 이길 수 없고, 잘 두면 무승부가 최선이에요."}}, {"@type": "Question", "name": "전적은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 상대(난이도)별로 저장돼요. 「전적 지우기」로 지금 상대의 기록을 지울 수 있어요."}}, {"@type": "Question", "name": "친구와 휴대폰 하나로 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 상대를 「친구와 2인」으로 고르면 한 화면에서 번갈아 눌러 둘 수 있어요."}}, {"@type": "Question", "name": "오목과 다른 점은요?", "acceptedAnswer": {"@type": "Answer", "text": "틱택토는 3×3 칸에서 세 개를 잇고, 오목은 큰 판에서 다섯 개를 이어요. 오목 게임도 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>틱택토</nav>
+  <h1><img class="h1ic" src="/icons/tic-tac-toe.webp" width="32" height="32" alt="">틱택토 · 컴퓨터·2인 대전</h1>
+  <p class="sub">O와 X를 번갈아 놓아 가로·세로·대각선 한 줄 세 칸을 먼저 채우면 이겨요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3"><div class="field"><label for="mode">상대</label><select id="mode"><option value="easy">컴퓨터 · 쉬움</option><option value="normal" selected>컴퓨터 · 보통</option><option value="hard">컴퓨터 · 어려움(지지 않음)</option><option value="2p">친구와 2인</option></select></div>
+    <div class="field"><label for="first">먼저 두기</label><select id="first"><option value="me">나(X)</option><option value="cpu">상대(O)</option><option value="alt">번갈아</option></select></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="board" id="bd"></div>
+    <div class="stat" id="stat"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="again" type="button">새 판</button><button class="btn-ghost" id="reset" type="button">전적 지우기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>틱택토 규칙</h2>
+<p>3×3 칸에 두 사람이 X와 O를 번갈아 하나씩 놓아요. 가로·세로·대각선 중 한 줄 세 칸을 먼저 같은 표시로 채우면 이겨요. 아홉 칸이 다 찰 때까지 아무도 한 줄을 못 만들면 무승부예요. 우리나라에서는 삼목, 오엑스 게임이라고도 불러요.</p>
+<h2>난이도</h2>
+<p><b>쉬움</b>은 대부분 아무 데나 두고, <b>보통</b>은 가끔 실수해요. <b>어려움</b>은 모든 수를 끝까지 따져 보고 두기 때문에 절대 지지 않아요. 틱택토는 양쪽이 실수 없이 두면 반드시 무승부가 되는 게임이라, 어려움에서 무승부를 내면 완벽하게 둔 거예요.</p>
+<h2>이기는 요령</h2>
+<p>먼저 둘 때는 가운데나 귀(모서리)를 잡는 것이 좋아요. 상대가 두 칸을 이으면 바로 막고, 한 번에 두 줄을 노리는 자리(포크)를 만들면 상대가 둘 다 막을 수 없어 이겨요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>어려움 단계는 이길 수 있나요?</summary><p>아니요. 어려움은 모든 경우를 계산해 두기 때문에 이길 수 없고, 잘 두면 무승부가 최선이에요.</p></details><details><summary>전적은 어디에 저장되나요?</summary><p>이 기기 브라우저에만 상대(난이도)별로 저장돼요. 「전적 지우기」로 지금 상대의 기록을 지울 수 있어요.</p></details><details><summary>친구와 휴대폰 하나로 할 수 있나요?</summary><p>네. 상대를 「친구와 2인」으로 고르면 한 화면에서 번갈아 눌러 둘 수 있어요.</p></details><details><summary>오목과 다른 점은요?</summary><p>틱택토는 3×3 칸에서 세 개를 잇고, 오목은 큰 판에서 다섯 개를 이어요. 오목 게임도 있어요.</p></details></section>
+  <footer>전적은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let b, turn, over, games=0, rec=JSON.parse(localStorage.getItem('ttt-rec')||'{}');
+function winner(s){ for(const l of LN) if(s[l[0]]&&s[l[0]]===s[l[1]]&&s[l[0]]===s[l[2]]) return {p:s[l[0]],l}; return s.every(Boolean)?{p:'draw'}:null; }
+function mm(s,p,d){ const w=winner(s); if(w) return w.p==='O'?10-d:w.p==='X'?d-10:0; let best=p==='O'?-99:99; for(let i=0;i<9;i++) if(!s[i]){ s[i]=p; const v=mm(s,p==='O'?'X':'O',d+1); s[i]=null; best=p==='O'?Math.max(best,v):Math.min(best,v); } return best; }
+function cpuMove(){ const m=$('mode').value, e=b.map((v,i)=>v?null:i).filter(v=>v!==null); let pick;
+  const r= m==='easy'?0.75: m==='normal'?0.3:0;
+  if(Math.random()<r) pick=e[Math.floor(Math.random()*e.length)];
+  else { let best=-99, bs=[]; for(const i of e){ b[i]='O'; const v=mm(b,'X',1); b[i]=null; if(v>best){best=v;bs=[i];} else if(v===best) bs.push(i); } pick=bs[Math.floor(Math.random()*bs.length)]; }
+  play(pick); }
+function key(){ return $('mode').value; }
+function stat(){ const r=rec[key()]||{w:0,d:0,l:0}; $('stat').innerHTML= key()==='2p'?`<span>X 승 ${r.w}</span><span>무 ${r.d}</span><span>O 승 ${r.l}</span>`:`<span>승 ${r.w}</span><span>무 ${r.d}</span><span>패 ${r.l}</span>`; }
+function render(w){ $('bd').innerHTML=b.map((v,i)=>`<button type="button" data-i="${i}" class="${v==='O'?'o':''} ${w&&w.l&&w.l.includes(i)?'win':''}" ${v||over?'disabled':''} aria-label="${i+1}번 칸 ${v||'빈칸'}">${v||''}</button>`).join(''); }
+function play(i){ if(over||b[i]) return; b[i]=turn; const w=winner(b);
+  if(w){ over=true; const r=rec[key()]=rec[key()]||{w:0,d:0,l:0};
+    if(w.p==='draw'){ r.d++; $('msg').textContent='무승부예요'; } else if(w.p==='X'){ r.w++; $('msg').textContent= key()==='2p'?'X 승리!':'🎉 이겼어요!'; } else { r.l++; $('msg').textContent= key()==='2p'?'O 승리!':'컴퓨터가 이겼어요'; }
+    localStorage.setItem('ttt-rec',JSON.stringify(rec)); render(w); stat(); if(typeof gtag==='function') gtag('event','ttt_end',{mode:key(),result:w.p}); return; }
+  turn= turn==='X'?'O':'X'; render(); $('msg').textContent= key()==='2p'?`${turn} 차례`:(turn==='X'?'내 차례(X)':'컴퓨터 생각 중…');
+  if(key()!=='2p'&&turn==='O') setTimeout(cpuMove,350); }
+function start(){ b=Array(9).fill(null); over=false; games++; const f=$('first').value; turn= f==='me'?'X': f==='cpu'?'O': (games%2?'X':'O'); render(); stat();
+  $('msg').textContent= key()==='2p'?`${turn} 차례`:(turn==='X'?'내 차례(X)':'컴퓨터 생각 중…'); if(key()!=='2p'&&turn==='O') setTimeout(cpuMove,350); }
+$('bd').onclick=e=>{ const t=e.target.closest('button'); if(!t) return; if(key()!=='2p'&&turn!=='X') return; play(+t.dataset.i); };
+$('again').onclick=start; $('mode').onchange=start; $('first').onchange=start;
+$('reset').onclick=()=>{ delete rec[key()]; localStorage.setItem('ttt-rec',JSON.stringify(rec)); stat(); };
+start();
+</script>
+
+</body>
+</html>

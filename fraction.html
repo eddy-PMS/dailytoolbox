@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>분수 계산기 — 분수 덧셈·뺄셈·곱셈·나눗셈, 약분·대분수 풀이 과정</title>
+<meta name="description" content="분수 계산기로 분수 덧셈·뺄셈·곱셈·나눗셈을 하고 통분·약분·대분수 바꾸기 풀이 과정까지 단계별로 확인하세요. 기약분수·소수로 결과를 보여 줘요.">
+<meta name="keywords" content="분수 계산기, 분수계산기, 분수 덧셈, 분수 나눗셈, 약분 계산기, 대분수 가분수, 통분 계산기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/fraction">
+<meta property="og:type" content="website">
+<meta property="og:title" content="분수 계산기 — 분수 덧셈·뺄셈·곱셈·나눗셈, 약분·대분수 풀이 과정">
+<meta property="og:description" content="분수 계산기로 분수 덧셈·뺄셈·곱셈·나눗셈을 하고 통분·약분·대분수 바꾸기 풀이 과정까지 단계별로 확인하세요. 기약분수·소수로 결과를 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/fraction">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-fraction.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "분수 계산기", "url": "https://dailyfreetoolbox.com/fraction", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "분수 계산기로 분수 덧셈·뺄셈·곱셈·나눗셈을 하고 통분·약분·대분수 바꾸기 풀이 과정까지 단계별로 확인하세요. 기약분수·소수로 결과를 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
+.frac{display:flex;align-items:center;gap:6px}
+.frac .w{width:64px}
+.frac .nd{display:flex;flex-direction:column;gap:4px;width:78px}
+.frac .nd hr{margin:0;border:0;border-top:2px solid #333}
+.frac input{text-align:center;font-size:18px;padding:8px 4px;width:100%;box-sizing:border-box}
+.op{font-size:22px;width:64px;height:46px;text-align:center}
+.fres{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+.fv{display:inline-flex;align-items:center;gap:6px;font-size:30px;font-weight:700}
+.fv .st{display:inline-flex;flex-direction:column;align-items:center;font-size:24px;line-height:1.15}
+.fv .st span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.steps{margin:10px 0 0;padding-left:20px;line-height:1.9}
+.steps li{margin:2px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "대분수는 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "분수 왼쪽 칸에 자연수를 넣으세요. 2와 1/3이면 왼쪽 칸 2, 분자 1, 분모 3이에요. 자연수 칸을 비우면 보통 분수로 계산해요."}}, {"@type": "Question", "name": "음수 분수도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "자연수나 분자 앞에 − 를 붙이면 음수로 계산해요. 분모에 음수를 넣어도 부호를 분자 쪽으로 옮겨 정리해요."}}, {"@type": "Question", "name": "소수를 분수로 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 분수 입력만 받아요. 0.75처럼 끝나는 소수는 75/100으로 넣고 아래 약분 칸을 쓰면 3/4로 줄여 줘요."}}, {"@type": "Question", "name": "풀이 과정은 교과서 방식과 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "최소공배수로 통분하고 마지막에 최대공약수로 약분하는 초등·중학교 방식대로 단계를 보여 줘요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>분수 계산기</nav>
+  <h1><img class="h1ic" src="/icons/fraction.webp" width="32" height="32" alt="">분수 계산기 · 풀이 과정까지</h1>
+  <p class="sub">두 분수와 연산을 고르면 통분·약분 풀이 과정과 기약분수·소수 결과가 바로 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="frow">
+      <div class="frac" aria-label="첫째 분수"><input class="w" id="aw" inputmode="numeric" placeholder="자연수" aria-label="첫째 자연수 부분"><div class="nd"><input id="an" inputmode="numeric" value="1" aria-label="첫째 분자"><hr><input id="ad" inputmode="numeric" value="2" aria-label="첫째 분모"></div></div>
+      <select class="op" id="op" aria-label="연산"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+      <div class="frac" aria-label="둘째 분수"><input class="w" id="bw" inputmode="numeric" placeholder="자연수" aria-label="둘째 자연수 부분"><div class="nd"><input id="bn" inputmode="numeric" value="1" aria-label="둘째 분자"><hr><input id="bd" inputmode="numeric" value="3" aria-label="둘째 분모"></div></div>
+    </div>
+    <p class="note" style="text-align:center">대분수는 왼쪽 칸에 자연수를 넣으세요(2와 1/3 → 2 · 1/3). 음수는 자연수나 분자 앞에 − 를 붙여요.</p>
+    <div id="out"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">약분 · 대분수 ↔ 가분수 바꾸기</h2>
+    <div class="frow"><div class="frac"><input class="w" id="cw" inputmode="numeric" placeholder="자연수" aria-label="자연수 부분"><div class="nd"><input id="cn" inputmode="numeric" value="12" aria-label="분자"><hr><input id="cd" inputmode="numeric" value="18" aria-label="분모"></div></div></div>
+    <div id="out2"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/average"><img class="sic" src="/icons/average.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평균·표준편차 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>분수 계산하는 법</h2>
+<p>덧셈과 뺄셈은 먼저 두 분모를 같게(통분) 만들어요. 두 분모의 최소공배수를 새 분모로 삼고, 분자에도 같은 수를 곱한 뒤 분자끼리 더하거나 빼면 돼요. 곱셈은 분자는 분자끼리, 분모는 분모끼리 곱하고, 나눗셈은 나누는 분수의 분자와 분모를 뒤집어 곱해요. 마지막에 분자와 분모를 최대공약수로 나누면 더 줄일 수 없는 기약분수가 돼요.</p>
+<h2>예시: 1/2 + 1/3</h2>
+<p>분모 2와 3의 최소공배수는 6이라 1/2 = 3/6, 1/3 = 2/6으로 바꿔요. 분자끼리 더하면 3 + 2 = 5라서 답은 5/6, 소수로는 약 0.833이에요. 계산기 위 칸에 그대로 들어 있는 예시라 연산만 바꿔 보면 빼기 1/6, 곱하기 1/6, 나누기 3/2(= 1과 1/2)도 바로 확인할 수 있어요.</p>
+<h2>대분수와 가분수</h2>
+<p>2와 1/3처럼 자연수와 진분수를 함께 쓴 것이 대분수, 7/3처럼 분자가 분모보다 큰 것이 가분수예요. 대분수를 가분수로 바꿀 때는 자연수 × 분모 + 분자를 새 분자로 써요(2 × 3 + 1 = 7 → 7/3). 계산할 때는 가분수로 바꿔서 하고, 답은 두 가지로 함께 보여 줘요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>대분수는 어떻게 넣나요?</summary><p>분수 왼쪽 칸에 자연수를 넣으세요. 2와 1/3이면 왼쪽 칸 2, 분자 1, 분모 3이에요. 자연수 칸을 비우면 보통 분수로 계산해요.</p></details><details><summary>음수 분수도 되나요?</summary><p>자연수나 분자 앞에 − 를 붙이면 음수로 계산해요. 분모에 음수를 넣어도 부호를 분자 쪽으로 옮겨 정리해요.</p></details><details><summary>소수를 분수로 바꿀 수 있나요?</summary><p>지금은 분수 입력만 받아요. 0.75처럼 끝나는 소수는 75/100으로 넣고 아래 약분 칸을 쓰면 3/4로 줄여 줘요.</p></details><details><summary>풀이 과정은 교과서 방식과 같나요?</summary><p>최소공배수로 통분하고 마지막에 최대공약수로 약분하는 초등·중학교 방식대로 단계를 보여 줘요.</p></details></section>
+  <footer>정수 분수만 계산해요. 아주 큰 수(15자리 넘게)는 정확하지 않을 수 있어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+const lcm=(a,b)=>Math.abs(a/gcd(a,b)*b);
+function num(id){ const v=$(id).value.trim().replace('−','-'); if(v==='') return null; if(!/^-?\d+$/.test(v)) return NaN; return parseInt(v,10); }
+function read(w,n,d){
+  const W=num(w), N=num(n), D=num(d);
+  if([W,N,D].some(x=>Number.isNaN(x))) return {err:'정수만 넣을 수 있어요'};
+  if(D===null||D===0) return {err:'분모는 0이 아닌 수를 넣어 주세요'};
+  const neg=(W!==null&&W<0)||(N!==null&&N<0)?-1:1;
+  const top=Math.abs(W||0)*Math.abs(D)+Math.abs(N||0);
+  let p=neg*top, q=D; if(q<0){p=-p;q=-q;}
+  return {p,q,mixed:W!==null&&W!==0};
+}
+function red(p,q){ const g=gcd(p,q); return [p/g,q/g]; }
+function show(p,q){ // HTML 분수 (대분수 포함)
+  if(q===1) return `<span class="fv">${p}</span>`;
+  const s=p<0?'−':'', a=Math.abs(p), w=Math.floor(a/q), r=a%q;
+  return `<span class="fv">${s}${w?w:''}<span class="st"><span>${r}</span><span>${q}</span></span></span>`;
+}
+const tx=(p,q)=>q===1?`${p}`:`${p}/${q}`;
+const mixTx=(p,q)=>{ if(q===1) return `${p}`; const s=p<0?'-':'', a=Math.abs(p), w=Math.floor(a/q), r=a%q; return w?`${s}${w}과 ${r}/${q}`:`${s}${r}/${q}`; };
+const dec=(p,q)=>{ const v=p/q; return Number.isInteger(v)?String(v):(Math.round(v*1e6)/1e6).toString()+(Math.round(v*1e6)/1e6===v?'':' (반올림)'); };
+function calc(){
+  const A=read('aw','an','ad'), B=read('bw','bn','bd'), op=$('op').value;
+  if(A.err||B.err){ $('out').innerHTML=`<div class="empty">${A.err||B.err}</div>`; return; }
+  const st=[];
+  if(A.mixed) st.push(`대분수를 가분수로: ${mixTx(A.p,A.q)} = ${tx(A.p,A.q)}`);
+  if(B.mixed) st.push(`대분수를 가분수로: ${mixTx(B.p,B.q)} = ${tx(B.p,B.q)}`);
+  let p,q;
+  if(op==='+'||op==='-'){
+    const L=lcm(A.q,B.q), a=A.p*(L/A.q), b=B.p*(L/B.q);
+    if(A.q!==B.q) st.push(`분모를 ${L}(최소공배수)로 통분: ${tx(A.p,A.q)} = ${a}/${L}, ${tx(B.p,B.q)} = ${b}/${L}`);
+    p= op==='+'? a+b : a-b; q=L;
+    st.push(`분자끼리 ${op==='+'?'더하기':'빼기'}: ${a} ${op==='+'?'+':'−'} ${b<0?'('+b+')':b} = ${p} → ${p}/${q}`);
+  } else if(op==='*'){
+    p=A.p*B.p; q=A.q*B.q; st.push(`분자는 분자끼리, 분모는 분모끼리 곱하기: (${A.p}×${B.p})/(${A.q}×${B.q}) = ${p}/${q}`);
+  } else {
+    if(B.p===0){ $('out').innerHTML='<div class="empty">0으로 나눌 수 없어요</div>'; return; }
+    let bp=B.q, bq=B.p; if(bq<0){bp=-bp;bq=-bq;}
+    st.push(`나누는 수를 뒤집어 곱하기: ${tx(A.p,A.q)} ÷ ${tx(B.p,B.q)} = ${tx(A.p,A.q)} × ${tx(bp,bq)}`);
+    p=A.p*bp; q=A.q*bq; st.push(`곱하기: (${A.p}×${bp})/(${A.q}×${bq}) = ${p}/${q}`);
+  }
+  const [rp,rq]=red(p,q);
+  if(rp!==p) st.push(`최대공약수 ${gcd(p,q)}로 약분: ${p}/${q} = ${tx(rp,rq)}`);
+  if(rq!==1&&Math.abs(rp)>rq) st.push(`가분수를 대분수로: ${tx(rp,rq)} = ${mixTx(rp,rq)}`);
+  $('out').innerHTML=`<div class="fres">${show(rp,rq)}<span style="color:var(--ink-soft)">${rq!==1&&Math.abs(rp)>rq?'가분수 '+tx(rp,rq)+' · ':''}소수 ${dec(rp,rq)}</span></div>
+    <ol class="steps">${st.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="cp" type="button">결과 복사</button></div>`;
+  $('cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(tx(rp,rq)).then(()=>{$('cp').textContent='복사했어요';});
+  if(typeof gtag==='function') gtag('event','fraction_calculated',{op});
+}
+function conv(){
+  const C=read('cw','cn','cd');
+  if(C.err){ $('out2').innerHTML=`<div class="empty">${C.err}</div>`; return; }
+  const [rp,rq]=red(C.p,C.q), g=gcd(C.p,C.q), rows=[];
+  rows.push(g>1?`약분: ${tx(C.p,C.q)} → 최대공약수 ${g}로 나눠 <b>${tx(rp,rq)}</b>`:`${tx(C.p,C.q)}은 더 약분되지 않아요(기약분수)`);
+  if(rq!==1&&Math.abs(rp)>rq) rows.push(`대분수: <b>${mixTx(rp,rq)}</b>`);
+  if(C.mixed) rows.push(`가분수: <b>${tx(rp,rq)}</b>`);
+  rows.push(`소수: <b>${dec(rp,rq)}</b> · 백분율 ${(Math.round(rp/rq*10000)/100)}%`);
+  $('out2').innerHTML=`<div class="fres">${show(rp,rq)}</div><ul class="steps">${rows.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+}
+['aw','an','ad','bw','bn','bd','op'].forEach(id=>$(id).addEventListener('input',calc));
+['cw','cn','cd'].forEach(id=>$(id).addEventListener('input',conv));
+calc(); conv();
+</script>
+
+</body>
+</html>

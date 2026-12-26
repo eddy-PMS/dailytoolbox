@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>음성 녹음기 — 설치 없이 브라우저로 녹음하고 파일로 저장, 업로드 없이</title>
+<meta name="description" content="음성 녹음기로 앱 설치 없이 브라우저에서 바로 녹음하세요. 일시정지·다시 듣기·내려받기가 되고 여러 개를 녹음해 목록으로 볼 수 있어요. 녹음은 서버로 보내지 않아요.">
+<meta name="keywords" content="음성 녹음, 음성녹음, 온라인 녹음기, 녹음기, 인터넷 녹음, 목소리 녹음, 무료 녹음기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/voice-recorder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="음성 녹음기 — 설치 없이 브라우저로 녹음하고 파일로 저장, 업로드 없이">
+<meta property="og:description" content="음성 녹음기로 앱 설치 없이 브라우저에서 바로 녹음하세요. 일시정지·다시 듣기·내려받기가 되고 여러 개를 녹음해 목록으로 볼 수 있어요. 녹음은 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/voice-recorder">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-voice-recorder.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "음성 녹음기", "url": "https://dailyfreetoolbox.com/voice-recorder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "음성 녹음기로 앱 설치 없이 브라우저에서 바로 녹음하세요. 일시정지·다시 듣기·내려받기가 되고 여러 개를 녹음해 목록으로 볼 수 있어요. 녹음은 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+#time{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.it{border:1px solid #e3e7ee;border-radius:10px;padding:10px;background:#fff}
+.it .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.it audio{width:100%;margin-top:6px}
+.it a,.it button{font-size:13px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "녹음이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 녹음은 이 기기 브라우저 안에서만 만들고 저장해요. 페이지를 닫으면 사라지니 필요한 건 내려받으세요."}}, {"@type": "Question", "name": "막대가 움직이지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "다른 마이크가 골라져 있거나 소리가 꺼져 있을 수 있어요. 마이크 테스트 도구에서 입력 장치를 확인해 보세요."}}, {"@type": "Question", "name": "아이폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 사파리에서 마이크를 허용하면 녹음돼요. 화면이 꺼지면 녹음이 멈출 수 있으니 화면을 켜 두세요."}}, {"@type": "Question", "name": "mp3로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저가 지원하는 webm·mp4 형식으로만 저장해요. mp3 가 필요하면 오디오 변환 프로그램을 쓰세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>음성 녹음기</nav>
+  <h1><img class="h1ic" src="/icons/voice-recorder.webp" width="32" height="32" alt="">음성 녹음기 · 브라우저로 바로 녹음</h1>
+  <p class="sub">「녹음」을 누르고 마이크를 허용하면 바로 녹음돼요. 녹음 파일은 이 기기에만 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="meter"><i id="lv"></i></div>
+    <div id="time">00:00</div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">● 녹음</button><button class="btn-ghost hide" id="pause" type="button">일시정지</button><button class="btn-ghost hide" id="stop" type="button">■ 끝내기</button></div>
+    <p class="note" id="st">처음 누르면 브라우저가 마이크 사용을 물어요. 「허용」을 눌러 주세요.</p>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/stopwatch"><img class="sic" src="/icons/stopwatch.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 스톱워치</span></a><a href="/metronome"><img class="sic" src="/icons/metronome.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>메트로놈</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>녹음하는 법</h2>
+<p>「녹음」을 누르고 브라우저가 묻는 마이크 권한을 허용하면 바로 녹음이 시작돼요. 위 막대가 움직이면 소리가 들어오고 있다는 뜻이에요. 「일시정지」로 잠깐 멈췄다 이어서 녹음할 수 있고, 「끝내기」를 누르면 아래 목록에 녹음이 생겨 바로 들어 보고 내려받을 수 있어요.</p>
+<h2>파일 형식</h2>
+<p>크롬·엣지·파이어폭스는 webm(오푸스) 파일로, 사파리(아이폰)는 m4a 계열 mp4 파일로 저장해요. 대부분 플레이어에서 열리지만, mp3 가 꼭 필요하면 오디오 변환 프로그램으로 바꿔 쓰세요.</p>
+<h2>녹음은 이 기기에만</h2>
+<p>녹음은 브라우저 메모리에만 있고 서버로 보내지 않아요. 그래서 페이지를 닫거나 새로고침하면 사라져요. 필요한 녹음은 꼭 「내려받기」로 저장하세요. 다른 사람의 목소리를 녹음할 때는 미리 동의를 받는 것이 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>녹음이 서버로 올라가나요?</summary><p>아니요. 녹음은 이 기기 브라우저 안에서만 만들고 저장해요. 페이지를 닫으면 사라지니 필요한 건 내려받으세요.</p></details><details><summary>막대가 움직이지 않아요.</summary><p>다른 마이크가 골라져 있거나 소리가 꺼져 있을 수 있어요. 마이크 테스트 도구에서 입력 장치를 확인해 보세요.</p></details><details><summary>아이폰에서도 되나요?</summary><p>네. 사파리에서 마이크를 허용하면 녹음돼요. 화면이 꺼지면 녹음이 멈출 수 있으니 화면을 켜 두세요.</p></details><details><summary>mp3로 저장할 수 있나요?</summary><p>브라우저가 지원하는 webm·mp4 형식으로만 저장해요. mp3 가 필요하면 오디오 변환 프로그램을 쓰세요.</p></details></section>
+  <footer>녹음은 이 기기에만 저장되고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+function pickMime(kind){ const c= kind==='video'?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']:['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; for(const m of c) if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)) return m; return ''; }
+function extOf(m){ return m.includes('mp4')?'mp4':m.includes('ogg')?'ogg':'webm'; }
+function mmss(s){ s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function errMsg(e){ const n=e&&e.name; if(n==='NotAllowedError') return '권한이 거부됐어요. 주소창 왼쪽 자물쇠(사이트 설정)에서 허용으로 바꾼 뒤 다시 눌러 주세요.'; if(n==='NotFoundError') return '장치를 찾지 못했어요. 연결됐는지 확인해 주세요.'; if(n==='NotReadableError') return '다른 프로그램이 장치를 쓰고 있어요. 화상회의 앱 등을 닫고 다시 해 보세요.'; return '시작하지 못했어요: '+(e&&e.message||e); }
+
+const $=id=>document.getElementById(id);
+let rec=null, stream=null, chunks=[], t0=0, acc=0, tm=null, actx=null, an=null, raf=0, n=0;
+if(!navigator.mediaDevices||!window.MediaRecorder){ $('go').disabled=true; $('st').textContent='이 브라우저는 녹음을 지원하지 않아요. 크롬·사파리·엣지 최신판에서 열어 주세요.'; }
+function el(){ return acc+(rec&&rec.state==='recording'?Date.now()-t0:0); }
+function meter(){ if(!an) return; const d=new Uint8Array(an.fftSize); an.getByteTimeDomainData(d); let pk=0; for(const v of d) pk=Math.max(pk,Math.abs(v-128)); $('lv').style.width=Math.min(100,pk/128*160)+'%'; raf=requestAnimationFrame(meter); }
+async function start(){
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); }catch(e){ $('st').textContent=errMsg(e); return; }
+  actx=new (window.AudioContext||window.webkitAudioContext)(); an=actx.createAnalyser(); an.fftSize=1024; actx.createMediaStreamSource(stream).connect(an); meter();
+  const mime=pickMime('audio'); rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined); chunks=[];
+  rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); }; rec.onstop=done; rec.start(500);
+  acc=0; t0=Date.now(); tm=setInterval(()=>$('time').textContent=mmss(el()/1000),200);
+  $('go').classList.add('hide'); $('pause').classList.remove('hide'); $('stop').classList.remove('hide'); $('st').textContent='녹음 중이에요.';
+  if(typeof gtag==='function') gtag('event','voice_record_start',{});
+}
+function done(){ clearInterval(tm); cancelAnimationFrame(raf); $('lv').style.width='0'; stream.getTracks().forEach(t=>t.stop()); actx.close(); an=null;
+  const type=rec.mimeType||'audio/webm', blob=new Blob(chunks,{type}), url=URL.createObjectURL(blob), sec=Math.round(acc/1000); n++;
+  const d=new Date(), nm=`녹음-${d.getMonth()+1}월${d.getDate()}일-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}-${n}.${extOf(type)}`;
+  const it=document.createElement('div'); it.className='it'; it.innerHTML=`<div class="h"><b>녹음 ${n}</b><span>${mmss(sec)} · ${Math.max(1,Math.round(blob.size/1024))}KB</span></div><audio src="${url}" controls></audio><div class="btn-row" style="margin:6px 0 0"><a class="btn-ghost" href="${url}" download="${nm}">내려받기</a><button class="btn-ghost" type="button">지우기</button></div>`;
+  it.querySelector('button').onclick=()=>{ URL.revokeObjectURL(url); it.remove(); };
+  $('list').prepend(it); $('time').textContent='00:00';
+  $('go').classList.remove('hide'); $('pause').classList.add('hide'); $('stop').classList.add('hide'); $('pause').textContent='일시정지'; $('st').textContent='녹음을 끝냈어요. 페이지를 닫으면 녹음이 사라지니 필요한 건 내려받으세요.'; }
+$('go').onclick=start;
+$('stop').onclick=()=>{ if(rec&&rec.state!=='inactive'){ if(rec.state==='recording') acc+=Date.now()-t0; rec.stop(); } };
+$('pause').onclick=()=>{ if(rec.state==='recording'){ rec.pause(); acc+=Date.now()-t0; $('pause').textContent='이어서 녹음'; $('st').textContent='일시정지했어요.'; } else { rec.resume(); t0=Date.now(); $('pause').textContent='일시정지'; $('st').textContent='녹음 중이에요.'; } };
+window.addEventListener('beforeunload',e=>{ if($('list').children.length||(rec&&rec.state!=='inactive')){ e.preventDefault(); e.returnValue=''; } });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>마이크 테스트 — 마이크 소리 크기 확인, 녹음해서 들어 보기</title>
+<meta name="description" content="마이크 테스트로 마이크에 소리가 들어오는지 막대로 바로 확인하세요. 입력 장치를 골라 바꿔 보고, 5초 녹음해서 내 목소리가 어떻게 들리는지 들어 볼 수 있어요. 소리는 서버로 보내지 않아요.">
+<meta name="keywords" content="마이크 테스트, 마이크테스트, 마이크 확인, 마이크 소리 테스트, 온라인 마이크 테스트, 헤드셋 마이크 테스트, 마이크 작동 확인">
+<link rel="canonical" href="https://dailyfreetoolbox.com/mic-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마이크 테스트 — 마이크 소리 크기 확인, 녹음해서 들어 보기">
+<meta property="og:description" content="마이크 테스트로 마이크에 소리가 들어오는지 막대로 바로 확인하세요. 입력 장치를 골라 바꿔 보고, 5초 녹음해서 내 목소리가 어떻게 들리는지 들어 볼 수 있어요. 소리는 서버로 보내지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/mic-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-mic-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "마이크 테스트", "url": "https://dailyfreetoolbox.com/mic-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "마이크 테스트로 마이크에 소리가 들어오는지 막대로 바로 확인하세요. 입력 장치를 골라 바꿔 보고, 5초 녹음해서 내 목소리가 어떻게 들리는지 들어 볼 수 있어요. 소리는 서버로 보내지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2b5fd9; --accent-deep:#1e47a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.drop{border:2px dashed #c9d1de;border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;background:#fafbfd;display:block}
+.drop.over{border-color:var(--accent);background:#f3f6ff}
+.meter{height:22px;background:#e9edf3;border-radius:11px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3bb273,#e8c547 70%,#e0533d);transition:width .05s}
+.meter s{position:absolute;top:0;bottom:0;width:2px;background:#333;left:0}
+
+.big{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0 4px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "소리가 서버로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 마이크 소리는 이 기기 브라우저 안에서만 분석하고 녹음도 이 기기에서만 재생해요."}}, {"@type": "Question", "name": "입력 장치 이름이 안 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "브라우저는 마이크를 허용한 뒤에만 장치 이름을 알려 줘요. 「테스트 시작」을 한 번 누른 뒤 목록을 다시 보세요."}}, {"@type": "Question", "name": "녹음한 내 목소리에 메아리가 들려요.", "acceptedAnswer": {"@type": "Answer", "text": "스피커로 들으면 그 소리가 다시 마이크로 들어갈 수 있어요. 이어폰을 끼고 들어 보세요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 크롬·사파리에서 마이크를 허용하면 돼요. 휴대폰은 입력 장치를 고를 수 없는 경우가 많아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2b5fd9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>마이크 테스트</nav>
+  <h1><img class="h1ic" src="/icons/mic-test.webp" width="32" height="32" alt="">마이크 테스트 · 소리 들어오는지 확인</h1>
+  <p class="sub">「테스트 시작」을 누르고 말해 보세요. 막대가 움직이면 마이크가 잘 작동하는 거예요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="dev">입력 장치</label><select id="dev"><option value="">기본 마이크</option></select></div>
+    <div class="meter" style="margin-top:12px"><i id="lv"></i><s id="pk"></s></div>
+    <div class="big" id="db">-- dB</div>
+    <p class="note" id="st" style="text-align:center">「테스트 시작」을 누르고 마이크를 허용하세요.</p>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">테스트 시작</button><button class="btn-ghost" id="rec" type="button" disabled>5초 녹음해서 들어 보기</button></div>
+    <audio id="play" controls class="hide" style="width:100%;margin-top:10px"></audio>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>마이크 테스트 하는 법</h2>
+<p>「테스트 시작」을 누르고 브라우저가 묻는 마이크 권한을 허용하세요. 말을 하면 막대가 오른쪽으로 움직이고 숫자(dB)가 올라가요. 조용할 때 -60 dB 안팎, 보통 목소리로 말할 때 -30~-15 dB 쯤이면 정상이에요. 「5초 녹음해서 들어 보기」를 누르면 내 목소리가 실제로 어떻게 들리는지 확인할 수 있어요.</p>
+<h2>소리가 안 들어올 때</h2>
+<p>먼저 입력 장치 목록에서 쓰려는 마이크(헤드셋·웹캠·USB 마이크)를 골라 보세요. 헤드셋 줄에 달린 음소거 스위치, 노트북의 마이크 끄기 키도 확인하세요. 윈도우는 설정 → 시스템 → 소리 → 입력에서 장치와 입력 음량을, 맥은 시스템 설정 → 사운드 → 입력을 보면 돼요. 다른 화상회의 프로그램이 마이크를 잡고 있으면 닫고 다시 해 보세요.</p>
+<h2>dB 숫자는 무엇인가요</h2>
+<p>여기 숫자는 마이크로 들어온 디지털 신호 크기(dBFS)예요. 0 dB 가 담을 수 있는 가장 큰 소리이고, 작을수록 음수가 커져요. 실제 소음 크기(소음계의 dB)와는 기준이 달라요. 테스트 중에는 소리 차이를 잘 보려고 자동 음량 조절을 꺼 둬요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>소리가 서버로 가나요?</summary><p>아니요. 마이크 소리는 이 기기 브라우저 안에서만 분석하고 녹음도 이 기기에서만 재생해요.</p></details><details><summary>입력 장치 이름이 안 보여요.</summary><p>브라우저는 마이크를 허용한 뒤에만 장치 이름을 알려 줘요. 「테스트 시작」을 한 번 누른 뒤 목록을 다시 보세요.</p></details><details><summary>녹음한 내 목소리에 메아리가 들려요.</summary><p>스피커로 들으면 그 소리가 다시 마이크로 들어갈 수 있어요. 이어폰을 끼고 들어 보세요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>네. 크롬·사파리에서 마이크를 허용하면 돼요. 휴대폰은 입력 장치를 고를 수 없는 경우가 많아요.</p></details></section>
+  <footer>마이크 소리는 이 기기 안에서만 처리하고 어디에도 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+function pickMime(kind){ const c= kind==='video'?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']:['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; for(const m of c) if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)) return m; return ''; }
+function extOf(m){ return m.includes('mp4')?'mp4':m.includes('ogg')?'ogg':'webm'; }
+function mmss(s){ s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function errMsg(e){ const n=e&&e.name; if(n==='NotAllowedError') return '권한이 거부됐어요. 주소창 왼쪽 자물쇠(사이트 설정)에서 허용으로 바꾼 뒤 다시 눌러 주세요.'; if(n==='NotFoundError') return '장치를 찾지 못했어요. 연결됐는지 확인해 주세요.'; if(n==='NotReadableError') return '다른 프로그램이 장치를 쓰고 있어요. 화상회의 앱 등을 닫고 다시 해 보세요.'; return '시작하지 못했어요: '+(e&&e.message||e); }
+
+const $=id=>document.getElementById(id);
+let stream=null, actx=null, an=null, raf=0, peak=0, peakT=0, heard=false;
+async function listDev(){ try{ const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'); const v=$('dev').value;
+  $('dev').innerHTML=ds.map((d,i)=>`<option value="${d.deviceId}">${d.label||'마이크 '+(i+1)}</option>`).join('')||'<option value="">기본 마이크</option>'; if(v) $('dev').value=v; }catch(e){} }
+function loop(){ const d=new Float32Array(an.fftSize); an.getFloatTimeDomainData(d); let s=0,p=0; for(const v of d){ s+=v*v; p=Math.max(p,Math.abs(v)); }
+  const rms=Math.sqrt(s/d.length), db=rms>0?20*Math.log10(rms):-100, w=Math.max(0,Math.min(100,(db+60)/60*100));
+  $('lv').style.width=w+'%'; const now=performance.now(); if(w>peak||now-peakT>1500){ peak=w; peakT=now; } $('pk').style.left=peak+'%';
+  $('db').textContent=(db<-99?'-∞':db.toFixed(0))+' dB';
+  if(db>-45&&!heard){ heard=true; $('st').textContent='✅ 소리가 들어와요. 마이크가 잘 작동해요.'; }
+  raf=requestAnimationFrame(loop); }
+async function start(){
+  stop(); heard=false;
+  try{ const id=$('dev').value; stream=await navigator.mediaDevices.getUserMedia({audio:id?{deviceId:{exact:id},echoCancellation:false,noiseSuppression:false,autoGainControl:false}:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
+  catch(e){ $('st').textContent='❌ '+errMsg(e); return; }
+  actx=new (window.AudioContext||window.webkitAudioContext)(); an=actx.createAnalyser(); an.fftSize=2048; actx.createMediaStreamSource(stream).connect(an); loop();
+  const tr=stream.getAudioTracks()[0]; $('st').textContent=`🎙️ 「${tr.label||'마이크'}」로 듣는 중이에요. 말해 보세요.`;
+  $('go').textContent='다시 시작'; $('rec').disabled=false; await listDev();
+  if(typeof gtag==='function') gtag('event','mic_test_start',{});
+  setTimeout(()=>{ if(!heard&&an) $('st').textContent='⚠️ 소리가 거의 안 들어와요. 다른 입력 장치를 고르거나, 마이크 음소거 버튼·윈도우 소리 설정의 입력 음량을 확인해 보세요.'; },6000);
+}
+function stop(){ cancelAnimationFrame(raf); if(stream) stream.getTracks().forEach(t=>t.stop()); if(actx) actx.close(); stream=null; actx=null; an=null; }
+$('go').onclick=start; $('dev').onchange=()=>{ if(stream) start(); };
+$('rec').onclick=()=>{ if(!stream) return; const mime=pickMime('audio'), r=new MediaRecorder(stream,mime?{mimeType:mime}:undefined), ch=[]; let s=5;
+  r.ondataavailable=e=>ch.push(e.data); r.onstop=()=>{ const a=$('play'); a.src=URL.createObjectURL(new Blob(ch,{type:r.mimeType})); a.classList.remove('hide'); a.play().catch(()=>{}); $('rec').disabled=false; $('rec').textContent='5초 녹음해서 들어 보기'; };
+  r.start(); $('rec').disabled=true; $('rec').textContent='녹음 중 5'; const iv=setInterval(()=>{ s--; $('rec').textContent='녹음 중 '+s; if(s<=0){ clearInterval(iv); r.stop(); } },1000); };
+if(!navigator.mediaDevices){ $('go').disabled=true; $('st').textContent='이 브라우저(또는 http 주소)에서는 마이크를 쓸 수 없어요.'; } else listDev();
+</script>
+
+</body>
+</html>

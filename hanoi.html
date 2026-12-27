@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>하노이의 탑 — 원판 3~8개, 최소 이동 횟수 안내와 자동 풀이</title>
+<meta name="description" content="하노이의 탑 퍼즐을 원판 3개부터 8개까지 골라 직접 풀어 보세요. 최소 이동 횟수(2의 n제곱 빼기 1)를 알려 드리고, 막히면 자동 풀이로 푸는 순서를 한 수씩 보여 드려요.">
+<meta name="keywords" content="하노이의 탑, 하노이의탑, 하노이 탑, 하노이탑 게임, 하노이의 탑 최소 이동, 하노이의 탑 공식, 재귀 퍼즐">
+<link rel="canonical" href="https://dailyfreetoolbox.com/hanoi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하노이의 탑 — 원판 3~8개, 최소 이동 횟수 안내와 자동 풀이">
+<meta property="og:description" content="하노이의 탑 퍼즐을 원판 3개부터 8개까지 골라 직접 풀어 보세요. 최소 이동 횟수(2의 n제곱 빼기 1)를 알려 드리고, 막히면 자동 풀이로 푸는 순서를 한 수씩 보여 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/hanoi">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-hanoi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "하노이의 탑", "url": "https://dailyfreetoolbox.com/hanoi", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "하노이의 탑 퍼즐을 원판 3개부터 8개까지 골라 직접 풀어 보세요. 최소 이동 횟수(2의 n제곱 빼기 1)를 알려 드리고, 막히면 자동 풀이로 푸는 순서를 한 수씩 보여 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d9822b; --accent-deep:#b0651a; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+
+#hb{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:260px;max-width:520px;margin:0 auto;background:#fbf6ee;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.peg{position:relative;height:100%}
+.peg .pole{position:absolute;left:50%;bottom:18px;width:8px;margin-left:-4px;height:200px;background:#8a6a4a;border-radius:4px}
+.peg .base{position:absolute;left:6%;right:6%;bottom:10px;height:10px;background:#6b4f35;border-radius:5px}
+.peg.sel .base{background:#d9822b}
+.dk{position:absolute;left:50%;height:20px;border-radius:10px;transform:translateX(-50%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);font-size:11px;font-weight:700;color:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;transition:bottom .12s}
+.dk.up{bottom:224px!important;outline:2px solid #222}
+.dk.drag{transition:none;z-index:5;opacity:.92}
+.peg .lbl{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:11px;color:#8a7b6a}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하노이의 탑 최소 이동 횟수는요?", "acceptedAnswer": {"@type": "Answer", "text": "원판 n개면 2의 n제곱 빼기 1번이에요. 3개 7번, 4개 15번, 5개 31번, 8개 255번이에요."}}, {"@type": "Question", "name": "어느 기둥으로 옮겨야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 기둥이 아닌 두 번째나 세 번째 기둥 어디든 모두 옮기면 성공이에요. 자동 풀이는 세 번째 기둥으로 옮겨요."}}, {"@type": "Question", "name": "원판을 잘못 놓으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "작은 원판 위에 큰 원판을 놓으려 하면 옮겨지지 않고 안내 문구가 나와요."}}, {"@type": "Question", "name": "기록은 어떻게 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "원판 수마다 가장 적은 이동 수(같으면 짧은 시간)를 이 기기에 저장해요. 자동 풀이는 기록에 넣지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d9822b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>하노이의 탑</nav>
+  <h1><img class="h1ic" src="/icons/hanoi.webp" width="32" height="32" alt="">하노이의 탑 · 원판 옮기기 퍼즐</h1>
+  <p class="sub">원판을 모두 다른 기둥으로 옮겨요. 작은 원판 위에 큰 원판은 올릴 수 없어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="n">원판 수</label><select id="n"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="field"><label for="sp">자동 풀이 속도</label><select id="sp"><option value="700">느리게</option><option value="350" selected>보통</option><option value="120">빠르게</option></select></div>
+    </div>
+    <div class="gst" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div id="hb" aria-label="하노이의 탑 판"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">처음부터</button><button class="btn-ghost" id="auto" type="button">자동 풀이 보기</button></div>
+    <p class="note">옮길 기둥을 누른 뒤 놓을 기둥을 누르거나, 맨 위 원판을 끌어다 놓으세요. 키보드 1·2·3 키도 돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/maze"><img class="sic" src="/icons/maze.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>미로 찾기</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>하노이의 탑 규칙</h2>
+<p>기둥 세 개 중 첫 번째 기둥에 크기가 다른 원판이 큰 것부터 쌓여 있어요. 원판을 모두 다른 기둥으로 옮기면 성공이에요. 한 번에 맨 위 원판 하나만 옮길 수 있고, 작은 원판 위에 큰 원판을 올릴 수는 없어요. 가운데 기둥은 잠시 쉬어 가는 자리로 쓰면 돼요.</p>
+<h2>최소 이동 횟수 공식</h2>
+<p>원판이 n개일 때 가장 적게 옮기는 횟수는 2<sup>n</sup>−1번이에요. 원판 3개는 7번, 4개는 15번, 5개는 31번, 6개는 63번, 7개는 127번, 8개는 255번이에요. 원판이 하나 늘 때마다 횟수가 두 배보다 1 많아져요. n개를 옮기려면 위의 n−1개를 가운데로 옮기고(2<sup>n−1</sup>−1번), 가장 큰 원판을 옮기고(1번), n−1개를 다시 그 위에 옮겨야(2<sup>n−1</sup>−1번) 하기 때문이에요.</p>
+<h2>쉽게 푸는 요령</h2>
+<p>가장 작은 원판을 한 방향으로(1→2→3→1 …) 한 칸씩 돌리고, 그 사이에는 작은 원판이 아닌 원판 중 옮길 수 있는 단 하나를 옮기기를 되풀이하면 최소 횟수로 풀려요. 원판 수가 홀수면 작은 원판을 오른쪽으로, 짝수면 왼쪽(1→3→2)으로 돌리면 세 번째 기둥에 모여요. 「자동 풀이 보기」로 이 순서를 한 수씩 볼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>하노이의 탑 최소 이동 횟수는요?</summary><p>원판 n개면 2의 n제곱 빼기 1번이에요. 3개 7번, 4개 15번, 5개 31번, 8개 255번이에요.</p></details><details><summary>어느 기둥으로 옮겨야 하나요?</summary><p>처음 기둥이 아닌 두 번째나 세 번째 기둥 어디든 모두 옮기면 성공이에요. 자동 풀이는 세 번째 기둥으로 옮겨요.</p></details><details><summary>원판을 잘못 놓으면 어떻게 되나요?</summary><p>작은 원판 위에 큰 원판을 놓으려 하면 옮겨지지 않고 안내 문구가 나와요.</p></details><details><summary>기록은 어떻게 남나요?</summary><p>원판 수마다 가장 적은 이동 수(같으면 짧은 시간)를 이 기기에 저장해요. 자동 풀이는 기록에 넣지 않아요.</p></details></section>
+  <footer>기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let n=4, P=[[],[],[]], moves=0, t0=0, tm=null, sel=null, auto=null, done=false, best=JSON.parse(localStorage.getItem('hanoi-best')||'{}');
+const minM=k=>2**k-1, fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function secs(){ return t0?Math.floor(((done||Date.now())-t0)/1000):0; }
+function stat(){ const bb=best[n]; $('stat').innerHTML=`<span>이동 ${moves}</span><span>최소 ${minM(n)}번 (2<sup>${n}</sup>−1)</span><span>⏱ ${fmt(secs())}</span><span>최고 ${bb?bb.m+'번 · '+fmt(bb.s):'-'}</span>`; }
+function stopAuto(){ if(auto){ clearInterval(auto); auto=null; } $('auto').textContent='자동 풀이 보기'; }
+function newGame(){ stopAuto(); n=+$('n').value; P=[[...Array(n)].map((_,i)=>n-i),[],[]]; moves=0; t0=0; clearInterval(tm); sel=null; done=false;
+  $('msg').textContent=`원판 ${n}개는 최소 ${minM(n)}번에 옮길 수 있어요`; render(); }
+function canMove(a,b){ const A=P[a],B=P[b]; return A.length>0&&(!B.length||B[B.length-1]>A[A.length-1]); }
+function move(a,b,isAuto){ if(done||a===b) return false; if(!canMove(a,b)){ if(!isAuto&&P[a].length) $('msg').textContent='작은 원판 위에 큰 원판은 올릴 수 없어요'; return false; }
+  P[b].push(P[a].pop()); moves++; if(!isAuto&&!t0){ t0=Date.now(); tm=setInterval(stat,1000); } if(!isAuto) $('msg').textContent=''; render(); check(isAuto); return true; }
+function check(isAuto){ if(P[1].length!==n&&P[2].length!==n) return; done=Date.now(); clearInterval(tm); stopAuto();
+  if(isAuto){ $('msg').textContent=`자동 풀이 끝! ${moves}번 = 2^${n}−1. 「처음부터」로 직접 해 보세요`; stat(); return; }
+  const s=secs(), bb=best[n]; let nb=''; if(!bb||moves<bb.m||(moves===bb.m&&s<bb.s)){ best[n]={m:moves,s}; localStorage.setItem('hanoi-best',JSON.stringify(best)); nb=' 새 최고 기록!'; }
+  $('msg').textContent=(moves===minM(n)?`🎉 완벽해요! 최소 횟수 ${moves}번으로 성공`:`🎉 성공! ${moves}번 이동 (최소 ${minM(n)}번)`)+` · ${fmt(s)}.${nb}`; stat();
+  if(typeof gtag==='function') gtag('event','hanoi_solve',{disks:n,moves}); }
+function solveList(k,a,c,b,out){ out=out||[]; if(k===0) return out; solveList(k-1,a,b,c,out); out.push([a,c]); solveList(k-1,b,c,a,out); return out; }
+function runAuto(){ if(auto){ stopAuto(); $('msg').textContent='자동 풀이를 멈췄어요'; return; } newGame(); const list=solveList(n,0,2,1); let i=0;
+  $('auto').textContent='멈추기'; $('msg').textContent=`자동 풀이 중… (${list.length}번)`;
+  auto=setInterval(()=>{ if(i>=list.length){ stopAuto(); return; } move(list[i][0],list[i][1],true); i++; if(auto) $('msg').textContent=`자동 풀이 중… ${i} / ${list.length}`; }, +$('sp').value); }
+function render(){ const hb=$('hb'), dh=Math.min(20,Math.floor(190/n)); let h='';
+  for(let p=0;p<3;p++){ h+=`<div class="peg${sel===p?' sel':''}" data-p="${p}"><div class="pole"></div><div class="base"></div><div class="lbl">${p+1}</div>`;
+    P[p].forEach((d,i)=>{ const w=28+d*(64/n), top=i===P[p].length-1; h+=`<div class="dk${top&&sel===p?' up':''}" data-top="${top?p:''}" style="width:${w}%;bottom:${20+i*dh}px;height:${dh-1}px;background:hsl(${(d*360/n+20)%360},65%,52%)">${n<=6?d:''}</div>`; });
+    h+='</div>'; }
+  hb.innerHTML=h; stat(); }
+function pegAt(x){ const r=$('hb').getBoundingClientRect(); return Math.max(0,Math.min(2,Math.floor((x-r.left)/(r.width/3)))); }
+let drag=null;
+$('hb').addEventListener('pointerdown',e=>{ if(auto||done) return; const p=pegAt(e.clientX);
+  if(sel!==null&&sel!==p){ const a=sel; sel=null; if(!move(a,p)) render(); return; }
+  if(sel===p){ sel=null; render(); return; }
+  if(!P[p].length) return; sel=p; render(); drag={p,x:e.clientX,y:e.clientY,moved:false,el:$('hb').querySelector(`[data-top="${p}"]`)}; $('hb').setPointerCapture(e.pointerId); });
+$('hb').addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.hypot(dx,dy)>8) drag.moved=true;
+  if(drag.moved&&drag.el){ drag.el.classList.add('drag'); drag.el.style.transform=`translate(calc(-50% + ${dx}px),${dy}px)`; } });
+$('hb').addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null; if(!d.moved) return; const p=pegAt(e.clientX); sel=null; if(p===d.p||!move(d.p,p)) render(); });
+$('hb').addEventListener('pointercancel',()=>{ drag=null; render(); });
+addEventListener('keydown',e=>{ const t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA'||auto||done) return; const p=['1','2','3'].indexOf(e.key); if(p<0) return;
+  if(sel===null){ if(P[p].length){ sel=p; render(); } } else { const a=sel; sel=null; if(!move(a,p)) render(); } });
+$('new').onclick=newGame; $('n').onchange=newGame; $('auto').onclick=runAuto;
+newGame();
+window.__hanoi={move:(a,b)=>move(a,b),state:()=>P.map(x=>x.slice()),moves:()=>moves,solveList,newGame,minM,isDone:()=>!!done};
+</script>
+
+</body>
+</html>

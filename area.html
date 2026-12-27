@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>넓이 부피 계산기 — 사각형·삼각형·원·사다리꼴·부채꼴, 원기둥·구 부피, 평 변환</title>
+<meta name="description" content="넓이 부피 계산기로 사각형·삼각형·원·사다리꼴·부채꼴 넓이와 직육면체·원기둥·원뿔·구 부피를 공식과 함께 구하세요. 결과는 ㎠·㎡·평과 mL·L·㎥로 바로 바꿔 보여 줘요.">
+<meta name="keywords" content="넓이 계산기, 부피 계산기, 도형 넓이 공식, 원의 넓이, 삼각형 넓이, 사다리꼴 넓이, 부채꼴 넓이, 원기둥 부피, 구의 부피, 평 계산, 겉넓이">
+<link rel="canonical" href="https://dailyfreetoolbox.com/area">
+<meta property="og:type" content="website">
+<meta property="og:title" content="넓이 부피 계산기 — 사각형·삼각형·원·사다리꼴·부채꼴, 원기둥·구 부피, 평 변환">
+<meta property="og:description" content="넓이 부피 계산기로 사각형·삼각형·원·사다리꼴·부채꼴 넓이와 직육면체·원기둥·원뿔·구 부피를 공식과 함께 구하세요. 결과는 ㎠·㎡·평과 mL·L·㎥로 바로 바꿔 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/area">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-area.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "넓이·부피 계산기", "url": "https://dailyfreetoolbox.com/area", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "넓이 부피 계산기로 사각형·삼각형·원·사다리꼴·부채꼴 넓이와 직육면체·원기둥·원뿔·구 부피를 공식과 함께 구하세요. 결과는 ㎠·㎡·평과 mL·L·㎥로 바로 바꿔 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7c3aed; --accent-deep:#5b21b6; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}
+
+.shapes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.shapes button{padding:8px 10px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.shapes button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fm{font-size:17px;font-weight:700;margin-top:12px;color:var(--accent-deep)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원주율 π 는 몇으로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "3.14159… 의 정확한 값으로 계산해요. 학교 문제에서 3.14 로 계산하라고 하면 결과가 조금 다를 수 있어요. 원 넓이 칸의 ‘25π’ 같은 식을 보고 π 에 3.14 를 곱하면 돼요."}}, {"@type": "Question", "name": "넓이 단위는 어떻게 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "길이가 10배면 넓이는 100배, 부피는 1,000배가 돼요. 1㎡ = 10,000㎠, 1㎥ = 1,000,000㎤ 예요. 단위를 고르면 계산기가 알아서 바꿔 줘요."}}, {"@type": "Question", "name": "겉넓이는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "입체 도형의 바깥 면을 모두 펼쳤을 때의 넓이예요. 원기둥은 위아래 원 두 개와 옆면 직사각형(둘레 × 높이)을 더해요."}}, {"@type": "Question", "name": "방 넓이를 평으로 알고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "직사각형을 고르고 단위를 m 로 바꾼 뒤 가로·세로를 넣으면 평 칸에 나와요. 3.6m × 3m 방은 10.8㎡, 약 3.27평이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7c3aed"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>넓이·부피 계산기</nav>
+  <h1><img class="h1ic" src="/icons/area.webp" width="32" height="32" alt="">넓이·부피 계산기 · 도형 공식</h1>
+  <p class="sub">도형을 고르고 길이를 넣으면 넓이·둘레, 부피·겉넓이를 공식과 함께 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="kd"><button class="tab active" data-k="2" type="button">넓이(평면 도형)</button><button class="tab" data-k="3" type="button">부피(입체 도형)</button></div>
+    <div class="shapes" id="sh"></div>
+    <div class="row3" style="margin-top:12px" id="fs"></div>
+    <div class="field" style="margin-top:10px;max-width:220px"><label for="u">길이 단위</label><select id="u"><option value="0.001">mm</option><option value="0.01" selected>cm</option><option value="1">m</option><option value="1000">km</option><option value="0.0254">inch(인치)</option><option value="0.3048">ft(피트)</option></select></div>
+    <div class="fm" id="fm"></div>
+    <div class="steps" id="sub"></div>
+    <div class="kv" id="kv"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/pyeong"><img class="sic" src="/icons/pyeong.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평수 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>도형별 넓이 공식</h2>
+<p>직사각형 = 가로 × 세로, 삼각형 = 밑변 × 높이 ÷ 2, 평행사변형 = 밑변 × 높이, 사다리꼴 = (윗변 + 아랫변) × 높이 ÷ 2, 마름모 = 두 대각선의 곱 ÷ 2, 원 = π × 반지름², 부채꼴 = π × 반지름² × 중심각 ÷ 360 이에요. 세 변의 길이만 알 때는 헤론의 공식으로 삼각형 넓이를 구할 수 있어요.</p>
+<h2>입체 도형 부피 공식</h2>
+<p>직육면체 = 가로 × 세로 × 높이, 원기둥 = π × 반지름² × 높이, 원뿔·각뿔 = 밑넓이 × 높이 ÷ 3, 구 = 4/3 × π × 반지름³ 이에요. 뿔의 부피는 밑면과 높이가 같은 기둥의 딱 1/3 이에요. 1㎤ 는 1mL, 1,000㎤ 는 1L, 1㎥ 는 1,000L 예요. 가로 30cm, 세로 20cm, 높이 25cm 어항이면 15,000㎤ = 15L 예요.</p>
+<h2>평으로 바꾸기</h2>
+<p>1평은 400/121 ㎡, 약 3.3058㎡ 예요. 넓이를 m 단위로 계산하면 평 칸에 바로 나와요. 아파트 평수처럼 넓이만 바꾸고 싶다면 평수 계산기를 쓰면 더 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>원주율 π 는 몇으로 계산하나요?</summary><p>3.14159… 의 정확한 값으로 계산해요. 학교 문제에서 3.14 로 계산하라고 하면 결과가 조금 다를 수 있어요. 원 넓이 칸의 ‘25π’ 같은 식을 보고 π 에 3.14 를 곱하면 돼요.</p></details><details><summary>넓이 단위는 어떻게 바뀌나요?</summary><p>길이가 10배면 넓이는 100배, 부피는 1,000배가 돼요. 1㎡ = 10,000㎠, 1㎥ = 1,000,000㎤ 예요. 단위를 고르면 계산기가 알아서 바꿔 줘요.</p></details><details><summary>겉넓이는 무엇인가요?</summary><p>입체 도형의 바깥 면을 모두 펼쳤을 때의 넓이예요. 원기둥은 위아래 원 두 개와 옆면 직사각형(둘레 × 높이)을 더해요.</p></details><details><summary>방 넓이를 평으로 알고 싶어요.</summary><p>직사각형을 고르고 단위를 m 로 바꾼 뒤 가로·세로를 넣으면 평 칸에 나와요. 3.6m × 3m 방은 10.8㎡, 약 3.27평이에요.</p></details></section>
+  <footer>π 는 정확한 값으로 계산해요. 계산은 모두 내 브라우저 안에서 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+const PI=Math.PI;
+const SH={
+ rect:{k:2,n:'직사각형',f:[['w','가로',8],['h','세로',5]],fm:'넓이 = 가로 × 세로',c:v=>({A:v.w*v.h,P:2*(v.w+v.h),s:`${v.w} × ${v.h}`})},
+ square:{k:2,n:'정사각형',f:[['a','한 변',6]],fm:'넓이 = 한 변 × 한 변',c:v=>({A:v.a*v.a,P:4*v.a,s:`${v.a} × ${v.a}`})},
+ tri:{k:2,n:'삼각형(밑변·높이)',f:[['b','밑변',10],['h','높이',6]],fm:'넓이 = 밑변 × 높이 ÷ 2',c:v=>({A:v.b*v.h/2,s:`${v.b} × ${v.h} ÷ 2`})},
+ tri3:{k:2,n:'삼각형(세 변)',f:[['a','변 a',3],['b','변 b',4],['c','변 c',5]],fm:'헤론의 공식: s = (a+b+c)/2, 넓이 = √(s(s−a)(s−b)(s−c))',c:v=>{const s=(v.a+v.b+v.c)/2, q=s*(s-v.a)*(s-v.b)*(s-v.c); if(q<=0) return {err:'세 변으로 삼각형을 만들 수 없어요(가장 긴 변이 나머지 두 변의 합보다 짧아야 해요)'}; return {A:Math.sqrt(q),P:v.a+v.b+v.c,s:`s = ${s}, √(${s} × ${r(s-v.a)} × ${r(s-v.b)} × ${r(s-v.c)})`};}},
+ circle:{k:2,n:'원',f:[['r','반지름',5]],fm:'넓이 = π × 반지름², 둘레 = 2 × π × 반지름',c:v=>({A:PI*v.r*v.r,P:2*PI*v.r,s:`π × ${v.r}² = ${r(v.r*v.r)}π`})},
+ trap:{k:2,n:'사다리꼴',f:[['a','윗변',4],['b','아랫변',8],['h','높이',5]],fm:'넓이 = (윗변 + 아랫변) × 높이 ÷ 2',c:v=>({A:(v.a+v.b)*v.h/2,s:`(${v.a} + ${v.b}) × ${v.h} ÷ 2`})},
+ para:{k:2,n:'평행사변형',f:[['b','밑변',8],['h','높이',5]],fm:'넓이 = 밑변 × 높이',c:v=>({A:v.b*v.h,s:`${v.b} × ${v.h}`})},
+ rhom:{k:2,n:'마름모',f:[['p','대각선 1',6],['q','대각선 2',8]],fm:'넓이 = 대각선 × 대각선 ÷ 2',c:v=>({A:v.p*v.q/2,P:4*Math.hypot(v.p/2,v.q/2),s:`${v.p} × ${v.q} ÷ 2`})},
+ sector:{k:2,n:'부채꼴',f:[['r','반지름',6],['t','중심각(도)',60]],fm:'넓이 = π × 반지름² × 중심각/360, 호 = 2πr × 중심각/360',c:v=>({A:PI*v.r*v.r*v.t/360,P:2*v.r+2*PI*v.r*v.t/360,s:`π × ${v.r}² × ${v.t}/360`,ex:`호의 길이 ${fmt(2*PI*v.r*v.t/360,3)}`})},
+ ellipse:{k:2,n:'타원',f:[['a','긴 반지름',5],['b','짧은 반지름',3]],fm:'넓이 = π × 긴 반지름 × 짧은 반지름',c:v=>({A:PI*v.a*v.b,s:`π × ${v.a} × ${v.b}`})},
+ ring:{k:2,n:'고리(도넛)',f:[['R','바깥 반지름',5],['r','안쪽 반지름',3]],fm:'넓이 = π × (바깥² − 안쪽²)',c:v=>v.r>=v.R?{err:'안쪽 반지름이 더 작아야 해요'}:({A:PI*(v.R*v.R-v.r*v.r),s:`π × (${v.R}² − ${v.r}²)`})},
+ poly:{k:2,n:'정다각형',f:[['n','변의 수',6],['a','한 변',4]],fm:'넓이 = n × 한 변² ÷ (4 × tan(180°/n))',c:v=>v.n<3||v.n%1?{err:'변의 수는 3 이상 자연수예요'}:({A:v.n*v.a*v.a/(4*Math.tan(PI/v.n)),P:v.n*v.a,s:`${v.n} × ${v.a}² ÷ (4 × tan(${r(180/v.n)}°))`})},
+ cube:{k:3,n:'정육면체',f:[['a','한 모서리',5]],fm:'부피 = 모서리³, 겉넓이 = 6 × 모서리²',c:v=>({V:v.a**3,S:6*v.a*v.a,s:`${v.a} × ${v.a} × ${v.a}`})},
+ box:{k:3,n:'직육면체',f:[['w','가로',10],['d','세로',6],['h','높이',4]],fm:'부피 = 가로 × 세로 × 높이, 겉넓이 = 2(가로×세로 + 세로×높이 + 가로×높이)',c:v=>({V:v.w*v.d*v.h,S:2*(v.w*v.d+v.d*v.h+v.w*v.h),s:`${v.w} × ${v.d} × ${v.h}`})},
+ cyl:{k:3,n:'원기둥',f:[['r','반지름',3],['h','높이',10]],fm:'부피 = π × 반지름² × 높이, 겉넓이 = 2πr² + 2πr × 높이',c:v=>({V:PI*v.r*v.r*v.h,S:2*PI*v.r*v.r+2*PI*v.r*v.h,s:`π × ${v.r}² × ${v.h} = ${r(v.r*v.r*v.h)}π`})},
+ cone:{k:3,n:'원뿔',f:[['r','반지름',3],['h','높이',4]],fm:'부피 = π × 반지름² × 높이 ÷ 3, 겉넓이 = πr² + πr × 모선',c:v=>{const l=Math.hypot(v.r,v.h); return {V:PI*v.r*v.r*v.h/3,S:PI*v.r*v.r+PI*v.r*l,s:`π × ${v.r}² × ${v.h} ÷ 3`,ex:`모선 길이 ${fmt(l,3)}`};}},
+ sphere:{k:3,n:'구',f:[['r','반지름',5]],fm:'부피 = 4/3 × π × 반지름³, 겉넓이 = 4π × 반지름²',c:v=>({V:4/3*PI*v.r**3,S:4*PI*v.r*v.r,s:`4/3 × π × ${v.r}³`})},
+ hemi:{k:3,n:'반구',f:[['r','반지름',5]],fm:'부피 = 2/3 × π × 반지름³, 겉넓이 = 3π × 반지름²(밑면 포함)',c:v=>({V:2/3*PI*v.r**3,S:3*PI*v.r*v.r,s:`2/3 × π × ${v.r}³`})},
+ pyr:{k:3,n:'사각뿔',f:[['w','밑면 가로',6],['d','밑면 세로',6],['h','높이',4]],fm:'부피 = 밑넓이 × 높이 ÷ 3',c:v=>({V:v.w*v.d*v.h/3,S:v.w*v.d+v.w*Math.hypot(v.d/2,v.h)+v.d*Math.hypot(v.w/2,v.h),s:`${v.w} × ${v.d} × ${v.h} ÷ 3`})},
+ prism:{k:3,n:'기둥(밑넓이·높이)',f:[['B','밑넓이(제곱 단위)',20],['h','높이',5]],fm:'부피 = 밑넓이 × 높이 (각기둥·원기둥 모두)',c:v=>({V:v.B*v.h,s:`${v.B} × ${v.h}`})}
+};
+function r(x){ return Math.round(x*1e4)/1e4; }
+let kind=2, cur='rect';
+function compute(id,vals,unit){ const sh=SH[id]; const res=sh.c(vals); if(res.err) return res; const u=unit; const o={...res};
+  if(res.A!==undefined){ const m2=res.A*u*u; o.m2=m2; o.cm2=m2*1e4; o.py=m2*121/400; o.ha=m2/1e4; o.ft2=m2/0.09290304; }
+  if(res.V!==undefined){ const m3=res.V*u*u*u; o.m3=m3; o.cm3=m3*1e6; o.L=m3*1000; o.Sm2=(res.S||0)*u*u; }
+  return o; }
+function shapes(){ $('sh').innerHTML=Object.entries(SH).filter(([k,v])=>v.k===kind).map(([k,v])=>`<button type="button" data-s="${k}" class="${k===cur?'on':''}">${v.n}</button>`).join(''); }
+function fields(){ $('fs').innerHTML=SH[cur].f.map(([k,l,d])=>`<div class="field"><label for="f_${k}">${l}</label><input type="number" id="f_${k}" value="${d}" min="0" step="any" inputmode="decimal"></div>`).join(''); $('fs').querySelectorAll('input').forEach(i=>i.addEventListener('input',run)); }
+function big(v,d){ return Math.abs(v)>=1e6||Math.abs(v)<1e-3&&v!==0? v.toExponential(3):fmt(v,d); }
+function run(){ const sh=SH[cur], u=+$('u').value, un=$('u').selectedOptions[0].textContent.split('(')[0]; const vals={};
+  for(const [k] of sh.f){ vals[k]=parseFloat($('f_'+k).value); if(!(vals[k]>0)){ $('kv').innerHTML='<div class="empty" style="grid-column:1/-1">0보다 큰 값을 넣어 주세요</div>'; $('sub').textContent=''; $('fm').textContent=sh.fm; return; } }
+  const o=compute(cur,vals,u); $('fm').textContent=sh.fm;
+  if(o.err){ $('sub').textContent=o.err; $('kv').innerHTML=''; return; }
+  if(sh.k===2){ $('sub').innerHTML=`= ${o.s} = <span class="ans">${big(o.A,4)} ${un}²</span>${o.P!==undefined?`<br>둘레 = ${big(o.P,4)} ${un}`:''}${o.ex?'<br>'+o.ex+' '+un:''}`;
+    $('kv').innerHTML=`<div><b>${big(o.cm2,2)}</b><small>㎠</small></div><div><b>${big(o.m2,4)}</b><small>㎡</small></div><div><b>${big(o.py,3)}</b><small>평</small></div>`+(o.m2>=1000?`<div><b>${big(o.ha,4)}</b><small>헥타르(ha)</small></div>`:'')+`<div><b>${big(o.ft2,2)}</b><small>ft²</small></div>`; }
+  else { $('sub').innerHTML=`= ${o.s} = <span class="ans">${big(o.V,4)} ${un}³</span>${o.S?`<br>겉넓이 = ${big(o.S,4)} ${un}²`:''}${o.ex?'<br>'+o.ex+' '+un:''}${cur==='prism'?'<br>(밑넓이는 같은 단위의 제곱으로 넣어 주세요)':''}`;
+    $('kv').innerHTML=`<div><b>${big(o.cm3,2)}</b><small>㎤ = mL</small></div><div><b>${big(o.L,3)}</b><small>L(리터)</small></div><div><b>${big(o.m3,5)}</b><small>㎥</small></div>`+(o.S?`<div><b>${big(o.Sm2*1e4,2)}</b><small>겉넓이 ㎠</small></div>`:''); }
+  if(typeof gtag==='function') gtag('event','area_calc',{s:cur}); }
+$('kd').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; kind=+b.dataset.k; [...$('kd').children].forEach(x=>x.classList.toggle('active',x===b)); cur=kind===2?'rect':'box'; shapes(); fields(); run(); });
+$('sh').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; cur=b.dataset.s; shapes(); fields(); run(); });
+$('u').addEventListener('input',run);
+shapes(); fields(); run();
+window.__ar={compute,SH};
+</script>
+
+</body>
+</html>

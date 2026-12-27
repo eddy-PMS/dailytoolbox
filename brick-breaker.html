@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>벽돌깨기 — 마우스·터치로 하는 무료 벽돌깨기 게임, 스테이지·최고 점수</title>
+<meta name="description" content="벽돌깨기 게임을 설치 없이 브라우저에서 바로 즐기세요. 마우스나 손가락으로 막대를 움직여 공을 튕기고, 스테이지가 오를수록 공이 빨라지고 단단한 벽돌이 늘어나요.">
+<meta name="keywords" content="벽돌깨기, 벽돌깨기 게임, 벽돌 깨기, 공 튕기기 게임, 무료 게임, 고전 게임, 웹 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/brick-breaker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="벽돌깨기 — 마우스·터치로 하는 무료 벽돌깨기 게임, 스테이지·최고 점수">
+<meta property="og:description" content="벽돌깨기 게임을 설치 없이 브라우저에서 바로 즐기세요. 마우스나 손가락으로 막대를 움직여 공을 튕기고, 스테이지가 오를수록 공이 빨라지고 단단한 벽돌이 늘어나요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/brick-breaker">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-brick-breaker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "벽돌깨기", "url": "https://dailyfreetoolbox.com/brick-breaker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "벽돌깨기 게임을 설치 없이 브라우저에서 바로 즐기세요. 마우스나 손가락으로 막대를 움직여 공을 튕기고, 스테이지가 오를수록 공이 빨라지고 단단한 벽돌이 늘어나요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e0533d; --accent-deep:#b8402e; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "휴대폰에서도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 판 위에 손가락을 대고 좌우로 움직이면 막대가 따라와요. 판을 누르면 공이 나가요."}}, {"@type": "Question", "name": "스테이지는 몇 개인가요?", "acceptedAnswer": {"@type": "Answer", "text": "끝이 없어요. 벽돌 모양이 네 가지로 돌아가며 나오고, 스테이지가 오를수록 어려워져요."}}, {"@type": "Question", "name": "공이 벽돌을 뚫고 지나가지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "공을 아주 작은 걸음으로 나눠 움직이며 부딪힘을 확인해서, 빨라져도 벽돌을 건너뛰지 않아요."}}, {"@type": "Question", "name": "최고 점수는 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 다른 기기와는 이어지지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e0533d"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>벽돌깨기</nav>
+  <h1><img class="h1ic" src="/icons/brick-breaker.webp" width="32" height="32" alt="">벽돌깨기 게임</h1>
+  <p class="sub">막대로 공을 받아 벽돌을 모두 깨면 다음 스테이지로 가요. 생명은 3개예요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="gst" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div class="gwrap" style="max-width:400px"><canvas class="game" id="cv" width="360" height="480" aria-label="벽돌깨기 판"></canvas></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 게임</button><button class="btn-ghost" id="pause" type="button">일시정지</button></div>
+    <p class="note">PC: 마우스를 좌우로 움직이거나 ←→ 키. 클릭·스페이스로 공을 쏴요. 휴대폰: 판 위에서 손가락을 좌우로 움직이고, 판을 눌러 공을 쏴요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/sens"><img class="sic" src="/icons/sens.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마우스 감도 변환기</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>벽돌깨기 하는 법</h2>
+<p>아래 막대를 좌우로 움직여 공을 받아 튕겨요. 공이 벽돌에 맞으면 벽돌이 깨지고 점수를 얻어요. 판의 벽돌을 모두 깨면 다음 스테이지로 넘어가요. 공이 막대를 지나 바닥으로 떨어지면 생명이 하나 줄고, 3개를 모두 잃으면 게임이 끝나요.</p>
+<h2>공 방향 조절</h2>
+<p>공이 막대 가운데에 맞으면 거의 위로, 막대 끝에 맞을수록 옆으로 크게 꺾여 날아가요. 구석에 남은 벽돌은 막대 끝으로 받아 비스듬히 보내면 쉽게 깰 수 있어요. 벽돌 색은 남은 단단함이에요 — 파랑은 한 번, 주황은 두 번, 빨강은 세 번 맞혀야 깨져요.</p>
+<h2>스테이지와 점수</h2>
+<p>벽돌 한 번 맞힐 때마다 10점, 스테이지를 깨면 스테이지 번호 × 100점을 더 받아요. 스테이지가 오를수록 벽돌 줄이 늘고, 단단한 벽돌이 많아지고, 공이 조금씩 빨라져요. 최고 점수는 이 기기에 저장돼요. 다른 탭으로 가면 자동으로 멈춰요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>휴대폰에서도 할 수 있나요?</summary><p>네. 판 위에 손가락을 대고 좌우로 움직이면 막대가 따라와요. 판을 누르면 공이 나가요.</p></details><details><summary>스테이지는 몇 개인가요?</summary><p>끝이 없어요. 벽돌 모양이 네 가지로 돌아가며 나오고, 스테이지가 오를수록 어려워져요.</p></details><details><summary>공이 벽돌을 뚫고 지나가지 않나요?</summary><p>공을 아주 작은 걸음으로 나눠 움직이며 부딪힘을 확인해서, 빨라져도 벽돌을 건너뛰지 않아요.</p></details><details><summary>최고 점수는 어디에 남나요?</summary><p>이 기기 브라우저에만 저장돼요. 다른 기기와는 이어지지 않아요.</p></details></section>
+  <footer>기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d'), W=360, H=480, PW=70, PH=10, PY=H-34, BR=6, COLS=8, BW=(W-24-(COLS-1)*4)/COLS, BH=16, TOP=50;
+const COL=['','#4aa3df','#f39c12','#e0533d'];
+let st=1, lives=3, score=0, mode='ready', pad={x:W/2}, ball={x:W/2,y:PY-BR-1,vx:0,vy:0}, bricks=[], keys={}, last=0, best=+localStorage.getItem('brick-best')||0;
+function layout(s){ const rows=Math.min(3+s,9), pat=(s-1)%4, out=[];
+  for(let r=0;r<rows;r++) for(let c=0;c<COLS;c++){ let on=true;
+    if(pat===1) on=(r+c)%2===0||r<2; else if(pat===2) on=Math.abs(c-3.5)<=r*0.5+0.6; else if(pat===3) on=(c!==3&&c!==4)||r%2===0;
+    if(!on) continue; let hp=1; if(s>=2&&r<2) hp=2; if(s>=4&&r===0) hp=3; if(s>=6&&r<3) hp=Math.min(3,hp+1);
+    out.push({x:12+c*(BW+4),y:TOP+r*(BH+4),hp}); }
+  return out; }
+const speed=()=>Math.min(250+st*25,470);
+const msg=t=>{ $('msg').textContent=t; };
+function hud(){ $('stat').innerHTML=`<span>점수 ${score}</span><span>스테이지 ${st}</span><span>생명 ${'♥'.repeat(Math.max(0,lives))||'-'}</span><span>최고 ${best}</span>`; }
+function resetBall(){ mode='ready'; ball.x=pad.x; ball.y=PY-BR-1; ball.vx=0; ball.vy=0; }
+function newGame(){ st=1; lives=3; score=0; bricks=layout(st); resetBall(); msg('판을 누르거나 스페이스로 공을 쏘세요'); hud(); $('pause').textContent='일시정지'; }
+function launch(){ if(mode==='ready'){ const a=Math.random()*0.6-0.3, sp=speed(); ball.vx=sp*Math.sin(a); ball.vy=-sp*Math.cos(a); mode='play'; msg(''); }
+  else if(mode==='over') newGame(); else if(mode==='pause') togglePause(); }
+function togglePause(){ if(mode==='play'){ mode='pause'; msg('일시정지 — 판을 누르면 계속해요'); $('pause').textContent='계속'; } else if(mode==='pause'){ mode='play'; msg(''); $('pause').textContent='일시정지'; } }
+function over(){ mode='over'; let nb=''; if(score>best){ best=score; localStorage.setItem('brick-best',best); nb=' 새 최고 점수!'; }
+  msg(`게임 끝! ${score}점 (스테이지 ${st}).${nb} 판을 누르면 다시 시작해요`); hud(); if(typeof gtag==='function') gtag('event','brick_over',{score,stage:st}); }
+function clearStage(){ score+=100*st; st++; bricks=layout(st); resetBall(); msg(`스테이지 ${st-1} 클리어! 보너스 ${100*(st-1)}점. 눌러서 다음 스테이지`); hud(); }
+function sub(dt){ const px=ball.x, py=ball.y; ball.x+=ball.vx*dt; ball.y+=ball.vy*dt;
+  if(ball.x<BR){ ball.x=BR; ball.vx=Math.abs(ball.vx); } if(ball.x>W-BR){ ball.x=W-BR; ball.vx=-Math.abs(ball.vx); } if(ball.y<BR){ ball.y=BR; ball.vy=Math.abs(ball.vy); }
+  if(ball.vy>0&&ball.y+BR>=PY&&py+BR<=PY+3&&ball.x>=pad.x-PW/2-BR&&ball.x<=pad.x+PW/2+BR){
+    const h=Math.max(-1,Math.min(1,(ball.x-pad.x)/(PW/2))), a=h*1.05, sp=speed(); ball.vx=sp*Math.sin(a); ball.vy=-sp*Math.cos(a); ball.y=PY-BR; }
+  if(ball.y>H+BR){ lives--; hud(); if(lives<=0) over(); else { resetBall(); msg('공을 놓쳤어요. 눌러서 다시 쏘세요'); } return true; }
+  for(const b of bricks){ if(b.hp<=0) continue; const cx=Math.max(b.x,Math.min(ball.x,b.x+BW)), cy=Math.max(b.y,Math.min(ball.y,b.y+BH));
+    if((ball.x-cx)**2+(ball.y-cy)**2<=BR*BR){ if(px<b.x||px>b.x+BW) ball.vx=-ball.vx; else ball.vy=-ball.vy; ball.x=px; ball.y=py;
+      b.hp--; score+=10; hud(); if(!bricks.some(q=>q.hp>0)) clearStage(); return true; } }
+  return false; }
+function update(dt){ if(keys.L) pad.x-=430*dt; if(keys.R) pad.x+=430*dt; pad.x=Math.max(PW/2,Math.min(W-PW/2,pad.x));
+  if(mode==='ready'){ ball.x=pad.x; ball.y=PY-BR-1; return; } if(mode!=='play') return;
+  const n=Math.max(1,Math.ceil(Math.hypot(ball.vx,ball.vy)*dt/3)); for(let i=0;i<n;i++) if(sub(dt/n)) break; }
+function rr(x,y,w,h,r){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); ctx.fill(); }
+function draw(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1b2440'); g.addColorStop(1,'#2d3a63'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  for(const b of bricks){ if(b.hp<=0) continue; ctx.fillStyle=COL[b.hp]; rr(b.x,b.y,BW,BH,3); ctx.fillStyle='rgba(255,255,255,.25)'; ctx.fillRect(b.x+2,b.y+2,BW-4,3); }
+  ctx.fillStyle='#e8ecf5'; rr(pad.x-PW/2,PY,PW,PH,5);
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ball.x,ball.y,BR,0,7); ctx.fill();
+  if(mode==='pause'||mode==='over'){ ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.font='bold 28px sans-serif'; ctx.textAlign='center'; ctx.fillText(mode==='pause'?'일시정지':'게임 끝',W/2,H/2); } }
+function frame(t){ const dt=last?Math.min(0.033,(t-last)/1000):0; last=t; update(dt); draw(); requestAnimationFrame(frame); }
+function toX(e){ const r=cv.getBoundingClientRect(); return (e.clientX-r.left)/r.width*W; }
+cv.addEventListener('pointermove',e=>{ pad.x=toX(e); });
+cv.addEventListener('pointerdown',e=>{ pad.x=toX(e); if(mode!=='play') launch(); });
+addEventListener('keydown',e=>{ const t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return;
+  if(e.key==='ArrowLeft'){ keys.L=1; e.preventDefault(); } else if(e.key==='ArrowRight'){ keys.R=1; e.preventDefault(); }
+  else if(e.key===' '){ e.preventDefault(); if(mode==='play') togglePause(); else launch(); } else if(e.key==='p'||e.key==='P') togglePause(); });
+addEventListener('keyup',e=>{ if(e.key==='ArrowLeft') keys.L=0; if(e.key==='ArrowRight') keys.R=0; });
+$('new').onclick=newGame; $('pause').onclick=()=>{ if(mode==='play'||mode==='pause') togglePause(); };
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode==='play') togglePause(); });
+newGame(); requestAnimationFrame(frame);
+window.__brick={state:()=>({st,lives,score,mode,left:bricks.filter(b=>b.hp>0).length,ball:{...ball},pad:pad.x}),update,launch,clear:()=>{ bricks.forEach(b=>b.hp=0); bricks[0].hp=1; ball.x=bricks[0].x+BW/2; ball.y=bricks[0].y+BH+BR+2; ball.vx=0; ball.vy=-300; mode='play'; },miss:()=>{ ball.y=H+50; ball.vy=10; mode='play'; },layout,setPad:x=>{pad.x=x;}};
+</script>
+
+</body>
+</html>

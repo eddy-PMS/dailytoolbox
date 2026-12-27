@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>계량컵 변환 — 컵·큰술·작은술을 ml·g으로, 재료별 무게와 인분 늘리기</title>
+<meta name="description" content="계량컵 변환기로 1컵·1큰술·1작은술이 몇 ml, 몇 g인지 밀가루·설탕·버터·쌀 등 재료별로 바로 확인하세요. 한국 계량컵 200ml와 미국 컵 240ml를 나눠 계산하고, 레시피 인분 늘리기도 돼요.">
+<meta name="keywords" content="계량컵, 계량컵 변환, 1컵 몇 ml, 1큰술 몇 g, 밀가루 1컵 몇 g, 설탕 1큰술 g, 계량스푼, 인분 늘리기, 레시피 계량 변환">
+<link rel="canonical" href="https://dailyfreetoolbox.com/cooking-unit">
+<meta property="og:type" content="website">
+<meta property="og:title" content="계량컵 변환 — 컵·큰술·작은술을 ml·g으로, 재료별 무게와 인분 늘리기">
+<meta property="og:description" content="계량컵 변환기로 1컵·1큰술·1작은술이 몇 ml, 몇 g인지 밀가루·설탕·버터·쌀 등 재료별로 바로 확인하세요. 한국 계량컵 200ml와 미국 컵 240ml를 나눠 계산하고, 레시피 인분 늘리기도 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/cooking-unit">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-cooking-unit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "요리 계량 변환", "url": "https://dailyfreetoolbox.com/cooking-unit", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "계량컵 변환기로 1컵·1큰술·1작은술이 몇 ml, 몇 g인지 밀가루·설탕·버터·쌀 등 재료별로 바로 확인하세요. 한국 계량컵 200ml와 미국 컵 240ml를 나눠 계산하고, 레시피 인분 늘리기도 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d9772b; --accent-deep:#a9551a; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}
+
+.qt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.qt div{background:#fff7ef;border:1px solid #f2d6bd;border-radius:10px;padding:8px 10px;font-size:14px}
+.qt b{font-size:17px}
+textarea{width:100%;min-height:150px;font-size:15px;line-height:1.6;font-family:inherit;box-sizing:border-box}
+.out{white-space:pre-wrap;background:#f6f8fb;border-radius:10px;padding:12px;font-size:15px;line-height:1.7;margin-top:10px;min-height:60px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "밀가루 1컵은 몇 g인가요?", "acceptedAnswer": {"@type": "Answer", "text": "가볍게 떠서 깎은 기준으로 한국 계량컵(200mL) 1컵은 약 106g, 미국 컵(240mL) 1컵은 약 127g이에요. 체에 친 밀가루는 더 가볍고, 눌러 담으면 더 무거워요."}}, {"@type": "Question", "name": "설탕 1큰술은 몇 g인가요?", "acceptedAnswer": {"@type": "Answer", "text": "백설탕 1큰술(15mL)은 약 13g이에요. 1작은술은 약 4g이에요."}}, {"@type": "Question", "name": "밥숟가락은 1큰술과 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "집에서 쓰는 밥숟가락은 보통 10~12mL 정도라 계량스푼 1큰술(15mL)보다 조금 작아요. 정확히 하려면 계량스푼을 쓰세요."}}, {"@type": "Question", "name": "인분 늘리기에서 숫자가 바뀌지 않는 곳이 있어요.", "acceptedAnswer": {"@type": "Answer", "text": "시간(분·초)과 온도(도·℃) 앞 숫자는 일부러 그대로 둬요. 양을 늘려도 굽는 온도는 같기 때문이에요. 다른 숫자는 모두 같은 배수로 바뀌어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d9772b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>요리 계량 변환</nav>
+  <h1><img class="h1ic" src="/icons/cooking-unit.webp" width="32" height="32" alt="">요리 계량 변환 · 컵·큰술·g</h1>
+  <p class="sub">컵·큰술·작은술과 ml·g를 재료에 맞게 바꾸고, 레시피를 원하는 인분으로 늘려요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <h2 style="margin-top:0;font-size:18px">① 계량 바꾸기</h2>
+    <div class="row3">
+      <div class="field"><label for="amt">양</label><input type="number" id="amt" value="1" min="0" step="0.25" inputmode="decimal"></div>
+      <div class="field"><label for="from">단위</label><select id="from"></select></div>
+      <div class="field"><label for="ing">재료</label><select id="ing"></select></div>
+    </div>
+    <div class="kv" id="o1"></div>
+    <div class="lb" style="font-weight:700;margin-top:14px" id="qtt">재료 한 숟가락·한 컵 무게</div>
+    <div class="qt" id="qt"></div>
+    <p class="note">한국 계량컵은 200mL, 미국 레시피의 1 cup 은 약 240mL예요(미국 법정 컵 240mL, 관습 컵 약 237mL). 큰술(Tbsp)은 15mL, 작은술(tsp)은 5mL예요. 무게(g)는 재료를 가볍게 떠서 깎은 기준의 어림값이라, 꾹 눌러 담거나 체에 치면 달라져요.</p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">② 인분 늘리기·줄이기</h2>
+    <div class="row3">
+      <div class="field"><label for="s1">원래 레시피</label><div class="unit"><input type="number" id="s1" value="2" min="0.5" step="0.5" inputmode="decimal"><span>인분</span></div></div>
+      <div class="field"><label for="s2">만들 양</label><div class="unit"><input type="number" id="s2" value="5" min="0.5" step="0.5" inputmode="decimal"><span>인분</span></div></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="rc">재료 목록을 붙여 넣으세요(숫자만 바꿔요)</label>
+    <textarea id="rc">돼지고기 300g
+양파 1/2개
+간장 3큰술
+설탕 1½큰술
+다진 마늘 1큰술
+물 200mL
+중불에서 10분 볶기</textarea></div>
+    <div class="out" id="rco"></div>
+    <div class="btn-row"><button class="btn" id="rcc" type="button">결과 복사</button></div>
+    <p class="note">시간(분·초)과 온도(도·℃) 앞의 숫자는 그대로 둬요. 양이 많아지면 끓이는 시간·간은 맛을 보며 맞추세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>계량컵 1컵은 몇 ml인가요</h2>
+<p>한국에서 파는 계량컵은 1컵이 200mL예요. 미국 레시피의 1 cup 은 약 240mL라서, 해외 레시피를 한국 계량컵으로 그대로 재면 양이 모자라요. 미국 레시피 1컵은 한국 계량컵으로 1.2컵이에요. 종이컵은 보통 180mL 정도라 집에서 계량컵 대신 쓰기도 해요.</p>
+<h2>1큰술·1작은술은 몇 g인가요</h2>
+<p>1큰술(Tbsp)은 15mL, 1작은술(tsp)은 5mL예요. 무게는 재료마다 달라요. 물·간장처럼 물에 가까운 것은 1큰술이 15g 안팎이지만, 밀가루는 약 8g, 설탕은 약 13g, 꿀은 약 21g이에요. 위 계산기에서 재료를 고르면 숟가락·컵별 무게가 바로 나와요.</p>
+<h2>베이킹은 무게로 재는 게 정확해요</h2>
+<p>밀가루는 체에 쳤는지, 꾹 눌러 담았는지에 따라 1컵 무게가 20% 넘게 달라질 수 있어요. 빵·과자는 저울로 g을 재는 것이 가장 정확하고, 이 계산기의 g 값은 컵·숟가락밖에 없을 때 쓰는 어림값이에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>밀가루 1컵은 몇 g인가요?</summary><p>가볍게 떠서 깎은 기준으로 한국 계량컵(200mL) 1컵은 약 106g, 미국 컵(240mL) 1컵은 약 127g이에요. 체에 친 밀가루는 더 가볍고, 눌러 담으면 더 무거워요.</p></details><details><summary>설탕 1큰술은 몇 g인가요?</summary><p>백설탕 1큰술(15mL)은 약 13g이에요. 1작은술은 약 4g이에요.</p></details><details><summary>밥숟가락은 1큰술과 같나요?</summary><p>집에서 쓰는 밥숟가락은 보통 10~12mL 정도라 계량스푼 1큰술(15mL)보다 조금 작아요. 정확히 하려면 계량스푼을 쓰세요.</p></details><details><summary>인분 늘리기에서 숫자가 바뀌지 않는 곳이 있어요.</summary><p>시간(분·초)과 온도(도·℃) 앞 숫자는 일부러 그대로 둬요. 양을 늘려도 굽는 온도는 같기 때문이에요. 다른 숫자는 모두 같은 배수로 바뀌어요.</p></details></section>
+  <footer>재료 무게는 어림값이에요. 정확한 베이킹은 저울로 재세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+const U={ml:['mL',1,'v'],L:['L',1000,'v'],kcup:['한국 계량컵(200mL)',200,'v'],ucup:['미국 컵(240mL)',240,'v'],paper:['종이컵(180mL)',180,'v'],tbsp:['큰술(15mL)',15,'v'],tsp:['작은술(5mL)',5,'v'],floz:['미국 액량 온스(fl oz)',29.5735,'v'],g:['g',1,'w'],kg:['kg',1000,'w'],oz:['온스(oz, 무게)',28.3495,'w'],lb:['파운드(lb)',453.592,'w']};
+const ING=[['water','물',1.00],['milk','우유',1.03],['oil','식용유',0.92],['soy','간장',1.17],['honey','꿀',1.42],['syrup','물엿·올리고당',1.35],['flour','밀가루(박력·중력)',0.53],['sugar','설탕(백설탕)',0.85],['brown','황설탕(눌러 담기)',0.93],['powder','슈가파우더',0.50],['salt','고운 소금',1.20],['butter','버터',0.96],['rice','쌀',0.80],['starch','전분(감자·옥수수)',0.60],['cocoa','코코아가루',0.42],['oats','오트밀',0.38],['pepper','고춧가루',0.45],['sesame','통깨',0.60]];
+const D=Object.fromEntries(ING.map(x=>[x[0],x[2]]));
+$('from').innerHTML=Object.entries(U).map(([k,v])=>`<option value="${k}"${k==='kcup'?' selected':''}>${v[0]}</option>`).join('');
+$('ing').innerHTML=ING.map(x=>`<option value="${x[0]}"${x[0]==='flour'?' selected':''}>${x[1]}</option>`).join('');
+function toAll(v,from,ing){ const d=D[ing]||1, u=U[from]; let ml, g;
+  if(u[2]==='v'){ ml=v*u[1]; g=ml*d; } else { g=v*u[1]; ml=g/d; }
+  const r={}; for(const k in U){ r[k]=U[k][2]==='v'? ml/U[k][1] : g/U[k][1]; } return r; }
+function nice(x){ if(x===0) return '0'; if(Math.abs(x)>=100) return fmt(x,0); if(Math.abs(x)>=10) return fmt(x,1); return fmt(x,2); }
+function c1(){ const v=+$('amt').value, from=$('from').value, ing=$('ing').value;
+  if(!(v>=0)){ $('o1').innerHTML='<div class="empty" style="grid-column:1/-1">양을 넣어 주세요</div>'; return; }
+  const r=toAll(v,from,ing); const show=['ml','g','kcup','ucup','paper','tbsp','tsp','floz','oz'].filter(k=>k!==from);
+  $('o1').innerHTML=show.map(k=>`<div><b>${nice(r[k])}</b><small>${U[k][0]}</small></div>`).join('');
+  const name=ING.find(x=>x[0]===ing)[1], d=D[ing]; $('qtt').textContent=name+' 한 숟가락·한 컵 무게';
+  $('qt').innerHTML=[['작은술 1',5],['큰술 1',15],['종이컵 1',180],['한국 1컵',200],['미국 1컵',240]].map(([t,ml])=>`<div>${t}<br><b>${nice(ml*d)}g</b></div>`).join('') + `<div>100g 은<br><b>큰술 ${nice(100/d/15)}</b></div>`;
+  if(typeof gtag==='function') gtag('event','cooking_unit',{}); }
+['amt','from','ing'].forEach(id=>$(id).addEventListener('input',c1));
+const UF={'½':0.5,'⅓':1/3,'⅔':2/3,'¼':0.25,'¾':0.75,'⅛':0.125};
+function parseNum(s){ s=s.trim(); let m;
+  if((m=s.match(/^(\d+)\s*([½⅓⅔¼¾⅛])$/))) return +m[1]+UF[m[2]];
+  if(UF[s]!==undefined) return UF[s];
+  if((m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) return +m[1]+ +m[2]/ +m[3];
+  if((m=s.match(/^(\d+)\/(\d+)$/))) return +m[1]/ +m[2];
+  return parseFloat(s); }
+function showNum(x){ const w=Math.floor(x+1e-9), f=x-w; const fr=[[0.25,'¼'],[0.5,'½'],[0.75,'¾'],[1/3,'⅓'],[2/3,'⅔']];
+  for(const [v,c] of fr){ if(Math.abs(f-v)<0.01) return (w?w:'')+c; }
+  if(f<0.01) return String(w); return String(Math.round(x*100)/100); }
+function scaleText(t,k){
+  return t.replace(/(\d+\s*[½⅓⅔¼¾⅛]|[½⅓⅔¼¾⅛]|\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)/g,(m,_,off,str)=>{
+    const after=str.slice(off+m.length).trimStart();
+    if(/^(분|초|시간|도|℃|°|번째|단계|차|cm|mm)/.test(after)) return m;
+    const v=parseNum(m); if(!isFinite(v)) return m; return showNum(v*k); }); }
+function c2(){ const a=+$('s1').value, b=+$('s2').value; if(!(a>0&&b>0)){ $('rco').textContent='인분을 넣어 주세요'; return; }
+  const k=b/a; $('rco').textContent=`× ${fmt(k,3)}배 (${fmt(a,1)}인분 → ${fmt(b,1)}인분)\n\n`+scaleText($('rc').value,k); }
+['s1','s2','rc'].forEach(id=>$(id).addEventListener('input',c2));
+$('rcc').addEventListener('click',e=>copyText($('rco').textContent,e.target));
+c1(); c2();
+window.__ck={toAll,scaleText,parseNum,showNum};
+</script>
+
+</body>
+</html>

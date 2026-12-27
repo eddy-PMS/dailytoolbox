@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>이차방정식 계산기 — 근의 공식, 판별식, 허근, 인수분해, 그래프</title>
+<meta name="description" content="이차방정식 계산기에 a, b, c를 넣으면 판별식과 근의 공식 풀이 과정을 첫 화면에 바로 보여 줘요. 실근·중근·허근, 인수분해, 꼭짓점과 축, 그래프까지 한 번에 확인하세요.">
+<meta name="keywords" content="이차방정식, 이차방정식 계산기, 근의 공식, 판별식, 이차방정식 풀이, 허근, 인수분해, 꼭짓점, 이차함수 그래프, 근과 계수의 관계">
+<link rel="canonical" href="https://dailyfreetoolbox.com/quadratic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이차방정식 계산기 — 근의 공식, 판별식, 허근, 인수분해, 그래프">
+<meta property="og:description" content="이차방정식 계산기에 a, b, c를 넣으면 판별식과 근의 공식 풀이 과정을 첫 화면에 바로 보여 줘요. 실근·중근·허근, 인수분해, 꼭짓점과 축, 그래프까지 한 번에 확인하세요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/quadratic">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-quadratic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "이차방정식 계산기", "url": "https://dailyfreetoolbox.com/quadratic", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "이차방정식 계산기에 a, b, c를 넣으면 판별식과 근의 공식 풀이 과정을 첫 화면에 바로 보여 줘요. 실근·중근·허근, 인수분해, 꼭짓점과 축, 그래프까지 한 번에 확인하세요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c2410c; --accent-deep:#9a3412; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}
+
+.eq{font-size:24px;font-weight:700;text-align:center;margin:6px 0 2px;overflow-wrap:anywhere}
+.co{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.co input{width:100%;box-sizing:border-box;text-align:center;font-size:18px}
+canvas{width:100%;height:auto;border:1px solid #e3e7ee;border-radius:10px;margin-top:12px;background:#fff}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "허근은 어떻게 나타내나요?", "acceptedAnswer": {"@type": "Answer", "text": "√(음수) 는 i 를 써서 나타내요. 예를 들어 x² + 2x + 5 = 0 은 D = −16 이라 x = −1 ± 2i 예요. i 는 제곱하면 −1 이 되는 수예요."}}, {"@type": "Question", "name": "a 에 0을 넣으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "x² 항이 없어져 일차방정식 bx + c = 0 이 되고, 계산기는 x = −c/b 를 보여 줘요."}}, {"@type": "Question", "name": "계수가 분수이면 어떻게 푸나요?", "acceptedAnswer": {"@type": "Answer", "text": "양변에 분모의 최소공배수를 곱해 정수 계수로 바꾼 뒤 풀어요. 계산기도 이 과정을 먼저 보여 줘요. 근은 바뀌지 않아요."}}, {"@type": "Question", "name": "완전제곱식으로 푸는 것과 결과가 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 근의 공식은 완전제곱식 방법을 일반식으로 정리한 것이라 결과가 같아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c2410c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>이차방정식 계산기</nav>
+  <h1><img class="h1ic" src="/icons/quadratic.webp" width="32" height="32" alt="">이차방정식 계산기 · 근의 공식 풀이</h1>
+  <p class="sub">ax² + bx + c = 0 의 계수를 넣으면 근의 공식 풀이·인수분해·그래프를 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="co">
+      <div class="field"><label for="a">a (x² 계수)</label><input id="a" value="1" inputmode="text" autocomplete="off"></div>
+      <div class="field"><label for="b">b (x 계수)</label><input id="b" value="-5" inputmode="text" autocomplete="off"></div>
+      <div class="field"><label for="c">c (상수항)</label><input id="c" value="6" inputmode="text" autocomplete="off"></div>
+    </div>
+    <p class="note" style="margin-top:4px">분수(1/2)·소수(0.5)·음수(-3)도 돼요.</p>
+    <div class="eq" id="eq"></div>
+    <div class="steps" id="st"></div>
+    <div class="kv" id="kv"></div>
+    <canvas id="cv" width="640" height="400" aria-label="이차함수 그래프"></canvas>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>근의 공식</h2>
+<p>ax² + bx + c = 0 (a ≠ 0) 의 근은 x = (−b ± √(b² − 4ac)) / 2a 예요. b 가 짝수이면 b = 2b′ 로 놓고 x = (−b′ ± √(b′² − ac)) / a 로 계산하면 숫자가 작아져 편해요. 계산기에 계수를 넣으면 대입하는 과정과 √ 를 간단히 하는 과정, 약분까지 차례로 보여 줘요.</p>
+<h2>판별식으로 근의 개수 알기</h2>
+<p>판별식 D = b² − 4ac 의 부호로 근의 종류를 알 수 있어요. D > 0 이면 서로 다른 두 실근, D = 0 이면 중근, D < 0 이면 실근이 없고 서로 다른 두 허근(켤레복소수)을 가져요. 그래프로 보면 D > 0 은 x축과 두 점에서 만나고, D = 0 은 한 점에서 닿고, D < 0 은 만나지 않아요.</p>
+<h2>인수분해·꼭짓점·근과 계수의 관계</h2>
+<p>정수 계수에서 판별식이 제곱수이면 유리수 범위에서 인수분해가 돼요. x² − 5x + 6 = (x − 2)(x − 3). 이차함수 y = ax² + bx + c 의 꼭짓점은 (−b/2a, −D/4a) 이고 대칭축은 x = −b/2a 예요. 두 근의 합은 −b/a, 곱은 c/a 예요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>허근은 어떻게 나타내나요?</summary><p>√(음수) 는 i 를 써서 나타내요. 예를 들어 x² + 2x + 5 = 0 은 D = −16 이라 x = −1 ± 2i 예요. i 는 제곱하면 −1 이 되는 수예요.</p></details><details><summary>a 에 0을 넣으면 어떻게 되나요?</summary><p>x² 항이 없어져 일차방정식 bx + c = 0 이 되고, 계산기는 x = −c/b 를 보여 줘요.</p></details><details><summary>계수가 분수이면 어떻게 푸나요?</summary><p>양변에 분모의 최소공배수를 곱해 정수 계수로 바꾼 뒤 풀어요. 계산기도 이 과정을 먼저 보여 줘요. 근은 바뀌지 않아요.</p></details><details><summary>완전제곱식으로 푸는 것과 결과가 같나요?</summary><p>네. 근의 공식은 완전제곱식 방법을 일반식으로 정리한 것이라 결과가 같아요.</p></details></section>
+  <footer>계산은 모두 내 브라우저 안에서 해요. 숙제 검산용으로 풀이를 직접 따라 써 보세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+function gi(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+function rat(s){ s=String(s).trim().replace(/−/g,'-'); if(s===''||s==='-'||s==='+') return null; let m;
+  if((m=s.match(/^([+-]?\d+)\/(\d+)$/))){ const d=+m[2]; if(!d) return null; return red(+m[1],d); }
+  if((m=s.match(/^([+-]?)(\d*)(?:\.(\d{1,6}))?$/))&&(m[2]||m[3])){ const fr=m[3]||''; const d=10**fr.length; const n=(+(m[2]||0))*d+(+(fr||0)); return red(m[1]==='-'?-n:n,d); }
+  return null; }
+function red(n,d){ if(d<0){ n=-n; d=-d; } const g=gi(n,d)||1; return [n/g,d/g]; }
+const fr=(n,d)=>{ [n,d]=red(n,d); return d===1?String(n):`${n}/${d}`; };
+const sg=v=>v<0?'− ':'+ ';
+function poly(A,B,C,v='x'){ const t=[]; const term=(k,s,first)=>{ if(k===0) return ''; const ab=Math.abs(k); const co=(ab===1&&s)?'':String(ab); return (first?(k<0?'−':''):(k<0?' − ':' + '))+co+s; };
+  let first=true; for(const [k,s] of [[A,v+'²'],[B,v],[C,'']]){ if(k!==0){ t.push(term(k,s,first)); first=false; } } return t.join('')||'0'; }
+function polyR(a,b,c){ // 유리수 계수 표시
+  const ps=[]; let first=true; for(const [[n,d],s] of [[a,'x²'],[b,'x'],[c,'']]){ if(n===0) continue; const ab=Math.abs(n); let co=d===1?(ab===1&&s?'':String(ab)):`${ab}/${d}`; ps.push((first?(n<0?'−':''):(n<0?' − ':' + '))+co+s); first=false; } return ps.join('')||'0'; }
+function sqf(D){ let k=1, m=D; for(let i=2;i*i<=m;i++){ while(m%(i*i)===0){ m/=i*i; k*=i; } } return [k,m]; }
+function solve(as,bs,cs){ const a=rat(as), b=rat(bs), c=rat(cs); if(!a||!b||!c) return {err:'계수를 숫자로 넣어 주세요'};
+  const L=[a[1],b[1],c[1]].reduce((x,y)=>x/gi(x,y)*y); let A=a[0]*L/a[1], B=b[0]*L/b[1], C=c[0]*L/c[1];
+  const g0=gi(gi(A,B),C)||1; const r={a,b,c,L};
+  if(Math.max(Math.abs(A),Math.abs(B),Math.abs(C))>1e7) return {err:'계수가 너무 커요(분모를 없앤 뒤 1천만 이하)'};
+  const S=[]; const orig=polyR(a,b,c)+' = 0'; r.eqText=orig;
+  if(A===0){ if(B===0) return {err:'a 와 b 가 모두 0이면 방정식이 아니에요', eqText:orig};
+    r.linear=true; r.x=fr(-C,B); S.push(`a = 0 이라 일차방정식이에요: ${poly(0,B,C)} = 0`); S.push(`x = ${fr(-C,B)}`); r.steps=S; r.roots=[ -C/B ]; return r; }
+  if(L!==1) S.push(`분모를 없애려고 양변에 ${L} 을(를) 곱해요: ${poly(A,B,C)} = 0`);
+  const D=B*B-4*A*C; r.D=D; r.A=A; r.B=B; r.C=C;
+  S.push(`판별식 D = b² − 4ac = (${B})² − 4 × (${A}) × (${C}) = ${B*B} ${-4*A*C<0?'−':'+'} ${Math.abs(4*A*C)} = <b>${D}</b>`);
+  r.kind=D>0?'서로 다른 두 실근':D===0?'중근(실근 하나)':'서로 다른 두 허근';
+  S.push(`D ${D>0?'> 0':D===0?'= 0':'< 0'} 이므로 <b>${r.kind}</b>을 가져요.`);
+  S.push(`근의 공식 x = (−b ± √(b² − 4ac)) / 2a = (${-B} ± √${D<0?'('+D+')':D}) / ${2*A}`);
+  let rootTxt;
+  if(D===0){ rootTxt=`x = ${fr(-B,2*A)} (중근)`; r.roots=[-B/(2*A)]; }
+  else { const [k,m]=sqf(Math.abs(D)); const i=D<0?'i':'';
+    if(m===1&&D>0){ const x1=fr(-B+k,2*A), x2=fr(-B-k,2*A); rootTxt=`x = ${x1} 또는 x = ${x2}`; r.roots=[(-B+k)/(2*A),(-B-k)/(2*A)]; }
+    else { if(k>1||D<0) S.push(`√${D<0?'('+D+')':D} = ${k>1?k:''}${m>1?'√'+m:''}${i}`);
+      let p=-B, q=k, den=2*A; const g=gi(gi(p,q),den)||1; p/=g; q/=g; den/=g; if(den<0){ p=-p; den=-den; }
+      const rad=(q===1?'':q)+(m>1?'√'+m:'')+(m>1&&i?' ':'')+i; const top=p===0?(D<0?'±'+rad:'±'+rad):`${p} ± ${rad}`;
+      rootTxt=den===1?`x = ${top}`:`x = (${top}) / ${den}`;
+      if(D<0){ const re=-B/(2*A), im=Math.sqrt(-D)/Math.abs(2*A); r.roots=[]; r.cx=[re,im]; if(m>1||den!==1) rootTxt+=` <br><span style="font-size:15px">≈ ${fmt(re,4)} ± ${fmt(im,4)}i</span>`; }
+      else { r.roots=[(-B+Math.sqrt(D))/(2*A),(-B-Math.sqrt(D))/(2*A)]; rootTxt+=` <br><span style="font-size:15px">≈ ${fmt(r.roots[0],4)}, ${fmt(r.roots[1],4)}</span>`; } } }
+  if(B%2===0&&A!==0){ const b2=B/2; S.push(`(b 가 짝수라 짝수 공식도 돼요: x = (−b′ ± √(b′² − ac)) / a, b′ = ${b2})`); }
+  S.push(`<span class="ans">${rootTxt}</span>`); r.rootTxt=rootTxt.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  // 인수분해
+  const sq=Math.round(Math.sqrt(Math.max(D,0)));
+  if(D>=0&&sq*sq===D){ const A1=A/g0, B1=B/g0, C1=C/g0, k=Math.round(Math.sqrt(B1*B1-4*A1*C1));
+    let [n1,d1]=red(-B1+k,2*A1), [n2,d2]=red(-B1-k,2*A1); // 근 n/d → (d x − n)
+    const fct=(d,n)=>n===0?`${d===1?'':d}x`:`(${d===1?'':d}x ${n<0?'+':'−'} ${Math.abs(n)})`;
+    let lead=g0*A1/(d1*d2); const pre=lead===1?'':lead===-1?'−':String(lead);
+    const f1=fct(d1,n1), f2=fct(d2,n2);
+    r.factor=D===0?`${pre}${f1}²`:(n2===0&&n1!==0?`${pre}${f2}${f1}`:`${pre}${f1}${f2}`);
+    if(L!==1) r.factor='(1/'+L+') × '+r.factor;
+    S.push(`인수분해: ${poly(A,B,C)} = ${r.factor.replace('(1/'+L+') × ','')}`); }
+  else r.factor=null;
+  r.steps=S;
+  // 꼭짓점 (원래 계수 기준) : x = -B/(2A), y = -D/(4A L)
+  r.vx=[...red(-B,2*A)]; r.vy=[...red(-D,4*A*L)]; r.sum=fr(-B,A); r.prod=fr(C,A);
+  return r; }
+function draw(r){ const cv=$('cv'), x=cv.getContext('2d'), W=cv.width, H=cv.height; x.clearRect(0,0,W,H);
+  const a=r.a[0]/r.a[1], b=r.b[0]/r.b[1], c=r.c[0]/r.c[1], f=t=>a*t*t+b*t+c;
+  let xs=[...(r.roots||[])]; let vx=a!==0?-b/(2*a):(xs[0]||0); xs.push(vx); let lo=Math.min(...xs), hi=Math.max(...xs); let span=Math.max(hi-lo,4); lo-=span*0.4; hi+=span*0.4;
+  if(lo>-1) lo=Math.min(lo,-1); if(hi<1) hi=Math.max(hi,1);
+  let ys=[0]; for(let i=0;i<=200;i++) ys.push(f(lo+(hi-lo)*i/200)); let ylo=Math.min(...ys), yhi=Math.max(...ys); if(yhi-ylo<1){ yhi+=1; ylo-=1; } const yp=(yhi-ylo)*0.08; ylo-=yp; yhi+=yp;
+  // 꼭짓점 기준으로 너무 길면 자르기
+  const ext=Math.max(Math.abs(f(vx)),1)*6+ (r.roots&&r.roots.length?0:2); if(a>0&&yhi-f(vx)>ext*3) yhi=f(vx)+ext*3; if(a<0&&f(vx)-ylo>ext*3) ylo=f(vx)-ext*3; if(ylo>0) ylo=-yp; if(yhi<0) yhi=yp;
+  const X=t=>(t-lo)/(hi-lo)*W, Y=v=>H-(v-ylo)/(yhi-ylo)*H;
+  x.strokeStyle='#eef0f4'; x.lineWidth=1; const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));
+  for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st){ x.beginPath(); x.moveTo(X(t),0); x.lineTo(X(t),H); x.stroke(); }
+  x.strokeStyle='#888'; x.beginPath(); x.moveTo(0,Y(0)); x.lineTo(W,Y(0)); x.moveTo(X(0),0); x.lineTo(X(0),H); x.stroke();
+  x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#c2410c'; x.lineWidth=3; x.beginPath();
+  for(let i=0;i<=400;i++){ const t=lo+(hi-lo)*i/400; const py=Y(f(t)); i?x.lineTo(X(t),py):x.moveTo(X(t),py); } x.stroke();
+  x.font='15px sans-serif'; x.fillStyle='#333';
+  if(a!==0&&r.A!==undefined){ x.setLineDash([5,5]); x.strokeStyle='#999'; x.lineWidth=1; x.beginPath(); x.moveTo(X(vx),0); x.lineTo(X(vx),H); x.stroke(); x.setLineDash([]);
+    x.fillStyle='#2b5fd9'; x.beginPath(); x.arc(X(vx),Y(f(vx)),6,0,7); x.fill(); x.fillText(`꼭짓점 (${fmt(vx,2)}, ${fmt(f(vx),2)})`,Math.min(X(vx)+8,W-170),Math.max(Math.min(Y(f(vx))+(a>0?20:-10),H-6),16)); }
+  x.fillStyle='#d23'; (r.roots||[]).forEach(t=>{ x.beginPath(); x.arc(X(t),Y(0),6,0,7); x.fill(); x.fillText(fmt(t,2),Math.min(X(t)+6,W-50),Y(0)-8); }); }
+function run(){ const r=solve($('a').value,$('b').value,$('c').value);
+  $('eq').textContent=r.eqText||'';
+  if(r.err){ $('st').innerHTML=r.err; $('kv').innerHTML=''; $('cv').getContext('2d').clearRect(0,0,640,400); return; }
+  $('st').innerHTML='<b>풀이 과정</b><ol>'+r.steps.map(s=>`<li>${s}</li>`).join('')+'</ol>';
+  if(r.linear){ $('kv').innerHTML=`<div><b>${r.x}</b><small>x (일차방정식)</small></div>`; draw(r); return; }
+  const a=r.a[0]/r.a[1];
+  $('kv').innerHTML=`<div><b>${r.D}</b><small>판별식 D${r.L!==1?' (정수로 바꾼 식)':''}</small></div><div><b>(${fr(...r.vx)}, ${fr(...r.vy)})</b><small>꼭짓점</small></div><div><b>x = ${fr(...r.vx)}</b><small>대칭축</small></div><div><b>${fr(r.c[0],r.c[1])}</b><small>y절편</small></div><div><b>${a>0?'아래로 볼록':'위로 볼록'}</b><small>${a>0?'최솟값':'최댓값'} ${fr(...r.vy)}</small></div><div><b>${r.sum} / ${r.prod}</b><small>두 근의 합 / 곱</small></div>`+
+    (r.factor?`<div style="grid-column:1/-1"><b>${r.factor}</b><small>인수분해</small></div>`:`<div style="grid-column:1/-1"><b style="font-size:16px">유리수 범위에서 인수분해 안 돼요</b><small>판별식이 제곱수가 아님</small></div>`);
+  draw(r); if(typeof gtag==='function') gtag('event','quadratic',{}); }
+['a','b','c'].forEach(id=>$(id).addEventListener('input',run));
+run();
+window.__qd={solve:(a,b,c)=>{const r=solve(a,b,c);return {D:r.D,kind:r.kind,roots:r.rootTxt,factor:r.factor,vx:r.vx&&fr(...r.vx),vy:r.vy&&fr(...r.vy),err:r.err,x:r.x,sum:r.sum,prod:r.prod}}};
+</script>
+
+</body>
+</html>

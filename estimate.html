@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>견적서 양식 — 견적서 만들기, 부가세 자동 계산, 인쇄·PDF 저장 무료</title>
+<meta name="description" content="견적서 양식을 바로 채워 견적서를 만드세요. 품목·수량·단가만 넣으면 공급가액과 부가세 10%, 합계와 한글 금액(일금 ○○원정)이 자동으로 계산되고, 인쇄하거나 PDF로 저장할 수 있어요.">
+<meta name="keywords" content="견적서 양식, 견적서 만들기, 견적서 무료, 견적서 작성, 견적서 양식 다운로드, 견적서 PDF, 부가세 포함 견적서, 간이 견적서">
+<link rel="canonical" href="https://dailyfreetoolbox.com/estimate">
+<meta property="og:type" content="website">
+<meta property="og:title" content="견적서 양식 — 견적서 만들기, 부가세 자동 계산, 인쇄·PDF 저장 무료">
+<meta property="og:description" content="견적서 양식을 바로 채워 견적서를 만드세요. 품목·수량·단가만 넣으면 공급가액과 부가세 10%, 합계와 한글 금액(일금 ○○원정)이 자동으로 계산되고, 인쇄하거나 PDF로 저장할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/estimate">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-estimate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "견적서 만들기", "url": "https://dailyfreetoolbox.com/estimate", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "견적서 양식을 바로 채워 견적서를 만드세요. 품목·수량·단가만 넣으면 공급가액과 부가세 10%, 합계와 한글 금액(일금 ○○원정)이 자동으로 계산되고, 인쇄하거나 PDF로 저장할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2c3e50; --accent-deep:#1a252f; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.wrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+#sheet{min-width:680px;background:#fff;border:1px solid #cfd6e2;padding:26px 24px;color:#111;font-size:13px;position:relative}
+#sheet input,#sheet textarea,#sheet select{font-family:inherit;font-size:13px;border:0;border-bottom:1px dashed #c3cad6;background:transparent;padding:3px 2px;width:100%;box-sizing:border-box;color:#111;border-radius:0}
+#sheet input:focus,#sheet textarea:focus{outline:2px solid #ffd76b;background:#fffbe8}
+.ttl{text-align:center;font-size:28px;letter-spacing:14px;margin:0 0 18px;font-weight:800}
+.top{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.lf div{display:flex;gap:6px;align-items:center;margin-bottom:6px}.lf div>span{flex:none;width:64px;color:#444}
+.to{font-size:16px;font-weight:700}
+.sup{border-collapse:collapse;width:100%}
+.sup th,.sup td,.it th,.it td{border:1px solid #555;padding:3px 4px}
+.sup th{background:#f1f3f6;font-weight:600;white-space:nowrap;width:54px}
+.sup .vh{width:22px;writing-mode:vertical-rl;text-align:center;letter-spacing:4px}
+.ceo{position:relative}.ceo span{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:#777}
+#stampImg{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:46px;height:46px;object-fit:contain;opacity:.9;pointer-events:none}
+.tot{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;border:2px solid #222;padding:10px 12px;margin:14px 0 10px;font-size:15px}
+.tot b{font-size:17px}
+.it{border-collapse:collapse;width:100%;table-layout:fixed}
+.it th{background:#f1f3f6;font-weight:600}
+.it td.r,.it td .r{text-align:right}.it td.c{text-align:center}
+.it input.r{text-align:right}
+.it tfoot td{font-weight:700;background:#fafbfc}
+.it .del{border:0;background:none;color:#c0392b;cursor:pointer;font-size:15px}
+.memo{margin-top:10px}.memo textarea{border:1px solid #c3cad6!important;min-height:60px;resize:vertical}
+.foot{text-align:center;margin-top:14px;color:#444}
+@media print{
+  body *{visibility:hidden} #sheet,#sheet *{visibility:visible}
+  #sheet{position:absolute;left:0;top:0;width:100%;min-width:0;border:0;padding:0}
+  .wrap{overflow:visible} .noprint{display:none!important}
+  #sheet input,#sheet textarea,#sheet select{border:0!important;-webkit-appearance:none;appearance:none;outline:0;background:none}
+  .memo textarea{border:1px solid #555!important}
+  @page{size:A4;margin:12mm}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "적은 내용은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 같은 기기·같은 브라우저로 다시 열면 그대로 남아 있어요."}}, {"@type": "Question", "name": "부가세는 몇 %로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "부가가치세법에 정한 10%로 계산해요. 별도·포함·없음 중에서 고를 수 있어요."}}, {"@type": "Question", "name": "PDF 파일로 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "인쇄 버튼을 누른 뒤 인쇄 창의 대상(프린터)을 ‘PDF로 저장’으로 바꾸면 PDF 파일로 저장돼요."}}, {"@type": "Question", "name": "견적서가 세금계산서를 대신하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 견적서는 거래 전에 금액을 알리는 문서예요. 세금계산서는 국세청 홈택스 등에서 따로 발급해야 해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2c3e50"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>견적서 만들기</nav>
+  <h1><img class="h1ic" src="/icons/estimate.webp" width="32" height="32" alt="">견적서 만들기 · 무료 견적서 양식</h1>
+  <p class="sub">칸을 눌러 바로 적으세요. 적은 내용은 이 기기에 자동으로 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card noprint">
+    <div class="row3">
+      <div class="field"><label for="vm">부가세</label><select id="vm"><option value="ex">별도 (단가에 부가세 안 들어감)</option><option value="in">포함 (단가에 부가세 들어감)</option><option value="none">없음 (면세·부가세 표시 안 함)</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="pr">🖨️ 인쇄·PDF 저장</button><button class="btn-ghost" id="add">+ 품목 추가</button><label class="btn-ghost" for="stf" style="cursor:pointer">도장 이미지 넣기<input type="file" id="stf" accept="image/*" class="hidden"></label><button class="btn-ghost" id="stx">도장 빼기</button><button class="btn-ghost" id="nw">새 견적서</button></div>
+    <p class="note">인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 PDF 파일로 받을 수 있어요. 적은 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 휴대폰에서는 견적서를 옆으로 밀어서 보세요.</p>
+  </div>
+  <div class="wrap"><div id="sheet">
+    <h2 class="ttl">견 적 서</h2>
+    <div class="top">
+      <div class="lf">
+        <div><span>견적일</span><input data-k="date" type="date"></div>
+        <div><span>견적번호</span><input data-k="no" placeholder="예: 2026-001"></div>
+        <div><span>유효기간</span><input data-k="valid"></div>
+        <div class="to"><input data-k="to" placeholder="받는 곳(회사·이름)" style="font-size:16px;font-weight:700"><span style="width:auto">귀하</span></div>
+        <div><span>담당자</span><input data-k="ref" placeholder="받는 쪽 담당자(선택)"></div>
+        <p style="margin:10px 0 0">아래와 같이 견적합니다.</p>
+      </div>
+      <table class="sup"><tr><th class="vh" rowspan="6">공급자</th><th>등록번호</th><td colspan="3"><input data-k="s_reg" placeholder="000-00-00000"></td></tr>
+        <tr><th>상호</th><td><input data-k="s_name"></td><th>대표자</th><td class="ceo"><input data-k="s_ceo"><span>(인)</span><img id="stampImg" alt="" class="hide"></td></tr>
+        <tr><th>주소</th><td colspan="3"><input data-k="s_addr"></td></tr>
+        <tr><th>업태</th><td><input data-k="s_type"></td><th>종목</th><td><input data-k="s_item"></td></tr>
+        <tr><th>전화</th><td><input data-k="s_tel"></td><th>이메일</th><td><input data-k="s_mail"></td></tr>
+        <tr><th>담당</th><td colspan="3"><input data-k="s_man"></td></tr></table>
+    </div>
+    <div class="tot">합계금액 <b id="kor">일금 영원정</b> <span id="num">(₩0)</span> <small id="vnote"></small></div>
+    <table class="it"><colgroup><col style="width:34px"><col><col style="width:80px"><col style="width:54px"><col style="width:86px"><col style="width:92px"><col style="width:80px"><col style="width:80px"><col class="noprint" style="width:28px"></colgroup>
+      <thead><tr><th>No</th><th>품명</th><th>규격</th><th>수량</th><th>단가</th><th>공급가액</th><th id="thTax">세액</th><th>비고</th><th class="noprint"></th></tr></thead>
+      <tbody id="tb"></tbody>
+      <tfoot><tr><td colspan="5" class="c">합 계</td><td class="r" id="ss">0</td><td class="r" id="sx">0</td><td colspan="2" class="r" id="sa">0</td></tr></tfoot></table>
+    <div class="memo"><b>특이사항</b><textarea data-k="memo" placeholder="예: 납품 기한, 결제 조건, 계좌 번호 등"></textarea></div>
+    <div class="foot">위와 같이 견적합니다.</div>
+  </div></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/margin"><img class="sic" src="/icons/margin.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마진율 계산기</span></a><a href="/freelancer-tax"><img class="sic" src="/icons/freelancer-tax.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>3.3% 프리랜서 세금</span></a><a href="/platform-fee"><img class="sic" src="/icons/platform-fee.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카드·배달앱 수수료</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a href="/annual-leave"><img class="sic" src="/icons/annual-leave.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연차 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>견적서 쓰는 법</h2>
+<p>위쪽에 견적일·견적번호·유효기간과 받는 곳을 적고, 오른쪽 공급자 칸에 내 사업자 정보를 적으세요. 아래 표에 품명·규격·수량·단가를 넣으면 공급가액과 세액, 합계가 바로 계산돼요. 합계금액은 ‘일금 일백일십만원정’처럼 한글로도 함께 적혀서 금액을 고쳐 쓰기 어렵게 해 줘요.</p>
+<h2>부가세 별도와 포함의 차이</h2>
+<p>부가가치세법(제30조)이 정한 부가세율은 10%예요(국세청·국가법령정보센터, 확인일 2026-12-25). ‘별도’는 적은 단가가 부가세를 뺀 값일 때 써요. 공급가액에 10%를 더해 합계를 내요(원 미만은 버림). ‘포함’은 적은 단가에 이미 부가세가 들어 있을 때 써요. 금액을 1.1로 나눠 공급가액을 반올림하고 나머지를 세액으로 나눠 적어요. 면세 품목이거나 부가세를 따로 적지 않을 때는 ‘없음’을 고르세요.</p>
+<h2>인쇄·PDF로 보내기</h2>
+<p>인쇄 버튼을 누르면 견적서 부분만 A4 한 장에 맞춰 인쇄돼요. 인쇄 창에서 ‘PDF로 저장’을 고르면 메일이나 메신저로 보낼 PDF 파일이 만들어져요. 도장 이미지를 넣으면 대표자 (인) 자리에 찍혀 나와요. 도장 이미지가 없다면 도장 만들기로 먼저 만들어 보세요. 견적서는 거래 전에 금액을 알리는 문서이고, 세금계산서를 대신하지는 않아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>적은 내용은 어디에 저장되나요?</summary><p>이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 같은 기기·같은 브라우저로 다시 열면 그대로 남아 있어요.</p></details><details><summary>부가세는 몇 %로 계산하나요?</summary><p>부가가치세법에 정한 10%로 계산해요. 별도·포함·없음 중에서 고를 수 있어요.</p></details><details><summary>PDF 파일로 받을 수 있나요?</summary><p>인쇄 버튼을 누른 뒤 인쇄 창의 대상(프린터)을 ‘PDF로 저장’으로 바꾸면 PDF 파일로 저장돼요.</p></details><details><summary>견적서가 세금계산서를 대신하나요?</summary><p>아니요. 견적서는 거래 전에 금액을 알리는 문서예요. 세금계산서는 국세청 홈택스 등에서 따로 발급해야 해요.</p></details></section>
+  <footer>부가세율 10%: 부가가치세법 제30조(국가법령정보센터·국세청 안내, 확인일 2026-12-25). 견적서는 참고용 양식이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='estimate-v1';
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function blank(){ return {n:'',s:'',q:'1',p:'',m:''}; }
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{date:today(),valid:'견적일로부터 30일',vm:'ex',items:[blank(),blank(),blank()]};
+function won(n){ n=Math.floor(Math.abs(n)); if(!n) return '영'; const d='영일이삼사오육칠팔구', u=['천','백','십',''], B=['','만','억','조','경']; let s='',g=0;
+  while(n>0){ const part=n%10000; if(part){ const ds=String(part).padStart(4,'0'); let t=''; for(let i=0;i<4;i++){ const c=+ds[i]; if(c) t+=d[c]+u[i]; } s=t+B[g]+s; } n=Math.floor(n/10000); g++; } return s; }
+const num=v=>{ const x=parseFloat(String(v).replace(/[^\d.]/g,'')); return isFinite(x)?x:0; };
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+function calc(items,vm){ let ss=0,sx=0; const rows=items.map(it=>{ const amt=Math.round(num(it.q)*num(it.p)); let sup,tax;
+    if(vm==='in'){ sup=Math.round(amt/1.1); tax=amt-sup; } else if(vm==='none'){ sup=amt; tax=0; } else { sup=amt; tax=Math.floor(amt*0.1); }
+    ss+=sup; sx+=tax; return {sup,tax}; }); return {rows,ss,sx,total:ss+sx}; }
+function save(){ localStorage.setItem(KEY,JSON.stringify(S)); }
+function rows(){ $('tb').innerHTML=S.items.map((it,i)=>`<tr><td class="c">${i+1}</td><td><input data-i="${i}" data-f="n" value="${esc(it.n)}"></td><td><input data-i="${i}" data-f="s" value="${esc(it.s)}"></td><td><input class="r" data-i="${i}" data-f="q" inputmode="decimal" value="${esc(it.q)}"></td><td><input class="r" data-i="${i}" data-f="p" inputmode="numeric" value="${esc(it.p)}"></td><td class="r" id="rs${i}"></td><td class="r" id="rx${i}"></td><td><input data-i="${i}" data-f="m" value="${esc(it.m)}"></td><td class="noprint c"><button class="del" data-del="${i}" title="이 줄 지우기">✕</button></td></tr>`).join(''); totals(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function totals(){ const r=calc(S.items,S.vm); r.rows.forEach((x,i)=>{ const has=S.items[i].p!==''; $('rs'+i).textContent=has?fmt(x.sup):''; $('rx'+i).textContent=has&&S.vm!=='none'?fmt(x.tax):''; });
+  $('ss').textContent=fmt(r.ss); $('sx').textContent=S.vm==='none'?'-':fmt(r.sx); $('sa').textContent='₩'+fmt(r.total);
+  $('kor').textContent='일금 '+won(r.total)+'원정'; $('num').textContent='(₩'+fmt(r.total)+')';
+  $('vnote').textContent=S.vm==='none'?'':'부가세 포함'; $('thTax').textContent=S.vm==='none'?'세액(없음)':'세액(10%)'; return r; }
+function fill(){ document.querySelectorAll('#sheet [data-k]').forEach(el=>el.value=S[el.dataset.k]||''); $('vm').value=S.vm||'ex'; stamp(); rows(); }
+function stamp(){ const im=$('stampImg'); if(S.stamp){ im.src=S.stamp; im.classList.remove('hide'); } else im.classList.add('hide'); }
+$('sheet').addEventListener('input',e=>{ const el=e.target;
+  if(el.dataset.k){ S[el.dataset.k]=el.value; save(); return; }
+  if(el.dataset.f){ let v=el.value; if(el.dataset.f==='p'){ const d=v.replace(/[^\d]/g,''); v=d?Number(d).toLocaleString('ko-KR'):''; el.value=v; } S.items[+el.dataset.i][el.dataset.f]=v; totals(); save(); } });
+$('tb').onclick=e=>{ const b=e.target.closest('[data-del]'); if(!b) return; S.items.splice(+b.dataset.del,1); if(!S.items.length) S.items.push(blank()); rows(); save(); };
+$('add').onclick=()=>{ S.items.push(blank()); rows(); save(); const ins=$('tb').querySelectorAll('input[data-f="n"]'); ins[ins.length-1].focus(); };
+$('vm').onchange=()=>{ S.vm=$('vm').value; totals(); save(); };
+$('pr').onclick=()=>{ if(typeof gtag==='function') gtag('event','estimate_print',{rows:S.items.length}); window.print(); };
+$('nw').onclick=()=>{ if(!confirm('품목과 받는 곳을 비우고 새 견적서를 시작할까요? 공급자 정보는 남겨 둬요.')) return; Object.assign(S,{date:today(),no:'',to:'',ref:'',memo:'',items:[blank(),blank(),blank()]}); save(); fill(); };
+$('stf').onchange=()=>{ const f=$('stf').files[0]; if(!f) return; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'), s=Math.min(1,200/Math.max(im.naturalWidth,im.naturalHeight)); c.width=Math.round(im.naturalWidth*s); c.height=Math.round(im.naturalHeight*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height); S.stamp=c.toDataURL('image/png'); save(); stamp(); URL.revokeObjectURL(im.src); }; im.src=URL.createObjectURL(f); $('stf').value=''; };
+$('stx').onclick=()=>{ delete S.stamp; save(); stamp(); };
+fill();
+window.__est={won,calc};
+</script>
+
+</body>
+</html>

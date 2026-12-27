@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>직소 퍼즐 — 내 사진으로 만드는 온라인 직소퍼즐, 9~48조각</title>
+<meta name="description" content="직소 퍼즐을 내 사진이나 기본 그림으로 바로 만들어 맞춰 보세요. 온라인 직소퍼즐 조각 수를 9개부터 48개까지 고르고, 끌어다 놓으면 제자리에 착 붙으며 완성 시간도 기록돼요.">
+<meta name="keywords" content="직소퍼즐, 직소 퍼즐, 온라인 직소퍼즐, 사진 퍼즐 만들기, 내 사진 퍼즐, 퍼즐 게임, 무료 퍼즐">
+<link rel="canonical" href="https://dailyfreetoolbox.com/jigsaw">
+<meta property="og:type" content="website">
+<meta property="og:title" content="직소 퍼즐 — 내 사진으로 만드는 온라인 직소퍼즐, 9~48조각">
+<meta property="og:description" content="직소 퍼즐을 내 사진이나 기본 그림으로 바로 만들어 맞춰 보세요. 온라인 직소퍼즐 조각 수를 9개부터 48개까지 고르고, 끌어다 놓으면 제자리에 착 붙으며 완성 시간도 기록돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/jigsaw">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-jigsaw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "직소 퍼즐", "url": "https://dailyfreetoolbox.com/jigsaw", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "직소 퍼즐을 내 사진이나 기본 그림으로 바로 만들어 맞춰 보세요. 온라인 직소퍼즐 조각 수를 9개부터 48개까지 고르고, 끌어다 놓으면 제자리에 착 붙으며 완성 시간도 기록돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0f8b8d; --accent-deep:#0a6a6c; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+
+#area{position:relative;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;background:#eef2f6;border-radius:10px;overflow:hidden;margin-top:8px}
+#area canvas{position:absolute;pointer-events:none}
+#guide{outline:2px dashed #9aa6b6;background:#fff}
+.pc{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pc.lk{filter:none}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 어딘가에 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사진은 이 기기 브라우저 안에서만 잘라 쓰고 어디로도 보내지 않아요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 조각을 손가락으로 끌어 놓으면 돼요. 화면이 작으면 16~24조각이 편해요."}}, {"@type": "Question", "name": "조각이 잘 안 붙어요.", "acceptedAnswer": {"@type": "Answer", "text": "제자리에서 조각 크기의 3분의 1 안쪽까지 가져가면 붙어요. 「밑그림 보기」를 켜면 자리를 찾기 쉬워요."}}, {"@type": "Question", "name": "완성 기록은 어떻게 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "조각 수(가로×세로)마다 가장 빠른 완성 시간을 이 기기에 저장해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0f8b8d"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>직소 퍼즐</nav>
+  <h1><img class="h1ic" src="/icons/jigsaw.webp" width="32" height="32" alt="">직소 퍼즐 · 내 사진으로 퍼즐 만들기</h1>
+  <p class="sub">조각을 끌어 위쪽 틀의 제자리에 놓으면 착 붙어요. 사진은 서버로 보내지 않아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="cnt">조각 수</label><select id="cnt"><option value="9">9조각</option><option value="16" selected>16조각</option><option value="24">24조각</option><option value="36">36조각</option><option value="48">48조각</option></select></div>
+      <div class="field"><label for="f">내 사진으로 하기</label><input type="file" id="f" accept="image/*"></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="new" type="button">새로 섞기</button><button class="btn-ghost" id="def" type="button">기본 그림으로</button><label class="ck"><input type="checkbox" id="gd" checked> 밑그림 보기</label></div>
+    <div class="gst" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div id="area"><canvas id="guide"></canvas></div>
+    <p class="note">사진은 이 기기 안에서만 잘라 써요. 휴대폰은 조각 수를 16~24개로 하면 편해요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/sudoku"><img class="sic" src="/icons/sudoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스도쿠</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>직소 퍼즐 하는 법</h2>
+<p>그림이 여러 조각으로 잘려 아래쪽에 흩어져 있어요. 조각을 손가락이나 마우스로 끌어 위쪽 점선 틀의 제자리 가까이에 놓으면 착 붙으며 고정돼요. 모든 조각을 맞추면 완성 시간이 나와요. 「밑그림 보기」를 켜면 틀 안에 그림이 흐리게 보여 처음 하는 분이나 아이도 쉽게 맞출 수 있어요.</p>
+<h2>내 사진으로 퍼즐 만들기</h2>
+<p>「내 사진으로 하기」에서 사진을 고르면 그 사진으로 바로 직소퍼즐이 만들어져요. 너무 길쭉한 사진은 가운데를 기준으로 알맞게 잘라요. 사진은 서버로 올라가지 않고 이 기기 브라우저 안에서만 쓰여요. 가족사진, 여행 사진, 반려동물 사진으로 만들어 아이와 함께 맞춰 보세요.</p>
+<h2>조각 수와 모양</h2>
+<p>조각 수는 9, 16, 24, 36, 48개 중에 골라요. 조각마다 볼록·오목한 이음새가 있는 진짜 퍼즐 모양으로 잘려서, 모양을 보고 위치를 짐작할 수 있어요. 테두리 조각은 한쪽이 반듯하니 테두리부터 맞추고 안쪽을 채우는 게 빨라요. 조각 수마다 가장 빠른 완성 시간이 이 기기에 저장돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 어딘가에 올라가나요?</summary><p>아니요. 사진은 이 기기 브라우저 안에서만 잘라 쓰고 어디로도 보내지 않아요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>네. 조각을 손가락으로 끌어 놓으면 돼요. 화면이 작으면 16~24조각이 편해요.</p></details><details><summary>조각이 잘 안 붙어요.</summary><p>제자리에서 조각 크기의 3분의 1 안쪽까지 가져가면 붙어요. 「밑그림 보기」를 켜면 자리를 찾기 쉬워요.</p></details><details><summary>완성 기록은 어떻게 남나요?</summary><p>조각 수(가로×세로)마다 가장 빠른 완성 시간을 이 기기에 저장해요.</p></details></section>
+  <footer>사진은 이 기기에서만 처리하고 어디에도 올리지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const area=$('area'), guide=$('guide'), hit=document.createElement('canvas').getContext('2d');
+let img=null, rows=4, cols=4, pieces=[], hE=[], vE=[], W=0, H=0, pw=0, ph=0, m=0, pad=0, fx=0, fy=10, aH=0, Z=10, t0=0, tm=null, done=false, placed=0, drag=null, lastW=0;
+let best=JSON.parse(localStorage.getItem('jig-best')||'{}');
+function defaultPic(){ const c=document.createElement('canvas'); c.width=1200; c.height=900; const g=c.getContext('2d');
+  let gr=g.createLinearGradient(0,0,0,540); gr.addColorStop(0,'#4fa9f0'); gr.addColorStop(1,'#ffe0b0'); g.fillStyle=gr; g.fillRect(0,0,1200,560);
+  g.fillStyle='rgba(255,210,63,.35)'; g.beginPath(); g.arc(950,170,135,0,7); g.fill(); g.fillStyle='#ffd23f'; g.beginPath(); g.arc(950,170,85,0,7); g.fill();
+  g.fillStyle='#fff'; [[200,120,1],[520,90,.8],[700,210,.7]].forEach(([x,y,s])=>{ [[0,0,60],[50,-20,50],[95,5,55],[45,20,50]].forEach(([dx,dy,r])=>{ g.beginPath(); g.arc(x+dx*s,y+dy*s,r*s,0,7); g.fill(); }); });
+  // 열기구
+  const bx=360,by=250; ['#e0533d','#f4c430','#2b5fd9','#f4c430','#e0533d'].forEach((col,i)=>{ g.fillStyle=col; g.beginPath(); g.ellipse(bx,by,70-i*14,85,0,0,7); g.fill(); });
+  g.strokeStyle='#6b4f35'; g.lineWidth=3; g.beginPath(); g.moveTo(bx-35,by+75); g.lineTo(bx-18,by+130); g.moveTo(bx+35,by+75); g.lineTo(bx+18,by+130); g.stroke(); g.fillStyle='#8b5a2b'; g.fillRect(bx-22,by+128,44,30);
+  g.fillStyle='#8f9fd6'; g.beginPath(); g.moveTo(0,560); g.lineTo(180,330); g.lineTo(330,460); g.lineTo(520,280); g.lineTo(760,520); g.lineTo(1200,560); g.fill();
+  g.fillStyle='#5674b8'; g.beginPath(); g.moveTo(450,560); g.lineTo(820,300); g.lineTo(1000,430); g.lineTo(1100,360); g.lineTo(1200,420); g.lineTo(1200,560); g.fill();
+  g.fillStyle='#fff'; g.beginPath(); g.moveTo(820,300); g.lineTo(770,335); g.lineTo(800,345); g.lineTo(830,330); g.lineTo(860,345); g.lineTo(875,338); g.fill();
+  g.beginPath(); g.moveTo(520,280); g.lineTo(480,320); g.lineTo(510,330); g.lineTo(540,315); g.lineTo(565,325); g.fill();
+  gr=g.createLinearGradient(0,540,0,900); gr.addColorStop(0,'#8fd16f'); gr.addColorStop(1,'#3b8a3b'); g.fillStyle=gr; g.fillRect(0,540,1200,360);
+  g.fillStyle='#4ab3e8'; g.beginPath(); g.ellipse(300,700,250,75,0,0,7); g.fill(); g.fillStyle='rgba(255,255,255,.5)'; g.fillRect(200,690,90,5); g.fillRect(330,715,70,5);
+  g.fillStyle='#f5e6c8'; g.fillRect(720,560,230,150); g.fillStyle='#d9463b'; g.beginPath(); g.moveTo(700,565); g.lineTo(835,460); g.lineTo(970,565); g.fill();
+  g.fillStyle='#8b5a2b'; g.fillRect(810,630,50,80); g.fillStyle='#9fd3ff'; g.fillRect(745,600,45,40); g.fillRect(885,600,45,40);
+  [[80,600],[150,640],[600,620],[1050,600],[1130,650],[560,760]].forEach(([x,y])=>{ g.fillStyle='#7a4a24'; g.fillRect(x-8,y,16,60); g.fillStyle='#2e8b3e'; g.beginPath(); g.arc(x,y-10,42,0,7); g.fill(); g.fillStyle='#3fa54f'; g.beginPath(); g.arc(x-14,y-22,24,0,7); g.fill(); });
+  const fc=['#ff6b9a','#ffd23f','#ffffff','#b46cff','#ff8c3a']; for(let i=0;i<70;i++){ const x=(i*157)%1200, y=790+((i*53)%100); g.fillStyle=fc[i%5]; g.beginPath(); g.arc(x,y,7,0,7); g.fill(); g.fillStyle='#ffef8a'; g.beginPath(); g.arc(x,y,2.5,0,7); g.fill(); }
+  return c; }
+function edge(p,x0,y0,x1,y1,s){ if(!s){ p.lineTo(x1,y1); return; } const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, nx=uy, ny=-ux;
+  const P=(a,u)=>[x0+ux*(L/2+a*m)+nx*u*m*s, y0+uy*(L/2+a*m)+ny*u*m*s];
+  p.lineTo(...P(-0.11,0)); p.bezierCurveTo(...P(-0.06,0.05),...P(-0.2,0.25),...P(0,0.25)); p.bezierCurveTo(...P(0.2,0.25),...P(0.06,0.05),...P(0.11,0)); p.lineTo(x1,y1); }
+function sides(r,c){ return {t:r===0?0:-hE[r][c], b:r===rows-1?0:hE[r+1][c], l:c===0?0:-vE[r][c], r:c===cols-1?0:vE[r][c+1]}; }
+function makePath(s){ const p=new Path2D(); p.moveTo(pad,pad); edge(p,pad,pad,pad+pw,pad,s.t); edge(p,pad+pw,pad,pad+pw,pad+ph,s.r); edge(p,pad+pw,pad+ph,pad,pad+ph,s.b); edge(p,pad,pad+ph,pad,pad,s.l); p.closePath(); return p; }
+function grid(cnt,asp){ let best=null; for(let c=2;c<=10;c++) for(let r=2;r<=10;r++){ if(r*c!==cnt) continue; const pa=(asp/c)/(1/r), sc=Math.abs(Math.log(pa)); if(!best||sc<best.sc) best={r,c,sc}; } return best; }
+function geom(){ const width=area.clientWidth||320; W=Math.min(width-8,560); H=W*img.height/img.width; pw=W/cols; ph=H/rows; m=Math.min(pw,ph); pad=Math.ceil(m*0.27)+2; fx=(width-W)/2; fy=Math.max(10,pad);
+  const trayH=Math.max(H*1.1,(ph+2*pad)*2.4); aH=fy+H+14+trayH; area.style.height=aH+'px'; lastW=width; }
+function drawGuide(){ const dpr=window.devicePixelRatio||1; guide.width=W*dpr; guide.height=H*dpr; guide.style.width=W+'px'; guide.style.height=H+'px'; guide.style.left=fx+'px'; guide.style.top=fy+'px';
+  const g=guide.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); if($('gd').checked){ g.globalAlpha=0.28; g.drawImage(img,0,0,W,H); g.globalAlpha=1; }
+  g.strokeStyle='rgba(0,0,0,.12)'; g.lineWidth=1; for(let c=1;c<cols;c++){ g.beginPath(); g.moveTo(c*pw,0); g.lineTo(c*pw,H); g.stroke(); } for(let r=1;r<rows;r++){ g.beginPath(); g.moveTo(0,r*ph); g.lineTo(W,r*ph); g.stroke(); } }
+function drawPiece(pc){ const dpr=window.devicePixelRatio||1, cw=pw+2*pad, ch=ph+2*pad; pc.path=makePath(pc.s); const el=pc.el; el.width=Math.ceil(cw*dpr); el.height=Math.ceil(ch*dpr); el.style.width=cw+'px'; el.style.height=ch+'px';
+  const g=el.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.save(); g.clip(pc.path); g.drawImage(img,pad-pc.c*pw,pad-pc.r*ph,W,H); g.restore(); g.lineWidth=1.2; g.strokeStyle=pc.lock?'rgba(0,0,0,.15)':'rgba(255,255,255,.75)'; g.stroke(pc.path); }
+function place(pc){ pc.left=fx+pc.nx*W; pc.top=fy+pc.ny*W; pc.el.style.left=pc.left+'px'; pc.el.style.top=pc.top+'px'; pc.el.style.zIndex=pc.lock?1:pc.z; pc.el.classList.toggle('lk',pc.lock); }
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function secs(){ return t0?Math.floor(((done||Date.now())-t0)/1000):0; }
+function stat(){ const k=rows+'x'+cols, bb=best[k]; $('stat').innerHTML=`<span>맞춘 조각 ${placed} / ${pieces.length}</span><span>⏱ ${fmt(secs())}</span><span>최고 ${bb!=null?fmt(bb):'-'}</span>`; }
+function start(){ if(!img) img=defaultPic(); const g=grid(+$('cnt').value,img.width/img.height)||{r:4,c:4}; rows=g.r; cols=g.c;
+  pieces.forEach(p=>p.el.remove()); pieces=[]; done=false; placed=0; t0=0; clearInterval(tm); $('msg').textContent=`${cols}×${rows} = ${rows*cols}조각. 조각을 끌어 틀에 맞춰 보세요`;
+  hE=[...Array(rows+1)].map(()=>[...Array(cols)].map(()=>Math.random()<.5?1:-1)); vE=[...Array(rows)].map(()=>[...Array(cols+1)].map(()=>Math.random()<.5?1:-1));
+  geom(); drawGuide(); const width=area.clientWidth;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const el=document.createElement('canvas'); el.className='pc'; area.appendChild(el);
+    const x=Math.random()*Math.max(1,width-(pw+2*pad)), y=fy+H+14-pad*0.5+Math.random()*Math.max(1,aH-(fy+H+14)-(ph+2*pad)+pad*0.5);
+    const pc={r,c,s:sides(r,c),el,lock:false,z:++Z,nx:(x-fx)/W,ny:(y-fy)/W}; pieces.push(pc); drawPiece(pc); place(pc); }
+  stat(); }
+function relayout(){ if(!img||!pieces.length) return; geom(); drawGuide(); pieces.forEach(pc=>{ drawPiece(pc); if(pc.lock){ pc.nx=(pc.c*pw-pad)/W; pc.ny=(pc.r*ph-pad)/W; } place(pc); }); }
+function lockPiece(pc){ pc.lock=true; pc.nx=(pc.c*pw-pad)/W; pc.ny=(pc.r*ph-pad)/W; drawPiece(pc); place(pc); placed++; stat();
+  if(placed===pieces.length){ done=Date.now(); clearInterval(tm); const s=secs(), k=rows+'x'+cols; let nb=''; if(best[k]==null||s<best[k]){ best[k]=s; localStorage.setItem('jig-best',JSON.stringify(best)); nb=' 새 최고 기록!'; }
+    $('msg').textContent=`🎉 완성! ${rows*cols}조각을 ${fmt(s)}에 맞췄어요.${nb}`; stat(); if(typeof gtag==='function') gtag('event','jigsaw_done',{pieces:rows*cols,sec:s}); } }
+function local(e){ const r=area.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+area.addEventListener('pointerdown',e=>{ if(done) return; const [x,y]=local(e); const list=pieces.filter(p=>!p.lock).sort((a,b)=>b.z-a.z);
+  for(const p of list){ const lx=x-p.left, ly=y-p.top; if(lx<0||ly<0||lx>pw+2*pad||ly>ph+2*pad) continue;
+    if(hit.isPointInPath(p.path,lx,ly)){ drag={p,ox:lx,oy:ly}; p.z=++Z; p.el.style.zIndex=p.z; area.setPointerCapture(e.pointerId); if(!t0){ t0=Date.now(); tm=setInterval(stat,1000); } e.preventDefault(); return; } } });
+area.addEventListener('pointermove',e=>{ if(!drag) return; const [x,y]=local(e), p=drag.p, width=area.clientWidth;
+  const l=Math.max(-pad,Math.min(width-pw-pad,x-drag.ox)), t=Math.max(-pad,Math.min(aH-ph-pad,y-drag.oy)); p.nx=(l-fx)/W; p.ny=(t-fy)/W; place(p); });
+function endDrag(){ if(!drag) return; const p=drag.p; drag=null; const tx=fx+p.c*pw-pad, ty=fy+p.r*ph-pad; if(Math.abs(p.left-tx)<m*0.3&&Math.abs(p.top-ty)<m*0.3) lockPiece(p); }
+area.addEventListener('pointerup',endDrag); area.addEventListener('pointercancel',endDrag);
+$('f').onchange=()=>{ const file=$('f').files[0]; if(!file) return; const u=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ let w=im.naturalWidth, h=im.naturalHeight, a=w/h, ca=Math.max(0.75,Math.min(1.5,a)); let sw=w, sh=h; if(a>ca) sw=h*ca; else sh=w/ca;
+    const sc=Math.min(1,1400/Math.max(sw,sh)), c=document.createElement('canvas'); c.width=Math.round(sw*sc); c.height=Math.round(sh*sc); c.getContext('2d').drawImage(im,(w-sw)/2,(h-sh)/2,sw,sh,0,0,c.width,c.height); URL.revokeObjectURL(u); img=c; start(); };
+  im.onerror=()=>{ $('msg').textContent='이 사진은 열 수 없어요. JPG·PNG 사진을 골라 주세요'; URL.revokeObjectURL(u); }; im.src=u; };
+$('new').onclick=start; $('cnt').onchange=start; $('def').onclick=()=>{ img=defaultPic(); $('f').value=''; start(); }; $('gd').onchange=drawGuide;
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(area.clientWidth!==lastW) relayout(); },150); });
+start();
+window.__jig={start,placed:()=>placed,total:()=>pieces.length,grid,solveAll:()=>pieces.filter(p=>!p.lock).forEach(lockPiece),
+  info:i=>{ const p=pieces[i], r=area.getBoundingClientRect(); return {lock:p.lock,cx:r.left+p.left+pad+pw/2,cy:r.top+p.top+pad+ph/2,tx:r.left+fx+p.c*pw+pw/2,ty:r.top+fy+p.r*ph+ph/2}; },free:()=>pieces.map((p,i)=>p.lock?-1:i).filter(i=>i>=0).sort((a,b)=>pieces[b].z-pieces[a].z)};
+</script>
+
+</body>
+</html>

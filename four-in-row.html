@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>사목 게임(4목) — 컴퓨터 3단계·2인 대전, 7×6 판에 넷 잇기</title>
+<meta name="description" content="사목 게임(4목)을 컴퓨터나 친구와 바로 두어 보세요. 7×6 판에 말을 떨어뜨려 가로·세로·대각선으로 네 개를 먼저 이으면 이기고, 컴퓨터 난이도는 쉬움·보통·어려움 세 단계예요.">
+<meta name="keywords" content="사목, 사목 게임, 4목, 사목 두기, 네 개 잇기 게임, 2인용 게임, 컴퓨터 대전 게임, 보드게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/four-in-row">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사목 게임(4목) — 컴퓨터 3단계·2인 대전, 7×6 판에 넷 잇기">
+<meta property="og:description" content="사목 게임(4목)을 컴퓨터나 친구와 바로 두어 보세요. 7×6 판에 말을 떨어뜨려 가로·세로·대각선으로 네 개를 먼저 이으면 이기고, 컴퓨터 난이도는 쉬움·보통·어려움 세 단계예요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/four-in-row">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-four-in-row.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "사목 게임", "url": "https://dailyfreetoolbox.com/four-in-row", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사목 게임(4목)을 컴퓨터나 친구와 바로 두어 보세요. 7×6 판에 말을 떨어뜨려 가로·세로·대각선으로 네 개를 먼저 이으면 이기고, 컴퓨터 난이도는 쉬움·보통·어려움 세 단계예요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1f5fbf; --accent-deep:#164a96; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+
+#bd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#1f5fbf;padding:8px;border-radius:12px;max-width:440px;margin:0 auto;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cl{aspect-ratio:1;background:#f4f7fc;border-radius:50%;cursor:pointer;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.cl.hv{background:#d6e2f7}
+.cl.p1{background:#e0533d}.cl.p2{background:#f4c430}
+.cl.win{box-shadow:0 0 0 3px #fff,inset 0 0 0 4px rgba(0,0,0,.25)}
+.cl.new{animation:dr .28s ease-in}
+@keyframes dr{from{transform:translateY(-260%)}to{transform:none}}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사목과 4목은 같은 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 말 네 개를 먼저 잇는 게임을 사목 또는 4목이라고 불러요. 이 게임은 아래로 떨어뜨려 쌓는 방식이에요."}}, {"@type": "Question", "name": "먼저 두는 쪽이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 먼저 두는 쪽이 조금 유리해요. 「먼저 두기」에서 컴퓨터가 먼저 두게 할 수 있어요."}}, {"@type": "Question", "name": "무르기는 몇 번까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 수까지 계속 무를 수 있어요. 컴퓨터와 둘 때는 내 수와 컴퓨터 수를 한 번에 함께 물려요."}}, {"@type": "Question", "name": "전적은 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "컴퓨터 난이도마다 승·패·무를 이 기기 브라우저에 저장해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1f5fbf"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>사목 게임</nav>
+  <h1><img class="h1ic" src="/icons/four-in-row.webp" width="32" height="32" alt="">사목 게임 · 4목 (컴퓨터·2인 대전)</h1>
+  <p class="sub">칸을 눌러 말을 떨어뜨려요. 가로·세로·대각선으로 4개를 먼저 이으면 이겨요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="mode">상대</label><select id="mode"><option value="cpu">컴퓨터</option><option value="two">2인(한 화면)</option></select></div>
+      <div class="field" id="lvf"><label for="lv">난이도</label><select id="lv"><option value="1">쉬움(아무 데나)</option><option value="2" selected>보통(한 수 앞)</option><option value="3">어려움(깊게 계산)</option></select></div>
+      <div class="field" id="fsf"><label for="first">먼저 두기</label><select id="first"><option value="me">내가 먼저(빨강)</option><option value="cpu">컴퓨터가 먼저</option></select></div>
+    </div>
+    <div class="gst" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div id="bd" aria-label="사목 판"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 게임</button><button class="btn-ghost" id="undo" type="button">한 수 무르기</button></div>
+    <p class="note">세로줄 아무 칸이나 누르면 그 줄 맨 아래 빈칸에 말이 떨어져요. 키보드 1~7 키도 돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/tic-tac-toe"><img class="sic" src="/icons/tic-tac-toe.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>틱택토</span></a><a href="/chess"><img class="sic" src="/icons/chess.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체스</span></a><a href="/number-baseball"><img class="sic" src="/icons/number-baseball.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자야구</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사목 게임 규칙</h2>
+<p>세로로 세운 7칸 × 6줄 판에 두 사람이 번갈아 말을 떨어뜨려요. 말은 그 줄 맨 아래 빈칸까지 떨어져요. 가로, 세로, 대각선 중 한 방향으로 내 말 4개를 먼저 나란히 이으면 이겨요. 판이 가득 찰 때까지 아무도 못 이으면 비겨요. 오목과 비슷하지만 아래부터 쌓이기 때문에 수를 미리 읽는 재미가 달라요.</p>
+<h2>컴퓨터 난이도</h2>
+<p>「쉬움」은 빈 줄 중 아무 데나 둬요. 「보통」은 이길 수 있으면 바로 이기고, 내가 다음에 이길 자리는 막고, 내가 바로 위에 두면 이기게 되는 자리는 피해요. 「어려움」은 여섯 수 앞까지 모든 경우를 따져서(미니맥스 탐색) 가장 좋은 수를 골라요. 어려움을 이기려면 함정을 두 군데 동시에 만들어야 해요.</p>
+<h2>이기는 요령</h2>
+<p>가운데 세로줄(4번째 줄)은 가로·대각선 어느 쪽으로도 넷을 잇기 좋아 가장 중요한 자리예요. 상대가 바로 위에 두면 이기는 칸 아래에는 함부로 두지 마세요. 세 개를 이어 양쪽이 모두 비어 있게 만들면 상대가 한 번에 둘 다 막을 수 없어요. 2인 모드는 한 화면에서 번갈아 누르면 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사목과 4목은 같은 건가요?</summary><p>네. 말 네 개를 먼저 잇는 게임을 사목 또는 4목이라고 불러요. 이 게임은 아래로 떨어뜨려 쌓는 방식이에요.</p></details><details><summary>먼저 두는 쪽이 유리한가요?</summary><p>네. 먼저 두는 쪽이 조금 유리해요. 「먼저 두기」에서 컴퓨터가 먼저 두게 할 수 있어요.</p></details><details><summary>무르기는 몇 번까지 되나요?</summary><p>처음 수까지 계속 무를 수 있어요. 컴퓨터와 둘 때는 내 수와 컴퓨터 수를 한 번에 함께 물려요.</p></details><details><summary>전적은 어디에 남나요?</summary><p>컴퓨터 난이도마다 승·패·무를 이 기기 브라우저에 저장해요.</p></details></section>
+  <footer>전적은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=6, C=7, ORD=[3,2,4,1,5,0,6];
+let B, turn=1, cpuP=0, over=false, win=null, hist=[], lastMv=null, thinking=false, rec=JSON.parse(localStorage.getItem('c4-rec')||'{}');
+const empty=()=>[...Array(R)].map(()=>Array(C).fill(0));
+function drop(Bd,c,p){ for(let r=R-1;r>=0;r--) if(!Bd[r][c]){ Bd[r][c]=p; return r; } return -1; }
+function winLine(Bd){ const D=[[0,1],[1,0],[1,1],[1,-1]];
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++){ const p=Bd[r][c]; if(!p) continue;
+    for(const [dr,dc] of D){ const er=r+3*dr, ec=c+3*dc; if(er<0||er>=R||ec<0||ec>=C) continue; let ok=true; for(let k=1;k<4;k++) if(Bd[r+k*dr][c+k*dc]!==p){ ok=false; break; }
+      if(ok) return {p,cells:[0,1,2,3].map(k=>[r+k*dr,c+k*dc])}; } }
+  return null; }
+const full=Bd=>Bd[0].every(v=>v), valid=Bd=>ORD.filter(c=>!Bd[0][c]);
+function scoreWin(w,p){ let me=0,op=0,e=0; for(const v of w){ if(v===p) me++; else if(v) op++; else e++; }
+  if(me===4) return 1000; if(me===3&&e===1) return 6; if(me===2&&e===2) return 2; if(op===3&&e===1) return -5; if(op===2&&e===2) return -1; return 0; }
+function evalB(Bd,p){ let s=0; for(let r=0;r<R;r++) if(Bd[r][3]===p) s+=3; else if(Bd[r][3]===3-p) s-=3;
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++){ if(c+3<C) s+=scoreWin([Bd[r][c],Bd[r][c+1],Bd[r][c+2],Bd[r][c+3]],p);
+    if(r+3<R){ s+=scoreWin([Bd[r][c],Bd[r+1][c],Bd[r+2][c],Bd[r+3][c]],p); if(c+3<C) s+=scoreWin([Bd[r][c],Bd[r+1][c+1],Bd[r+2][c+2],Bd[r+3][c+3]],p); if(c-3>=0) s+=scoreWin([Bd[r][c],Bd[r+1][c-1],Bd[r+2][c-2],Bd[r+3][c-3]],p); } }
+  return s; }
+function negamax(Bd,depth,a,b,p){ const w=winLine(Bd); if(w) return w.p===p?100000+depth:-(100000+depth); if(full(Bd)) return 0; if(depth===0) return evalB(Bd,p);
+  let best=-Infinity; for(const c of valid(Bd)){ const r=drop(Bd,c,p); const v=-negamax(Bd,depth-1,-b,-a,3-p); Bd[r][c]=0; if(v>best) best=v; if(v>a) a=v; if(a>=b) break; } return best; }
+function pickW(cs){ const ws=cs.map(c=>4-Math.abs(c-3)), t=ws.reduce((x,y)=>x+y,0); let r=Math.random()*t; for(let i=0;i<cs.length;i++){ r-=ws[i]; if(r<0) return cs[i]; } return cs[0]; }
+function aiMove(Bd,lvl,p){ const v=valid(Bd); if(!v.length) return -1; if(lvl===1) return v[Math.floor(Math.random()*v.length)];
+  if(lvl===2){ for(const c of v){ const r=drop(Bd,c,p), w=winLine(Bd); Bd[r][c]=0; if(w) return c; }
+    for(const c of v){ const r=drop(Bd,c,3-p), w=winLine(Bd); Bd[r][c]=0; if(w) return c; }
+    const safe=v.filter(c=>{ const r=drop(Bd,c,p); let bad=false; if(r>0){ Bd[r-1][c]=3-p; bad=!!winLine(Bd); Bd[r-1][c]=0; } Bd[r][c]=0; return !bad; });
+    return pickW(safe.length?safe:v); }
+  let best=-Infinity, bc=[]; for(const c of v){ const r=drop(Bd,c,p); const s=-negamax(Bd,5,-Infinity,Infinity,3-p); Bd[r][c]=0; if(s>best){ best=s; bc=[c]; } else if(s===best) bc.push(c); }
+  return bc[Math.floor(Math.random()*bc.length)]; }
+const lvl=()=>+$('lv').value, isCpu=()=>$('mode').value==='cpu';
+function recKey(){ return 'L'+lvl(); }
+function stat(){ const r=rec[recKey()]||{w:0,l:0,d:0}; const nm=p=>isCpu()?(p===cpuP?'컴퓨터':'나'):(p===1?'빨강':'노랑');
+  $('stat').innerHTML=`<span><i class="tn" style="background:${turn===1?'#e0533d':'#f4c430'}"></i>${over?'끝':nm(turn)+' 차례'}</span>`+(isCpu()?`<span>이 난이도 전적 ${r.w}승 ${r.l}패 ${r.d}무</span>`:''); }
+function render(){ const wc=new Set((win?win.cells:[]).map(x=>x.join()));
+  let h=''; for(let r=0;r<R;r++) for(let c=0;c<C;c++){ const v=B[r][c]; h+=`<div class="cl${v?' p'+v:''}${wc.has(r+','+c)?' win':''}${lastMv&&lastMv[0]===r&&lastMv[1]===c?' new':''}" data-c="${c}"></div>`; }
+  $('bd').innerHTML=h; stat(); }
+function play(c){ if(over||c<0||c>=C||B[0][c]) return false; const r=drop(B,c,turn); hist.push([r,c]); lastMv=[r,c]; win=winLine(B);
+  if(win||full(B)){ over=true; finish(); } else turn=3-turn; render(); return true; }
+function finish(){ let t; if(win){ const p=win.p; t=isCpu()?(p===cpuP?'컴퓨터가 이겼어요. 다시 도전해 보세요!':'🎉 이겼어요!'):(p===1?'🎉 빨강 승리!':'🎉 노랑 승리!'); } else t='판이 가득 찼어요. 비겼어요.';
+  $('msg').textContent=t; if(isCpu()){ const k=recKey(), r=rec[k]||{w:0,l:0,d:0}; if(!win) r.d++; else if(win.p===cpuP) r.l++; else r.w++; rec[k]=r; localStorage.setItem('c4-rec',JSON.stringify(rec)); }
+  if(typeof gtag==='function') gtag('event','four_in_row_end',{mode:$('mode').value,level:lvl(),result:win?(isCpu()?(win.p===cpuP?'lose':'win'):'p'+win.p):'draw'}); }
+function cpuTurn(){ if(!isCpu()||over||turn!==cpuP) return; thinking=true; $('msg').textContent='컴퓨터가 생각 중…';
+  setTimeout(()=>{ const c=aiMove(B.map(r=>r.slice()),lvl(),cpuP); thinking=false; $('msg').textContent=''; play(c); },lvl()===3?60:380); }
+function human(c){ if(thinking||over) return; if(isCpu()&&turn===cpuP) return; if(play(c)) cpuTurn(); }
+function newGame(){ B=empty(); turn=1; over=false; win=null; hist=[]; lastMv=null; thinking=false; cpuP=isCpu()?($('first').value==='cpu'?1:2):0;
+  $('lvf').classList.toggle('hide',!isCpu()); $('fsf').classList.toggle('hide',!isCpu()); $('msg').textContent=isCpu()&&cpuP===1?'':'원하는 줄을 눌러 시작하세요'; render(); cpuTurn(); }
+function undo(){ if(thinking||!hist.length) return; const n=isCpu()?(over&&win&&win.p!==cpuP?1:2):1; for(let i=0;i<n&&hist.length;i++){ const [r,c]=hist.pop(); B[r][c]=0; turn=B.flat().filter(v=>v).length%2?2:1; }
+  over=false; win=null; lastMv=null; $('msg').textContent=''; render(); cpuTurn(); }
+$('bd').addEventListener('click',e=>{ const t=e.target.closest('[data-c]'); if(t) human(+t.dataset.c); });
+$('bd').addEventListener('mouseover',e=>{ const t=e.target.closest('[data-c]'); document.querySelectorAll('#bd .hv').forEach(x=>x.classList.remove('hv')); if(!t||over) return; document.querySelectorAll(`#bd [data-c="${t.dataset.c}"]:not(.p1):not(.p2)`).forEach(x=>x.classList.add('hv')); });
+$('bd').addEventListener('mouseleave',()=>document.querySelectorAll('#bd .hv').forEach(x=>x.classList.remove('hv')));
+addEventListener('keydown',e=>{ const t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return; const k=+e.key; if(k>=1&&k<=7) human(k-1); });
+$('new').onclick=newGame; $('undo').onclick=undo; ['mode','lv','first'].forEach(id=>$(id).onchange=newGame);
+newGame();
+window.__c4={play:human,board:()=>B.map(r=>r.slice()),aiMove,winLine,newGame,state:()=>({turn,over,win,cpuP}),setBoard:(bd,t)=>{ B=bd.map(r=>r.slice()); turn=t; over=false; win=null; render(); }};
+</script>
+
+</body>
+</html>

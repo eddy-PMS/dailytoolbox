@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>더치페이 계산기 — N빵 정산, 1차·2차 사람별 다르게, 누가 누구에게 얼마</title>
+<meta name="description" content="더치페이 계산기로 N빵 금액을 바로 나누고, 1차·2차처럼 낸 사람과 먹은 사람이 다를 때도 누가 누구에게 얼마 보내면 되는지 정리하세요. 반올림 단위를 고르고 정산 결과를 카톡에 바로 붙여 넣을 수 있어요.">
+<meta name="keywords" content="더치페이 계산기, n빵 계산기, 엔빵 계산기, 정산 계산기, 모임 정산, 회비 정산, 1차 2차 정산, 여행 경비 정산, 누가 누구에게">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dutch-pay">
+<meta property="og:type" content="website">
+<meta property="og:title" content="더치페이 계산기 — N빵 정산, 1차·2차 사람별 다르게, 누가 누구에게 얼마">
+<meta property="og:description" content="더치페이 계산기로 N빵 금액을 바로 나누고, 1차·2차처럼 낸 사람과 먹은 사람이 다를 때도 누가 누구에게 얼마 보내면 되는지 정리하세요. 반올림 단위를 고르고 정산 결과를 카톡에 바로 붙여 넣을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dutch-pay">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-dutch-pay.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "더치페이 정산", "url": "https://dailyfreetoolbox.com/dutch-pay", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "더치페이 계산기로 N빵 금액을 바로 나누고, 1차·2차처럼 낸 사람과 먹은 사람이 다를 때도 누가 누구에게 얼마 보내면 되는지 정리하세요. 반올림 단위를 고르고 정산 결과를 카톡에 바로 붙여 넣을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e0533d; --accent-deep:#b63e2b; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}
+
+.it{border:1px solid #e3e7ee;border-radius:10px;padding:10px;margin-top:10px;background:#fff}
+.it .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:end}
+.it input,.it select{width:100%;box-sizing:border-box;min-width:0}
+.it .who{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:14px}
+.it .who label{display:flex;align-items:center;gap:4px}
+.it .x{border:1px solid #dfe3ea;background:#fff;border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer}
+@media(max-width:520px){.it .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.it .x{grid-column:2;justify-self:end}}
+.tr{font-size:18px;line-height:1.9}
+.tr b{color:var(--accent-deep)}
+.cp{white-space:pre-wrap;background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:10px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "술 안 마신 사람은 빼고 나눌 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "술값을 따로 항목으로 넣고 마신 사람만 체크하면 돼요. 안주·식사 항목은 모두 체크하면 사람마다 낼 몫이 달라져요."}}, {"@type": "Question", "name": "보낼 돈 합계가 총액과 몇십 원 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "보낼 돈을 고른 단위로 반올림·올림해서 생기는 차이예요. 1원 단위로 바꾸면 정확한 금액이 나와요."}}, {"@type": "Question", "name": "보내는 횟수를 줄일 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "많이 보낼 사람과 많이 받을 사람부터 짝지어 대부분 (사람 수 − 1)번 안에 끝나요."}}, {"@type": "Question", "name": "입력한 내용이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기의 브라우저에만 저장돼요. 다른 사람에게 보이거나 서버로 가지 않아요. 다음 모임 때 이름만 바꿔 다시 쓰면 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e0533d"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>더치페이 정산</nav>
+  <h1><img class="h1ic" src="/icons/dutch-pay.webp" width="32" height="32" alt="">더치페이 계산기 · N빵 정산</h1>
+  <p class="sub">총액만 나누는 간단 N빵과, 항목별로 낸 사람·먹은 사람이 다른 정산을 모두 해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <h2 style="margin-top:0;font-size:18px">① 간단 N빵</h2>
+    <div class="row3"><div class="field"><label for="qt">총 금액</label><div class="unit"><input type="number" id="qt" value="87000" min="0" inputmode="numeric"><span>원</span></div></div>
+    <div class="field"><label for="qn">인원</label><div class="unit"><input type="number" id="qn" value="4" min="1" max="100" inputmode="numeric"><span>명</span></div></div>
+    <div class="field"><label for="qu">단위</label><select id="qu"><option value="1">1원</option><option value="10">10원</option><option value="100" selected>100원</option><option value="1000">1,000원</option></select></div>
+    <div class="field"><label for="qm">끝자리</label><select id="qm"><option value="ceil" selected>올림</option><option value="round">반올림</option><option value="floor">내림</option></select></div></div>
+    <div class="kv" id="qo"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">② 항목별 정산(1차·2차, 낸 사람이 여럿일 때)</h2>
+    <div class="field"><label for="pp">사람 이름(쉼표로 구분)</label><input id="pp" value="민수, 지영, 현우, 수진" autocomplete="off"></div>
+    <div id="items"></div>
+    <div class="btn-row"><button class="btn-ghost" id="add" type="button">+ 항목 추가</button></div>
+    <div class="row3" style="margin-top:10px"><div class="field"><label for="du">보낼 돈 단위</label><select id="du"><option value="1">1원</option><option value="10">10원</option><option value="100" selected>100원</option><option value="1000">1,000원</option></select></div>
+    <div class="field"><label for="dm">끝자리</label><select id="dm"><option value="ceil">올림</option><option value="round" selected>반올림</option><option value="floor">내림</option></select></div></div>
+    <div class="tblw"><table class="tbl" id="tb"></table></div>
+    <div class="lb" style="font-weight:700;margin-top:14px">보낼 돈</div>
+    <div class="tr" id="tr"></div>
+    <div class="cp" id="cp"></div>
+    <div class="btn-row"><button class="btn" id="copy" type="button">정산 결과 복사</button></div>
+    <p class="note">입력한 내용은 이 기기 안에만 저장돼요(새로 고쳐도 남아요).</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/discount"><img class="sic" src="/icons/discount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>할인율 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>N빵 계산, 끝자리는 어떻게 하나요</h2>
+<p>87,000원을 4명이 나누면 21,750원이에요. 송금하기 편하게 100원 단위로 올리면 1인당 21,800원, 걷는 돈은 87,200원이라 총무에게 200원이 남아요. 내림으로 하면 21,700원씩 걷고 모자란 200원은 총무가 내요. 간단 N빵에서 단위와 끝자리를 고르면 남는 돈·모자란 돈까지 보여 줘요.</p>
+<h2>1차·2차 따로 정산하는 법</h2>
+<p>1차는 넷이 먹고 민수가 냈고, 2차는 셋만 가서 지영이 냈다면 항목마다 낸 사람과 함께한 사람을 체크하세요. 계산기가 사람마다 낼 몫과 실제 낸 돈의 차이를 구한 뒤, 보내는 횟수가 적도록 ‘누가 누구에게 얼마’를 짝지어 줘요. 여행처럼 여러 사람이 번갈아 결제했을 때도 같은 방법으로 한 번에 정리돼요.</p>
+<h2>정산 결과 공유</h2>
+<p>‘정산 결과 복사’를 누르면 항목, 각자 몫, 보낼 돈이 정리된 글이 복사돼요. 단톡방에 그대로 붙여 넣으면 돼요. 입력한 내용은 서버로 보내지 않고 이 기기에만 저장돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>술 안 마신 사람은 빼고 나눌 수 있나요?</summary><p>술값을 따로 항목으로 넣고 마신 사람만 체크하면 돼요. 안주·식사 항목은 모두 체크하면 사람마다 낼 몫이 달라져요.</p></details><details><summary>보낼 돈 합계가 총액과 몇십 원 달라요.</summary><p>보낼 돈을 고른 단위로 반올림·올림해서 생기는 차이예요. 1원 단위로 바꾸면 정확한 금액이 나와요.</p></details><details><summary>보내는 횟수를 줄일 수 있나요?</summary><p>많이 보낼 사람과 많이 받을 사람부터 짝지어 대부분 (사람 수 − 1)번 안에 끝나요.</p></details><details><summary>입력한 내용이 저장되나요?</summary><p>이 기기의 브라우저에만 저장돼요. 다른 사람에게 보이거나 서버로 가지 않아요. 다음 모임 때 이름만 바꿔 다시 쓰면 돼요.</p></details></section>
+  <footer>입력한 정산 내용은 이 기기 안에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rnd(v,u,m){ const q=v/u; return (m==='ceil'?Math.ceil(q-1e-9):m==='floor'?Math.floor(q+1e-9):Math.round(q))*u; }
+function quick(){ const t=+$('qt').value, n=Math.round(+$('qn').value), u=+$('qu').value, m=$('qm').value;
+  if(!(t>0&&n>=1)){ $('qo').innerHTML='<div class="empty" style="grid-column:1/-1">총 금액과 인원을 넣어 주세요</div>'; return; }
+  const each=rnd(t/n,u,m), sum=each*n, diff=sum-t;
+  $('qo').innerHTML=`<div><b>${won(each)}</b><small>1인당</small></div><div><b>${won(sum)}</b><small>걷는 돈 합계</small></div><div><b>${diff>=0?'+':'−'}${won(Math.abs(diff))}</b><small>${diff>0?'남는 돈(총무)':diff<0?'모자란 돈(총무 부담)':'딱 맞아요'}</small></div><div><b>${(t/n).toLocaleString('ko-KR',{maximumFractionDigits:1})}원</b><small>정확히 나눈 값</small></div>`; }
+['qt','qn','qu','qm'].forEach(i=>$(i).addEventListener('input',quick));
+let S={people:['민수','지영','현우','수진'],items:[{n:'1차 고깃집',a:120000,p:0,w:[1,1,1,1]},{n:'2차 카페',a:24000,p:1,w:[1,1,0,1]}]};
+try{ const s=JSON.parse(localStorage.getItem('dutchpay')||'null'); if(s&&Array.isArray(s.people)&&Array.isArray(s.items)) S=s; }catch(e){}
+function save(){ try{ localStorage.setItem('dutchpay',JSON.stringify(S)); }catch(e){} }
+function settle(people,items,u,m){ const n=people.length, share=Array(n).fill(0), paid=Array(n).fill(0);
+  for(const it of items){ const a=+it.a||0; if(a<=0) continue; const who=it.w.map((v,i)=>v&&i<n?i:-1).filter(i=>i>=0); if(!who.length) continue; paid[it.p<n?it.p:0]+=a; who.forEach(i=>share[i]+=a/who.length); }
+  const bal=share.map((s,i)=>paid[i]-s); const deb=bal.map((b,i)=>({i,v:-b})).filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v), cre=bal.map((b,i)=>({i,v:b})).filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v);
+  const T=[]; let di=0, ci=0; while(di<deb.length&&ci<cre.length){ const x=Math.min(deb[di].v,cre[ci].v); T.push({from:deb[di].i,to:cre[ci].i,exact:x,amt:rnd(x,u,m)}); deb[di].v-=x; cre[ci].v-=x; if(deb[di].v<0.5) di++; if(cre[ci].v<0.5) ci++; }
+  return {share,paid,bal,T:T.filter(t=>t.amt>0)}; }
+function renderItems(){ const n=S.people.length;
+  $('items').innerHTML=S.items.map((it,k)=>`<div class="it" data-k="${k}"><div class="top">
+    <div class="field"><label>항목</label><input data-f="n" value="${esc(it.n||'')}"></div>
+    <div class="field"><label>금액(원)</label><input data-f="a" type="number" min="0" inputmode="numeric" value="${it.a}"></div>
+    <div class="field"><label>낸 사람</label><select data-f="p">${S.people.map((p,i)=>`<option value="${i}"${i===it.p?' selected':''}>${esc(p)}</option>`).join('')}</select></div>
+    <button class="x" type="button" data-del="${k}" aria-label="항목 지우기">✕</button></div>
+    <div class="who">함께한 사람: ${S.people.map((p,i)=>`<label><input type="checkbox" data-w="${i}"${it.w[i]?' checked':''}>${esc(p)}</label>`).join('')}</div></div>`).join(''); }
+function calc(){ const u=+$('du').value, m=$('dm').value, r=settle(S.people,S.items,u,m), P=S.people;
+  $('tb').innerHTML='<tr><th>이름</th><th>낼 몫</th><th>낸 돈</th><th>받을(+)/보낼(−)</th></tr>'+P.map((p,i)=>`<tr><td>${esc(p)}</td><td>${won(r.share[i])}</td><td>${won(r.paid[i])}</td><td>${r.bal[i]>=0?'+':'−'}${won(Math.abs(r.bal[i]))}</td></tr>`).join('');
+  $('tr').innerHTML=r.T.length?r.T.map(t=>`${esc(P[t.from])} → ${esc(P[t.to])} <b>${won(t.amt)}</b>`).join('<br>'):'주고받을 돈이 없어요';
+  const tot=S.items.reduce((a,b)=>a+(+b.a||0),0);
+  let txt=`[정산] 총 ${won(tot)} · ${P.length}명\n`+S.items.filter(it=>+it.a>0).map(it=>`- ${it.n||'항목'} ${won(it.a)} (${P[it.p]} 냄 · ${it.w.filter((v,i)=>v&&i<P.length).length}명)`).join('\n')+'\n\n[각자 몫]\n'+P.map((p,i)=>`${p} ${won(r.share[i])}`).join('\n')+'\n\n[보낼 돈]\n'+(r.T.length?r.T.map(t=>`${P[t.from]} → ${P[t.to]} ${won(t.amt)}`).join('\n'):'없음');
+  if(u>1) txt+=`\n(${u.toLocaleString('ko-KR')}원 단위 ${m==='ceil'?'올림':m==='floor'?'내림':'반올림'})`;
+  $('cp').textContent=txt; save(); return r; }
+function setPeople(){ const np=$('pp').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean).slice(0,30); if(!np.length) return;
+  S.items.forEach(it=>{ const w=np.map((_,i)=>it.w[i]===undefined?1:it.w[i]); it.w=w; if(it.p>=np.length) it.p=0; }); S.people=np; renderItems(); calc(); }
+$('pp').value=S.people.join(', ');
+$('pp').addEventListener('change',setPeople); $('pp').addEventListener('input',()=>{ clearTimeout(window.__ppt); window.__ppt=setTimeout(setPeople,500); });
+$('items').addEventListener('input',e=>{ const box=e.target.closest('.it'); if(!box) return; const it=S.items[+box.dataset.k], f=e.target.dataset.f;
+  if(f==='n') it.n=e.target.value; else if(f==='a') it.a=+e.target.value; else if(f==='p') it.p=+e.target.value; else if(e.target.dataset.w!==undefined) it.w[+e.target.dataset.w]=e.target.checked?1:0; calc(); });
+$('items').addEventListener('click',e=>{ const d=e.target.dataset.del; if(d===undefined) return; S.items.splice(+d,1); renderItems(); calc(); });
+$('add').addEventListener('click',()=>{ S.items.push({n:(S.items.length+1)+'차',a:0,p:0,w:S.people.map(()=>1)}); renderItems(); calc(); const ins=$('items').querySelectorAll('.it'); ins[ins.length-1].querySelector('[data-f=a]').focus(); });
+['du','dm'].forEach(i=>$(i).addEventListener('input',calc));
+$('copy').addEventListener('click',e=>{ copyText($('cp').textContent,e.target); if(typeof gtag==='function') gtag('event','dutch_copy',{}); });
+quick(); renderItems(); calc();
+window.__dp={settle,rnd,state:()=>S,calc};
+</script>
+
+</body>
+</html>

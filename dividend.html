@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>배당금 계산기 — 세후 배당금, 배당수익률, 배당소득세 15.4%, 목표 월배당 역산</title>
+<meta name="description" content="배당금 계산기로 주식 수와 주당 배당금을 넣어 세전·세후 배당금과 배당수익률을 바로 확인하세요. 배당소득세 15.4%를 뺀 실수령액, 월 평균 배당, 목표 월배당에 필요한 투자금까지 계산해요.">
+<meta name="keywords" content="배당금 계산기, 배당금 계산, 세후 배당금, 배당소득세, 배당수익률 계산, 월배당 계산기, 배당금 세금 15.4, 금융소득종합과세">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dividend">
+<meta property="og:type" content="website">
+<meta property="og:title" content="배당금 계산기 — 세후 배당금, 배당수익률, 배당소득세 15.4%, 목표 월배당 역산">
+<meta property="og:description" content="배당금 계산기로 주식 수와 주당 배당금을 넣어 세전·세후 배당금과 배당수익률을 바로 확인하세요. 배당소득세 15.4%를 뺀 실수령액, 월 평균 배당, 목표 월배당에 필요한 투자금까지 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dividend">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-dividend.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "배당금 계산기", "url": "https://dailyfreetoolbox.com/dividend", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "배당금 계산기로 주식 수와 주당 배당금을 넣어 세전·세후 배당금과 배당수익률을 바로 확인하세요. 배당소득세 15.4%를 뺀 실수령액, 월 평균 배당, 목표 월배당에 필요한 투자금까지 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#15803d; --accent-deep:#0f5f2d; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "해외 주식 배당도 15.4%인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 해외 주식은 그 나라에서 먼저 세금을 떼고, 우리나라 세율과의 차이를 추가로 떼는 경우가 있어 나라마다 달라요. 세율 칸에서 ‘직접 넣기’를 골라 증권사 안내 세율을 넣어 계산하세요."}}, {"@type": "Question", "name": "ISA·연금 계좌 배당도 세금을 떼나요?", "acceptedAnswer": {"@type": "Answer", "text": "ISA·연금저축 같은 계좌는 비과세·과세 이연 규칙이 따로 있어요. 계좌 조건은 금융회사와 국세청 안내를 확인하고, 계산할 때는 세율을 ‘세금 빼지 않고 보기’나 직접 넣기로 바꿔 보세요."}}, {"@type": "Question", "name": "배당락일은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이날부터 주식을 사면 이번 배당을 받을 수 없는 날이에요. 배당 기준일에 주식을 갖고 있어야 받을 수 있으니 증권사·회사 공시에서 날짜를 확인하세요."}}, {"@type": "Question", "name": "금융소득이 2,000만 원을 넘으면 세금이 무조건 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "다른 소득과 합친 세율에 따라 달라요. 다른 소득이 적으면 차이가 작을 수 있고, 많으면 세금이 꽤 늘 수 있어요. 건강보험료에 영향을 줄 수도 있으니 국세청이나 세무 전문가에게 확인하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#15803d"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>배당금 계산기</nav>
+  <h1><img class="h1ic" src="/icons/dividend.webp" width="32" height="32" alt="">배당금 계산기 · 세후 배당·월배당</h1>
+  <p class="sub">주식 수와 주당 배당금으로 세금 뗀 배당금, 목표 월배당에 필요한 금액을 계산해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">참고용 계산이에요. 특정 종목을 권하거나 투자를 조언하지 않아요. 실제 세금은 증권사 원천징수 내역과 다른 소득에 따라 달라질 수 있으니, 정확한 세금은 국세청(국번 없이 126)이나 세무 전문가에게 확인하세요.</div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">① 내 배당금</h2>
+    <div class="row3">
+      <div class="field"><label for="sh">보유 주식 수</label><div class="unit"><input type="number" id="sh" value="100" min="0" inputmode="numeric"><span>주</span></div></div>
+      <div class="field"><label for="pr">주가(1주)</label><div class="unit"><input type="number" id="pr" value="50000" min="0" inputmode="numeric"><span>원</span></div></div>
+      <div class="field"><label for="dps">1주당 연 배당금</label><div class="unit"><input type="number" id="dps" value="2500" min="0" inputmode="decimal"><span>원</span></div></div>
+      <div class="field"><label for="yl">배당수익률(연)</label><div class="unit"><input type="number" id="yl" value="5" min="0" step="0.01" inputmode="decimal"><span>%</span></div></div>
+      <div class="field"><label for="fq">지급 횟수</label><select id="fq"><option value="1">연 1회</option><option value="2">반기(연 2회)</option><option value="4" selected>분기(연 4회)</option><option value="12">매월</option></select></div>
+      <div class="field"><label for="tx">세율</label><select id="tx"><option value="15.4" selected>국내 일반 15.4%</option><option value="0">세금 빼지 않고 보기</option><option value="c">직접 넣기</option></select></div>
+      <div class="field hide" id="txcw"><label for="txc">세율 직접</label><div class="unit"><input type="number" id="txc" value="15" min="0" max="100" step="0.1" inputmode="decimal"><span>%</span></div></div>
+    </div>
+    <p class="note">주당 배당금이나 배당수익률 중 하나만 바꾸면 다른 하나는 주가로 맞춰져요.</p>
+    <div class="kv" id="o1"></div>
+    <div class="msg" id="warn"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px">② 목표 월배당 역산</h2>
+    <div class="row3">
+      <div class="field"><label for="tg">받고 싶은 세후 월 배당</label><div class="unit"><input type="number" id="tg" value="1000000" min="0" inputmode="numeric"><span>원</span></div></div>
+      <div class="field"><label for="ty">예상 배당수익률(연)</label><div class="unit"><input type="number" id="ty" value="5" min="0.01" step="0.01" inputmode="decimal"><span>%</span></div></div>
+    </div>
+    <div class="kv" id="o2"></div>
+    <p class="note">세율은 ①에서 고른 값을 써요. 배당금은 회사 사정에 따라 줄거나 없어질 수 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/avgprice"><img class="sic" src="/icons/avgprice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평단가 계산기</span></a><a href="/avgdown"><img class="sic" src="/icons/avgdown.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물타기 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a href="/annual-leave"><img class="sic" src="/icons/annual-leave.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연차 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>배당금 세금은 얼마나 떼나요</h2>
+<p>국내 주식 배당금을 받으면 증권사가 소득세 14%를 먼저 떼고(원천징수), 그 소득세의 10%인 지방소득세 1.4%를 함께 떼요. 그래서 합계 15.4%를 뺀 금액이 계좌에 들어와요. 세전 배당 100만 원이면 소득세 14만 원, 지방소득세 1만 4천 원, 받는 돈은 84만 6천 원이에요. 이 계산기는 원 단위 아래를 버려 계산하는데, 증권사의 실제 원천징수 금액은 몇 원 차이 날 수 있어요.</p>
+<p class="note">확인일 2026-12-25 · 출처: 국세청 ‘원천징수 세율’(그 밖의 배당소득 14%), 지방세법 제103조의13(원천징수 소득세의 10%를 개인지방소득세로 특별징수, 지방자치단체 안내).</p>
+<h2>금융소득종합과세 2,000만 원 기준</h2>
+<p>한 해 동안 받은 이자와 배당을 합친 금융소득이 2,000만 원 이하이면 14%(지방세 별도) 원천징수로 끝나요. 2,000만 원을 넘으면 넘는 부분은 근로·사업소득 등과 합쳐 6~45% 세율로 종합과세되고, 다음 해 5월에 종합소득세를 신고해야 해요. 2026년 1월 1일 이후 받은 배당 중 고배당기업 배당은 신청하면 다른 소득과 합치지 않고 분리과세(2천만 원 이하 14%, 3억 원 이하 20%, 50억 원 이하 25%, 초과 30% 구간)를 고를 수 있어요. 2027년 5월 신고부터 2030년 5월 신고까지 한시로 적용되고, 신고 때 직접 신청해야 해요. 이 계산기는 종합과세·분리과세 세액은 계산하지 않아요.</p>
+<p class="note">확인일 2026-12-25 · 출처: 국세청 보도참고자료(2026.3.9, 소득세과) ‘고배당기업 배당소득 분리과세’.</p>
+<h2>배당수익률과 월배당 역산</h2>
+<p>배당수익률은 1주당 연 배당금 ÷ 주가 × 100 이에요. 주가 5만 원에 연 2,500원 배당이면 5%예요. 세후 월 100만 원을 받으려면 세후 연 1,200만 원, 세전으로는 1,200만 ÷ 0.846 ≈ 1,418만 원이 필요하고, 배당수익률 5%라면 약 2억 8,369만 원을 투자해야 해요. 배당금은 회사 실적과 결정에 따라 줄거나 멈출 수 있고, 주가도 오르내려요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>해외 주식 배당도 15.4%인가요?</summary><p>아니에요. 해외 주식은 그 나라에서 먼저 세금을 떼고, 우리나라 세율과의 차이를 추가로 떼는 경우가 있어 나라마다 달라요. 세율 칸에서 ‘직접 넣기’를 골라 증권사 안내 세율을 넣어 계산하세요.</p></details><details><summary>ISA·연금 계좌 배당도 세금을 떼나요?</summary><p>ISA·연금저축 같은 계좌는 비과세·과세 이연 규칙이 따로 있어요. 계좌 조건은 금융회사와 국세청 안내를 확인하고, 계산할 때는 세율을 ‘세금 빼지 않고 보기’나 직접 넣기로 바꿔 보세요.</p></details><details><summary>배당락일은 무엇인가요?</summary><p>이날부터 주식을 사면 이번 배당을 받을 수 없는 날이에요. 배당 기준일에 주식을 갖고 있어야 받을 수 있으니 증권사·회사 공시에서 날짜를 확인하세요.</p></details><details><summary>금융소득이 2,000만 원을 넘으면 세금이 무조건 늘어나나요?</summary><p>다른 소득과 합친 세율에 따라 달라요. 다른 소득이 적으면 차이가 작을 수 있고, 많으면 세금이 꽤 늘 수 있어요. 건강보험료에 영향을 줄 수도 있으니 국세청이나 세무 전문가에게 확인하세요.</p></details></section>
+  <footer>참고용 계산이며 투자 조언이 아니에요. 세율 확인일 2026-12-25(국세청).<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+function rate(){ const t=$('tx').value; return t==='c'?(+$('txc').value||0)/100:(+t)/100; }
+function calcDiv(shares,dps,freq,tr){ const gross=shares*dps, tax=Math.floor(gross*tr), inc=Math.abs(tr-0.154)<1e-9?Math.floor(gross*0.14):null, loc=inc!==null?Math.floor(inc*0.1):null;
+  const t=inc!==null?inc+loc:tax, net=gross-t; return {gross,inc,loc,tax:t,net,per:net/freq,month:net/12}; }
+function needFor(targetMonthlyNet,yieldPct,tr){ const grossYear=targetMonthlyNet*12/(1-tr); return {grossYear,invest:grossYear/(yieldPct/100)}; }
+let lock='dps';
+function c1(){ const sh=+$('sh').value, pr=+$('pr').value, fq=+$('fq').value, tr=rate();
+  if(lock==='dps'){ if(pr>0) $('yl').value=Math.round(+$('dps').value/pr*10000)/100; } else { if(pr>0) $('dps').value=Math.round(pr*(+$('yl').value)/100); }
+  const dps=+$('dps').value; if(!(sh>0&&dps>=0)){ $('o1').innerHTML='<div class="empty" style="grid-column:1/-1">주식 수와 배당금을 넣어 주세요</div>'; return; }
+  const r=calcDiv(sh,dps,fq,tr), inv=sh*pr;
+  $('o1').innerHTML=`<div><b>${won(r.gross)}</b><small>세전 연 배당</small></div><div><b>${won(r.tax)}</b><small>세금${r.inc!==null?` (소득세 ${won(r.inc)} + 지방 ${won(r.loc)})`:''}</small></div><div><b>${won(r.net)}</b><small>세후 연 배당</small></div><div><b>${won(r.per)}</b><small>1회 세후(${fq}회)</small></div><div><b>${won(r.month)}</b><small>월 평균 세후</small></div>`+(inv>0?`<div><b>${won(inv)}</b><small>투자 금액</small></div><div><b>${(r.gross/inv*100).toFixed(2)}% / ${(r.net/inv*100).toFixed(2)}%</b><small>배당수익률 세전 / 세후</small></div>`:'');
+  $('warn').innerHTML=r.gross>20000000?'<div class="disc" style="margin:8px 0 0">세전 배당이 연 2,000만 원을 넘어요. 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 종합과세(6~45%)될 수 있어요. 국세청·세무 전문가에게 확인하세요.</div>':r.gross>15000000?'<div class="note">예금 이자 등 다른 금융소득과 합쳐 연 2,000만 원을 넘으면 종합과세 대상이 될 수 있어요.</div>':'';
+  $('ty').placeholder=$('yl').value; c2(); if(typeof gtag==='function') gtag('event','dividend_calc',{}); }
+function c2(){ const tg=+$('tg').value, ty=+$('ty').value, tr=rate(), pr=+$('pr').value, dps=+$('dps').value;
+  if(!(tg>0&&ty>0)||tr>=1){ $('o2').innerHTML='<div class="empty" style="grid-column:1/-1">목표 금액과 배당수익률을 넣어 주세요</div>'; return; }
+  const n=needFor(tg,ty,tr); let sh='';
+  if(dps>0&&pr>0){ const k=Math.ceil(n.grossYear/dps); sh=`<div><b>${k.toLocaleString('ko-KR')}주</b><small>①의 종목이면 필요 주식 수(${won(k*pr)})</small></div>`; }
+  $('o2').innerHTML=`<div><b>${won(n.invest)}</b><small>필요한 투자 금액</small></div><div><b>${won(n.grossYear)}</b><small>필요한 세전 연 배당</small></div>${sh}`+(n.grossYear>20000000?'<div style="grid-column:1/-1"><small>세전 연 배당이 2,000만 원을 넘으면 종합과세로 실제 세금이 더 클 수 있어요.</small></div>':''); }
+$('dps').addEventListener('input',()=>{ lock='dps'; c1(); }); $('yl').addEventListener('input',()=>{ lock='yl'; c1(); });
+['sh','pr','fq','txc'].forEach(i=>$(i).addEventListener('input',c1));
+$('tx').addEventListener('input',()=>{ $('txcw').classList.toggle('hide',$('tx').value!=='c'); c1(); });
+['tg','ty'].forEach(i=>$(i).addEventListener('input',c2));
+c1();
+window.__dv={calcDiv,needFor};
+</script>
+
+</body>
+</html>

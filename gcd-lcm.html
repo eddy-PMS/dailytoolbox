@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>최대공약수 최소공배수 계산기 — 유클리드 호제법·소인수분해 풀이</title>
+<meta name="description" content="최대공약수 최소공배수 계산기에 숫자를 2개 이상 넣으면 GCD와 LCM을 바로 구해 줘요. 유클리드 호제법, 소인수분해, 나눗셈 사다리 세 가지 풀이 과정과 공약수 목록까지 보여 줘요.">
+<meta name="keywords" content="최대공약수, 최소공배수, 최대공약수 계산기, 최소공배수 계산기, 최대공약수 구하는 법, 유클리드 호제법, 공약수, 공배수, GCD LCM">
+<link rel="canonical" href="https://dailyfreetoolbox.com/gcd-lcm">
+<meta property="og:type" content="website">
+<meta property="og:title" content="최대공약수 최소공배수 계산기 — 유클리드 호제법·소인수분해 풀이">
+<meta property="og:description" content="최대공약수 최소공배수 계산기에 숫자를 2개 이상 넣으면 GCD와 LCM을 바로 구해 줘요. 유클리드 호제법, 소인수분해, 나눗셈 사다리 세 가지 풀이 과정과 공약수 목록까지 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/gcd-lcm">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-gcd-lcm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "최대공약수·최소공배수", "url": "https://dailyfreetoolbox.com/gcd-lcm", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "최대공약수 최소공배수 계산기에 숫자를 2개 이상 넣으면 GCD와 LCM을 바로 구해 줘요. 유클리드 호제법, 소인수분해, 나눗셈 사다리 세 가지 풀이 과정과 공약수 목록까지 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#5b5bd6; --accent-deep:#3f3fab; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.steps{background:#f6f8fb;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.steps ol{margin:0;padding-left:20px}
+.steps .ans{font-size:19px;font-weight:700;color:var(--accent-deep)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{border:1px solid #e3e7ee;padding:6px 8px;text-align:left;overflow-wrap:anywhere}
+.tbl th{background:#f6f8fb}
+.tblw{overflow-x:auto;max-width:100%}
+
+.lad{border-collapse:collapse;font-family:ui-monospace,Consolas,monospace;font-size:16px;margin-top:8px}
+.lad td{padding:2px 10px;text-align:right}
+.lad td.p{color:var(--accent-deep);font-weight:700;border-right:2px solid #333}
+.lad tr.d td.n{border-bottom:2px solid #333}
+.lad td.x{color:#999}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips2 button{border:1px solid #dfe3ea;background:#fff;border-radius:16px;padding:6px 12px;cursor:pointer;font-family:inherit}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "서로소는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 수의 최대공약수가 1이면 서로소라고 해요. 17과 23처럼 둘 다 소수이거나, 8과 15처럼 공통 소인수가 없으면 서로소예요. 서로소인 두 수의 최소공배수는 두 수의 곱이에요."}}, {"@type": "Question", "name": "세 수의 최소공배수도 사다리로 구할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 세 수 중 두 수만 나누어지는 소수로도 나누고, 나누어지지 않는 수는 그대로 아래로 내려 써요. 이때 최대공약수는 세 수가 모두 나누어진 줄의 수만 곱해요."}}, {"@type": "Question", "name": "최대공약수와 최소공배수의 관계는?", "acceptedAnswer": {"@type": "Answer", "text": "두 수 a, b 에 대해 a × b = 최대공약수 × 최소공배수 예요. 세 수 이상에서는 이 식이 성립하지 않아요."}}, {"@type": "Question", "name": "공약수는 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "두 수의 공약수는 최대공약수의 약수와 같아요. 24와 36의 최대공약수 12의 약수 1, 2, 3, 4, 6, 12가 공약수예요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#5b5bd6"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>최대공약수·최소공배수</nav>
+  <h1><img class="h1ic" src="/icons/gcd-lcm.webp" width="32" height="32" alt="">최대공약수·최소공배수 계산기</h1>
+  <p class="sub">숫자를 쉼표나 띄어쓰기로 넣으면 최대공약수·최소공배수와 풀이를 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="ns">자연수 2~10개(쉼표·띄어쓰기로 구분, 각 1조 이하)</label><input id="ns" value="24, 36" inputmode="numeric" autocomplete="off"></div>
+    <div class="chips2" id="ex"><button type="button">24, 36</button><button type="button">12, 18, 30</button><button type="button">84, 126</button><button type="button">17, 23</button><button type="button">1071, 1029</button></div>
+    <div class="kv" id="kv"></div>
+    <div class="tabs" style="margin-top:14px" id="tb"><button class="tab active" data-t="lad" type="button">나눗셈 사다리</button><button class="tab" data-t="euc" type="button">유클리드 호제법</button><button class="tab" data-t="pf" type="button">소인수분해</button></div>
+    <div class="steps" id="st"></div>
+    <div class="lb" style="font-weight:700;margin-top:14px">공약수(최대공약수의 약수)</div>
+    <div class="steps mono" id="cd" style="margin-top:6px"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>최대공약수 구하는 법 3가지</h2>
+<p>① 나눗셈 사다리: 두 수를 함께 나누는 소수로 계속 나누고, 왼쪽에 쓴 수를 모두 곱하면 최대공약수예요. ② 소인수분해: 24 = 2³ × 3, 36 = 2² × 3² 이면 공통 소인수의 작은 지수를 골라 2² × 3 = 12 예요. ③ 유클리드 호제법: 큰 수를 작은 수로 나눈 나머지로 다시 나누기를 반복해, 나머지가 0이 될 때 나눈 수가 최대공약수예요. 큰 수일수록 호제법이 가장 빨라요.</p>
+<h2>최소공배수 구하는 법</h2>
+<p>두 수의 최소공배수는 두 수의 곱 ÷ 최대공약수예요. 24 × 36 ÷ 12 = 72. 사다리에서는 왼쪽 수와 맨 아래 수를 모두 곱하고, 소인수분해에서는 모든 소인수의 큰 지수를 골라 곱해요. 세 수 이상은 두 수씩 차례로 구하면 돼요.</p>
+<h2>생활 속 최소공배수·최대공약수</h2>
+<p>버스 두 대가 12분, 18분마다 출발하면 같이 출발하는 간격은 최소공배수 36분이에요. 가로 24cm, 세로 36cm 종이를 남김없이 가장 큰 정사각형으로 자르려면 한 변을 최대공약수 12cm 로 하면 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>서로소는 무엇인가요?</summary><p>두 수의 최대공약수가 1이면 서로소라고 해요. 17과 23처럼 둘 다 소수이거나, 8과 15처럼 공통 소인수가 없으면 서로소예요. 서로소인 두 수의 최소공배수는 두 수의 곱이에요.</p></details><details><summary>세 수의 최소공배수도 사다리로 구할 수 있나요?</summary><p>네. 세 수 중 두 수만 나누어지는 소수로도 나누고, 나누어지지 않는 수는 그대로 아래로 내려 써요. 이때 최대공약수는 세 수가 모두 나누어진 줄의 수만 곱해요.</p></details><details><summary>최대공약수와 최소공배수의 관계는?</summary><p>두 수 a, b 에 대해 a × b = 최대공약수 × 최소공배수 예요. 세 수 이상에서는 이 식이 성립하지 않아요.</p></details><details><summary>공약수는 어떻게 구하나요?</summary><p>두 수의 공약수는 최대공약수의 약수와 같아요. 24와 36의 최대공약수 12의 약수 1, 2, 3, 4, 6, 12가 공약수예요.</p></details></section>
+  <footer>계산은 모두 내 브라우저 안에서 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+function copyText(t,btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1500);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,()=>{fallback();}); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); } }
+
+function g2(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function gcdAll(a){ return a.reduce(g2); }
+function lcmB(a){ let l=1n; for(const v of a){ const b=BigInt(v); const g=(function(x,y){while(y){[x,y]=[y,x%y];}return x;})(l,b); l=l/g*b; } return l; }
+function fac(n){ const f=[]; for(let p=2;p*p<=n;p+=(p===2?1:2)){ let e=0; while(n%p===0){ n/=p; e++; } if(e) f.push([p,e]); } if(n>1) f.push([n,1]); return f; }
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹'; const sup=e=>String(e).split('').map(c=>SUP[+c]).join('');
+const ef=f=>f.length?f.map(([p,e])=>p+(e>1?sup(e):'')).join(' × '):'1';
+const c=x=>Number(x).toLocaleString('ko-KR'); const cb=b=>b.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function euclid(a,b){ const L=[]; let x=Math.max(a,b), y=Math.min(a,b); while(y){ const q=Math.floor(x/y), r=x%y; L.push(`${c(x)} = ${c(y)} × ${c(q)} + ${c(r)}`); x=y; y=r; } return {g:x,L}; }
+function ladder(a){ let cur=a.slice(), rows=[], G=1; const primesOf=v=>fac(v).map(x=>x[0]);
+  for(let guard=0;guard<200;guard++){ const cand=new Set(); cur.forEach(v=>primesOf(v).forEach(p=>cand.add(p)));
+    let p=[...cand].sort((x,y)=>x-y).find(p=>cur.filter(v=>v%p===0).length>=2); if(!p) break;
+    const all=cur.every(v=>v%p===0); if(all) G*=p; rows.push({p,cur:cur.slice(),all}); cur=cur.map(v=>v%p===0?v/p:v); }
+  return {rows,bottom:cur,G}; }
+function parse(){ const a=$('ns').value.split(/[^0-9]+/).filter(Boolean).map(Number); return a; }
+let tab='lad';
+function run(){ const a=parse();
+  if(a.length<2||a.length>10||a.some(v=>!(v>=1&&v<=1e12))){ $('kv').innerHTML='<div class="empty" style="grid-column:1/-1">1 이상 1조 이하 자연수를 2~10개 넣어 주세요</div>'; $('st').innerHTML=''; $('cd').textContent=''; return; }
+  const G=gcdAll(a), L=lcmB(a);
+  $('kv').innerHTML=`<div><b>${c(G)}</b><small>최대공약수(GCD)</small></div><div><b>${cb(L)}</b><small>최소공배수(LCM)</small></div><div><b>${G===1?'서로소예요':'서로소 아님'}</b><small>${G===1?'공약수가 1뿐':'1 말고도 공약수 있음'}</small></div>`;
+  let h='';
+  if(tab==='euc'){ let g=a[0]; h='<b>유클리드 호제법</b> — 큰 수를 작은 수로 나눈 나머지로 계속 나눠, 나머지가 0이 될 때 나눈 수가 최대공약수예요.<ol>';
+    for(let i=1;i<a.length;i++){ const r=euclid(g,a[i]); h+=`<li>최대공약수(${c(g)}, ${c(a[i])})<br>${r.L.join('<br>')}<br>→ <b>${c(r.g)}</b></li>`; g=r.g; }
+    h+=`</ol><div>최소공배수 = ${a.length===2?`${c(a[0])} × ${c(a[1])} ÷ ${c(G)}`:'두 수씩 차례로 (a × b ÷ 최대공약수)'} = <span class="ans">${cb(L)}</span></div>`; }
+  else if(tab==='pf'){ const fs=a.map(fac); const ps=[...new Set(fs.flat().map(x=>x[0]))].sort((x,y)=>x-y);
+    const ex=(f,p)=>(f.find(x=>x[0]===p)||[0,0])[1];
+    h='<b>소인수분해로 구하기</b> — 공통 소인수의 <b>작은</b> 지수를 곱하면 최대공약수, 모든 소인수의 <b>큰</b> 지수를 곱하면 최소공배수예요.<div class="tblw"><table class="tbl"><tr><th>수</th><th>소인수분해</th></tr>'+
+      a.map((v,i)=>`<tr><td>${c(v)}</td><td>${ef(fs[i])}</td></tr>`).join('')+'</table></div>';
+    const gf=ps.map(p=>[p,Math.min(...fs.map(f=>ex(f,p)))]).filter(x=>x[1]>0), lf=ps.map(p=>[p,Math.max(...fs.map(f=>ex(f,p)))]);
+    h+=`<div style="margin-top:8px">최대공약수 = ${ef(gf)} = <span class="ans">${c(G)}</span></div><div>최소공배수 = ${ef(lf)} = <span class="ans">${cb(L)}</span></div>`; }
+  else { const r=ladder(a);
+    let rows=r.rows.map(x=>`<tr class="d"><td class="p">${x.p}</td>${x.cur.map(v=>`<td class="n${v%x.p?' x':''}">${c(v)}</td>`).join('')}</tr>`).join('')+`<tr><td></td>${r.bottom.map(v=>`<td class="n">${c(v)}</td>`).join('')}</tr>`;
+    h=`<b>나눗셈 사다리</b> — 공통으로 나누어지는 소수로 나눠요. ${a.length>2?'세 수 이상이면 두 수만 나누어져도 나누고, 안 나누어지는 수(회색)는 그대로 내려 써요.':''}<div class="tblw"><table class="lad">${rows}</table></div>`;
+    const allP=r.rows.filter(x=>x.all).map(x=>x.p), every=r.rows.map(x=>x.p);
+    h+=`<div style="margin-top:6px">최대공약수 = ${allP.length?(a.length>2?'모든 수가 나누어진 줄의 수만 곱함: ':'')+allP.join(' × '):'1 (공통으로 나눈 수 없음)'} = <span class="ans">${c(G)}</span></div>`;
+    h+=`<div>최소공배수 = 왼쪽 수 모두 × 맨 아래 수 모두 = ${every.concat(r.bottom).join(' × ')} = <span class="ans">${cb(L)}</span></div>`; }
+  $('st').innerHTML=h;
+  if(G<=1e12){ const ds=[]; for(let i=1;i*i<=G;i++) if(G%i===0){ ds.push(i); if(i*i!==G) ds.push(G/i); } ds.sort((x,y)=>x-y); $('cd').textContent=ds.length>500?`${ds.length}개(목록 생략)`:ds.map(c).join(', ')+`  (${ds.length}개)`; }
+  if(typeof gtag==='function') gtag('event','gcd_lcm',{}); }
+$('ns').addEventListener('input',run);
+$('tb').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; tab=b.dataset.t; [...$('tb').children].forEach(x=>x.classList.toggle('active',x===b)); run(); });
+$('ex').addEventListener('click',e=>{ if(e.target.tagName==='BUTTON'){ $('ns').value=e.target.textContent; run(); } });
+run();
+window.__gl={gcdAll,lcm:a=>lcmB(a).toString(),euclid,ladder};
+</script>
+
+</body>
+</html>

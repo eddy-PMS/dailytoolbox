@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>도트 그림판 — 픽셀아트·도트 그림 그리기, 16~64칸, PNG 확대 저장</title>
+<meta name="description" content="도트 그림판에서 픽셀아트와 도트 그림을 칸을 채우며 그려 보세요. 16칸부터 64칸까지 고르고 펜·지우개·채우기·스포이트를 쓰며, 다 그린 그림은 크게 확대한 PNG로 저장돼요.">
+<meta name="keywords" content="픽셀아트, 도트 그림, 도트그림, 픽셀 아트 그리기, 도트 그림판, 픽셀 그림판, 도트 찍기, 8비트 그림">
+<link rel="canonical" href="https://dailyfreetoolbox.com/pixel-art">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도트 그림판 — 픽셀아트·도트 그림 그리기, 16~64칸, PNG 확대 저장">
+<meta property="og:description" content="도트 그림판에서 픽셀아트와 도트 그림을 칸을 채우며 그려 보세요. 16칸부터 64칸까지 고르고 펜·지우개·채우기·스포이트를 쓰며, 다 그린 그림은 크게 확대한 PNG로 저장돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/pixel-art">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-pixel-art.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "도트 그림판", "url": "https://dailyfreetoolbox.com/pixel-art", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "도트 그림판에서 픽셀아트와 도트 그림을 칸을 채우며 그려 보세요. 16칸부터 64칸까지 고르고 펜·지우개·채우기·스포이트를 쓰며, 다 그린 그림은 크게 확대한 PNG로 저장돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c2417a; --accent-deep:#9a2f5e; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tools button{border:1px solid #cfd6e0;background:#fff;border-radius:8px;padding:8px 10px;font-size:14px;cursor:pointer;font-family:inherit;min-height:40px}
+.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;margin:8px 0}
+.pal button{aspect-ratio:1;border:1px solid #c8ced8;border-radius:6px;cursor:pointer;padding:0;min-width:0}
+.pal button.on{outline:3px solid #222;outline-offset:1px}
+.crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+.crow input[type=color]{width:48px;height:36px;border:1px solid #cfd6e0;border-radius:6px;padding:2px;background:#fff}
+#rec{display:flex;gap:4px;flex-wrap:wrap}
+#rec button{width:24px;height:24px;border:1px solid #c8ced8;border-radius:5px;cursor:pointer;padding:0}
+.cvw{max-width:520px;margin:8px auto 0}
+#cv{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;image-rendering:pixelated;border:1px solid #cfd6e0;border-radius:6px;cursor:crosshair}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "그림이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 칠할 때마다 이 기기 브라우저에 자동 저장돼요. 다른 기기와는 이어지지 않으니 다 그린 그림은 PNG로 받아 두세요."}}, {"@type": "Question", "name": "PNG 저장 크기는 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "칸 수 × 배율이에요. 32칸에 16배면 512×512픽셀, 64칸에 32배면 2048×2048픽셀이에요."}}, {"@type": "Question", "name": "휴대폰에서도 그릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 손가락으로 누르거나 끌어서 칠해요. 칸이 작아 불편하면 16칸이나 24칸을 고르세요."}}, {"@type": "Question", "name": "투명 배경으로 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "「PNG 배경」을 투명으로 두면 칠하지 않은 칸은 투명하게 저장돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c2417a"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>도트 그림판</nav>
+  <h1><img class="h1ic" src="/icons/pixel-art.webp" width="32" height="32" alt="">도트 그림판 · 픽셀아트 그리기</h1>
+  <p class="sub">칸을 눌러 색을 칠해요. 그림은 자동으로 이 기기에 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="n">칸 수</label><select id="n"><option value="16">16×16</option><option value="24">24×24</option><option value="32" selected>32×32</option><option value="48">48×48</option><option value="64">64×64</option></select></div>
+      <div class="field"><label for="sc">PNG 배율</label><select id="sc"><option value="1">1배(원래 크기)</option><option value="8">8배</option><option value="16" selected>16배</option><option value="32">32배</option></select></div>
+      <div class="field"><label for="bg">PNG 배경</label><select id="bg"><option value="t">투명</option><option value="w">흰색</option></select></div>
+    </div>
+    <div class="tools" id="tools">
+      <button type="button" data-t="pen" aria-pressed="true">✏️ 펜</button><button type="button" data-t="eraser" aria-pressed="false">🧽 지우개</button>
+      <button type="button" data-t="fill" aria-pressed="false">▦ 채우기</button><button type="button" data-t="pick" aria-pressed="false">💧 스포이트</button>
+      <button type="button" id="undo">↶ 되돌리기</button><button type="button" id="redo">↷ 다시</button><button type="button" id="gridb" aria-pressed="true"># 격자</button>
+    </div>
+    <div class="crow"><label class="ck">색 <input type="color" id="col" value="#222222"></label><span>최근 색</span><div id="rec"></div></div>
+    <div class="pal" id="pal"></div>
+    <div class="cvw"><canvas id="cv" width="640" height="640" aria-label="도트 그림판"></canvas></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="save" type="button">PNG 저장</button><button class="btn-ghost" id="clr" type="button">모두 지우기</button></div>
+    <p class="note" id="info"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/ascii-art"><img class="sic" src="/icons/ascii-art.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아스키 아트 생성기</span></a><a href="/quote-card"><img class="sic" src="/icons/quote-card.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>감성 문구 카드</span></a><a href="/nickname"><img class="sic" src="/icons/nickname.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>닉네임 생성기</span></a><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>도트 그림판 쓰는 법</h2>
+<p>네모 칸을 하나씩 칠해 그리는 픽셀아트(도트 그림) 그림판이에요. 칸 수를 16×16부터 64×64까지 고르고, 색을 고른 뒤 칸을 누르거나 끌어서 칠해요. 칸 수가 적을수록 옛날 게임 캐릭터 같은 단순한 그림이, 많을수록 자세한 그림이 돼요. 그리는 중에 칸 수를 바꾸면 지금 그림을 새 크기에 맞춰 늘리거나 줄여 줘요.</p>
+<h2>도구 설명</h2>
+<p>✏️ 펜은 칸을 칠하고, 🧽 지우개는 칸을 비워요(빈칸은 회색 체크무늬로 보여요). ▦ 채우기는 같은 색으로 이어진 칸을 한꺼번에 칠해 배경을 칠할 때 편해요. 💧 스포이트는 그림 속 색을 눌러 그 색을 가져와요. 실수했으면 ↶ 되돌리기(Ctrl+Z)로 60번까지 되돌릴 수 있어요. 격자 굵은 선은 8칸마다 있어 위치 잡기가 쉬워요.</p>
+<h2>PNG로 크게 저장하기</h2>
+<p>도트 그림은 원래 크기(예: 32×32픽셀)로 저장하면 너무 작아요. 배율을 16배로 고르면 512×512픽셀처럼 칸이 또렷한 큰 그림으로 저장돼 프로필 사진, 이모티콘 시안, 게임 소스로 쓰기 좋아요. 배경은 투명이나 흰색 중에 고를 수 있어요. 그리던 그림은 이 기기 브라우저에 자동 저장돼서 다음에 열어도 이어서 그릴 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>그림이 저장되나요?</summary><p>네. 칠할 때마다 이 기기 브라우저에 자동 저장돼요. 다른 기기와는 이어지지 않으니 다 그린 그림은 PNG로 받아 두세요.</p></details><details><summary>PNG 저장 크기는 얼마예요?</summary><p>칸 수 × 배율이에요. 32칸에 16배면 512×512픽셀, 64칸에 32배면 2048×2048픽셀이에요.</p></details><details><summary>휴대폰에서도 그릴 수 있나요?</summary><p>네. 손가락으로 누르거나 끌어서 칠해요. 칸이 작아 불편하면 16칸이나 24칸을 고르세요.</p></details><details><summary>투명 배경으로 저장되나요?</summary><p>「PNG 배경」을 투명으로 두면 칠하지 않은 칸은 투명하게 저장돼요.</p></details></section>
+  <footer>그림은 이 기기 브라우저에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d');
+const PAL=['#000000','#222222','#555555','#888888','#bbbbbb','#ffffff','#7a1f1f','#e0533d','#ff8c3a','#f4c430','#fff07a','#8fd16f','#2f9a4b','#1e6f5c','#4ab3e8','#2b5fd9','#1b2a6b','#7b5cd6','#c2417a','#ff9ec4','#f5d0a9','#c68642','#8b5a2b','#4a2c17'];
+let n=32, px=[], tool='pen', color='#222222', und=[], red=[], grid=true, drawing=false, last=null, recent=[];
+function load(){ try{ const s=JSON.parse(localStorage.getItem('pixel-art')||'null'); if(s&&s.n&&Array.isArray(s.px)&&s.px.length===s.n*s.n){ n=s.n; px=s.px; $('n').value=String(n); return; } }catch(e){} px=Array(n*n).fill(''); }
+function persist(){ try{ localStorage.setItem('pixel-art',JSON.stringify({n,px})); }catch(e){} info(); }
+function info(){ $('info').textContent=`${n}×${n}칸 · 칠한 칸 ${px.filter(v=>v).length}개 · 저장 크기 ${n*+$('sc').value}×${n*+$('sc').value}px · 그림은 이 기기에 자동 저장돼요`; }
+function draw(){ const cs=Math.floor(640/n); cv.width=cv.height=cs*n; ctx.clearRect(0,0,cv.width,cv.height);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=px[y*n+x]; if(v){ ctx.fillStyle=v; ctx.fillRect(x*cs,y*cs,cs,cs); } else { ctx.fillStyle='#fff'; ctx.fillRect(x*cs,y*cs,cs,cs); ctx.fillStyle='#eceff3'; const h=cs/2; ctx.fillRect(x*cs,y*cs,h,h); ctx.fillRect(x*cs+h,y*cs+h,h,h); } }
+  if(grid){ ctx.strokeStyle='rgba(0,0,0,.12)'; ctx.lineWidth=1; ctx.beginPath(); for(let i=1;i<n;i++){ ctx.moveTo(i*cs+.5,0); ctx.lineTo(i*cs+.5,cv.height); ctx.moveTo(0,i*cs+.5); ctx.lineTo(cv.width,i*cs+.5); } ctx.stroke();
+    if(n%8===0){ ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.beginPath(); for(let i=8;i<n;i+=8){ ctx.moveTo(i*cs+.5,0); ctx.lineTo(i*cs+.5,cv.height); ctx.moveTo(0,i*cs+.5); ctx.lineTo(cv.width,i*cs+.5); } ctx.stroke(); } } }
+function snap(){ und.push({n,px:px.slice()}); if(und.length>60) und.shift(); red=[]; }
+function setColor(c){ color=c.toLowerCase(); $('col').value=color; document.querySelectorAll('#pal button').forEach(b=>b.classList.toggle('on',b.dataset.c===color)); }
+function useColor(){ recent=[color,...recent.filter(c=>c!==color)].slice(0,10); $('rec').innerHTML=recent.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join(''); }
+function setTool(t){ tool=t; document.querySelectorAll('#tools [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t))); }
+function cell(e){ const r=cv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*n), y=Math.floor((e.clientY-r.top)/r.height*n); return (x<0||y<0||x>=n||y>=n)?null:[x,y]; }
+function put(x,y){ px[y*n+x]=tool==='eraser'?'':color; }
+function line(a,b){ let [x0,y0]=a; const [x1,y1]=b, dx=Math.abs(x1-x0), dy=-Math.abs(y1-y0), sx=x0<x1?1:-1, sy=y0<y1?1:-1; let er=dx+dy;
+  for(;;){ put(x0,y0); if(x0===x1&&y0===y1) break; const e2=2*er; if(e2>=dy){ er+=dy; x0+=sx; } if(e2<=dx){ er+=dx; y0+=sy; } } }
+function fill(x,y,c){ const t=px[y*n+x]; if(t===c) return 0; const st=[[x,y]]; let k=0; while(st.length){ const [a,b]=st.pop(); if(a<0||b<0||a>=n||b>=n||px[b*n+a]!==t) continue; px[b*n+a]=c; k++; st.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]); } return k; }
+cv.addEventListener('pointerdown',e=>{ const p=cell(e); if(!p) return; e.preventDefault();
+  if(tool==='pick'){ const v=px[p[1]*n+p[0]]; if(v){ setColor(v); setTool('pen'); } return; }
+  snap(); if(tool==='fill'){ fill(p[0],p[1],color); useColor(); draw(); persist(); return; }
+  drawing=true; last=p; put(p[0],p[1]); if(tool==='pen') useColor(); draw(); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove',e=>{ if(!drawing) return; const p=cell(e); if(!p) return; if(last&&p[0]===last[0]&&p[1]===last[1]) return; line(last||p,p); last=p; draw(); });
+function end(){ if(!drawing) return; drawing=false; last=null; persist(); }
+cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+function resize(m){ if(m===n) return; snap(); const o=px, on=n, np=Array(m*m).fill(''); for(let y=0;y<m;y++) for(let x=0;x<m;x++) np[y*m+x]=o[Math.floor(y*on/m)*on+Math.floor(x*on/m)]; n=m; px=np; $('n').value=String(n); draw(); persist(); }
+function restore(s){ n=s.n; px=s.px; $('n').value=String(n); draw(); persist(); }
+$('undo').onclick=()=>{ if(!und.length) return; red.push({n,px:px.slice()}); restore(und.pop()); };
+$('redo').onclick=()=>{ if(!red.length) return; und.push({n,px:px.slice()}); restore(red.pop()); };
+$('gridb').onclick=()=>{ grid=!grid; $('gridb').setAttribute('aria-pressed',String(grid)); draw(); };
+$('clr').onclick=()=>{ if(px.some(v=>v)&&!confirm('그림을 모두 지울까요? (되돌리기로 살릴 수 있어요)')) return; snap(); px=Array(n*n).fill(''); draw(); persist(); };
+$('n').onchange=()=>resize(+$('n').value); $('sc').onchange=info;
+$('col').oninput=()=>setColor($('col').value);
+$('pal').innerHTML=PAL.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="색 ${c}"></button>`).join('');
+$('pal').onclick=e=>{ const b=e.target.closest('[data-c]'); if(b){ setColor(b.dataset.c); if(tool!=='fill') setTool('pen'); } };
+$('rec').onclick=e=>{ const b=e.target.closest('[data-c]'); if(b){ setColor(b.dataset.c); if(tool!=='fill') setTool('pen'); } };
+document.querySelectorAll('#tools [data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+function exportCanvas(scale,bg){ const c=document.createElement('canvas'); c.width=c.height=n*scale; const g=c.getContext('2d'); if(bg==='w'){ g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=px[y*n+x]; if(v){ g.fillStyle=v; g.fillRect(x*scale,y*scale,scale,scale); } } return c; }
+$('save').onclick=()=>{ const sc=+$('sc').value, c=exportCanvas(sc,$('bg').value); c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`pixel-art-${n}x${n}-${sc}x.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png');
+  if(typeof gtag==='function') gtag('event','pixel_art_save',{size:n,scale:sc}); };
+addEventListener('keydown',e=>{ if(!(e.ctrlKey||e.metaKey)) return; const k=e.key.toLowerCase(); if(k==='z'&&!e.shiftKey){ e.preventDefault(); $('undo').click(); } else if(k==='y'||(k==='z'&&e.shiftKey)){ e.preventDefault(); $('redo').click(); } });
+load(); setColor(color); draw(); info();
+window.__px={get:(x,y)=>px[y*n+x],fill,setTool,setColor,n:()=>n,resize,exportCanvas,count:()=>px.filter(v=>v).length};
+</script>
+
+</body>
+</html>

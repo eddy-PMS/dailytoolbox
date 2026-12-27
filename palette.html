@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>색 조합 만들기 — 어울리는 색 팔레트, 보색·유사색, 사진에서 색 뽑기</title>
+<meta name="description" content="색 조합 팔레트를 쉽게 만들어 보세요. 기준색 하나로 보색·유사색·삼각·단색 조합을 만들고, 무작위로 뽑으면서 마음에 드는 색은 잠가 둘 수 있어요. 사진에서 주요 색 5개를 뽑고 HEX 코드를 바로 복사해요.">
+<meta name="keywords" content="색 조합, 색조합 추천, 컬러 팔레트, 색상 조합, 어울리는 색, 보색 찾기, 사진 색 추출, 팔레트 만들기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/palette">
+<meta property="og:type" content="website">
+<meta property="og:title" content="색 조합 만들기 — 어울리는 색 팔레트, 보색·유사색, 사진에서 색 뽑기">
+<meta property="og:description" content="색 조합 팔레트를 쉽게 만들어 보세요. 기준색 하나로 보색·유사색·삼각·단색 조합을 만들고, 무작위로 뽑으면서 마음에 드는 색은 잠가 둘 수 있어요. 사진에서 주요 색 5개를 뽑고 HEX 코드를 바로 복사해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/palette">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-palette.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "색 조합 팔레트", "url": "https://dailyfreetoolbox.com/palette", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "색 조합 팔레트를 쉽게 만들어 보세요. 기준색 하나로 보색·유사색·삼각·단색 조합을 만들고, 무작위로 뽑으면서 마음에 드는 색은 잠가 둘 수 있어요. 사진에서 주요 색 5개를 뽑고 HEX 코드를 바로 복사해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e84393; --accent-deep:#b8326f; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.drop{border:2px dashed #cfd6e2;border-radius:10px;padding:26px 16px;text-align:center;color:var(--ink-soft);cursor:pointer;display:block}
+.drop.on{border-color:var(--accent);background:#f4f7ff}
+.chipb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chipb button{padding:7px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.chipb button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.sw>div{height:150px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 4px;gap:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw button{border:0;background:rgba(255,255,255,.25);color:inherit;border-radius:6px;padding:4px 6px;font-family:inherit;cursor:pointer;font-size:14px;font-weight:700}
+.sw small{font-size:11px;opacity:.85}
+@media(max-width:560px){.sw{grid-template-columns:1fr}.sw>div{height:58px;flex-direction:row;justify-content:space-between;padding:0 12px}}
+.pv{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #e3e7ee}
+.pv .hd{padding:14px;font-weight:700;font-size:18px}.pv .bd{padding:14px;font-size:14px}
+.pv .cta{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;font-weight:700}
+.sv{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sv>div{display:flex;height:28px;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid #e3e7ee}.sv>div span{flex:1}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만든 팔레트를 상업용으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 색 조합에는 저작권이 없어서 자유롭게 쓰셔도 돼요."}}, {"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사진은 이 기기 브라우저 안에서만 읽고 색을 뽑아요."}}, {"@type": "Question", "name": "저장한 팔레트는 어디에 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 최대 12개까지 남고, 누르면 다시 불러와요."}}, {"@type": "Question", "name": "색이 화면마다 다르게 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "모니터와 휴대폰마다 색 표현이 조금씩 달라요. 인쇄할 때도 색이 달라질 수 있으니 중요한 작업은 시안을 뽑아 확인하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e84393"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>색 조합 팔레트</nav>
+  <h1><img class="h1ic" src="/icons/palette.webp" width="32" height="32" alt="">색 조합 팔레트 만들기 · 어울리는 색 찾기</h1>
+  <p class="sub">기준색과 조합 방법을 고르거나 무작위 버튼을 눌러 보세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="bc">기준색</label><div style="display:flex;gap:6px"><input id="bc" type="color" value="#e84393" style="width:52px;height:42px;padding:2px"><input id="bh" value="#E84393" maxlength="7" style="flex:1"></div></div>
+      <div class="field"><label for="hm">조합 방법</label><select id="hm"><option value="comp">보색</option><option value="analog">유사색</option><option value="triad">삼각(3색)</option><option value="split">분할 보색</option><option value="tetrad">사각(4색)</option><option value="mono">단색(밝기만 다르게)</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="mk">조합 만들기</button><button class="btn-ghost" id="rnd">🎲 무작위 (스페이스바)</button><label class="btn-ghost" for="ph" style="cursor:pointer">🖼️ 사진에서 뽑기<input type="file" id="ph" accept="image/*" class="hidden"></label></div>
+    <div class="sw" id="sw"></div>
+    <p class="note">HEX를 누르면 복사돼요. 🔓를 눌러 잠그면 무작위로 뽑아도 그 색은 남아요. 사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.</p>
+    <div class="btn-row"><button class="btn-ghost" id="cpa">HEX 모두 복사</button><button class="btn-ghost" id="cpc">CSS 변수 복사</button><button class="btn-ghost" id="sv">팔레트 저장</button></div>
+    <div class="msg" id="msg"></div>
+    <div class="pv" id="pv"><div class="hd">이렇게 보여요</div><div class="bd">제목·배경·글자·버튼에 팔레트 색을 넣어 본 모습이에요.<br><span class="cta">버튼</span></div></div>
+    <div id="svw" class="hide"><h3 style="font-size:16px;margin:14px 0 0">저장한 팔레트</h3><div class="sv" id="svl"></div></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/color-code"><img class="sic" src="/icons/color-code.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색상 코드 변환</span></a><a href="/thumbnail"><img class="sic" src="/icons/thumbnail.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>썸네일 만들기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>색 조합 고르는 법</h2>
+<p>보색은 색상환에서 맞은편에 있는 색으로, 서로를 또렷하게 돋보이게 해요. 유사색은 옆에 붙은 색끼리라 차분하고 자연스러워요. 삼각은 색상환을 셋으로 나눈 자리의 색이라 밝고 활기차고, 단색은 한 색의 밝기만 바꾼 조합이라 깔끔해요. 기준색을 하나 정하고 조합 방법을 바꿔 가며 비교해 보세요.</p>
+<h2>무작위로 뽑고 잠그기</h2>
+<p>무작위 버튼(또는 스페이스바)을 누를 때마다 새 조합이 나와요. 마음에 드는 색은 🔓를 눌러 잠가 두면 다음에 뽑을 때도 그대로 남아요. 잠근 색이 있으면 그 색을 기준으로 어울리는 색을 다시 찾아요.</p>
+<h2>사진에서 색 뽑기</h2>
+<p>좋아하는 사진이나 브랜드 이미지를 넣으면 많이 쓰인 색 5개를 뽑아 줘요. 뽑은 HEX 코드는 눌러서 복사하거나 CSS 변수로 한 번에 복사할 수 있어요. 고른 색을 RGB·HSL로 바꾸거나 글자와 배경의 대비를 확인하려면 색상 코드 변환을 함께 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>만든 팔레트를 상업용으로 써도 되나요?</summary><p>네. 색 조합에는 저작권이 없어서 자유롭게 쓰셔도 돼요.</p></details><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 사진은 이 기기 브라우저 안에서만 읽고 색을 뽑아요.</p></details><details><summary>저장한 팔레트는 어디에 있나요?</summary><p>이 기기 브라우저에만 저장돼요. 최대 12개까지 남고, 누르면 다시 불러와요.</p></details><details><summary>색이 화면마다 다르게 보여요.</summary><p>모니터와 휴대폰마다 색 표현이 조금씩 달라요. 인쇄할 때도 색이 달라질 수 있으니 중요한 작업은 시안을 뽑아 확인하세요.</p></details></section>
+  <footer>색 계산은 HSL 색상환을 기준으로 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function hexToRgb(h){ h=h.replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return [n>>16&255,n>>8&255,n&255]; }
+function rgbToHex(r,g,b){ return '#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('').toUpperCase(); }
+function rgbToHsl(r,g,b){ r/=255;g/=255;b/=255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h=0,s=0,l=(mx+mn)/2; const d=mx-mn;
+  if(d){ s=l>.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4); h*=60; } return [h,s*100,l*100]; }
+function hslToHex(h,s,l){ h=((h%360)+360)%360; s/=100; l/=100; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); return rgbToHex(f(0)*255,f(8)*255,f(4)*255); }
+const hexToHsl=h=>rgbToHsl(...hexToRgb(h));
+function harmony(hex,t){ const [h,s,l]=hexToHsl(hex), L=v=>Math.max(8,Math.min(92,v)), c=(dh,dl=0,ds=0)=>hslToHex(h+dh,Math.max(0,Math.min(100,s+ds)),L(l+dl));
+  const B=hex.toUpperCase();
+  switch(t){
+    case 'mono': return [c(0,-30),c(0,-15),B,c(0,15),c(0,30)];
+    case 'analog': return [c(-40),c(-20),B,c(20),c(40)];
+    case 'triad': return [B,c(120),c(240),c(0,25,-10),c(120,-20)];
+    case 'split': return [B,c(150),c(210),c(0,25,-10),c(150,-20)];
+    case 'tetrad': return [B,c(90),c(180),c(270),c(0,28,-15)];
+    default: return [c(0,-20),B,c(0,25,-10),c(180),c(180,20)]; } }
+function lum(hex){ const [r,g,b]=hexToRgb(hex).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}); return .2126*r+.7152*g+.0722*b; }
+let P=harmony('#E84393','comp').map(x=>({hex:x,lock:false}));
+function draw(){ $('sw').innerHTML=P.map((c,i)=>{ const fg=lum(c.hex)>.4?'#111':'#fff'; const [r,g,b]=hexToRgb(c.hex);
+    return `<div style="background:${c.hex};color:${fg}"><button data-cp="${i}">${c.hex}</button><small>RGB ${r},${g},${b}</small><button data-lk="${i}" title="잠그기">${c.lock?'🔒':'🔓'}</button></div>`; }).join('');
+  const s=[...P].sort((a,b)=>lum(a.hex)-lum(b.hex)), dark=s[0].hex, light=s[4].hex, mid=P[1].hex;
+  const pv=$('pv'); pv.querySelector('.hd').style.cssText=`background:${dark};color:${lum(dark)>.4?'#111':'#fff'}`; pv.querySelector('.bd').style.cssText=`background:${light};color:${dark}`;
+  const cta=pv.querySelector('.cta'); cta.style.background=mid; cta.style.color=lum(mid)>.4?'#111':'#fff'; }
+function make(){ const v=harmony($('bh').value,$('hm').value); P=P.map((c,i)=>c.lock?c:{hex:v[i],lock:false}); draw(); }
+function setBase(h){ if(!/^#?[0-9a-f]{6}$/i.test(h)) return false; h=('#'+h.replace('#','')).toUpperCase(); $('bh').value=h; $('bc').value=h.toLowerCase(); return true; }
+function random(){ const hs=['comp','analog','triad','split','tetrad','mono']; const base=hslToHex(Math.random()*360,45+Math.random()*45,40+Math.random()*25);
+  const lockedBase=P.find(c=>c.lock); setBase(lockedBase?lockedBase.hex:base); $('hm').value=hs[Math.floor(Math.random()*hs.length)];
+  const v=harmony(lockedBase?lockedBase.hex:base,$('hm').value); const free=v.filter(x=>!P.some(c=>c.lock&&c.hex===x)); let j=0; P=P.map(c=>c.lock?c:{hex:free[j++]||v[0],lock:false}); draw();
+  if(typeof gtag==='function') gtag('event','palette_random'); }
+function copy(t,m){ navigator.clipboard&&navigator.clipboard.writeText(t); $('msg').textContent=m; setTimeout(()=>$('msg').textContent='',1500); }
+$('sw').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.cp!=null){ copy(P[+b.dataset.cp].hex,P[+b.dataset.cp].hex+' 복사했어요'); } else { const i=+b.dataset.lk; P[i].lock=!P[i].lock; draw(); } };
+$('bc').oninput=()=>{ setBase($('bc').value); make(); }; $('bh').onchange=()=>{ if(setBase($('bh').value)) make(); else $('msg').textContent='#RRGGBB 꼴로 적어 주세요.'; };
+$('hm').onchange=make; $('mk').onclick=make; $('rnd').onclick=random;
+document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); random(); } });
+$('cpa').onclick=()=>copy(P.map(c=>c.hex).join(', '),'HEX 5개를 복사했어요');
+$('cpc').onclick=()=>copy(':root {\n'+P.map((c,i)=>`  --color-${i+1}: ${c.hex};`).join('\n')+'\n}','CSS 변수를 복사했어요');
+function extract(data){ const px=[]; for(let i=0;i<data.length;i+=4){ if(data[i+3]<128) continue; px.push([data[i],data[i+1],data[i+2]]); } if(!px.length) return [];
+  const K=Math.min(5,px.length), d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2; const cen=[px[Math.floor(px.length/2)].slice()];
+  while(cen.length<K){ let best=null,bd=-1; for(let i=0;i<px.length;i+=3){ const m=Math.min(...cen.map(c=>d2(c,px[i]))); if(m>bd){bd=m;best=px[i];} } cen.push(best.slice()); }
+  let cnt=[]; for(let it=0;it<10;it++){ const sum=cen.map(()=>[0,0,0]); cnt=cen.map(()=>0);
+    for(const p of px){ let bi=0,bv=1e12; cen.forEach((c,i)=>{ const v=d2(c,p); if(v<bv){bv=v;bi=i;} }); sum[bi][0]+=p[0];sum[bi][1]+=p[1];sum[bi][2]+=p[2];cnt[bi]++; }
+    cen.forEach((c,i)=>{ if(cnt[i]) for(let j=0;j<3;j++) c[j]=sum[i][j]/cnt[i]; }); }
+  return cen.map((c,i)=>({hex:rgbToHex(...c),n:cnt[i]})).sort((a,b)=>b.n-a.n).map(x=>x.hex); }
+$('ph').onchange=()=>{ const f=$('ph').files[0]; if(!f) return; const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'), s=Math.min(1,80/Math.max(im.naturalWidth,im.naturalHeight)); c.width=Math.max(1,Math.round(im.naturalWidth*s)); c.height=Math.max(1,Math.round(im.naturalHeight*s));
+  const g=c.getContext('2d'); g.drawImage(im,0,0,c.width,c.height); const v=extract(g.getImageData(0,0,c.width,c.height).data); while(v.length<5) v.push(v[v.length-1]||'#FFFFFF');
+  P=v.slice(0,5).map(x=>({hex:x,lock:false})); setBase(v[0]); draw(); $('msg').textContent='사진에서 많이 쓰인 색 순서로 뽑았어요.'; URL.revokeObjectURL(im.src); };
+  im.src=URL.createObjectURL(f); $('ph').value=''; if(typeof gtag==='function') gtag('event','palette_photo'); };
+let saved=JSON.parse(localStorage.getItem('palette-saved')||'[]');
+function drawSaved(){ $('svw').classList.toggle('hide',!saved.length); $('svl').innerHTML=saved.map((p,i)=>`<div data-i="${i}">${p.map(h=>`<span style="background:${h}"></span>`).join('')}</div>`).join(''); localStorage.setItem('palette-saved',JSON.stringify(saved)); }
+$('sv').onclick=()=>{ saved.unshift(P.map(c=>c.hex)); saved=saved.slice(0,12); drawSaved(); $('msg').textContent='이 기기 브라우저에 저장했어요.'; };
+$('svl').onclick=e=>{ const d=e.target.closest('[data-i]'); if(!d) return; P=saved[+d.dataset.i].map(x=>({hex:x,lock:false})); draw(); };
+draw(); drawSaved();
+window.__pal={harmony,hexToHsl,hslToHex,extract,state:()=>P};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>자리 배치 뽑기 — 교실 자리 바꾸기·랜덤 자리 배치표 인쇄</title>
+<meta name="description" content="자리 배치 뽑기로 교실 자리 바꾸기를 공정하게 해 보세요. 행과 열을 정하고 이름을 붙여 넣으면 빈자리·고정석을 빼고 무작위로 섞어 자리 배치표를 만들고 바로 인쇄할 수 있어요.">
+<meta name="keywords" content="자리 배치, 자리 바꾸기, 자리 배치 프로그램, 교실 자리 배치, 랜덤 자리 배치, 자리 뽑기, 좌석 배치표, 짝 바꾸기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/seat-pick">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자리 배치 뽑기 — 교실 자리 바꾸기·랜덤 자리 배치표 인쇄">
+<meta property="og:description" content="자리 배치 뽑기로 교실 자리 바꾸기를 공정하게 해 보세요. 행과 열을 정하고 이름을 붙여 넣으면 빈자리·고정석을 빼고 무작위로 섞어 자리 배치표를 만들고 바로 인쇄할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/seat-pick">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-seat-pick.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "자리 배치 뽑기", "url": "https://dailyfreetoolbox.com/seat-pick", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "자리 배치 뽑기로 교실 자리 바꾸기를 공정하게 해 보세요. 행과 열을 정하고 이름을 붙여 넣으면 빈자리·고정석을 빼고 무작위로 섞어 자리 배치표를 만들고 바로 인쇄할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#27ae60; --accent-deep:#1e8449; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.spwrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.desk{background:#5d4037;color:#fff;text-align:center;border-radius:6px;padding:6px;font-size:13px;margin:0 auto 10px;max-width:220px}
+.sgrid{display:grid;gap:6px;min-width:min-content}
+.seat{min-width:60px;min-height:52px;padding:4px;border:1.5px solid #cfe3d5;border-radius:8px;background:#f4fbf6;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.2;word-break:keep-all;color:var(--ink);position:relative}
+.seat small{position:absolute;left:4px;top:2px;font-size:10px;color:#8aa79a}
+.seat.blank{background:repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 6px,#e6e6e6 6px,#e6e6e6 12px);border-color:#ddd;color:#999}
+.seat.fix{border-color:#e67e22;background:#fff4e8}
+.seat.spin{color:#9bb}
+.sum{font-size:14px;margin-top:8px}
+#names{min-height:120px}
+@media print{ body *{visibility:hidden!important} #printArea,#printArea *{visibility:visible!important} #printArea{position:absolute;left:0;top:0;width:100%} .seat{min-width:0} .spwrap{overflow:visible} }</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "짝이 계속 같은 사람이면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무작위라 우연히 같은 짝이 나올 수 있어요. 마음에 들지 않으면 모두 앞에서 한 번 더 섞으면 돼요."}}, {"@type": "Question", "name": "학생 이름이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 마지막 배치가 저장되고 서버로 보내지 않아요."}}, {"@type": "Question", "name": "자리가 사람보다 적으면요?", "acceptedAnswer": {"@type": "Answer", "text": "못 앉은 사람 이름을 아래에 알려 드려요. 줄이나 자리 수를 늘리거나 빈자리를 풀어 주세요."}}, {"@type": "Question", "name": "인쇄하면 무엇이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "교탁 표시와 자리 배치표만 인쇄돼요. 학생 쪽에서 보기를 켜면 교탁이 아래로 가요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#27ae60"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>자리 배치 뽑기</nav>
+  <h1><img class="h1ic" src="/icons/seat-pick.webp" width="32" height="32" alt="">자리 배치 뽑기 · 교실 자리 바꾸기</h1>
+  <p class="sub">행·열을 정하고 이름을 붙여 넣은 뒤 섞기를 누르세요. 칸을 누르면 빈자리가 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="grid2">
+      <div class="field"><label for="rows">줄 수(앞뒤)</label><input type="number" id="rows" value="5" min="1" max="12"></div>
+      <div class="field"><label for="cols">한 줄 자리 수(좌우)</label><input type="number" id="cols" value="6" min="1" max="12"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="names">이름 (줄마다 또는 쉼표로 · 고정석은 이름@줄-자리, 예: 김하늘@1-3)</label>
+      <textarea id="names">김하늘
+이서준
+박지우
+최도윤
+정하은
+강시우
+조서연
+윤지호
+장예린
+임건우
+한소율
+오민재
+서지안
+신유찬
+권다인
+황준서
+안채원
+송은호
+전수아
+홍태윤
+문가은
+배현우
+류나연
+남궁민@1-1</textarea></div>
+    <div class="row" style="margin-top:10px"><label><input type="checkbox" id="front"> 학생 쪽에서 보기(교탁이 아래)</label></div>
+    <div class="btn-row"><button class="btn" id="go">자리 섞기</button><button class="btn-ghost" id="clearB">빈자리 모두 풀기</button><button class="btn-ghost" id="prt">인쇄</button><button class="btn-ghost" id="cp">글로 복사</button></div>
+    <div id="printArea">
+      <div class="spwrap"><div id="deskTop" class="desk">교탁 (칠판)</div><div class="sgrid" id="grid"></div><div id="deskBot" class="desk hide" style="margin-top:10px">교탁 (칠판)</div></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <p class="note">자리 칸을 누르면 <b>빈자리</b>(사람을 앉히지 않는 칸)로 바뀌고, 다시 누르면 풀려요. 고정석 이름은 섞어도 그 자리에 그대로 있어요. 마지막 배치는 이 기기에 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/roulette"><img class="sic" src="/icons/roulette.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>돌림판 룰렛</span></a><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a href="/quote-card"><img class="sic" src="/icons/quote-card.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>감성 문구 카드</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>교실 자리 바꾸기, 이렇게 하면 공정해요</h2>
+<p>자리 바꾸는 날이면 “누구는 또 앞자리야”라는 말이 나오기 쉬워요. 화면을 띄워 놓고 모두가 보는 앞에서 <b>자리 섞기</b>를 누르면, 컴퓨터가 무작위로 뽑으니 뒷말이 줄어요. 결과는 바로 인쇄하거나 글로 복사해 학급 단톡방에 올릴 수 있어요.</p>
+<h2>빈자리와 고정석 쓰는 법</h2>
+<p>교실에 책상이 없는 칸이나 기둥 자리는 칸을 눌러 <b>빈자리</b>로 만드세요. 시력이 나쁘거나 도움이 필요한 학생처럼 꼭 정해진 자리가 필요하면 이름 뒤에 <b>@줄-자리</b>를 붙여요. 예를 들어 ‘김하늘@1-3’은 앞에서 첫째 줄, 왼쪽에서 셋째 자리예요. 고정석은 섞어도 움직이지 않아요.</p>
+<h2>팀 나누기·추첨과 다른 점</h2>
+<p>팀 나누기는 사람을 여러 묶음으로 나누고, 추첨은 몇 명을 뽑아요. 이 도구는 사람을 <b>교실 모양의 칸</b>에 앉혀서 누가 어디에 앉는지 한눈에 보여 줘요. 학원·사무실 좌석, 행사 테이블 배치에도 줄과 자리 수만 바꿔 쓸 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>짝이 계속 같은 사람이면 어떻게 하나요?</summary><p>무작위라 우연히 같은 짝이 나올 수 있어요. 마음에 들지 않으면 모두 앞에서 한 번 더 섞으면 돼요.</p></details><details><summary>학생 이름이 저장되나요?</summary><p>이 기기 브라우저에만 마지막 배치가 저장되고 서버로 보내지 않아요.</p></details><details><summary>자리가 사람보다 적으면요?</summary><p>못 앉은 사람 이름을 아래에 알려 드려요. 줄이나 자리 수를 늘리거나 빈자리를 풀어 주세요.</p></details><details><summary>인쇄하면 무엇이 나오나요?</summary><p>교탁 표시와 자리 배치표만 인쇄돼요. 학생 쪽에서 보기를 켜면 교탁이 아래로 가요.</p></details></section>
+  <footer>무작위 섞기는 브라우저의 난수로 이뤄지며 결과는 서버에 저장하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+function copyText(t){ const done=()=>toast('복사했어요: '+(t.length>24?t.slice(0,24)+'…':t));
+  if(navigator.clipboard&&window.isSecureContext){ return navigator.clipboard.writeText(t).then(done).catch(()=>fb()); } fb();
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');} ta.remove(); } }
+
+let blanks=new Set(), last=null;
+try{ const s=JSON.parse(localStorage.getItem('seat_pick')||'null'); if(s){ $('rows').value=s.rows; $('cols').value=s.cols; $('names').value=s.names; blanks=new Set(s.blanks||[]); last=s.grid||null; } }catch(e){}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v|0||a));
+function parse(txt){ const fixed={}, free=[]; txt.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).forEach(s=>{ const m=s.match(/^(.+?)\s*@\s*(\d+)\s*-\s*(\d+)$/); if(m) fixed[m[1].trim()]=m[2]+'-'+m[3]; else free.push(s); }); return {fixed,free}; }
+function arrange(names,rows,cols,bl,fixed){ const grid=[...Array(rows)].map(()=>Array(cols).fill('')); bl=bl||new Set(); fixed=fixed||{};
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(bl.has((r+1)+'-'+(c+1))) grid[r][c]=null;
+  const used=new Set(), bad=[];
+  Object.entries(fixed).forEach(([n,pos])=>{ const [r,c]=pos.split('-').map(Number); if(r>=1&&r<=rows&&c>=1&&c<=cols&&grid[r-1][c-1]===''){ grid[r-1][c-1]=n; used.add(pos);} else bad.push(n); });
+  const open=[]; for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(grid[r][c]==='') open.push([r,c]);
+  const people=shuffle([...names,...bad]); const over=people.slice(open.length);
+  people.slice(0,open.length).forEach((n,i)=>{ const [r,c]=open[i]; grid[r][c]=n; });
+  return {grid,over,badFixed:bad,empty:open.length-Math.min(open.length,people.length)}; }
+function draw(grid,spin){ const rows=+$('rows').value, cols=+$('cols').value, flip=$('front').checked, g=$('grid'); g.innerHTML='';
+  g.style.gridTemplateColumns=`repeat(${cols},minmax(60px,1fr))`;
+  const {fixed}=parse($('names').value); const fixPos=new Set(Object.values(fixed));
+  for(let i=0;i<rows;i++) for(let j=0;j<cols;j++){ const r=flip?rows-1-i:i, c=flip?cols-1-j:j, key=(r+1)+'-'+(c+1);
+    const b=document.createElement('button'); b.type='button'; b.className='seat'; b.dataset.k=key;
+    const v=grid&&grid[r]?grid[r][c]:''; const isBlank=blanks.has(key);
+    if(isBlank){ b.classList.add('blank'); b.textContent='빈자리'; } else { b.textContent=v||''; if(fixPos.has(key)) b.classList.add('fix'); if(spin) b.classList.add('spin'); }
+    const sm=document.createElement('small'); sm.textContent=key; b.prepend(sm);
+    b.onclick=()=>{ if(blanks.has(key)) blanks.delete(key); else blanks.add(key); last=null; draw(null); save(); };
+    g.appendChild(b); }
+  $('deskTop').classList.toggle('hide',flip); $('deskBot').classList.toggle('hide',!flip); }
+function save(){ try{localStorage.setItem('seat_pick',JSON.stringify({rows:$('rows').value,cols:$('cols').value,names:$('names').value,blanks:[...blanks],grid:last}));}catch(e){} }
+function sizeChanged(){ $('rows').value=clamp($('rows').value,1,12); $('cols').value=clamp($('cols').value,1,12); last=null; draw(null); save(); }
+['rows','cols'].forEach(id=>$(id).addEventListener('change',sizeChanged));
+$('front').onchange=()=>draw(last);
+let busy=false;
+$('go').onclick=()=>{ if(busy) return; const rows=+$('rows').value, cols=+$('cols').value; const {fixed,free}=parse($('names').value);
+  if(!free.length&&!Object.keys(fixed).length){ toast('이름을 먼저 넣어 주세요.'); return; }
+  const res=arrange(free,rows,cols,blanks,fixed); busy=true; let k=0; const all=[...free,...Object.keys(fixed)];
+  const t=setInterval(()=>{ const fake=res.grid.map(row=>row.map(v=>v===null?null:all[Math.floor(Math.random()*all.length)])); draw(fake,true);
+    if(++k>=12){ clearInterval(t); busy=false; last=res.grid; draw(last); save();
+      const seats=rows*cols-blanks.size; let s=`자리 ${seats}개 · 이름 ${all.length}명`;
+      if(res.over.length) s+=` · <b class="bad">자리가 모자라 못 앉은 사람: ${res.over.join(', ')}</b>`;
+      if(res.badFixed.length) s+=` · 고정석이 맞지 않아 섞은 사람: ${res.badFixed.join(', ')}`;
+      if(res.empty>0) s+=` · 남는 자리 ${res.empty}개`;
+      $('sum').innerHTML=s; if(typeof gtag==='function') gtag('event','seat_pick',{seats}); } },70); };
+$('clearB').onclick=()=>{ blanks.clear(); last=null; draw(null); save(); };
+$('prt').onclick=()=>window.print();
+$('cp').onclick=()=>{ if(!last){ toast('먼저 자리를 섞어 주세요.'); return; } const txt='[교탁]\n'+last.map((row,i)=>`${i+1}줄: `+row.map(v=>v===null?'(빈자리)':(v||'-')).join(' | ')).join('\n'); copyText(txt); };
+$('names').addEventListener('change',save);
+draw(last);
+window.__seat={arrange,parse,blanks:()=>blanks,last:()=>last};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>행맨 게임 — 영어 단어 맞히기, 주제·난이도 골라 하는 영단어 게임</title>
+<meta name="description" content="행맨 게임으로 알파벳을 하나씩 골라 숨은 영어 단어를 맞혀 보세요. 동물·음식·학교 같은 주제와 난이도를 고를 수 있고, 틀릴 때마다 꽃잎이 하나씩 떨어지는 순한 그림이라 아이와 함께 영단어 공부하기 좋아요.">
+<meta name="keywords" content="행맨, 행맨 게임, 영어 단어 맞히기, 영단어 게임, 영어 단어 게임, 알파벳 맞히기, hangman, 영어 퀴즈 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/hangman">
+<meta property="og:type" content="website">
+<meta property="og:title" content="행맨 게임 — 영어 단어 맞히기, 주제·난이도 골라 하는 영단어 게임">
+<meta property="og:description" content="행맨 게임으로 알파벳을 하나씩 골라 숨은 영어 단어를 맞혀 보세요. 동물·음식·학교 같은 주제와 난이도를 고를 수 있고, 틀릴 때마다 꽃잎이 하나씩 떨어지는 순한 그림이라 아이와 함께 영단어 공부하기 좋아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/hangman">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-hangman.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "행맨", "url": "https://dailyfreetoolbox.com/hangman", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "행맨 게임으로 알파벳을 하나씩 골라 숨은 영어 단어를 맞혀 보세요. 동물·음식·학교 같은 주제와 난이도를 고를 수 있고, 틀릴 때마다 꽃잎이 하나씩 떨어지는 순한 그림이라 아이와 함께 영단어 공부하기 좋아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e67e22; --accent-deep:#b45f13; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+.hmw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.hmw span{width:30px;height:40px;border-bottom:3px solid #34495e;font-size:26px;font-weight:700;text-align:center;line-height:40px;text-transform:uppercase}
+.hmw span.miss{color:#e0533d}
+.kb{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;max-width:480px;margin:0 auto}
+.kb button{padding:10px 0;font-size:17px;font-weight:600;border:1px solid #d8dde6;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:inherit}
+.kb button.ok{background:#d9f2de;border-color:#3bb273;color:#1f7a45}.kb button.no{background:#f1f2f4;color:#b0b6bf;text-decoration:line-through}
+.kb button:disabled{cursor:default}
+#fl{display:block;margin:0 auto;width:150px;height:150px}
+#fl .pt{transition:transform .6s,opacity .6s;transform-origin:75px 75px}
+#fl .pt.off{opacity:0;transform:translateY(60px) rotate(40deg)}
+.hint{text-align:center;color:var(--ink-soft);min-height:22px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "키보드로도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 컴퓨터에서는 키보드 알파벳을 바로 눌러도 되고, 게임이 끝난 뒤 Enter를 누르면 새 단어가 나와요."}}, {"@type": "Question", "name": "단어는 몇 개 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "다섯 가지 주제에 150개가 넘는 영어 단어가 들어 있고, 모두 우리말 뜻이 함께 있어요."}}, {"@type": "Question", "name": "몇 번까지 틀릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "6번까지 틀릴 수 있어요. 틀릴 때마다 꽃잎이 한 장씩 떨어지고, 6장이 다 떨어지면 정답을 알려 줘요."}}, {"@type": "Question", "name": "점수는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이긴 수와 연속 기록은 페이지를 보는 동안만 세고, 따로 저장하지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e67e22"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>행맨</nav>
+  <h1><img class="h1ic" src="/icons/hangman.webp" width="32" height="32" alt="">행맨 · 영어 단어 맞히기 게임</h1>
+  <p class="sub">알파벳을 눌러 단어를 맞혀요. 꽃잎 6장이 다 떨어지기 전에 맞히면 이겨요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="th">주제</label><select id="th"><option value="all">모두 섞기</option><option>동물</option><option>과일·음식</option><option>학교</option><option>색·자연</option><option>직업·사람</option></select></div>
+      <div class="field"><label for="lv">난이도</label><select id="lv"><option value="1">쉬움 (3~5글자)</option><option value="2" selected>보통 (5~7글자)</option><option value="3">어려움 (8글자 이상)</option></select></div>
+    </div>
+    <svg id="fl" viewBox="0 0 150 150" aria-label="남은 꽃잎"><line x1="75" y1="95" x2="75" y2="148" stroke="#3a9d5d" stroke-width="5"/><ellipse cx="95" cy="128" rx="14" ry="6" fill="#5cb85c" transform="rotate(-30 95 128)"/><g id="pts"></g><circle cx="75" cy="75" r="16" fill="#f4c542"/><circle cx="69" cy="72" r="2" fill="#5a4630"/><circle cx="81" cy="72" r="2" fill="#5a4630"/><path id="mouth" d="M68 80 Q75 86 82 80" stroke="#5a4630" stroke-width="2" fill="none"/></svg>
+    <div class="note" style="text-align:center" id="st"></div>
+    <div class="hmw" id="w"></div>
+    <div class="hint" id="hint"></div>
+    <div class="kb" id="kb"></div>
+    <div class="msg" id="msg" style="text-align:center"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="hb">뜻 힌트 보기</button><button class="btn" id="nx">새 단어</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/vocab-quiz"><img class="sic" src="/icons/vocab-quiz.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영단어 스피드 퀴즈</span></a><a href="/word-chain"><img class="sic" src="/icons/word-chain.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>끝말잇기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>행맨 게임 방법</h2>
+<p>행맨은 숨은 영어 단어의 알파벳을 하나씩 짐작해 맞히는 게임이에요. 화면에 단어 글자 수만큼 빈칸이 나오고, 알파벳을 누르면 그 글자가 단어에 있으면 빈칸이 채워져요. 없는 글자를 고르면 꽃잎이 한 장 떨어져요. 꽃잎 6장이 다 떨어지기 전에 단어를 완성하면 이겨요. 이 페이지는 원래 게임의 교수대 그림 대신 꽃 그림을 써서 아이와 함께 하기에도 편해요.</p>
+<h2>잘 맞히는 요령</h2>
+<p>영어에서 많이 쓰이는 글자부터 골라 보세요. 모음 E, A, O, I와 자음 T, N, S, R이 자주 나와요. 빈칸 모양을 보고 끝이 -ing, -er, -tion일지 짐작하는 것도 도움이 돼요. 막히면 ‘뜻 힌트 보기’를 눌러 우리말 뜻을 보고 단어를 떠올려 보세요.</p>
+<h2>영단어 공부에 쓰기</h2>
+<p>주제를 동물, 과일·음식, 학교, 색·자연, 직업·사람 중에서 골라 같은 분야 단어를 모아 익힐 수 있어요. 쉬움은 3~5글자, 보통은 5~7글자, 어려움은 8글자 이상 단어가 나와요. 게임이 끝나면 단어와 뜻을 함께 보여 줘서 자연스럽게 철자를 외울 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>키보드로도 할 수 있나요?</summary><p>네. 컴퓨터에서는 키보드 알파벳을 바로 눌러도 되고, 게임이 끝난 뒤 Enter를 누르면 새 단어가 나와요.</p></details><details><summary>단어는 몇 개 있나요?</summary><p>다섯 가지 주제에 150개가 넘는 영어 단어가 들어 있고, 모두 우리말 뜻이 함께 있어요.</p></details><details><summary>몇 번까지 틀릴 수 있나요?</summary><p>6번까지 틀릴 수 있어요. 틀릴 때마다 꽃잎이 한 장씩 떨어지고, 6장이 다 떨어지면 정답을 알려 줘요.</p></details><details><summary>점수는 저장되나요?</summary><p>이긴 수와 연속 기록은 페이지를 보는 동안만 세고, 따로 저장하지 않아요.</p></details></section>
+  <footer>단어 뜻은 가장 흔한 뜻 하나만 적었어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const W={"동물": [["cat", "고양이"], ["dog", "개"], ["pig", "돼지"], ["cow", "소"], ["fox", "여우"], ["bear", "곰"], ["lion", "사자"], ["wolf", "늑대"], ["duck", "오리"], ["frog", "개구리"], ["goat", "염소"], ["deer", "사슴"], ["tiger", "호랑이"], ["horse", "말"], ["mouse", "쥐"], ["sheep", "양"], ["zebra", "얼룩말"], ["snake", "뱀"], ["whale", "고래"], ["eagle", "독수리"], ["shark", "상어"], ["camel", "낙타"], ["rabbit", "토끼"], ["monkey", "원숭이"], ["turtle", "거북"], ["donkey", "당나귀"], ["parrot", "앵무새"], ["giraffe", "기린"], ["dolphin", "돌고래"], ["penguin", "펭귄"], ["octopus", "문어"], ["squirrel", "다람쥐"], ["elephant", "코끼리"], ["kangaroo", "캥거루"], ["butterfly", "나비"], ["crocodile", "악어"]], "과일·음식": [["egg", "달걀"], ["pie", "파이"], ["rice", "쌀·밥"], ["milk", "우유"], ["cake", "케이크"], ["soup", "수프"], ["pear", "배"], ["plum", "자두"], ["kiwi", "키위"], ["apple", "사과"], ["grape", "포도"], ["lemon", "레몬"], ["mango", "망고"], ["melon", "멜론"], ["peach", "복숭아"], ["bread", "빵"], ["pizza", "피자"], ["water", "물"], ["banana", "바나나"], ["cherry", "체리"], ["orange", "오렌지"], ["cheese", "치즈"], ["butter", "버터"], ["noodle", "국수"], ["potato", "감자"], ["tomato", "토마토"], ["carrot", "당근"], ["cookie", "쿠키"], ["sandwich", "샌드위치"], ["pineapple", "파인애플"], ["strawberry", "딸기"], ["watermelon", "수박"], ["chocolate", "초콜릿"]], "학교": [["pen", "펜"], ["map", "지도"], ["book", "책"], ["desk", "책상"], ["bag", "가방"], ["glue", "풀"], ["test", "시험"], ["class", "수업·반"], ["chair", "의자"], ["paper", "종이"], ["ruler", "자"], ["music", "음악"], ["lunch", "점심"], ["pencil", "연필"], ["eraser", "지우개"], ["friend", "친구"], ["school", "학교"], ["lesson", "수업"], ["teacher", "선생님"], ["student", "학생"], ["science", "과학"], ["history", "역사"], ["library", "도서관"], ["homework", "숙제"], ["notebook", "공책"], ["classroom", "교실"], ["dictionary", "사전"], ["playground", "운동장"], ["mathematics", "수학"]], "색·자연": [["red", "빨강"], ["sun", "해"], ["sky", "하늘"], ["sea", "바다"], ["blue", "파랑"], ["pink", "분홍"], ["gray", "회색"], ["moon", "달"], ["star", "별"], ["rain", "비"], ["snow", "눈"], ["tree", "나무"], ["wind", "바람"], ["green", "초록"], ["white", "하양"], ["black", "검정"], ["brown", "갈색"], ["cloud", "구름"], ["river", "강"], ["ocean", "대양"], ["flower", "꽃"], ["forest", "숲"], ["yellow", "노랑"], ["purple", "보라"], ["orange", "주황"], ["island", "섬"], ["desert", "사막"], ["rainbow", "무지개"], ["thunder", "천둥"], ["mountain", "산"], ["volcano", "화산"], ["sunshine", "햇빛"], ["waterfall", "폭포"]], "직업·사람": [["cook", "요리사"], ["king", "왕"], ["baby", "아기"], ["nurse", "간호사"], ["pilot", "조종사"], ["judge", "판사"], ["queen", "여왕"], ["actor", "배우"], ["farmer", "농부"], ["doctor", "의사"], ["singer", "가수"], ["dentist", "치과 의사"], ["artist", "화가"], ["driver", "운전사"], ["police", "경찰"], ["lawyer", "변호사"], ["writer", "작가"], ["scientist", "과학자"], ["engineer", "기술자"], ["musician", "음악가"], ["reporter", "기자"], ["firefighter", "소방관"], ["astronaut", "우주 비행사"], ["photographer", "사진작가"]]};
+const MAX=6; let G=null, score={win:0,lose:0,streak:0};
+function list(){ const th=$('th').value, lv=+$('lv').value; let L=th==='all'?Object.values(W).flat():W[th];
+  const f=L.filter(([w])=>lv===1?w.length<=5:lv===2?(w.length>=5&&w.length<=7):w.length>=8); return f.length>=3?f:L; }
+function petals(){ let h=''; for(let i=0;i<MAX;i++){ const a=i*60; h+=`<g class="pt"><ellipse cx="75" cy="47" rx="13" ry="22" fill="${i%2?'#ffb3c6':'#ff8fab'}" transform="rotate(${a} 75 75)"/></g>`; } $('pts').innerHTML=h; }
+function newGame(word){ const L=list(); let pick=word?Object.values(W).flat().find(x=>x[0]===word)||[word,'']:L[Math.floor(Math.random()*L.length)];
+  if(!word&&G&&L.length>1) while(pick[0]===G.w) pick=L[Math.floor(Math.random()*L.length)];
+  G={w:pick[0].toLowerCase(),m:pick[1],got:new Set(),bad:new Set(),over:false}; petals(); $('mouth').setAttribute('d','M68 80 Q75 86 82 80');
+  $('hint').textContent=''; $('msg').textContent=''; kb(); draw(); }
+function kb(){ $('kb').innerHTML='abcdefghijklmnopqrstuvwxyz'.split('').map(c=>`<button data-c="${c}">${c.toUpperCase()}</button>`).join(''); }
+function draw(){ $('w').innerHTML=[...G.w].map(c=>`<span class="${G.over&&!G.got.has(c)?'miss':''}">${G.got.has(c)||G.over?c:''}</span>`).join('');
+  [...$('pts').children].forEach((p,i)=>p.classList.toggle('off',i<G.bad.size));
+  $('st').textContent=`남은 꽃잎 ${MAX-G.bad.size}장 · 이김 ${score.win} · 짐 ${score.lose} · 연속 ${score.streak}`; }
+function guess(c){ if(!G||G.over) return; c=c.toLowerCase(); if(!/^[a-z]$/.test(c)||G.got.has(c)||G.bad.has(c)) return;
+  const b=$('kb').querySelector(`[data-c="${c}"]`);
+  if(G.w.includes(c)){ G.got.add(c); b&&b.classList.add('ok'); } else { G.bad.add(c); b&&b.classList.add('no'); }
+  if(b) b.disabled=true;
+  if([...G.w].every(x=>G.got.has(x))){ G.over=true; score.win++; score.streak++; $('msg').innerHTML=`🎉 맞혔어요! <b>${G.w.toUpperCase()}</b> = ${G.m}`; if(typeof gtag==='function') gtag('event','hangman_win'); }
+  else if(G.bad.size>=MAX){ G.over=true; score.lose++; score.streak=0; $('mouth').setAttribute('d','M68 84 Q75 78 82 84'); $('msg').innerHTML=`꽃잎이 다 떨어졌어요. 정답은 <b>${G.w.toUpperCase()}</b> (${G.m})`; }
+  draw(); }
+$('kb').onclick=e=>{ const b=e.target.closest('button'); if(b) guess(b.dataset.c); };
+document.addEventListener('keydown',e=>{ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Enter'&&G&&G.over){ newGame(); return; } if(/^[a-zA-Z]$/.test(e.key)) guess(e.key); });
+$('hb').onclick=()=>{ if(G) $('hint').textContent='뜻: '+G.m; };
+$('nx').onclick=()=>newGame(); $('th').onchange=()=>newGame(); $('lv').onchange=()=>newGame();
+newGame();
+window.__hm={guess,newGame,state:()=>G,W};
+</script>
+
+</body>
+</html>

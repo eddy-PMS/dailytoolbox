@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>숫자 한글 변환 — 금액 한글로 쓰기, 일금 원정, 갖은자 한자 변환</title>
+<meta name="description" content="숫자 한글 변환기에 금액을 넣으면 일금 ○○원정 같은 계약서용 한글, 띄어 읽기, 한자와 갖은자(壹貳參)를 한 번에 보여 줘요. 한글이나 한자로 쓴 금액을 숫자로 되돌리는 금액 한글 변환도 할 수 있어요.">
+<meta name="keywords" content="숫자 한글 변환, 금액 한글 변환, 금액 한글로, 일금 원정, 갖은자, 숫자 한자 변환, 계약서 금액 표기, 수표 금액 한글">
+<link rel="canonical" href="https://dailyfreetoolbox.com/korean-number">
+<meta property="og:type" content="website">
+<meta property="og:title" content="숫자 한글 변환 — 금액 한글로 쓰기, 일금 원정, 갖은자 한자 변환">
+<meta property="og:description" content="숫자 한글 변환기에 금액을 넣으면 일금 ○○원정 같은 계약서용 한글, 띄어 읽기, 한자와 갖은자(壹貳參)를 한 번에 보여 줘요. 한글이나 한자로 쓴 금액을 숫자로 되돌리는 금액 한글 변환도 할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/korean-number">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-korean-number.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "숫자 한글 변환", "url": "https://dailyfreetoolbox.com/korean-number", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "숫자 한글 변환기에 금액을 넣으면 일금 ○○원정 같은 계약서용 한글, 띄어 읽기, 한자와 갖은자(壹貳參)를 한 번에 보여 줘요. 한글이나 한자로 쓴 금액을 숫자로 되돌리는 금액 한글 변환도 할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7a5c2e; --accent-deep:#5b4420; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+.out{display:grid;gap:8px;margin-top:12px}
+.out .it{border:1px solid #e3e7ee;border-radius:10px;padding:10px 12px;background:#fff}
+.out .it small{display:block;color:var(--ink-soft);font-size:13px;margin-bottom:2px}
+.out .it .v{font-size:18px;word-break:break-word;line-height:1.5}
+.out .it .bt{display:flex;gap:6px;margin-top:6px}
+.out .it .bt button{border:1px solid #d8dde6;background:#f6f8fb;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit;color:inherit}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tbl td,.tbl th{border-bottom:1px solid #eef0f4;padding:6px 4px;text-align:left;word-break:keep-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "‘일금 원정’은 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘일금’ 다음에 금액을 한글로 붙여 쓰고 끝에 ‘원정’을 붙여요. 예: 일금 삼백오십만원정. 괄호에 숫자(₩3,500,000)를 함께 적으면 더 분명해요."}}, {"@type": "Question", "name": "10000은 ‘만’인가요, ‘일만’인가요?", "acceptedAnswer": {"@type": "Answer", "text": "읽을 때는 ‘만’이라고 하지만, 계약서용 표기에서는 고쳐 쓰지 못하게 ‘일만’으로 적어요. 두 가지를 모두 보여 드려요."}}, {"@type": "Question", "name": "수표에 쓰는 금액 표기는요?", "acceptedAnswer": {"@type": "Answer", "text": "은행·기관마다 정한 양식이 있을 수 있어요. 여기 결과는 흔히 쓰는 표기를 보여 드리는 것이니, 중요한 서류는 받는 곳의 안내를 함께 확인하세요."}}, {"@type": "Question", "name": "얼마까지 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "9999경(10의 20제곱 바로 아래)까지 바꿀 수 있어요. 소수는 지원하지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7a5c2e"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>숫자 한글 변환</nav>
+  <h1><img class="h1ic" src="/icons/korean-number.webp" width="32" height="32" alt="">숫자 한글 변환 · 금액 한글·한자(갖은자) 쓰기</h1>
+  <p class="sub">숫자를 넣으면 바로 바뀌어요. 눌러서 복사하세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="num">숫자(금액)</label><input id="num" inputmode="numeric" value="1234500" placeholder="예: 1,234,500"></div>
+    <div class="btn-row"><button class="btn-ghost" data-ex="50000">5만</button><button class="btn-ghost" data-ex="1000000">100만</button><button class="btn-ghost" data-ex="35000000">3,500만</button><button class="btn-ghost" data-ex="250000000">2억 5천만</button></div>
+    <div class="out" id="out"></div>
+  </div>
+  <div class="card">
+    <div class="field"><label for="kr">한글·한자 금액 → 숫자</label><input id="kr" value="일금 삼백오십만원정" placeholder="예: 이억 오천만, 壹佰萬, 3억5천만"></div>
+    <div class="out" id="out2"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>계약서·영수증에 금액을 한글로 쓰는 이유</h2>
+<p>계약서, 영수증, 차용증 같은 문서에는 금액을 숫자와 함께 한글이나 한자로 적는 경우가 많아요. 숫자는 0 하나를 덧붙이거나 고치기 쉽지만, 한글로 ‘일금 일백이십삼만사천오백원정’처럼 쓰면 고치기 어렵기 때문이에요. ‘일금’은 ‘돈 얼마’라는 뜻이고, 끝의 ‘정(整)’은 ‘그 금액에서 끝’이라는 뜻이에요.</p>
+<h2>갖은자란</h2>
+<p>갖은자는 一, 二, 三처럼 획이 적어 고치기 쉬운 한자 대신 쓰는 복잡한 한자예요. 壹(일), 貳(이), 參(삼), 肆(사), 伍(오), 陸(육), 柒(칠), 捌(팔), 玖(구), 拾(십)처럼 써요. 一에 획을 더해 二나 三으로 바꾸는 일을 막으려는 것이에요. 백·천은 佰·仟 대신 百·阡을 쓰기도 해요.</p>
+<h2>한글로 수를 쓸 때 띄어쓰기</h2>
+<p>한글 맞춤법에서는 수를 한글로 적을 때 ‘만’ 단위로 띄어 써요. 예를 들어 12억 3456만 7898은 ‘십이억 삼천사백오십육만 칠천팔백구십팔’로 써요. 다만 계약서처럼 고치지 못하게 하려는 문서에서는 붙여 쓰는 경우가 많아요. 일반 읽기에서는 ‘백’, ‘천’ 앞의 ‘일’을 빼고 읽지만, 계약서용에는 ‘일백’, ‘일천’처럼 ‘일’을 넣어 빈틈을 없애요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>‘일금 원정’은 어떻게 쓰나요?</summary><p>‘일금’ 다음에 금액을 한글로 붙여 쓰고 끝에 ‘원정’을 붙여요. 예: 일금 삼백오십만원정. 괄호에 숫자(₩3,500,000)를 함께 적으면 더 분명해요.</p></details><details><summary>10000은 ‘만’인가요, ‘일만’인가요?</summary><p>읽을 때는 ‘만’이라고 하지만, 계약서용 표기에서는 고쳐 쓰지 못하게 ‘일만’으로 적어요. 두 가지를 모두 보여 드려요.</p></details><details><summary>수표에 쓰는 금액 표기는요?</summary><p>은행·기관마다 정한 양식이 있을 수 있어요. 여기 결과는 흔히 쓰는 표기를 보여 드리는 것이니, 중요한 서류는 받는 곳의 안내를 함께 확인하세요.</p></details><details><summary>얼마까지 바꿀 수 있나요?</summary><p>9999경(10의 20제곱 바로 아래)까지 바꿀 수 있어요. 소수는 지원하지 않아요.</p></details></section>
+  <footer>한글 수 띄어쓰기는 한글 맞춤법 제44항(만 단위로 띄어 씀)을 따랐어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const D={ko:['','일','이','삼','사','오','육','칠','팔','구'],hj:['','一','二','三','四','五','六','七','八','九'],gj:['','壹','貳','參','肆','伍','陸','柒','捌','玖']};
+const S={ko:['','십','백','천'],hj:['','十','百','千'],gj:['','拾','佰','仟']};
+const B={ko:['','만','억','조','경'],hj:['','萬','億','兆','京'],gj:['','萬','億','兆','京']};
+function clean(s){ return String(s).replace(/[,\s₩원]/g,''); }
+function grp(n,t,one){ // n: 0~9999, one: 십백천 앞 '일' 쓰기
+  let out=''; const ds=String(n).padStart(4,'0'); for(let i=0;i<4;i++){ const d=+ds[i], p=3-i; if(!d) continue; out+=(d===1&&p>0&&!one?'':D[t][d])+S[t][p]; } return out; }
+function conv(str,t,one,sp){ str=clean(str); if(!/^\d+$/.test(str)) return null; let n=BigInt(str); if(n===0n) return t==='ko'?'영':'零';
+  const g=[]; while(n>0n){ g.push(Number(n%10000n)); n/=10000n; } if(g.length>B.ko.length) return null;
+  const parts=[]; for(let k=g.length-1;k>=0;k--){ if(!g[k]) continue; let w=grp(g[k],t,one); if(k===1&&g[k]===1&&!one) w=''; parts.push(w+B[t][k]); }
+  return parts.join(sp?' ':''); }
+function mixed(str){ str=clean(str); let n=BigInt(str); const g=[]; while(n>0n){ g.push(Number(n%10000n)); n/=10000n; } const p=[]; for(let k=g.length-1;k>=0;k--) if(g[k]) p.push(g[k].toLocaleString('ko-KR')+B.ko[k]); return p.join(' ')||'0'; }
+function itemHTML(label,v){ return `<div class="it"><small>${label}</small><div class="v">${v}</div><div class="bt"><button data-copy>복사</button></div></div>`; }
+function render(){ const s=clean($('num').value); if(!s){ $('out').innerHTML=''; return; }
+  if(!/^\d+$/.test(s)||conv(s,'ko')===null){ $('out').innerHTML='<p class="note">0 이상의 정수만 넣어 주세요(9999경까지).</p>'; return; }
+  const won=BigInt(s).toLocaleString('ko-KR');
+  $('out').innerHTML=[
+    itemHTML('계약서·영수증용 (일금 ○○원정)', `일금 ${conv(s,'ko',true)}원정 (₩${won})`),
+    itemHTML('한글로 읽기 (띄어 쓰기)', conv(s,'ko',false,true)+' 원'),
+    itemHTML('숫자+한글 섞어 쓰기', mixed(s)+'원'),
+    itemHTML('한자', conv(s,'hj',true)+'원'),
+    itemHTML('갖은자 (고쳐 쓰기 어려운 한자)', `金 ${conv(s,'gj',true)}원整`)
+  ].join(''); }
+// 한글·한자 → 숫자
+const DV={'영':0,'공':0,'零':0,'〇':0,'일':1,'이':2,'삼':3,'사':4,'오':5,'육':6,'륙':6,'칠':7,'팔':8,'구':9,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'壹':1,'貳':2,'參':3,'肆':4,'伍':5,'陸':6,'柒':7,'捌':8,'玖':9,'弌':1,'貮':2,'参':3};
+const SV={'십':10n,'백':100n,'천':1000n,'十':10n,'百':100n,'千':1000n,'拾':10n,'佰':100n,'仟':1000n,'阡':1000n};
+const BV={'만':10n**4n,'억':10n**8n,'조':10n**12n,'경':10n**16n,'萬':10n**4n,'億':10n**8n,'兆':10n**12n,'京':10n**16n};
+function parseKr(t){ t=String(t).replace(/^\s*(일금|一金|金|금)\s*/,'').replace(/(원정|원整|원|정|整|圓)\s*$/,'').replace(/[\s,₩]/g,''); if(!t) return null;
+  let total=0n, sec=0n, cur=null, num='';
+  const flush=()=>{ if(num){ cur=BigInt(num); num=''; } };
+  for(const ch of t){
+    if(/\d/.test(ch)){ num+=ch; continue; }
+    flush();
+    if(ch in DV){ cur=BigInt(DV[ch]); }
+    else if(SV[ch]){ sec+=(cur===null?1n:cur)*SV[ch]; cur=null; }
+    else if(BV[ch]){ if(cur!==null) sec+=cur; total+=(sec===0n?1n:sec)*BV[ch]; sec=0n; cur=null; }
+    else return null; }
+  flush(); if(cur!==null) sec+=cur; return (total+sec).toString(); }
+function render2(){ const r=parseKr($('kr').value); $('out2').innerHTML=r!==null?itemHTML('숫자',BigInt(r).toLocaleString('ko-KR'))+itemHTML('숫자(쉼표 없이)',r):'<p class="note">한글 숫자(일·이·삼…, 십·백·천, 만·억·조), 한자, 갖은자, 아라비아 숫자를 섞어 쓸 수 있어요.</p>'; }
+$('num').oninput=render; $('kr').oninput=render2;
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ $('num').value=b.dataset.ex; render(); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-copy]'); if(!b) return; const v=b.closest('.it').querySelector('.v').textContent; navigator.clipboard?.writeText(v).then(()=>{ b.textContent='복사됨'; setTimeout(()=>b.textContent='복사',1200); }).catch(()=>{}); });
+render(); render2();
+window.__kn={conv,mixed,parseKr};
+</script>
+
+</body>
+</html>

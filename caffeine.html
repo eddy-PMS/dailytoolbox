@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>카페인 계산기 — 하루 카페인 섭취량·반감기로 잠들 때 남은 양</title>
+<meta name="description" content="카페인 계산기로 오늘 마신 커피·에너지음료·녹차의 카페인을 더해 식약처 하루 최대 권고량(성인 400mg, 임산부 300mg, 어린이·청소년 체중 1kg당 2.5mg)과 비교해 보세요. 카페인 반감기로 잠들 때 몸에 남은 양도 어림해 드려요.">
+<meta name="keywords" content="카페인 계산기, 카페인 반감기, 카페인 섭취량, 하루 카페인 권장량, 커피 카페인 함량, 아메리카노 카페인, 에너지음료 카페인, 임산부 카페인">
+<link rel="canonical" href="https://dailyfreetoolbox.com/caffeine">
+<meta property="og:type" content="website">
+<meta property="og:title" content="카페인 계산기 — 하루 카페인 섭취량·반감기로 잠들 때 남은 양">
+<meta property="og:description" content="카페인 계산기로 오늘 마신 커피·에너지음료·녹차의 카페인을 더해 식약처 하루 최대 권고량(성인 400mg, 임산부 300mg, 어린이·청소년 체중 1kg당 2.5mg)과 비교해 보세요. 카페인 반감기로 잠들 때 몸에 남은 양도 어림해 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/caffeine">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-caffeine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "카페인 계산기", "url": "https://dailyfreetoolbox.com/caffeine", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "카페인 계산기로 오늘 마신 커피·에너지음료·녹차의 카페인을 더해 식약처 하루 최대 권고량(성인 400mg, 임산부 300mg, 어린이·청소년 체중 1kg당 2.5mg)과 비교해 보세요. 카페인 반감기로 잠들 때 몸에 남은 양도 어림해 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#795548; --accent-deep:#5d4037; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.dl{list-style:none;margin:10px 0 0;padding:0}
+.dl li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f1f4;font-size:14px}
+.dl li span{flex:1;min-width:0;word-break:keep-all}
+.dl li b{font-variant-numeric:tabular-nums}
+.dl li button{border:none;background:#f3eeee;border-radius:6px;min-width:36px;min-height:36px;cursor:pointer;font-size:15px}
+.gauge{height:16px;border-radius:8px;background:#f0ebe8;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;background:#4caf50;transition:width .3s}
+.addrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:520px){.addrow{grid-template-columns:1fr 1fr}}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "아메리카노 한 잔에 카페인이 얼마나 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "매장과 크기마다 달라요. 식약처 웹진 예시로 커피 전문점 아이스 아메리카노 톨 사이즈는 150mg이었어요. 정확한 값은 매장 안내를 확인하세요."}}, {"@type": "Question", "name": "임산부는 하루에 커피 몇 잔까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "식약처 권고량은 임산부 하루 300mg 이하예요. 잔 수는 커피 종류에 따라 다르니 이 계산기에 넣어 합계를 확인하고, 담당 의사와 상의하세요."}}, {"@type": "Question", "name": "디카페인도 계산해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "디카페인에도 카페인이 조금 남아 있어요. 식약처 예시로 디카페인 아메리카노 톨 사이즈는 10mg이었어요."}}, {"@type": "Question", "name": "기록이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 날짜로 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 날짜가 바뀌면 새로 시작해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#795548"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>카페인 계산기</nav>
+  <h1><img class="h1ic" src="/icons/caffeine.webp" width="32" height="32" alt="">카페인 계산기 · 하루 섭취량·반감기 계산</h1>
+  <p class="sub">마신 음료와 시각을 넣으면 하루 합계와 잠들 때 남은 양을 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">함량은 식약처 자료의 <b>대표값</b>이라 제품·매장·크기에 따라 많이 달라요. 이 계산은 <b>참고용</b>이며, 카페인에 민감하거나 임신·질환이 있으면 의사·약사와 상의하세요.</div>
+  <div class="card"><h2>나에 대해</h2>
+    <div class="grid2">
+      <div class="field"><label for="grp">대상</label><select id="grp"><option value="adult">성인</option><option value="preg">임산부</option><option value="kid">어린이·청소년</option></select></div>
+      <div class="field"><label for="kg">몸무게 (kg)</label><input type="number" id="kg" value="60" min="10" max="200"></div>
+    </div>
+  </div>
+  <div class="card"><h2>오늘 마신 것</h2>
+    <div class="field"><label for="dr">음료</label><select id="dr"></select></div>
+    <div class="addrow">
+      <div class="field hide" id="cmgBox"><label for="cmg">카페인 (mg)</label><input type="number" id="cmg" value="100" min="0" max="1000"></div>
+      <div class="field"><label for="qty">개수</label><input type="number" id="qty" value="1" min="0.5" max="10" step="0.5"></div>
+      <div class="field"><label for="at">마신 시각</label><input type="time" id="at"></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="add">추가</button><button class="btn-ghost" id="clr">모두 지우기</button></div>
+    <ul class="dl" id="list"></ul>
+  </div>
+  <div class="card"><h2>결과</h2>
+    <div class="big2" id="tot"></div>
+    <div class="gauge"><i id="gi"></i></div>
+    <p class="note" id="lim"></p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label for="bed">잠드는 시각</label><input type="time" id="bed" value="23:00"></div>
+      <div class="field"><label for="hl">반감기 가정 (시간)</label><input type="number" id="hl" value="5" min="1" max="12" step="0.5"></div>
+    </div>
+    <div class="big2" id="rem"></div>
+    <p class="note">반감기는 몸속 카페인이 절반으로 줄어드는 시간이에요. 나이·임신·흡연·약 등에 따라 사람마다 크게 달라서, 기본값 5시간은 계산을 위한 <b>가정값</b>이에요. 직접 바꿔 볼 수 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/body-fat"><img class="sic" src="/icons/body-fat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체지방률 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>하루 카페인, 얼마까지 괜찮을까요</h2>
+<p>식품의약품안전처는 카페인 <b>최대 일일 섭취 권고량</b>을 성인 400mg 이하, 임산부 300mg 이하, 어린이·청소년은 체중 1kg당 2.5mg 이하로 정하고 있어요. 체중 50kg 청소년이라면 하루 125mg 이하예요. 권고량 안이라도 가슴 두근거림, 두통, 잠이 안 오는 증상이 있으면 줄이는 게 좋아요. (확인일 2026-12-25 · 출처: 식품의약품안전처)</p>
+<h2>음료별 카페인 대표값</h2>
+<table><thead><tr><th>음료</th><th class="r">카페인</th><th>자료</th></tr></thead><tbody><tr><td>커피전문점 아이스 아메리카노 (톨 사이즈 예)</td><td class="r">150mg</td><td>식약처 2024</td></tr><tr><td>전문점 커피 400mL</td><td class="r">132mg</td><td>식약처 가이드라인</td></tr><tr><td>커피음료 캔·병 250mL</td><td class="r">103mg</td><td>식약처 가이드라인</td></tr><tr><td>에너지음료 250mL</td><td class="r">80mg</td><td>식약처 가이드라인</td></tr><tr><td>커피믹스 1봉 (12g)</td><td class="r">56mg</td><td>식약처 가이드라인</td></tr><tr><td>커피우유 200mL</td><td class="r">47mg</td><td>식약처 가이드라인</td></tr><tr><td>녹차 티백 1개</td><td class="r">22mg</td><td>식약처 가이드라인</td></tr><tr><td>디카페인 아메리카노 (톨 사이즈 예)</td><td class="r">10mg</td><td>식약처 2024</td></tr></tbody></table>
+<p>‘식약처 가이드라인’ 값은 질병관리청 국가건강정보포털이 식약처 카페인 섭취 가이드라인을 인용해 소개한 수치이고, ‘식약처 2024’는 식약처 웹진(2024년 6월)의 커피 전문점 톨 사이즈 예시예요. 같은 아메리카노라도 매장과 크기에 따라 몇 배까지 차이가 나니, 제품 표시나 매장 안내가 있으면 그 값을 ‘직접 입력’으로 넣으세요. 콜라·홍차·초콜릿·감기약 등도 직접 입력으로 넣을 수 있어요. (확인일 2026-12-25)</p>
+<h2>반감기로 잠들 때 남은 양 어림하기</h2>
+<p>몸에 들어온 카페인은 시간이 지나며 조금씩 줄어요. 절반으로 줄어드는 시간을 반감기라고 하고, 이 계산기는 ‘남은 양 = 마신 양 × 0.5^(지난 시간 ÷ 반감기)’로 음료마다 더해요. 예를 들어 오후 3시에 150mg을 마시고 반감기를 5시간으로 두면, 밤 11시(8시간 뒤)에는 약 49mg이 남아요. 반감기는 사람마다 크게 달라서 결과는 어림값으로만 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>아메리카노 한 잔에 카페인이 얼마나 있나요?</summary><p>매장과 크기마다 달라요. 식약처 웹진 예시로 커피 전문점 아이스 아메리카노 톨 사이즈는 150mg이었어요. 정확한 값은 매장 안내를 확인하세요.</p></details><details><summary>임산부는 하루에 커피 몇 잔까지 되나요?</summary><p>식약처 권고량은 임산부 하루 300mg 이하예요. 잔 수는 커피 종류에 따라 다르니 이 계산기에 넣어 합계를 확인하고, 담당 의사와 상의하세요.</p></details><details><summary>디카페인도 계산해야 하나요?</summary><p>디카페인에도 카페인이 조금 남아 있어요. 식약처 예시로 디카페인 아메리카노 톨 사이즈는 10mg이었어요.</p></details><details><summary>기록이 저장되나요?</summary><p>오늘 날짜로 이 기기 브라우저에만 저장되고 서버로 보내지 않아요. 날짜가 바뀌면 새로 시작해요.</p></details></section>
+  <footer>권고량 출처: 식품의약품안전처 · 음료 함량: 식약처 카페인 섭취 가이드라인(질병관리청 국가건강정보포털 인용)·식약처 웹진 2024-06 · 확인일 2026-12-25<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+function copyText(t){ const done=()=>toast('복사했어요: '+(t.length>24?t.slice(0,24)+'…':t));
+  if(navigator.clipboard&&window.isSecureContext){ return navigator.clipboard.writeText(t).then(done).catch(()=>fb()); } fb();
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');} ta.remove(); } }
+
+const DR=[["커피전문점 아이스 아메리카노 (톨 사이즈 예)", 150, "식약처 2024"], ["전문점 커피 400mL", 132, "식약처 가이드라인"], ["커피음료 캔·병 250mL", 103, "식약처 가이드라인"], ["에너지음료 250mL", 80, "식약처 가이드라인"], ["커피믹스 1봉 (12g)", 56, "식약처 가이드라인"], ["커피우유 200mL", 47, "식약처 가이드라인"], ["녹차 티백 1개", 22, "식약처 가이드라인"], ["디카페인 아메리카노 (톨 사이즈 예)", 10, "식약처 2024"]];
+const KEY='caffeine_'+new Date().toISOString().slice(0,10);
+let list=[]; try{ list=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){}
+DR.forEach((d,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=`${d[0]} · ${d[1]}mg`; $('dr').appendChild(o); });
+{ const o=document.createElement('option'); o.value='c'; o.textContent='직접 입력 (콜라·홍차·약 등)'; $('dr').appendChild(o); }
+const pad=n=>String(n).padStart(2,'0'); const now=new Date(); $('at').value=pad(now.getHours())+':'+pad(now.getMinutes());
+const toMin=s=>{ const [h,m]=(s||'0:0').split(':').map(Number); return h*60+m; };
+function limit(g,kg){ return g==='adult'?400:g==='preg'?300:Math.round(2.5*kg*10)/10; }
+function remain(items,bed,hl){ if(!items.length) return 0; const first=Math.min(...items.map(x=>x.t)); const b=bed<first?bed+1440:bed;
+  return items.reduce((s,x)=>{ const dt=(b-x.t)/60; return dt<0?s:s+x.mg*Math.pow(0.5,dt/hl); },0); }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){} }
+function render(){ const L=$('list'); L.innerHTML=''; list.slice().sort((a,b)=>a.t-b.t).forEach(x=>{ const li=document.createElement('li'); const s=document.createElement('span'); s.textContent=`${pad(Math.floor(x.t/60))}:${pad(x.t%60)} ${x.name}`; const b=document.createElement('b'); b.textContent=Math.round(x.mg)+'mg'; const del=document.createElement('button'); del.type='button'; del.textContent='✕'; del.setAttribute('aria-label','지우기'); del.onclick=()=>{ list=list.filter(y=>y!==x); save(); render(); }; li.append(s,b,del); L.appendChild(li); });
+  if(!list.length) L.innerHTML='<li><span class="note">아직 없어요. 음료를 골라 추가해 보세요.</span></li>';
+  const g=$('grp').value, kg=+$('kg').value||60, lim=limit(g,kg), tot=list.reduce((s,x)=>s+x.mg,0), pct=tot/lim*100;
+  $('tot').textContent=`오늘 합계 ${Math.round(tot)}mg · 권고량의 ${Math.round(pct)}%`;
+  const gi=$('gi'); gi.style.width=Math.min(100,pct)+'%'; gi.style.background=pct>100?'#e53935':pct>75?'#fb8c00':'#4caf50';
+  const gname={adult:'성인',preg:'임산부',kid:`어린이·청소년 (${kg}kg × 2.5mg)`}[g];
+  $('lim').innerHTML=`${gname} 하루 최대 권고량 <b>${lim}mg</b> 이하 (식약처). `+(pct>100?'<b class="bad">권고량을 넘었어요. 오늘은 카페인을 그만 드세요.</b>':`앞으로 약 ${Math.max(0,Math.round(lim-tot))}mg 남았어요.`);
+  const r=remain(list,toMin($('bed').value),+$('hl').value||5);
+  $('rem').textContent=list.length?`잠들 때 몸에 남은 양 약 ${Math.round(r)}mg`:'';
+  window.__cfLast={tot,lim,r}; }
+$('dr').onchange=()=>$('cmgBox').classList.toggle('hide',$('dr').value!=='c');
+$('add').onclick=()=>{ const v=$('dr').value, q=Math.max(0.5,+$('qty').value||1); let name,mg;
+  if(v==='c'){ mg=Math.max(0,+$('cmg').value||0); name=`직접 입력 ${mg}mg`; } else { name=DR[v][0]; mg=DR[v][1]; }
+  if(q!==1) name+=` ×${q}`; list.push({name,mg:mg*q,t:toMin($('at').value)}); save(); render(); if(typeof gtag==='function') gtag('event','caffeine_add'); };
+$('clr').onclick=()=>{ list=[]; save(); render(); };
+['grp','kg','bed','hl'].forEach(id=>$(id).addEventListener('input',render));
+render();
+window.__cf={limit,remain,list:()=>list,DR};
+</script>
+
+</body>
+</html>

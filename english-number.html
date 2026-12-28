@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>영어 숫자 읽기 — 숫자 영어 변환, 서수·연도·소수·큰 수 읽는 법</title>
+<meta name="description" content="영어 숫자 읽기 도구에 숫자를 넣으면 영어 읽기(기수), 서수, 연도 읽기, 소수, 분수, 금액까지 한 번에 보여 줘요. million·billion 같은 큰 수와 만·억 단위도 바꿔 주고, 영어로 쓴 숫자를 숫자로 되돌릴 수도 있어요.">
+<meta name="keywords" content="영어 숫자 읽기, 숫자 영어 변환, 영어 숫자, 서수 영어, 연도 영어 읽기, 소수 영어 읽기, million billion, 큰 수 영어">
+<link rel="canonical" href="https://dailyfreetoolbox.com/english-number">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영어 숫자 읽기 — 숫자 영어 변환, 서수·연도·소수·큰 수 읽는 법">
+<meta property="og:description" content="영어 숫자 읽기 도구에 숫자를 넣으면 영어 읽기(기수), 서수, 연도 읽기, 소수, 분수, 금액까지 한 번에 보여 줘요. million·billion 같은 큰 수와 만·억 단위도 바꿔 주고, 영어로 쓴 숫자를 숫자로 되돌릴 수도 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/english-number">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-english-number.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "영어 숫자 읽기", "url": "https://dailyfreetoolbox.com/english-number", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "영어 숫자 읽기 도구에 숫자를 넣으면 영어 읽기(기수), 서수, 연도 읽기, 소수, 분수, 금액까지 한 번에 보여 줘요. million·billion 같은 큰 수와 만·억 단위도 바꿔 주고, 영어로 쓴 숫자를 숫자로 되돌릴 수도 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e6fd8; --accent-deep:#1f4fa3; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+.out{display:grid;gap:8px;margin-top:12px}
+.out .it{border:1px solid #e3e7ee;border-radius:10px;padding:10px 12px;background:#fff}
+.out .it small{display:block;color:var(--ink-soft);font-size:13px;margin-bottom:2px}
+.out .it .v{font-size:18px;word-break:break-word;line-height:1.5}
+.out .it .bt{display:flex;gap:6px;margin-top:6px}
+.out .it .bt button{border:1px solid #d8dde6;background:#f6f8fb;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:inherit;color:inherit}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tbl td,.tbl th{border-bottom:1px solid #eef0f4;padding:6px 4px;text-align:left;word-break:keep-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "hundred 뒤에 and를 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "미국에서는 보통 넣지 않고(one hundred twenty), 영국에서는 넣어요(one hundred and twenty). ‘영국식’ 칸을 누르면 and를 넣은 읽기로 바꿔 보여 드려요."}}, {"@type": "Question", "name": "2026년은 어떻게 읽나요?", "acceptedAnswer": {"@type": "Answer", "text": "twenty twenty-six가 가장 흔하고, two thousand twenty-six라고도 해요. 두 가지 다 보여 드려요."}}, {"@type": "Question", "name": "억, 조 같은 단위도 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 3억 5천만, 12조처럼 넣으면 숫자로 바꾼 뒤 영어로 읽어 드려요."}}, {"@type": "Question", "name": "발음도 들을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "🔊 듣기를 누르면 브라우저에 들어 있는 영어 음성으로 읽어 줘요. 기기마다 목소리가 다를 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e6fd8"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>영어 숫자 읽기</nav>
+  <h1><img class="h1ic" src="/icons/english-number.webp" width="32" height="32" alt="">영어 숫자 읽기 · 숫자를 영어로 바꾸기</h1>
+  <p class="sub">숫자를 넣으면 여러 가지 읽는 법을 바로 보여 줘요. 🔊로 발음도 들을 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="num">숫자</label><input id="num" inputmode="decimal" value="2026" placeholder="예: 1,234,567 · 3.14 · 3/4 · 3억 5천만"></div>
+    <div class="btn-row"><button class="btn-ghost" data-ex="21">21</button><button class="btn-ghost" data-ex="1999">1999</button><button class="btn-ghost" data-ex="1500000">1,500,000</button><button class="btn-ghost" data-ex="3.75">3.75</button><button class="btn-ghost" data-ex="2/3">2/3</button></div>
+    <label class="note"><input type="checkbox" id="uk"> 영국식으로 hundred 뒤에 and 넣기</label>
+    <div class="out" id="out"></div>
+  </div>
+  <div class="card">
+    <div class="field"><label for="en">영어로 쓴 숫자 → 숫자</label><input id="en" value="two million three hundred thousand" placeholder="예: forty-two, twenty-first, three point five"></div>
+    <div class="out" id="out2"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/irregular-verbs"><img class="sic" src="/icons/irregular-verbs.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>불규칙동사 표·퀴즈</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/tts"><img class="sic" src="/icons/tts.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>발음 듣기</span></a><a href="/spelling-quiz"><img class="sic" src="/icons/spelling-quiz.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스펠링 퀴즈</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>큰 수 영어로 읽는 법</h2>
+<p>영어는 세 자리마다 단위가 바뀌어요. 1,000은 thousand, 1,000,000은 million, 1,000,000,000은 billion, 1조는 trillion이에요. 쉼표 사이 세 자리를 먼저 읽고 단위를 붙이면 돼요. 예를 들어 2,345,678은 two million three hundred forty-five thousand six hundred seventy-eight이에요.</p>
+<table class="tbl"><tr><th>우리말</th><th>숫자</th><th>영어</th></tr><tr><td>만</td><td>10,000</td><td>ten thousand</td></tr><tr><td>십만</td><td>100,000</td><td>one hundred thousand</td></tr><tr><td>백만</td><td>1,000,000</td><td>one million</td></tr><tr><td>천만</td><td>10,000,000</td><td>ten million</td></tr><tr><td>억</td><td>100,000,000</td><td>one hundred million</td></tr><tr><td>십억</td><td>1,000,000,000</td><td>one billion</td></tr><tr><td>조</td><td>1,000,000,000,000</td><td>one trillion</td></tr></table>
+<h2>서수와 연도 읽기</h2>
+<p>서수는 순서를 나타내요. first(1st), second(2nd), third(3rd) 다음부터는 대부분 숫자 뒤에 -th를 붙여요. twenty처럼 y로 끝나면 twentieth로 바뀌어요. 연도는 보통 두 자리씩 끊어 읽어요. 1999년은 nineteen ninety-nine, 1905년은 nineteen oh five, 2005년은 two thousand five, 2026년은 twenty twenty-six 또는 two thousand twenty-six라고 해요.</p>
+<h2>소수·분수·금액</h2>
+<p>소수점은 point라고 읽고 뒤의 숫자는 하나씩 읽어요(3.14 → three point one four). 분수는 분자를 기수로, 분모를 서수로 읽어요(2/3 → two thirds). 1/2은 a half, 1/4은 a quarter예요. 금액 12.50달러는 twelve dollars and fifty cents라고 읽어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>hundred 뒤에 and를 넣어야 하나요?</summary><p>미국에서는 보통 넣지 않고(one hundred twenty), 영국에서는 넣어요(one hundred and twenty). ‘영국식’ 칸을 누르면 and를 넣은 읽기로 바꿔 보여 드려요.</p></details><details><summary>2026년은 어떻게 읽나요?</summary><p>twenty twenty-six가 가장 흔하고, two thousand twenty-six라고도 해요. 두 가지 다 보여 드려요.</p></details><details><summary>억, 조 같은 단위도 넣을 수 있나요?</summary><p>네. 3억 5천만, 12조처럼 넣으면 숫자로 바꾼 뒤 영어로 읽어 드려요.</p></details><details><summary>발음도 들을 수 있나요?</summary><p>🔊 듣기를 누르면 브라우저에 들어 있는 영어 음성으로 읽어 줘요. 기기마다 목소리가 다를 수 있어요.</p></details></section>
+  <footer>읽는 법은 미국 영어 기준이고, 영국식은 칸을 눌러 바꿀 수 있어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const SCALES=['','thousand','million','billion','trillion','quadrillion'];
+let UK=false;
+function u100(n){ return n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:''); }
+function u1000(n,andOK){ const h=Math.floor(n/100), r=n%100; const p=[]; if(h) p.push(ONES[h]+' hundred'); if(r) p.push((h&&UK?'and ':'')+u100(r)); else if(!h) p.push('zero'); return p.join(' '); }
+function cardInt(s){ // s: 숫자 문자열(BigInt)
+  let n=BigInt(s); if(n===0n) return 'zero'; const parts=[]; let i=0; const groups=[];
+  while(n>0n){ groups.push(Number(n%1000n)); n/=1000n; }
+  if(groups.length>SCALES.length) return null;
+  for(let k=groups.length-1;k>=0;k--){ const g=groups[k]; if(!g) continue; let w=u1000(g); if(UK&&k===0&&g<100&&groups.length>1) w='and '+w; parts.push(w+(SCALES[k]?' '+SCALES[k]:'')); }
+  return parts.join(' '); }
+function cardinal(str){ str=String(str).replace(/,/g,'').trim(); const m=str.match(/^(-)?(\d+)(?:\.(\d+))?$/); if(!m) return null;
+  let w=cardInt(m[2]); if(w===null) return null; if(m[3]!==undefined) w+=' point '+m[3].split('').map(d=>ONES[+d]).join(' '); return (m[1]?'minus ':'')+w; }
+function ordWord(w){ const IR={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};
+  const m=w.match(/^(.*?)([a-z]+)$/); const pre=m[1], last=m[2];
+  return pre+(IR[last]||(last.endsWith('y')?last.slice(0,-1)+'ieth':last+'th')); }
+function ordinal(str){ str=String(str).replace(/,/g,''); if(!/^\d+$/.test(str)) return null; const c=cardInt(str); return c===null?null:ordWord(c); }
+function ordAbbr(str){ const n=BigInt(str.replace(/,/g,'')); const t=Number(n%100n), o=Number(n%10n); const suf=(t>=11&&t<=13)?'th':o===1?'st':o===2?'nd':o===3?'rd':'th'; return Number(n).toLocaleString('en-US')+suf; }
+function year(str){ const n=+str; if(!/^\d{1,4}$/.test(str)||n<1) return null; if(n<1000) return cardInt(str);
+  if(n%1000===0) return ONES[n/1000]+' thousand'; if(n>=2000&&n<2010) return 'two thousand '+(UK?'and ':'')+ONES[n%10];
+  const hi=Math.floor(n/100), lo=n%100; if(lo===0) return u100(hi)+' hundred'; return u100(hi)+' '+(lo<10?'oh '+ONES[lo]:u100(lo)); }
+function year2(str){ const n=+str; if(n>=2010&&n<2100) return 'two thousand '+(UK?'and ':'')+u100(n%100); return null; }
+function fraction(str){ const m=String(str).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/); if(!m) return null; const a=+m[1], b=+m[2]; if(!b) return null;
+  const num=cardInt(m[1]); let den; if(b===2) den=a===1?'half':'halves'; else if(b===4) den=a===1?'quarter':'quarters'; else { den=ordinal(m[2]); if(a!==1) den+='s'; }
+  const alt=b===4?` (${num} ${a===1?'fourth':'fourths'})`:''; return (a===1&&(b===2||b===4)?'a '+den+' / one '+den:num+' '+den)+alt; }
+function money(str){ const m=String(str).replace(/,/g,'').match(/^(\d+)(?:\.(\d{1,2}))?$/); if(!m) return null; const d=cardInt(m[1]); const c=m[2]?Number(m[2].padEnd(2,'0')):0;
+  return d+(m[1]==='1'?' dollar':' dollars')+(c?' and '+u100(c)+(c===1?' cent':' cents'):''); }
+// 만·억·조 단위 입력
+function korUnits(s){ if(!/[만억조천백십]/.test(s)) return null; s=s.replace(/[,\s원]/g,''); let total=0n, cur=0n, num='';
+  const SM={'십':10n,'백':100n,'천':1000n}, BG={'만':10000n,'억':100000000n,'조':1000000000000n};
+  let sec=0n;
+  for(const ch of s){ if(/\d/.test(ch)){ num+=ch; continue; }
+    const v=num?BigInt(num):null; num='';
+    if(SM[ch]){ sec+=(v===null?1n:v)*SM[ch]; } else if(BG[ch]){ sec+=(v??0n); total+=(sec||1n)*BG[ch]; sec=0n; } else return null; }
+  if(num) sec+=BigInt(num); return (total+sec).toString(); }
+function render(){ UK=$('uk').checked; let raw=$('num').value.trim(); const out=[]; if(!raw){ $('out').innerHTML=''; return; }
+  const ku=korUnits(raw); let s=ku||raw.replace(/,/g,'');
+  const fr=fraction(s); if(fr){ out.push(itemHTML('분수',fr,'en-US')); $('out').innerHTML=out.join(''); return; }
+  const c=cardinal(s); if(!c){ $('out').innerHTML='<p class="note">숫자, 소수(3.14), 분수(3/4), 만·억 단위(3억 5천만)로 넣어 주세요. 1000조(quadrillion) 단위까지 읽어요.</p>'; return; }
+  if(ku) out.push(itemHTML('숫자로', Number(ku)<=Number.MAX_SAFE_INTEGER?Number(ku).toLocaleString('en-US'):ku));
+  out.push(itemHTML('기수(읽기)',c,'en-US'));
+  if(/^\d+$/.test(s)){ out.push(itemHTML('서수',ordinal(s)+' ('+ordAbbr(s)+')','en-US')); const y=s.length===4?year(s):null; if(y){ out.push(itemHTML('연도로 읽기',y,'en-US')); const y2=year2(s); if(y2) out.push(itemHTML('연도로 읽기(다른 방법)',y2,'en-US')); } }
+  const mo=/\./.test(s)?money(s):null; if(mo) out.push(itemHTML('금액(달러)',mo,'en-US'));
+  if(/^\d+$/.test(s)&&s.length>=5) out.push(itemHTML('쉼표 넣어 쓰기',BigInt(s).toLocaleString('en-US')));
+  $('out').innerHTML=out.join(''); }
+// 영어 → 숫자
+const WV={}; ONES.forEach((w,i)=>WV[w]=i); TENS.forEach((w,i)=>{ if(w) WV[w]=i*10; });
+const ORD={first:'one',second:'two',third:'three',fifth:'five',eighth:'eight',ninth:'nine',twelfth:'twelve'};
+function unOrd(w){ if(ORD[w]) return [ORD[w],1]; if(/ieth$/.test(w)) return [w.replace(/ieth$/,'y'),1]; if(/th$/.test(w)&&!WV[w]) { const b=w.slice(0,-2); if(WV[b]!==undefined||b==='hundred'||SCALES.includes(b)) return [b,1]; } return [w,0]; }
+function parseEn(t){ t=t.toLowerCase().replace(/-/g,' ').replace(/,/g,' ').replace(/\band\b/g,' ').trim(); if(!t) return null;
+  let words=t.split(/\s+/), neg=false, total=0n, cur=0n, dec='', isOrd=false, inDec=false, any=false;
+  if(words[0]==='minus'||words[0]==='negative'){ neg=true; words.shift(); }
+  for(let w of words){ let o; [w,o]=unOrd(w); if(o) isOrd=true;
+    if(w==='a'){ cur+=1n; any=true; continue; }
+    if(w==='point'){ inDec=true; continue; }
+    if(inDec){ if(WV[w]===undefined||WV[w]>9) { if(w==='oh') { dec+='0'; continue; } return null; } dec+=WV[w]; continue; }
+    if(WV[w]!==undefined){ cur+=BigInt(WV[w]); any=true; }
+    else if(w==='oh'){ any=true; }
+    else if(w==='hundred'){ cur=(cur||1n)*100n; any=true; }
+    else if(SCALES.includes(w)&&w){ total+=(cur||1n)*(1000n**BigInt(SCALES.indexOf(w))); cur=0n; any=true; }
+    else return null; }
+  if(!any) return null; const n=(total+cur); return {n:(neg?'-':'')+n.toLocaleString('en-US')+(dec?'.'+dec:''), ord:isOrd}; }
+function render2(){ const r=parseEn($('en').value); $('out2').innerHTML=r?itemHTML(r.ord?'숫자(서수)':'숫자',r.n):'<p class="note">영어 숫자 낱말만 넣어 주세요. 예: one hundred twenty-three, twenty-first, three point one four</p>'; }
+$('num').oninput=render; $('uk').onchange=render; $('en').oninput=render2;
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ $('num').value=b.dataset.ex; render(); });
+render(); render2();
+
+function itemHTML(label,v,lang){ return `<div class="it"><small>${label}</small><div class="v">${v}</div><div class="bt"><button data-copy>복사</button>${lang?`<button data-say="${lang}">🔊 듣기</button>`:''}</div></div>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const v=b.closest('.it')?.querySelector('.v')?.textContent; if(!v) return;
+  if(b.hasAttribute('data-copy')){ navigator.clipboard?.writeText(v).then(()=>{ b.textContent='복사됨'; setTimeout(()=>b.textContent='복사',1200); }).catch(()=>{}); }
+  if(b.dataset.say&&window.speechSynthesis){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(v); u.lang=b.dataset.say; u.rate=.9; speechSynthesis.speak(u); } });
+
+window.__en={cardinal,ordinal,year,year2,fraction,money,parseEn,korUnits,setUK:v=>UK=v};
+</script>
+
+</body>
+</html>

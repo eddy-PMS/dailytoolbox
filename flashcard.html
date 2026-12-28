@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>플래시카드 만들기 — 단어 카드 만들고 뒤집어 외우기, 무료 낱말 카드</title>
+<meta name="description" content="플래시카드를 직접 만들어 단어를 외워 보세요. 앞면과 뒷면을 한 줄씩 붙여 넣으면 낱말 카드가 만들어지고, 카드를 뒤집으며 알았음·몰랐음을 눌러 모르는 카드만 다시 볼 수 있어요.">
+<meta name="keywords" content="플래시카드, 플래시카드 만들기, 낱말 카드, 단어 카드, 단어 암기, 암기 카드, 영단어 외우기, 단어장 만들기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/flashcard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="플래시카드 만들기 — 단어 카드 만들고 뒤집어 외우기, 무료 낱말 카드">
+<meta property="og:description" content="플래시카드를 직접 만들어 단어를 외워 보세요. 앞면과 뒷면을 한 줄씩 붙여 넣으면 낱말 카드가 만들어지고, 카드를 뒤집으며 알았음·몰랐음을 눌러 모르는 카드만 다시 볼 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/flashcard">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-flashcard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "낱말 카드 만들기", "url": "https://dailyfreetoolbox.com/flashcard", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "플래시카드를 직접 만들어 단어를 외워 보세요. 앞면과 뒷면을 한 줄씩 붙여 넣으면 낱말 카드가 만들어지고, 카드를 뒤집으며 알았음·몰랐음을 눌러 모르는 카드만 다시 볼 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d9822b; --accent-deep:#a9621c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+.setbar{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end}
+.setbar .btn-ghost{white-space:nowrap}
+textarea#ta{width:100%;min-height:160px;font-size:15px;line-height:1.6;padding:10px;border:1px solid #d8dde6;border-radius:10px;font-family:inherit;box-sizing:border-box}
+.fc{position:relative;min-height:190px;border-radius:16px;border:2px solid #f0d2b0;background:#fff8f0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;user-select:none;margin-top:10px;transition:transform .25s}
+.fc.back{background:#fff;border-color:var(--accent)}
+.fc .tx{font-size:28px;line-height:1.4;word-break:keep-all;white-space:pre-wrap}
+.fc .sd{position:absolute;top:8px;left:12px;font-size:12px;color:var(--ink-soft)}
+.fc.flip{transform:scaleX(.02)}
+.kd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kd button{padding:14px;font-size:17px;border-radius:10px;border:1px solid #d8dde6;cursor:pointer;font-family:inherit;color:inherit}
+#know{background:#e3f5e8;border-color:#3bb273}#dont{background:#ffeceb;border-color:#e0533d}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만든 단어장은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금 쓰는 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아요. 브라우저 기록을 지우면 사라지니, 중요한 목록은 따로 복사해 두세요."}}, {"@type": "Question", "name": "단어장을 여러 개 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. ‘새 단어장’을 눌러 원하는 만큼 만들고, 위 목록에서 골라 공부하면 돼요."}}, {"@type": "Question", "name": "다른 기기로 옮기려면요?", "acceptedAnswer": {"@type": "Answer", "text": "카드 목록 칸의 글을 모두 복사해서 다른 기기의 같은 칸에 붙여 넣고 저장하면 돼요."}}, {"@type": "Question", "name": "키보드로도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "스페이스로 뒤집고, 오른쪽 화살표는 알았음, 왼쪽 화살표는 몰랐음이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d9822b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>낱말 카드 만들기</nav>
+  <h1><img class="h1ic" src="/icons/flashcard.webp" width="32" height="32" alt="">낱말 카드 만들기 · 플래시카드로 외우기</h1>
+  <p class="sub">단어장을 여러 개 만들 수 있어요. 이 기기 브라우저에만 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="setbar">
+      <div class="field"><label for="set">단어장</label><select id="set"></select></div>
+      <button class="btn-ghost" id="new">새 단어장</button><button class="btn-ghost" id="del">삭제</button>
+    </div>
+    <div class="field"><label for="nm">단어장 이름</label><input id="nm" maxlength="30"></div>
+    <div class="field"><label for="ta">카드 목록 — 한 줄에 하나씩 ‘앞면, 뒷면’ (쉼표·탭·하이픈·콜론으로 나눔)</label><textarea id="ta" placeholder="apple, 사과&#10;banana, 바나나"></textarea></div>
+    <div class="btn-row"><button class="btn" id="save">저장</button><span class="note" id="cnt"></span></div>
+  </div>
+  <div class="card">
+    <div class="row3">
+      <label class="note"><input type="checkbox" id="shuf" checked> 순서 섞기</label>
+      <label class="note"><input type="checkbox" id="rev"> 뒷면 먼저 보기</label>
+    </div>
+    <div class="btn-row"><button class="btn" id="go">카드 공부 시작</button></div>
+    <div id="study" class="hide">
+      <div class="note" id="prog"></div>
+      <div class="fc" id="card" tabindex="0"><span class="sd" id="side"></span><div class="tx" id="ctx"></div></div>
+      <p class="note">카드를 누르면 뒤집혀요. 키보드: 스페이스 뒤집기 · → 알았음 · ← 몰랐음</p>
+      <div class="kd"><button id="dont">몰랐음 ✗</button><button id="know">알았음 ✓</button></div>
+    </div>
+    <div id="done" class="hide"><div class="kv" id="sum"></div><div id="wl"></div><div class="btn-row"><button class="btn" id="again">몰랐던 카드만 다시</button><button class="btn-ghost" id="re">전체 다시</button></div></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/wordlist"><img class="sic" src="/icons/wordlist.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단어장 추출기</span></a><a href="/spelling-quiz"><img class="sic" src="/icons/spelling-quiz.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스펠링 퀴즈</span></a><a href="/memory-speed"><img class="sic" src="/icons/memory-speed.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영단어 암기 속도 측정기</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>플래시카드로 외우면 좋은 점</h2>
+<p>플래시카드는 앞면을 보고 뒷면을 떠올린 뒤 뒤집어서 확인하는 방법이에요. 답을 그냥 읽는 것보다 스스로 떠올려 보는 것이 기억에 더 오래 남아요. 알았던 카드는 넘기고 몰랐던 카드만 다시 보면, 같은 시간에 모르는 것을 더 많이 볼 수 있어요.</p>
+<h2>카드 만드는 법</h2>
+<p>한 줄에 카드 하나씩, 앞면과 뒷면을 쉼표(,)로 나눠 적으면 돼요. 엑셀이나 구글 시트에서 두 칸을 복사해 붙여 넣으면 탭으로 나뉘어 그대로 카드가 만들어져요. ‘apple - 사과’, ‘apple: 사과’처럼 하이픈이나 콜론으로 나눠도 돼요. 영단어뿐 아니라 한자, 역사 연도, 용어 정의 등 무엇이든 넣을 수 있어요.</p>
+<h2>공부 순서 추천</h2>
+<p>처음에는 ‘순서 섞기’를 켜고 전체를 한 번 본 뒤, ‘몰랐던 카드만 다시’를 눌러 모르는 카드가 없어질 때까지 반복해 보세요. 익숙해지면 ‘뒷면 먼저 보기’로 뜻을 보고 단어를 떠올리는 연습도 해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>만든 단어장은 어디에 저장되나요?</summary><p>지금 쓰는 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아요. 브라우저 기록을 지우면 사라지니, 중요한 목록은 따로 복사해 두세요.</p></details><details><summary>단어장을 여러 개 만들 수 있나요?</summary><p>네. ‘새 단어장’을 눌러 원하는 만큼 만들고, 위 목록에서 골라 공부하면 돼요.</p></details><details><summary>다른 기기로 옮기려면요?</summary><p>카드 목록 칸의 글을 모두 복사해서 다른 기기의 같은 칸에 붙여 넣고 저장하면 돼요.</p></details><details><summary>키보드로도 쓸 수 있나요?</summary><p>스페이스로 뒤집고, 오른쪽 화살표는 알았음, 왼쪽 화살표는 몰랐음이에요.</p></details></section>
+  <footer>만든 카드는 이 기기 브라우저에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const KEY='dtb_flashcard';
+const SAMPLE={name:'영단어 예시',cards:[['apple','사과'],['library','도서관'],['borrow','빌리다'],['honest','정직한'],['weather','날씨'],['decide','결정하다'],['journey','여행'],['careful','조심하는'],['invite','초대하다'],['enough','충분한']]};
+let DB; try{ DB=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!DB||!Array.isArray(DB.sets)||!DB.sets.length) DB={sets:[SAMPLE],cur:0};
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+function parse(text){ const out=[]; for(let line of text.split(/\r?\n/)){ line=line.trim(); if(!line) continue; let i=-1, sep='';
+    for(const s of ['\t',' - ',' = ',',',':','-']){ const k=line.indexOf(s); if(k>0){ i=k; sep=s; break; } }
+    if(i<0) out.push([line,'']); else out.push([line.slice(0,i).trim(),line.slice(i+sep.length).trim()]); } return out; }
+function cur(){ return DB.sets[DB.cur]; }
+function fill(){ $('set').innerHTML=DB.sets.map((s,i)=>`<option value="${i}">${s.name.replace(/</g,'&lt;')} (${s.cards.length})</option>`).join(''); $('set').value=DB.cur;
+  $('nm').value=cur().name; $('ta').value=cur().cards.map(c=>c[0]+(/[,\-:]/.test(c[0])?'\t':', ')+c[1]).join('\n'); $('cnt').textContent=`카드 ${cur().cards.length}장`; }
+$('set').onchange=()=>{ DB.cur=+$('set').value; save(); fill(); hideStudy(); };
+$('new').onclick=()=>{ DB.sets.push({name:'새 단어장 '+(DB.sets.length+1),cards:[]}); DB.cur=DB.sets.length-1; save(); fill(); hideStudy(); $('ta').focus(); };
+$('del').onclick=()=>{ if(!confirm(`‘${cur().name}’ 단어장을 지울까요?`)) return; DB.sets.splice(DB.cur,1); if(!DB.sets.length) DB.sets.push({name:'새 단어장 1',cards:[]}); DB.cur=0; save(); fill(); hideStudy(); };
+$('save').onclick=()=>{ cur().name=$('nm').value.trim()||cur().name; cur().cards=parse($('ta').value); save(); fill(); $('cnt').textContent=`저장했어요 · 카드 ${cur().cards.length}장`; };
+let S=null;
+function hideStudy(){ $('study').classList.add('hide'); $('done').classList.add('hide'); S=null; }
+function start(list){ if(!list.length){ alert('카드가 없어요. 위에 카드를 넣고 저장해 주세요.'); return; }
+  S={L:$('shuf').checked?shuffle(list.slice()):list.slice(),i:0,know:0,miss:[],back:false,rev:$('rev').checked}; $('study').classList.remove('hide'); $('done').classList.add('hide'); show(); }
+function show(){ const c=S.L[S.i], f=S.rev?c[1]:c[0], b=S.rev?c[0]:c[1];
+  $('ctx').textContent=S.back?(b||'(뒷면 없음)'):f; $('side').textContent=S.back?'뒷면':'앞면'; $('card').classList.toggle('back',S.back);
+  $('prog').textContent=`${S.i+1} / ${S.L.length} · 알았음 ${S.know} · 몰랐음 ${S.miss.length}`; }
+function flip(){ if(!S) return; $('card').classList.add('flip'); setTimeout(()=>{ S.back=!S.back; show(); $('card').classList.remove('flip'); },120); }
+function mark(ok){ if(!S) return; const c=S.L[S.i]; if(ok) S.know++; else S.miss.push(c); S.i++; S.back=false; if(S.i>=S.L.length) finish(); else show(); }
+function finish(){ $('study').classList.add('hide'); $('done').classList.remove('hide'); const n=S.L.length;
+  $('sum').innerHTML=`<div><b>${S.know} / ${n}</b><small>알았음</small></div><div><b>${S.miss.length}</b><small>몰랐음</small></div>`;
+  $('wl').innerHTML=S.miss.length?'<div class="ex"><b>몰랐던 카드</b><br>'+S.miss.map(c=>`${c[0].replace(/</g,'&lt;')} — ${c[1].replace(/</g,'&lt;')}`).join('<br>')+'</div>':'<div class="ex">모두 알았어요! 👏</div>';
+  $('again').classList.toggle('hide',!S.miss.length); if(typeof gtag==='function') gtag('event','flashcard_done',{cards:n}); }
+$('card').onclick=flip; $('know').onclick=()=>mark(true); $('dont').onclick=()=>mark(false);
+$('go').onclick=()=>start(cur().cards); $('re').onclick=()=>start(cur().cards); $('again').onclick=()=>start(S.miss.slice());
+document.addEventListener('keydown',e=>{ if(!S||$('study').classList.contains('hide')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(e.code==='Space'){ e.preventDefault(); flip(); } else if(e.key==='ArrowRight') mark(true); else if(e.key==='ArrowLeft') mark(false); });
+fill();
+window.__fc={parse,db:()=>DB,state:()=>S};
+</script>
+
+</body>
+</html>

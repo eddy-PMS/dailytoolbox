@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>호흡 타이머 — 4-7-8 호흡법·박스 호흡 따라 하기</title>
+<meta name="description" content="호흡 타이머로 4-7-8 호흡법, 박스 호흡(4-4-4-4), 5-5 고른 호흡을 원 애니메이션과 소리에 맞춰 따라 해 보세요. 초를 직접 정하고 횟수를 골라 잠들기 전이나 긴장될 때 쓸 수 있어요.">
+<meta name="keywords" content="호흡법, 478 호흡법, 4-7-8 호흡, 박스 호흡, 호흡 타이머, 복식호흡, 숨쉬기 운동, 명상 호흡, 잠 잘 오는 호흡">
+<link rel="canonical" href="https://dailyfreetoolbox.com/breathing">
+<meta property="og:type" content="website">
+<meta property="og:title" content="호흡 타이머 — 4-7-8 호흡법·박스 호흡 따라 하기">
+<meta property="og:description" content="호흡 타이머로 4-7-8 호흡법, 박스 호흡(4-4-4-4), 5-5 고른 호흡을 원 애니메이션과 소리에 맞춰 따라 해 보세요. 초를 직접 정하고 횟수를 골라 잠들기 전이나 긴장될 때 쓸 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/breathing">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-breathing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "호흡 타이머", "url": "https://dailyfreetoolbox.com/breathing", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "호흡 타이머로 4-7-8 호흡법, 박스 호흡(4-4-4-4), 5-5 고른 호흡을 원 애니메이션과 소리에 맞춰 따라 해 보세요. 초를 직접 정하고 횟수를 골라 잠들기 전이나 긴장될 때 쓸 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#16a085; --accent-deep:#0e7663; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.orbwrap{display:flex;align-items:center;justify-content:center;height:280px;position:relative}
+.ring{position:absolute;width:240px;height:240px;border-radius:50%;border:2px dashed #b9e3d8}
+.orb{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7ee0c6,var(--accent));transform:scale(.45);transition-property:transform;transition-timing-function:ease-in-out;display:flex;align-items:center;justify-content:center}
+.orbtxt{position:absolute;text-align:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+.orbtxt b{display:block;font-size:24px}
+.orbtxt span{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.cust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cust input{width:100%}
+.steps{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:4px}
+@media(max-width:400px){.orbwrap{height:240px}.ring,.orb{width:210px;height:210px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4-7-8 호흡은 몇 번 하면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음에는 4번 정도가 알맞아요. 익숙해지면 조금씩 늘려 보세요."}}, {"@type": "Question", "name": "숨을 7초 참기가 힘들어요.", "acceptedAnswer": {"@type": "Answer", "text": "초를 줄여도 괜찮아요. 직접 정하기에서 3-5-6처럼 같은 비율로 짧게 해 보세요."}}, {"@type": "Question", "name": "화면을 안 보고 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "소리나 진동을 켜면 단계가 바뀔 때 알려 줘요. 진동은 지원하는 휴대폰에서만 돼요."}}, {"@type": "Question", "name": "잠이 잘 오게 해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람마다 달라요. 편하게 쉬는 데 도움이 될 수 있지만 불면이 이어지면 전문가와 상담하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#16a085"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>호흡 타이머</nav>
+  <h1><img class="h1ic" src="/icons/breathing.webp" width="32" height="32" alt="">호흡 타이머 · 4-7-8 호흡법·박스 호흡 가이드</h1>
+  <p class="sub">방법을 고르고 시작을 누르세요. 원이 커지면 들이쉬고, 작아지면 내쉬어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="chipset" id="pre"></div>
+    <div id="custBox" class="hide"><div class="cust">
+      <div class="field"><label for="c0">들이쉬기</label><input type="number" id="c0" value="4" min="1" max="20"></div>
+      <div class="field"><label for="c1">참기</label><input type="number" id="c1" value="4" min="0" max="30"></div>
+      <div class="field"><label for="c2">내쉬기</label><input type="number" id="c2" value="6" min="1" max="30"></div>
+      <div class="field"><label for="c3">참기</label><input type="number" id="c3" value="0" min="0" max="30"></div></div><p class="note">초 단위예요. 참기를 0으로 두면 건너뛰어요.</p></div>
+    <div class="steps" id="steps"></div>
+    <div class="orbwrap"><div class="ring"></div><div class="orb" id="orb"></div><div class="orbtxt"><b id="ph">준비</b><span id="sec"></span></div></div>
+    <div class="kv"><div><b id="cyc">0 / 4</b><small>횟수</small></div><div><b id="el">0:00</b><small>지난 시간</small></div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label for="cnt">몇 번 할까요</label><select id="cnt"><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option><option value="0">멈출 때까지</option></select></div>
+      <div class="field"><label for="snd">소리</label><select id="snd"><option value="none">소리 없음</option><option value="beep" selected>짧은 삐</option><option value="bell">부드러운 종</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px"><label><input type="checkbox" id="vib"> 진동 (휴대폰)</label></div>
+    <div class="btn-row"><button class="btn" id="go">시작</button><button class="btn-ghost" id="stop">멈추기</button></div>
+    <p class="note">어지럽거나 숨이 차면 바로 멈추고 편하게 숨 쉬세요. 처음에는 3~4번만 해 보는 게 좋아요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/pace"><img class="sic" src="/icons/pace.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>러닝 페이스 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>4-7-8 호흡법 하는 법</h2>
+<p>4-7-8 호흡은 코로 <b>4초</b> 들이쉬고, <b>7초</b> 숨을 참은 뒤, 입으로 <b>8초</b> 동안 ‘후’ 하고 길게 내쉬는 방법이에요. 내쉬는 시간이 들이쉬는 시간보다 두 배 길어서 천천히 숨 쉬는 연습이 돼요. 잠들기 전에 누워서 하거나, 긴장될 때 몇 번 해 보는 사람이 많아요. 처음에는 4번 정도만 하고, 익숙해지면 늘려 보세요.</p>
+<h2>박스 호흡과 5-5 호흡</h2>
+<p><b>박스 호흡</b>은 들이쉬기·참기·내쉬기·참기를 4초씩 똑같이 하는 방법이에요. 네모의 네 변을 따라가듯 해서 이런 이름이 붙었어요. <b>5-5 고른 호흡</b>은 참기 없이 5초 들이쉬고 5초 내쉬어 1분에 6번쯤 숨 쉬는 방법이에요. 숨 참기가 힘든 사람은 5-5 호흡부터 해 보세요. 직접 정하기에서 초를 바꿀 수도 있어요.</p>
+<h2>주의할 점</h2>
+<p>호흡법은 마음을 가라앉히는 데 도움이 될 수 있는 생활 습관이지 치료가 아니에요. 어지럽거나 손발이 저리면 바로 멈추고 평소처럼 숨 쉬세요. 임신 중이거나 심장·폐 질환이 있다면 숨을 오래 참는 방법은 의사와 먼저 상의하세요. 불면이나 불안이 오래가면 전문가의 도움을 받아 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>4-7-8 호흡은 몇 번 하면 되나요?</summary><p>처음에는 4번 정도가 알맞아요. 익숙해지면 조금씩 늘려 보세요.</p></details><details><summary>숨을 7초 참기가 힘들어요.</summary><p>초를 줄여도 괜찮아요. 직접 정하기에서 3-5-6처럼 같은 비율로 짧게 해 보세요.</p></details><details><summary>화면을 안 보고 할 수 있나요?</summary><p>소리나 진동을 켜면 단계가 바뀔 때 알려 줘요. 진동은 지원하는 휴대폰에서만 돼요.</p></details><details><summary>잠이 잘 오게 해 주나요?</summary><p>사람마다 달라요. 편하게 쉬는 데 도움이 될 수 있지만 불면이 이어지면 전문가와 상담하세요.</p></details></section>
+  <footer>호흡법은 생활 습관용 안내이며 의학적 치료가 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+function copyText(t){ const done=()=>toast('복사했어요: '+(t.length>24?t.slice(0,24)+'…':t));
+  if(navigator.clipboard&&window.isSecureContext){ return navigator.clipboard.writeText(t).then(done).catch(()=>fb()); } fb();
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');} ta.remove(); } }
+
+const PRE={'b478':['4-7-8 호흡',[['들이쉬기',4],['참기',7],['내쉬기',8]]],'box':['박스 호흡',[['들이쉬기',4],['참기',4],['내쉬기',4],['참기',4]]],'b55':['5-5 고른 호흡',[['들이쉬기',5],['내쉬기',5]]],'custom':['직접 정하기',null]};
+let pre='b478', speed=1, S=null, timer=null, actx=null;
+function phases(){ if(pre!=='custom') return PRE[pre][1]; const v=[0,1,2,3].map(i=>Math.max(0,Math.min(30,+$('c'+i).value||0)));
+  return [['들이쉬기',Math.max(1,v[0])],['참기',v[1]],['내쉬기',Math.max(1,v[2])],['참기',v[3]]].filter(p=>p[1]>0); }
+function chips(){ const w=$('pre'); w.innerHTML=''; Object.entries(PRE).forEach(([k,[n]])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.className=k===pre?'on':''; b.onclick=()=>{ if(S) stop(); pre=k; chips(); }; w.appendChild(b); });
+  $('custBox').classList.toggle('hide',pre!=='custom'); stepsTxt(); }
+function stepsTxt(){ $('steps').textContent=phases().map(p=>`${p[0]} ${p[1]}초`).join(' → '); $('cyc').textContent=`0 / ${+$('cnt').value||'∞'}`; }
+function tone(kind){ const snd=$('snd').value; if(snd==='none') return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t=actx.currentTime, o=actx.createOscillator(), g=actx.createGain();
+  const f={'들이쉬기':660,'참기':520,'내쉬기':440}[kind]||520; o.frequency.value=f; o.type=snd==='bell'?'sine':'triangle';
+  const dur=snd==='bell'?1.4:0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(snd==='bell'?0.25:0.2,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur+0.05); }catch(e){} }
+function enter(i){ const P=S.ph[i]; S.i=i; S.t0=performance.now(); S.secLeft=null; $('ph').textContent=P[0];
+  const orb=$('orb'); const dur=P[1]/speed; orb.style.transitionDuration=dur+'s';
+  if(P[0]==='들이쉬기') orb.style.transform='scale(1)'; else if(P[0]==='내쉬기') orb.style.transform='scale(.45)';
+  tone(P[0]); if($('vib').checked&&navigator.vibrate) navigator.vibrate(P[0]==='참기'?[60,60,60]:120); }
+function tick(){ if(!S) return; const now=performance.now(); const P=S.ph[S.i]; const el=(now-S.t0)/1000*speed; const left=Math.ceil(P[1]-el);
+  $('sec').textContent=left>0?left:''; const tot=Math.floor((now-S.start)/1000*speed); $('el').textContent=Math.floor(tot/60)+':'+String(tot%60).padStart(2,'0');
+  if(el>=P[1]){ let ni=S.i+1; if(ni>=S.ph.length){ S.cycle++; $('cyc').textContent=`${S.cycle} / ${S.max||'∞'}`; if(S.max&&S.cycle>=S.max){ return done(); } ni=0; } enter(ni); } }
+function start(){ if(S) return; const ph=phases(); if(!ph.length) return; S={ph,i:0,cycle:0,max:+$('cnt').value,start:performance.now(),finished:false};
+  $('cyc').textContent=`0 / ${S.max||'∞'}`; $('go').textContent='진행 중'; $('go').disabled=true; enter(0); timer=setInterval(tick,50); if(typeof gtag==='function') gtag('event','breathing_start',{preset:pre}); }
+function done(){ clearInterval(timer); timer=null; const c=S.cycle; S=null; window.__brDone=c; $('ph').textContent='끝'; $('sec').textContent='✓'; $('orb').style.transitionDuration='1.5s'; $('orb').style.transform='scale(.45)'; $('go').textContent='다시 시작'; $('go').disabled=false; tone('내쉬기'); toast(`${c}번 마쳤어요. 수고했어요.`); }
+function stop(){ if(!S) return; clearInterval(timer); timer=null; S=null; $('ph').textContent='멈춤'; $('sec').textContent=''; $('orb').style.transitionDuration='.8s'; $('orb').style.transform='scale(.45)'; $('go').textContent='시작'; $('go').disabled=false; }
+$('go').onclick=start; $('stop').onclick=stop; $('cnt').onchange=stepsTxt; [0,1,2,3].forEach(i=>$('c'+i).addEventListener('input',stepsTxt));
+chips();
+window.__br={phases,setSpeed:k=>speed=k,state:()=>S?{phase:S.ph[S.i][0],cycle:S.cycle,i:S.i}:null,setPre:k=>{pre=k;chips();}};
+</script>
+
+</body>
+</html>

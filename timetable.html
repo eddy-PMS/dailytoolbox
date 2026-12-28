@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>시간표 만들기 — 무료 시간표 양식, 인쇄·이미지 저장</title>
+<meta name="description" content="시간표 만들기 도구로 요일과 교시를 정하고 칸을 눌러 과목을 넣어 보세요. 과목마다 색이 자동으로 칠해지고, 완성한 시간표는 인쇄하거나 이미지로 저장할 수 있는 무료 시간표 양식이에요.">
+<meta name="keywords" content="시간표 만들기, 시간표 양식, 시간표 템플릿, 학교 시간표, 시간표 인쇄, 대학 시간표, 시간표 이미지, 주간 시간표">
+<link rel="canonical" href="https://dailyfreetoolbox.com/timetable">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시간표 만들기 — 무료 시간표 양식, 인쇄·이미지 저장">
+<meta property="og:description" content="시간표 만들기 도구로 요일과 교시를 정하고 칸을 눌러 과목을 넣어 보세요. 과목마다 색이 자동으로 칠해지고, 완성한 시간표는 인쇄하거나 이미지로 저장할 수 있는 무료 시간표 양식이에요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/timetable">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-timetable.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "시간표 만들기", "url": "https://dailyfreetoolbox.com/timetable", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "시간표 만들기 도구로 요일과 교시를 정하고 칸을 눌러 과목을 넣어 보세요. 과목마다 색이 자동으로 칠해지고, 완성한 시간표는 인쇄하거나 이미지로 저장할 수 있는 무료 시간표 양식이에요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#3b7dd8; --accent-deep:#2a5ea8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+@media print{body *{visibility:hidden!important}#pa,#pa *{visibility:visible!important}#pa{position:absolute;left:0;top:0;width:100%}.noprint{display:none!important}}
+
+#tt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;background:#fff}
+#tt th,#tt td{border:1px solid #d6dbe4;text-align:center;padding:0;height:52px;word-break:break-all;overflow:hidden}
+#tt th{background:#f3f5f9;font-weight:600;height:34px}
+#tt th.pc{width:52px;font-size:12px;line-height:1.25}
+#tt th.pc small{display:block;font-weight:400;color:var(--ink-soft);font-size:10.5px}
+#tt td{cursor:pointer;line-height:1.25}
+#tt td b{display:block;font-size:13px}
+#tt td small{display:block;font-size:10.5px;color:#444}
+#tt td.sel{outline:3px solid var(--accent);outline-offset:-3px}
+.ttl{text-align:center;font-size:20px;font-weight:700;margin:0 0 8px}
+#ed{border:1px solid #d8dde6;border-radius:12px;padding:12px;margin-top:10px;background:#fafbfd}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cols button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccd;cursor:pointer}
+.cols button.on{box-shadow:0 0 0 3px var(--accent)}
+@media (max-width:420px){#tt th.pc{width:40px}#tt td b{font-size:12px}#tt{font-size:12px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만든 시간표는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이 기기의 브라우저(localStorage)에 자동으로 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요."}}, {"@type": "Question", "name": "대학 시간표처럼 교시가 많아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "교시는 10교시까지 늘릴 수 있고, 토·일요일도 넣을 수 있어요. 각 교시의 시간을 적어 대학 시간표처럼 쓸 수 있어요."}}, {"@type": "Question", "name": "휴대폰에서도 인쇄할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰 브라우저의 인쇄(또는 PDF로 저장) 기능으로 인쇄할 수 있어요. 간단하게는 ‘이미지로 저장’ 후 사진을 인쇄해도 돼요."}}, {"@type": "Question", "name": "한 칸을 비우려면요?", "acceptedAnswer": {"@type": "Answer", "text": "그 칸을 누르고 ‘이 칸 비우기’를 누르면 돼요. 전체를 새로 시작하려면 ‘모두 지우기’를 누르세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#3b7dd8"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>시간표 만들기</nav>
+  <h1><img class="h1ic" src="/icons/timetable.webp" width="32" height="32" alt="">시간표 만들기 · 과목 색칠하고 인쇄·이미지 저장</h1>
+  <p class="sub">칸을 누르면 과목을 넣을 수 있어요. 이 기기 브라우저에 자동 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3 noprint">
+      <div class="field"><label for="ttl">제목</label><input id="ttl" maxlength="30" value="나의 시간표"></div>
+      <div class="field"><label for="days">요일</label><select id="days"><option value="5">월~금</option><option value="6">월~토</option><option value="7">월~일</option></select></div>
+      <div class="field"><label for="per">교시 수</label><select id="per"><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select></div>
+    </div>
+    <div id="pa"><div class="ttl" id="ttlv"></div><table id="tt"></table></div>
+    <div id="ed" class="hide noprint">
+      <div class="note" id="edw"></div>
+      <div class="row3">
+        <div class="field"><label for="sj">과목</label><input id="sj" list="sjl" maxlength="20" placeholder="예: 국어"><datalist id="sjl"></datalist></div>
+        <div class="field"><label for="mm">메모(교실·선생님)</label><input id="mm" maxlength="20" placeholder="예: 3-2반"></div>
+        <div class="field"><label for="tm">이 교시 시간</label><input id="tm" maxlength="11" placeholder="예: 09:00"></div>
+      </div>
+      <div class="note">과목 색</div><div class="cols" id="cols"></div>
+      <div class="btn-row"><button class="btn" id="ok">넣기</button><button class="btn-ghost" id="clr">이 칸 비우기</button><button class="btn-ghost" id="cls">닫기</button></div>
+    </div>
+    <div class="btn-row noprint"><button class="btn" id="png">이미지로 저장</button><button class="btn-ghost" id="prt">인쇄</button><button class="btn-ghost" id="reset">모두 지우기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a href="/sentence"><img class="sic" src="/icons/sentence.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>문장 구조 분석</span></a><a href="/level-test"><img class="sic" src="/icons/level-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>영어 레벨 테스트</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>시간표 만드는 법</h2>
+<p>먼저 요일(월~금, 월~토, 월~일)과 교시 수를 고르세요. 표의 칸을 누르면 아래에 입력 칸이 열려요. 과목 이름과 교실·선생님 같은 메모를 넣고 ‘넣기’를 누르면 다음 교시로 바로 넘어가서 빠르게 채울 수 있어요. 한 번 넣은 과목은 목록에서 골라 다시 쓸 수 있어요.</p>
+<h2>과목 색과 시간</h2>
+<p>같은 과목은 같은 색으로 자동 칠해져요. 색을 바꾸고 싶으면 과목을 넣을 때 아래 색 동그라미를 누르면 그 과목 칸이 모두 같은 색으로 바뀌어요. ‘이 교시 시간’ 칸에 09:00처럼 시작 시간을 적으면 왼쪽 교시 이름 아래에 함께 표시돼요.</p>
+<h2>인쇄하고 이미지로 저장하기</h2>
+<p>‘인쇄’를 누르면 시간표만 종이에 맞게 인쇄돼요. ‘이미지로 저장’은 PNG 그림 파일로 내려받아 휴대폰 배경화면이나 메신저 프로필에 쓰기 좋아요. 만든 시간표는 이 기기 브라우저에 자동 저장되니 다음에 들어와도 그대로 남아 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>만든 시간표는 저장되나요?</summary><p>네. 이 기기의 브라우저(localStorage)에 자동으로 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요.</p></details><details><summary>대학 시간표처럼 교시가 많아도 되나요?</summary><p>교시는 10교시까지 늘릴 수 있고, 토·일요일도 넣을 수 있어요. 각 교시의 시간을 적어 대학 시간표처럼 쓸 수 있어요.</p></details><details><summary>휴대폰에서도 인쇄할 수 있나요?</summary><p>휴대폰 브라우저의 인쇄(또는 PDF로 저장) 기능으로 인쇄할 수 있어요. 간단하게는 ‘이미지로 저장’ 후 사진을 인쇄해도 돼요.</p></details><details><summary>한 칸을 비우려면요?</summary><p>그 칸을 누르고 ‘이 칸 비우기’를 누르면 돼요. 전체를 새로 시작하려면 ‘모두 지우기’를 누르세요.</p></details></section>
+  <footer>시간표는 이 기기 브라우저에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dtb_timetable', DN=['월','화','수','목','금','토','일'];
+const PAL=['#ffd6d6','#ffe4c2','#fff3b0','#dff5c8','#c9f0e4','#cfe8ff','#dcd6ff','#f3d1f4','#ffd1e3','#e6e0d4','#d4f1f9','#e9f7d1'];
+let T; try{ T=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!T||typeof T!=='object') T={title:'나의 시간표',days:5,per:7,times:[],cells:{},memo:{},colors:{}};
+let SEL=null;
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(T)); }catch(e){} }
+function esc(s){ return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function colorOf(sj){ if(!sj) return ''; if(!T.colors[sj]){ const used=Object.values(T.colors); T.colors[sj]=PAL.find(c=>!used.includes(c))||PAL[Object.keys(T.colors).length%PAL.length]; } return T.colors[sj]; }
+function draw(){ $('ttl').value=T.title; $('days').value=T.days; $('per').value=T.per; $('ttlv').textContent=T.title;
+  let h='<tr><th class="pc"></th>'+DN.slice(0,T.days).map(d=>`<th>${d}</th>`).join('')+'</tr>';
+  for(let p=1;p<=T.per;p++){ h+=`<tr><th class="pc">${p}교시${T.times[p-1]?`<small>${esc(T.times[p-1])}</small>`:''}</th>`;
+    for(let d=0;d<T.days;d++){ const k=d+'-'+p, sj=T.cells[k]; h+=`<td data-k="${k}" style="${sj?'background:'+colorOf(sj):''}" class="${SEL===k?'sel':''}">${sj?`<b>${esc(sj)}</b>`:''}${T.memo[k]?`<small>${esc(T.memo[k])}</small>`:''}</td>`; }
+    h+='</tr>'; }
+  $('tt').innerHTML=h; $('sjl').innerHTML=[...new Set(Object.values(T.cells))].map(s=>`<option value="${esc(s)}">`).join(''); }
+function openEd(k){ SEL=k; const [d,p]=k.split('-').map(Number); $('edw').textContent=`${DN[d]}요일 ${p}교시`; $('sj').value=T.cells[k]||''; $('mm').value=T.memo[k]||''; $('tm').value=T.times[p-1]||'';
+  $('ed').classList.remove('hide'); paintCols(); draw(); $('sj').focus(); }
+function paintCols(){ const sj=$('sj').value.trim(); const c=sj?(T.colors[sj]||''):''; $('cols').innerHTML=PAL.map(x=>`<button style="background:${x}" data-c="${x}" class="${x===c?'on':''}" aria-label="색 ${x}"></button>`).join(''); }
+let pickC=null;
+$('cols').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; pickC=b.dataset.c; [...$('cols').children].forEach(x=>x.classList.toggle('on',x===b)); };
+$('sj').oninput=()=>{ pickC=null; paintCols(); };
+$('tt').onclick=e=>{ const td=e.target.closest('td'); if(td) openEd(td.dataset.k); };
+function put(k,sj,memo,time,color){ const p=+k.split('-')[1]; sj=(sj||'').trim();
+  if(sj){ T.cells[k]=sj; if(color) T.colors[sj]=color; else colorOf(sj); } else delete T.cells[k];
+  if(memo&&memo.trim()) T.memo[k]=memo.trim(); else delete T.memo[k];
+  if(time!==undefined) T.times[p-1]=(time||'').trim(); save(); draw(); }
+$('ok').onclick=()=>{ if(!SEL) return; put(SEL,$('sj').value,$('mm').value,$('tm').value,pickC); pickC=null;
+  // 다음 칸으로
+  const [d,p]=SEL.split('-').map(Number); const nk=p<T.per?d+'-'+(p+1):(d+1<T.days?(d+1)+'-1':null); if(nk) openEd(nk); else closeEd(); };
+$('clr').onclick=()=>{ if(!SEL) return; put(SEL,'','',undefined); openEd(SEL); };
+function closeEd(){ SEL=null; $('ed').classList.add('hide'); draw(); }
+$('cls').onclick=closeEd;
+$('ttl').oninput=()=>{ T.title=$('ttl').value; $('ttlv').textContent=T.title; save(); };
+$('days').onchange=()=>{ T.days=+$('days').value; save(); closeEd(); };
+$('per').onchange=()=>{ T.per=+$('per').value; save(); closeEd(); };
+$('reset').onclick=()=>{ if(!confirm('시간표를 모두 지울까요?')) return; T.cells={}; T.memo={}; T.colors={}; T.times=[]; save(); closeEd(); };
+$('prt').onclick=()=>{ closeEd(); window.print(); };
+function toCanvas(){ const W=1200, pc=120, hh=60, rh=90, top=T.title?80:20, cw=(W-40-pc)/T.days, H=top+hh+rh*T.per+30;
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  const F='"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+  if(T.title){ g.fillStyle='#222'; g.font='bold 36px '+F; g.fillText(T.title,W/2,45); }
+  const x0=20, y0=top; g.strokeStyle='#c8ced8'; g.lineWidth=2;
+  g.fillStyle='#f3f5f9'; g.fillRect(x0,y0,W-40,hh); g.fillRect(x0,y0,pc,hh+rh*T.per);
+  g.fillStyle='#333'; g.font='bold 24px '+F; for(let d=0;d<T.days;d++) g.fillText(DN[d],x0+pc+cw*d+cw/2,y0+hh/2);
+  for(let p=1;p<=T.per;p++){ const y=y0+hh+rh*(p-1); g.fillStyle='#333'; g.font='bold 22px '+F; const tm=T.times[p-1];
+    g.fillText(p+'교시',x0+pc/2,y+rh/2-(tm?12:0)); if(tm){ g.font='17px '+F; g.fillStyle='#666'; g.fillText(tm,x0+pc/2,y+rh/2+16); }
+    for(let d=0;d<T.days;d++){ const k=d+'-'+p, sj=T.cells[k], x=x0+pc+cw*d; if(sj){ g.fillStyle=colorOf(sj); g.fillRect(x,y,cw,rh); g.fillStyle='#222'; g.font='bold 24px '+F;
+        let s=sj; while(g.measureText(s).width>cw-12&&s.length>1) s=s.slice(0,-1); const mm=T.memo[k]; g.fillText(s,x+cw/2,y+rh/2-(mm?12:0));
+        if(mm){ g.font='17px '+F; g.fillStyle='#444'; let m=mm; while(g.measureText(m).width>cw-12&&m.length>1) m=m.slice(0,-1); g.fillText(m,x+cw/2,y+rh/2+18); } } } }
+  for(let p=0;p<=T.per;p++){ const y=y0+hh+rh*p; g.beginPath(); g.moveTo(x0,y); g.lineTo(W-20,y); g.stroke(); }
+  g.beginPath(); g.moveTo(x0,y0); g.lineTo(W-20,y0); g.stroke();
+  for(let d=0;d<=T.days;d++){ const x=x0+pc+cw*d; g.beginPath(); g.moveTo(x,y0); g.lineTo(x,y0+hh+rh*T.per); g.stroke(); }
+  g.beginPath(); g.moveTo(x0,y0); g.lineTo(x0,y0+hh+rh*T.per); g.stroke(); return c; }
+$('png').onclick=()=>{ closeEd(); const c=toCanvas(); c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='시간표.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); },'image/png');
+  if(typeof gtag==='function') gtag('event','timetable_png'); };
+draw();
+window.__tt={put,state:()=>T,toCanvas};
+</script>
+
+</body>
+</html>

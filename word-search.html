@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>낱말 찾기 — 단어 찾기 게임, 낱말 찾기 퍼즐 만들기·인쇄</title>
+<meta name="description" content="낱말 찾기 퍼즐을 주제별로 만들어 바로 풀어 보세요. 과일·동물·나라 같은 주제나 직접 넣은 단어로 단어 찾기 게임을 만들고, 크기와 방향을 정해 손가락으로 끌어 찾거나 인쇄해서 쓸 수 있어요.">
+<meta name="keywords" content="낱말 찾기, 단어 찾기 게임, 낱말 찾기 퍼즐, 단어 찾기, 낱말 퍼즐 만들기, 워드서치, 낱말 찾기 인쇄, 숨은 단어 찾기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/word-search">
+<meta property="og:type" content="website">
+<meta property="og:title" content="낱말 찾기 — 단어 찾기 게임, 낱말 찾기 퍼즐 만들기·인쇄">
+<meta property="og:description" content="낱말 찾기 퍼즐을 주제별로 만들어 바로 풀어 보세요. 과일·동물·나라 같은 주제나 직접 넣은 단어로 단어 찾기 게임을 만들고, 크기와 방향을 정해 손가락으로 끌어 찾거나 인쇄해서 쓸 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/word-search">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-word-search.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "낱말 찾기", "url": "https://dailyfreetoolbox.com/word-search", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "낱말 찾기 퍼즐을 주제별로 만들어 바로 풀어 보세요. 과일·동물·나라 같은 주제나 직접 넣은 단어로 단어 찾기 게임을 만들고, 크기와 방향을 정해 손가락으로 끌어 찾거나 인쇄해서 쓸 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#16a085; --accent-deep:#117a65; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.qs{font-size:22px;line-height:1.6;text-align:center;margin:12px 0;word-break:keep-all}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch button{padding:14px 8px;font-size:17px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;word-break:keep-all;color:inherit}
+.ch button.ok{background:#d9f2de;border-color:#3bb273}.ch button.no{background:#ffe1dd;border-color:#e0533d}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;word-break:keep-all}
+
+@media print{body *{visibility:hidden!important}#pa,#pa *{visibility:visible!important}#pa{position:absolute;left:0;top:0;width:100%}.noprint{display:none!important}}
+
+#grid{display:grid;gap:0;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #34495e;border-radius:6px;overflow:hidden;background:#fff;max-width:520px;margin:10px auto 0}
+#grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:600;border:1px solid #eef0f4;cursor:pointer;line-height:1}
+#grid div.cur{background:#ffe08a}
+#grid div.f{background:var(--fc,#bfe9dc)}
+#grid div.ans{box-shadow:inset 0 0 0 3px #e74c3c}
+#wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+#wl span{padding:4px 10px;border-radius:20px;background:#eef3f8;font-size:15px}
+#wl span.got{text-decoration:line-through;color:#8a94a3;background:#dff3ec}
+.ttl{text-align:center;font-size:20px;font-weight:700;display:none}
+textarea#cw{width:100%;min-height:70px;font-size:15px;padding:8px;border:1px solid #d8dde6;border-radius:10px;font-family:inherit;box-sizing:border-box}
+@media print{.ttl{display:block}#grid{max-width:none;width:16cm}#grid div{border:1px solid #999}#grid div.f,#grid div.cur{background:#fff!important}#wl span{background:#fff!important;border:1px solid #999}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "한글과 영어 모두 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 한글 단어는 한 칸에 한 글자(음절)씩, 영어 단어는 한 칸에 알파벳 하나씩 들어가요. 주제에 영어 동물·영어 과일도 있어요."}}, {"@type": "Question", "name": "직접 넣은 단어가 빠졌어요.", "acceptedAnswer": {"@type": "Answer", "text": "글자판 크기보다 긴 단어나 한 글자 단어는 빠지고, 자리가 모자라면 일부가 빠질 수 있어요. 크기를 키우거나 단어 수를 줄여 보세요."}}, {"@type": "Question", "name": "인쇄할 때 정답도 같이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘정답 보기’를 켠 상태로 인쇄하면 정답 칸에 테두리가 그려져요. 문제지는 정답을 숨긴 채 인쇄하세요."}}, {"@type": "Question", "name": "같은 퍼즐을 다시 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘새 퍼즐 만들기’를 누를 때마다 단어 위치가 새로 정해져요. 같은 퍼즐을 여러 장 쓰려면 한 번 인쇄해 복사해 쓰세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#16a085"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>낱말 찾기</nav>
+  <h1><img class="h1ic" src="/icons/word-search.webp" width="32" height="32" alt="">낱말 찾기 퍼즐 · 단어 찾기 게임 만들기</h1>
+  <p class="sub">글자 위를 끌어서 단어를 찾으세요. 처음 칸과 끝 칸을 차례로 눌러도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3 noprint">
+      <div class="field"><label for="th">주제</label><select id="th"><option>과일</option><option>동물</option><option>나라</option><option>직업</option><option>탈것</option><option>영어 동물</option><option>영어 과일</option><option value="custom">직접 입력</option></select></div>
+      <div class="field"><label for="sz">크기</label><select id="sz"><option value="8">8×8 (쉬움)</option><option value="10" selected>10×10</option><option value="12">12×12</option><option value="15">15×15 (어려움)</option></select></div>
+      <div class="field"><label for="dir">방향</label><select id="dir"><option value="1">가로·세로</option><option value="2" selected>+ 대각선</option><option value="3">+ 거꾸로 (모든 방향)</option></select></div>
+    </div>
+    <div class="field hide noprint" id="cwf"><label for="cw">찾을 단어 (쉼표·띄어쓰기·줄바꿈으로 나눔)</label><textarea id="cw" placeholder="예: 우리반, 선생님, 운동회, 소풍"></textarea></div>
+    <div class="btn-row noprint"><button class="btn" id="mk">새 퍼즐 만들기</button><button class="btn-ghost" id="ans">정답 보기</button><button class="btn-ghost" id="prt">인쇄</button></div>
+    <div class="note noprint" id="st"></div>
+    <div id="pa"><div class="ttl" id="ttl"></div><div id="grid"></div><div id="wl"></div></div>
+    <div class="msg noprint" id="msg"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/word-chain"><img class="sic" src="/icons/word-chain.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>끝말잇기</span></a><a href="/maze"><img class="sic" src="/icons/maze.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>미로 찾기</span></a><a href="/bingo"><img class="sic" src="/icons/bingo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>빙고 만들기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>낱말 찾기 하는 법</h2>
+<p>글자판 속에 숨어 있는 단어를 찾아 처음 글자부터 끝 글자까지 손가락이나 마우스로 끌면 돼요. 끌기가 어려우면 첫 글자를 한 번, 끝 글자를 한 번 눌러도 찾을 수 있어요. 찾은 단어는 색이 칠해지고 아래 목록에서 줄이 그어져요. 모든 단어를 찾으면 걸린 시간을 알려 줘요.</p>
+<h2>난이도 고르기</h2>
+<p>어린이와 함께라면 8×8 크기에 ‘가로·세로’만 고르세요. 단어가 왼쪽에서 오른쪽, 위에서 아래로만 숨어 있어 찾기 쉬워요. 익숙해지면 대각선을 넣고, 더 어렵게 하려면 ‘거꾸로’를 골라 오른쪽에서 왼쪽, 아래에서 위로 숨은 단어까지 찾아보세요. 15×15는 단어 14개가 숨어 있어요.</p>
+<h2>나만의 낱말 찾기 만들기·인쇄</h2>
+<p>주제에서 ‘직접 입력’을 고르면 원하는 단어로 퍼즐을 만들 수 있어요. 반 친구 이름, 이번 주 배운 영단어, 생일 축하 낱말을 넣어 보세요. ‘인쇄’를 누르면 글자판과 단어 목록만 종이에 맞게 인쇄돼서 수업 자료나 놀이 활동지로 쓰기 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>한글과 영어 모두 되나요?</summary><p>네. 한글 단어는 한 칸에 한 글자(음절)씩, 영어 단어는 한 칸에 알파벳 하나씩 들어가요. 주제에 영어 동물·영어 과일도 있어요.</p></details><details><summary>직접 넣은 단어가 빠졌어요.</summary><p>글자판 크기보다 긴 단어나 한 글자 단어는 빠지고, 자리가 모자라면 일부가 빠질 수 있어요. 크기를 키우거나 단어 수를 줄여 보세요.</p></details><details><summary>인쇄할 때 정답도 같이 나오나요?</summary><p>‘정답 보기’를 켠 상태로 인쇄하면 정답 칸에 테두리가 그려져요. 문제지는 정답을 숨긴 채 인쇄하세요.</p></details><details><summary>같은 퍼즐을 다시 만들 수 있나요?</summary><p>‘새 퍼즐 만들기’를 누를 때마다 단어 위치가 새로 정해져요. 같은 퍼즐을 여러 장 쓰려면 한 번 인쇄해 복사해 쓰세요.</p></details></section>
+  <footer>퍼즐은 누를 때마다 새로 만들어져요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const TH={"과일": ["사과", "바나나", "포도", "딸기", "수박", "참외", "복숭아", "자두", "키위", "망고", "체리", "레몬", "파인애플", "블루베리", "석류", "오렌지", "앵두", "무화과"], "동물": ["호랑이", "사자", "코끼리", "기린", "토끼", "고양이", "강아지", "원숭이", "펭귄", "하마", "여우", "늑대", "다람쥐", "거북이", "코알라", "판다", "낙타", "고슴도치"], "나라": ["한국", "일본", "중국", "미국", "영국", "프랑스", "독일", "캐나다", "호주", "브라질", "인도", "이탈리아", "스페인", "멕시코", "베트남", "태국", "러시아", "이집트"], "직업": ["의사", "교사", "요리사", "소방관", "경찰관", "간호사", "가수", "배우", "화가", "기자", "변호사", "농부", "조종사", "과학자", "작가", "미용사", "수의사", "제빵사"], "탈것": ["자동차", "버스", "기차", "비행기", "자전거", "지하철", "택시", "트럭", "오토바이", "헬리콥터", "구급차", "소방차", "유람선", "잠수함", "열기구", "킥보드"], "영어 동물": ["CAT", "DOG", "LION", "TIGER", "ZEBRA", "HORSE", "MOUSE", "RABBIT", "MONKEY", "PANDA", "SHEEP", "EAGLE", "SNAKE", "WHALE", "KOALA", "DUCK"], "영어 과일": ["APPLE", "BANANA", "GRAPE", "LEMON", "MANGO", "PEACH", "MELON", "CHERRY", "ORANGE", "KIWI", "PEAR", "PLUM", "BERRY", "LIME"]};
+const KOF='가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히거너더러머버서어저처커터퍼허개내대래매배새애재채케테페해강산공원동물학교사람나무하늘바다';
+const FC=['#bfe9dc','#ffe3b3','#d6e4ff','#f9d1e0','#e3f5c4','#e8d9ff','#ffd8cc','#cdeff5'];
+let G=null;
+function words(){ const th=$('th').value; let w;
+  if(th==='custom') w=$('cw').value.split(/[\s,，、]+/).map(s=>s.trim().toUpperCase()).filter(s=>s.length>=2);
+  else w=TH[th].slice(); return [...new Set(w)]; }
+function dirs(level){ const D=[[0,1],[1,0]]; if(level>=2) D.push([1,1],[-1,1]); if(level>=3) D.push([0,-1],[-1,0],[-1,-1],[1,-1]); return D; }
+function make(){ const n=+$('sz').value, level=+$('dir').value; let W=words().map(w=>[...w]).filter(w=>w.length<=n);
+  if(W.length<1){ $('msg').textContent='찾을 단어를 2글자 이상으로 넣어 주세요(크기보다 길면 빠져요).'; return; }
+  const want={8:6,10:8,12:10,15:14}[n]; if($('th').value!=='custom') W=shuffle(W); W=W.slice(0,$('th').value==='custom'?20:want);
+  W.sort((a,b)=>b.length-a.length);
+  const g=Array.from({length:n},()=>Array(n).fill('')), D=dirs(level), placed=[];
+  for(const w of W){ let ok=false;
+    for(let t=0;t<400&&!ok;t++){ const [dr,dc]=D[Math.floor(Math.random()*D.length)], r=Math.floor(Math.random()*n), c=Math.floor(Math.random()*n);
+      const er=r+dr*(w.length-1), ec=c+dc*(w.length-1); if(er<0||er>=n||ec<0||ec>=n) continue;
+      let fit=true; for(let i=0;i<w.length;i++){ const x=g[r+dr*i][c+dc*i]; if(x&&x!==w[i]){ fit=false; break; } } if(!fit) continue;
+      for(let i=0;i<w.length;i++) g[r+dr*i][c+dc*i]=w[i]; placed.push({w:w.join(''),r,c,dr,dc,len:w.length,found:false}); ok=true; } }
+  const eng=placed.every(p=>/^[A-Z]+$/.test(p.w)); const pool=eng?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':KOF+placed.map(p=>p.w).join('');
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(!g[r][c]) g[r][c]=pool[Math.floor(Math.random()*pool.length)];
+  G={n,g,P:placed,t0:Date.now(),done:false,showAns:false,start:null};
+  const skipped=W.length-placed.length; $('msg').textContent=skipped?`${skipped}개 단어는 자리가 없어 빠졌어요. 크기를 키워 보세요.`:'';
+  $('ttl').textContent='낱말 찾기 — '+($('th').value==='custom'?'나만의 퍼즐':$('th').value); render(); tick(); }
+function render(){ const n=G.n; const fs=Math.max(12,Math.min(24,Math.floor(320/n)));
+  $('grid').style.gridTemplateColumns=`repeat(${n},1fr)`; $('grid').style.fontSize=fs+'px';
+  const fm={}; G.P.forEach((p,i)=>{ if(p.found||G.showAns) for(let k=0;k<p.len;k++){ const key=(p.r+p.dr*k)+','+(p.c+p.dc*k); if(p.found) fm[key]=FC[i%FC.length]; else fm[key]=fm[key]||'ans'; } });
+  let h=''; for(let r=0;r<n;r++) for(let c=0;c<n;c++){ const k=r+','+c, f=fm[k]; h+=`<div data-r="${r}" data-c="${c}" class="${f==='ans'?'ans':f?'f':''}" ${f&&f!=='ans'?`style="--fc:${f}"`:''}>${G.g[r][c]}</div>`; }
+  $('grid').innerHTML=h; $('wl').innerHTML=G.P.map(p=>`<span class="${p.found?'got':''}">${p.w}</span>`).join(''); stat(); }
+function stat(){ if(!G) return; const f=G.P.filter(p=>p.found).length, s=Math.floor(((G.done?G.t1:Date.now())-G.t0)/1000);
+  $('st').textContent=`찾은 단어 ${f} / ${G.P.length} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+let TI=null; function tick(){ clearInterval(TI); TI=setInterval(stat,1000); }
+function line(r1,c1,r2,c2){ const dr=Math.sign(r2-r1), dc=Math.sign(c2-c1), len=Math.max(Math.abs(r2-r1),Math.abs(c2-c1))+1;
+  if(!(r1===r2||c1===c2||Math.abs(r2-r1)===Math.abs(c2-c1))) return null; const out=[]; for(let i=0;i<len;i++) out.push([r1+dr*i,c1+dc*i]); return out; }
+function select(r1,c1,r2,c2){ if(!G||G.done) return false; const L=line(r1,c1,r2,c2); if(!L||L.length<2) return false; const s=L.map(([r,c])=>G.g[r][c]).join(''), rs=[...s].reverse().join('');
+  const hit=G.P.find(p=>!p.found&&p.len===L.length&&((p.r===r1&&p.c===c1&&p.r+p.dr*(p.len-1)===r2&&p.c+p.dc*(p.len-1)===c2)||(p.r===r2&&p.c===c2&&p.r+p.dr*(p.len-1)===r1&&p.c+p.dc*(p.len-1)===c1)))
+    || G.P.find(p=>!p.found&&(p.w===s||p.w===rs));
+  if(!hit) return false; hit.found=true;
+  if(G.P.every(p=>p.found)){ G.done=true; G.t1=Date.now(); clearInterval(TI); const s2=Math.floor((G.t1-G.t0)/1000); $('msg').textContent=`🎉 다 찾았어요! 걸린 시간 ${Math.floor(s2/60)}분 ${s2%60}초`; if(typeof gtag==='function') gtag('event','word_search_clear',{sec:s2,size:G.n}); }
+  render(); return true; }
+function cellAt(x,y){ const el=document.elementFromPoint(x,y); return el&&el.parentNode===$('grid')?[+el.dataset.r,+el.dataset.c]:null; }
+function hl(L){ [...$('grid').children].forEach(d=>d.classList.remove('cur')); if(L) L.forEach(([r,c])=>$('grid').children[r*G.n+c].classList.add('cur')); }
+let drag=null, tapStart=null;
+$('grid').addEventListener('pointerdown',e=>{ if(!G) return; const a=cellAt(e.clientX,e.clientY); if(!a) return; e.preventDefault(); drag={a,b:a}; hl([a]); });
+$('grid').addEventListener('pointermove',e=>{ if(!drag) return; const b=cellAt(e.clientX,e.clientY); if(!b) return; drag.b=b; hl(line(drag.a[0],drag.a[1],b[0],b[1])||[drag.a]); });
+window.addEventListener('pointerup',()=>{ if(!drag) return; const {a,b}=drag; drag=null;
+  if(a[0]===b[0]&&a[1]===b[1]){ if(tapStart&&!(tapStart[0]===a[0]&&tapStart[1]===a[1])){ const s=tapStart; tapStart=null; if(!select(s[0],s[1],a[0],a[1])) hl(null); } else { tapStart=a; hl([a]); } return; }
+  tapStart=null; if(!select(a[0],a[1],b[0],b[1])) hl(null); });
+$('th').onchange=()=>{ $('cwf').classList.toggle('hide',$('th').value!=='custom'); if($('th').value!=='custom') make(); };
+$('sz').onchange=make; $('dir').onchange=make; $('mk').onclick=make;
+$('ans').onclick=()=>{ if(!G) return; G.showAns=!G.showAns; $('ans').textContent=G.showAns?'정답 숨기기':'정답 보기'; render(); };
+$('prt').onclick=()=>window.print();
+make();
+window.__ws={state:()=>G,select,make};
+</script>
+
+</body>
+</html>

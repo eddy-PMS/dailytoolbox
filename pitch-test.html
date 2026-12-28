@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>음감 테스트 — 절대음감 테스트·음 맞히기 (흰건반·반음·두 옥타브)</title>
+<meta name="description" content="음감 테스트로 들려주는 음을 건반에서 맞혀 절대음감이 있는지 확인해 보세요. 흰건반만, 반음 포함, 두 옥타브 난이도와 기준음 모드(상대음감)가 있고 10문제 점수와 평균 오차를 알려 드려요.">
+<meta name="keywords" content="음감 테스트, 절대음감 테스트, 상대음감 테스트, 음 맞히기, 청음 연습, 절대음감 확인, 계이름 맞히기, 피아노 음 맞추기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/pitch-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="음감 테스트 — 절대음감 테스트·음 맞히기 (흰건반·반음·두 옥타브)">
+<meta property="og:description" content="음감 테스트로 들려주는 음을 건반에서 맞혀 절대음감이 있는지 확인해 보세요. 흰건반만, 반음 포함, 두 옥타브 난이도와 기준음 모드(상대음감)가 있고 10문제 점수와 평균 오차를 알려 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/pitch-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-pitch-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "음감 테스트", "url": "https://dailyfreetoolbox.com/pitch-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "음감 테스트로 들려주는 음을 건반에서 맞혀 절대음감이 있는지 확인해 보세요. 흰건반만, 반음 포함, 두 옥타브 난이도와 기준음 모드(상대음감)가 있고 10문제 점수와 평균 오차를 알려 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#5e35b1; --accent-deep:#45278a; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.kbwrap{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.kb{position:relative;height:170px;display:flex;min-width:100%;user-select:none}
+.wk{flex:1;min-width:34px;border:1px solid #bbb;border-radius:0 0 6px 6px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;color:#555;cursor:pointer;position:relative;z-index:1}
+.bk{position:absolute;top:0;height:105px;background:#222;border-radius:0 0 5px 5px;z-index:2;cursor:pointer;color:#ddd;font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+.wk.ok,.bk.ok{background:#43a047;color:#fff}.wk.no,.bk.no{background:#e53935;color:#fff}
+.wk.dis{cursor:default}
+.kb.white .bk{display:none}
+.big3{font-size:20px;font-weight:700;text-align:center;margin:10px 0;min-height:30px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "절대음감은 타고나야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "어릴 때 음악 교육과 관련이 있다고 알려져 있지만, 어른이 된 뒤에 완전히 얻기는 어려워요. 상대음감은 연습으로 늘어요."}}, {"@type": "Question", "name": "소리가 안 나요.", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰 무음 모드를 끄고 음량을 올려 보세요. 일부 브라우저는 버튼을 눌러야 소리가 나요."}}, {"@type": "Question", "name": "계이름과 영어 음이름은 어떻게 대응하나요?", "acceptedAnswer": {"@type": "Answer", "text": "도=C, 레=D, 미=E, 파=F, 솔=G, 라=A, 시=B예요. #은 반음 높은 음이에요."}}, {"@type": "Question", "name": "점수가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "난이도별 최고 점수만 이 기기 브라우저에 저장돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#5e35b1"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>음감 테스트</nav>
+  <h1><img class="h1ic" src="/icons/pitch-test.webp" width="32" height="32" alt="">음감 테스트 · 절대음감 테스트</h1>
+  <p class="sub">시작을 누르면 음이 하나 나와요. 같은 음을 건반에서 누르세요. 이어폰을 쓰면 더 잘 들려요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="grid2">
+      <div class="field"><label for="lvl">난이도</label><select id="lvl"><option value="white">흰건반만 (7음)</option><option value="chrom">반음 포함 (12음)</option><option value="two">두 옥타브 (24음)</option></select></div>
+      <div class="field"><label for="ref">방식</label><select id="ref"><option value="abs">절대음감 (기준음 없음)</option><option value="rel">상대음감 (먼저 ‘라’ 들려줌)</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="go">시작 (10문제)</button><button class="btn-ghost" id="again" disabled>다시 듣기</button><button class="btn-ghost" id="refB" disabled>기준음 ‘라’</button></div>
+    <div class="note" id="prog"></div>
+    <div class="big3" id="msg">시작을 눌러 주세요</div>
+    <div class="kbwrap"><div class="kb white" id="kb"></div></div>
+    <div class="kv" id="sum"></div>
+    <p class="note">건반을 눌러 소리를 미리 들어 볼 수도 있어요(시작 전). 소리가 안 나면 휴대폰 무음 모드를 꺼 주세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/white-noise"><img class="sic" src="/icons/white-noise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>백색소음</span></a><a href="/digit-span"><img class="sic" src="/icons/digit-span.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 외우기</span></a><a href="/color-vision"><img class="sic" src="/icons/color-vision.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색각 간이 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a href="/aim-test"><img class="sic" src="/icons/aim-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>에임 테스트</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>절대음감과 상대음감</h2>
+<p><b>절대음감</b>은 기준이 되는 음 없이 들은 음의 이름(도, 레, 미…)을 바로 아는 능력이에요. 드문 능력이라 대부분은 기준음이 있어야 음을 찾아요. <b>상대음감</b>은 기준음과 비교해 음 사이의 거리를 알아듣는 능력으로, 연습으로 꽤 늘릴 수 있어요. 상대음감 방식에서는 매 문제 전에 ‘라(A4, 440Hz)’를 먼저 들려줘요.</p>
+<h2>난이도와 점수</h2>
+<p>흰건반만은 도~시 7음, 반음 포함은 검은건반까지 12음, 두 옥타브는 24음에서 문제가 나와요. 10문제를 풀면 맞힌 수와 <b>평균 반음 오차</b>를 보여 줘요. 오차가 1 안쪽이면 거의 맞힌 셈이고, 12에 가까우면 옥타브를 헷갈린 거예요. 절대음감이 있는 사람도 소리 색깔이 낯설면 틀리기도 해요.</p>
+<h2>음은 이렇게 만들어요</h2>
+<p>브라우저의 웹 오디오로 평균율 주파수(라 = 440Hz 기준, 반음마다 2의 12제곱근배)를 계산해 직접 소리를 만들어요. 기본음에 배음을 조금 섞어 피아노와 비슷한 느낌을 냈어요. 스피커보다 이어폰으로 들으면 더 정확해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>절대음감은 타고나야 하나요?</summary><p>어릴 때 음악 교육과 관련이 있다고 알려져 있지만, 어른이 된 뒤에 완전히 얻기는 어려워요. 상대음감은 연습으로 늘어요.</p></details><details><summary>소리가 안 나요.</summary><p>휴대폰 무음 모드를 끄고 음량을 올려 보세요. 일부 브라우저는 버튼을 눌러야 소리가 나요.</p></details><details><summary>계이름과 영어 음이름은 어떻게 대응하나요?</summary><p>도=C, 레=D, 미=E, 파=F, 솔=G, 라=A, 시=B예요. #은 반음 높은 음이에요.</p></details><details><summary>점수가 저장되나요?</summary><p>난이도별 최고 점수만 이 기기 브라우저에 저장돼요.</p></details></section>
+  <footer>음은 라(A4) = 440Hz 평균율로 만들어요. 기기 스피커에 따라 음색이 달라요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+function copyText(t){ const done=()=>toast('복사했어요: '+(t.length>24?t.slice(0,24)+'…':t));
+  if(navigator.clipboard&&window.isSecureContext){ return navigator.clipboard.writeText(t).then(done).catch(()=>fb()); } fb();
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');} ta.remove(); } }
+
+const NM=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'], EN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const isBlack=m=>[1,3,6,8,10].includes(m%12);
+let actx=null, G=null;
+const freq=m=>440*Math.pow(2,(m-69)/12);
+function ac(){ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); return actx; }
+function play(m,dur=1.3){ try{ const a=ac(), t=a.currentTime+0.02, f=freq(m), out=a.createGain(); out.gain.setValueAtTime(0.0001,t); out.gain.exponentialRampToValueAtTime(0.35,t+0.015); out.gain.exponentialRampToValueAtTime(0.0001,t+dur); out.connect(a.destination);
+  [[1,1],[2,0.45],[3,0.2],[4,0.1]].forEach(([h,v])=>{ const o=a.createOscillator(), g=a.createGain(); o.type='sine'; o.frequency.value=f*h; g.gain.value=v; o.connect(g).connect(out); o.start(t); o.stop(t+dur+0.05); }); }catch(e){} }
+function range(){ const l=$('lvl').value; const lo=60, hi=l==='two'?83:71; const all=[]; for(let m=lo;m<=hi;m++) all.push(m); return {all, pool:l==='white'?all.filter(m=>!isBlack(m)):all}; }
+function kb(){ const {all}=range(), K=$('kb'); K.innerHTML=''; K.classList.toggle('white',$('lvl').value==='white'); const whites=all.filter(m=>!isBlack(m)); const wpct=100/whites.length;
+  K.style.minWidth=(whites.length*34)+'px';
+  whites.forEach(m=>{ const d=document.createElement('div'); d.className='wk'; d.dataset.m=m; d.textContent=NM[m%12]+(m>=72?'²':''); K.appendChild(d); });
+  all.filter(isBlack).forEach(m=>{ const wi=whites.indexOf(m-1); const d=document.createElement('div'); d.className='bk'; d.dataset.m=m; d.textContent=EN[m%12]; d.style.left=`calc(${(wi+1)*wpct}% - ${wpct*0.3}%)`; d.style.width=(wpct*0.6)+'%'; K.appendChild(d); }); }
+function ask(){ const {pool}=range(); let m; do{ m=pool[Math.floor(Math.random()*pool.length)]; }while(G.list.length&&m===G.list[G.list.length-1]&&pool.length>1); G.cur=m; G.lock=false; G.list.push(m);
+  $('prog').textContent=`${G.n+1} / 10 · 맞힌 수 ${G.ok}`; $('msg').textContent='들리는 음을 눌러 보세요';
+  document.querySelectorAll('#kb .ok,#kb .no').forEach(e=>e.classList.remove('ok','no'));
+  if($('ref').value==='rel'){ play(69,0.9); setTimeout(()=>play(m),1100); } else play(m); }
+function answer(m){ if(!G||G.lock||G.done) { if(!G||G.done) play(m,0.8); return; } G.lock=true; play(m,0.8); const ok=m===G.cur; if(ok) G.ok++; G.err.push(Math.abs(m-G.cur));
+  const el=q=>document.querySelector(`#kb [data-m="${q}"]`); el(m)?.classList.add(ok?'ok':'no'); if(!ok) el(G.cur)?.classList.add('ok');
+  $('msg').textContent=ok?`⭕ 맞아요! ${NM[G.cur%12]}(${EN[G.cur%12]})`:`❌ 정답은 ${NM[G.cur%12]}(${EN[G.cur%12]}) · ${Math.abs(m-G.cur)}반음 차이`;
+  G.n++; setTimeout(()=>{ if(G.n>=10) finish(); else ask(); },1300); }
+function finish(){ G.done=true; const avg=G.err.reduce((s,v)=>s+v,0)/G.err.length; const best=+localStorage.getItem('pitch_best_'+$('lvl').value)||0; if(G.ok>best) try{localStorage.setItem('pitch_best_'+$('lvl').value,G.ok);}catch(e){}
+  $('sum').innerHTML=`<div><b>${G.ok} / 10</b><small>맞힌 수</small></div><div><b>${avg.toFixed(1)}</b><small>평균 반음 오차</small></div><div><b>${Math.max(best,G.ok)}</b><small>이 난이도 최고</small></div>`;
+  const rel=$('ref').value==='rel'; $('msg').textContent=G.ok>=9?(rel?'상대음감이 아주 좋아요! 🎵':'절대음감에 가까워요! 🎵'):G.ok>=6?'음 감각이 좋은 편이에요.':avg<=2?'가까운 음은 잘 찾아요. 연습하면 늘어요.':'괜찮아요. 절대음감은 드물어요.';
+  $('prog').textContent='끝났어요'; $('again').disabled=true; $('refB').disabled=true; $('go').textContent='다시 시작'; if(typeof gtag==='function') gtag('event','pitch_test',{score:G.ok}); }
+$('go').onclick=()=>{ ac(); kb(); G={n:0,ok:0,err:[],list:[],cur:null,lock:false,done:false}; $('sum').innerHTML=''; $('again').disabled=false; $('refB').disabled=false; ask(); };
+$('again').onclick=()=>{ if(G&&!G.done) play(G.cur); };
+$('refB').onclick=()=>play(69,0.9);
+$('kb').addEventListener('pointerdown',e=>{ const k=e.target.closest('[data-m]'); if(k){ e.preventDefault(); answer(+k.dataset.m); } });
+$('lvl').onchange=()=>{ G=null; kb(); $('msg').textContent='시작을 눌러 주세요'; $('prog').textContent=''; $('sum').innerHTML=''; $('again').disabled=true; $('refB').disabled=true; };
+kb();
+window.__pt={freq,cur:()=>G&&G.cur,answer,state:()=>G,NM};
+</script>
+
+</body>
+</html>

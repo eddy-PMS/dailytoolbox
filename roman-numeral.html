@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>로마 숫자 변환기 — 숫자를 로마자로, 로마 숫자 읽기, 로마숫자 표</title>
+<meta name="description" content="로마 숫자 변환기로 숫자를 로마 숫자(Ⅳ·Ⅻ·MMXXVI)로 바꾸거나 로마 숫자를 읽어 보세요. 1~3999 로마숫자 변환과 쪼개 읽는 법, 연도·날짜 표기, 1~100 로마숫자 표까지 한 곳에 있어요.">
+<meta name="keywords" content="로마 숫자, 로마숫자 변환, 로마숫자 표, 로마 숫자 읽는 법, 로마자 숫자, 로마숫자 1부터 100, 연도 로마숫자, 로마숫자 날짜">
+<link rel="canonical" href="https://dailyfreetoolbox.com/roman-numeral">
+<meta property="og:type" content="website">
+<meta property="og:title" content="로마 숫자 변환기 — 숫자를 로마자로, 로마 숫자 읽기, 로마숫자 표">
+<meta property="og:description" content="로마 숫자 변환기로 숫자를 로마 숫자(Ⅳ·Ⅻ·MMXXVI)로 바꾸거나 로마 숫자를 읽어 보세요. 1~3999 로마숫자 변환과 쪼개 읽는 법, 연도·날짜 표기, 1~100 로마숫자 표까지 한 곳에 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/roman-numeral">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-roman-numeral.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "로마 숫자 변환", "url": "https://dailyfreetoolbox.com/roman-numeral", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "로마 숫자 변환기로 숫자를 로마 숫자(Ⅳ·Ⅻ·MMXXVI)로 바꾸거나 로마 숫자를 읽어 보세요. 1~3999 로마숫자 변환과 쪼개 읽는 법, 연도·날짜 표기, 1~100 로마숫자 표까지 한 곳에 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#8d6e3f; --accent-deep:#6b522c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.big{font-size:36px;font-weight:700;text-align:center;margin:10px 0;letter-spacing:2px;word-break:break-all;font-family:Georgia,'Times New Roman',serif}
+.parts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.parts span{border:1px solid #e6dccb;background:#fbf7ef;border-radius:8px;padding:6px 10px;text-align:center;font-size:14px}
+.parts span b{display:block;font-size:18px;font-family:Georgia,serif}
+.rt{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px;font-size:14px}
+.rt div{border:1px solid #eee5d6;border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;gap:4px}
+.rt div b{font-family:Georgia,serif}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "로마 숫자에 0이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없어요. 로마 숫자는 1부터 시작하고, 0을 나타내는 글자가 없어요."}}, {"@type": "Question", "name": "3999보다 큰 수는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "글자 위에 가로줄을 그어 1000배를 뜻하게 쓰는 방법이 있어요(V̄ = 5000). 쓰는 곳마다 달라서 이 변환기는 3999까지 바꿔요."}}, {"@type": "Question", "name": "IIII 와 IV 중 어느 것이 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "바른 표기는 IV 예요. 시계 문자판은 VIII 과 균형을 맞추려고 IIII 를 쓰기도 해요."}}, {"@type": "Question", "name": "Ⅻ 같은 한 글자 로마 숫자는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1~12를 한 글자로 만든 특수 문자예요. 변환기에 넣어도 읽을 수 있고, 12 이하를 바꾸면 한 글자 표기도 함께 보여 줘요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#8d6e3f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>로마 숫자 변환</nav>
+  <h1><img class="h1ic" src="/icons/roman-numeral.webp" width="32" height="32" alt="">로마 숫자 변환기 · 숫자 ↔ 로마 숫자</h1>
+  <p class="sub">숫자나 로마 숫자 어느 쪽을 넣어도 바로 바꿔 줘요. 쪼개 읽는 법도 함께 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="in">숫자 또는 로마 숫자</label><input id="in" value="2026" autocomplete="off" placeholder="예: 1994 또는 MCMXCIV"></div>
+    <div class="qb" id="qb"><button data-v="4">4</button><button data-v="9">9</button><button data-v="14">14</button><button data-v="49">49</button><button data-v="1994">1994</button><button data-v="3999">3999</button><button data-v="XII">XII</button><button data-v="IIII">IIII</button></div>
+    <div class="big" id="out"></div>
+    <div class="parts" id="parts"></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row"><button class="btn-ghost" id="cp">결과 복사</button></div>
+  </div>
+  <div class="card">
+    <h2>날짜를 로마 숫자로</h2>
+    <div class="row3"><div class="field"><label for="dt">날짜</label><input type="date" id="dt"></div>
+    <div class="field"><label for="df">순서</label><select id="df"><option value="ymd">연.월.일</option><option value="dmy">일.월.연</option><option value="mdy">월.일.연</option></select></div></div>
+    <div class="big" id="dout" style="font-size:26px"></div>
+  </div>
+  <div class="card">
+    <h2>로마 숫자 표 (1~100)</h2>
+    <div class="rt" id="rt"></div>
+    <p class="note">기본 글자: I=1, V=5, X=10, L=50, C=100, D=500, M=1000</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/korean-number"><img class="sic" src="/icons/korean-number.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 한글 변환</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>로마 숫자 읽는 법</h2>
+<p>로마 숫자는 I(1), V(5), X(10), L(50), C(100), D(500), M(1000) 일곱 글자로 써요. 큰 글자부터 차례로 늘어놓고 더하는 것이 기본이에요. 예를 들어 XVI 는 10+5+1 = 16, MMXXVI 는 1000+1000+10+10+5+1 = 2026 이에요.</p>
+<h2>작은 글자가 앞에 오면 빼요</h2>
+<p>같은 글자는 세 번까지만 이어 써요. 그래서 4는 IIII 대신 IV(5−1), 9는 IX(10−1), 40은 XL, 90은 XC, 400은 CD, 900은 CM 처럼 작은 글자를 앞에 두어 빼는 꼴로 써요. 1994 는 M + CM + XC + IV = MCMXCIV 예요. 위 변환기는 이렇게 쪼갠 조각을 함께 보여 줘요.</p>
+<h2>어디에 쓰나요</h2>
+<p>시계 문자판, 책의 장·권 번호(제Ⅲ장), 영화·행사의 연도 표기, 왕의 이름(엘리자베스 2세 = Elizabeth II), 기념일 날짜 문구 등에 써요. 시계는 모양을 맞추려고 4를 IIII 로 쓰는 일이 많지만, 바른 표기는 IV 예요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>로마 숫자에 0이 있나요?</summary><p>없어요. 로마 숫자는 1부터 시작하고, 0을 나타내는 글자가 없어요.</p></details><details><summary>3999보다 큰 수는 어떻게 쓰나요?</summary><p>글자 위에 가로줄을 그어 1000배를 뜻하게 쓰는 방법이 있어요(V̄ = 5000). 쓰는 곳마다 달라서 이 변환기는 3999까지 바꿔요.</p></details><details><summary>IIII 와 IV 중 어느 것이 맞나요?</summary><p>바른 표기는 IV 예요. 시계 문자판은 VIII 과 균형을 맞추려고 IIII 를 쓰기도 해요.</p></details><details><summary>Ⅻ 같은 한 글자 로마 숫자는 무엇인가요?</summary><p>1~12를 한 글자로 만든 특수 문자예요. 변환기에 넣어도 읽을 수 있고, 12 이하를 바꾸면 한 글자 표기도 함께 보여 줘요.</p></details></section>
+  <footer>로마 숫자는 표준 표기(같은 글자 세 번까지, 빼기 짝 6가지)를 따라요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const V=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const VAL={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+const UNI='ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ';
+function toR(n){ if(!Number.isInteger(n)||n<1||n>3999) return null; let s=''; for(const [v,r] of V) while(n>=v){s+=r;n-=v;} return s; }
+function parts(n){ const out=[]; for(const [v,r] of V) while(n>=v){ const l=out[out.length-1]; if(l&&l.r===r&&r.length===1) {l.n++;} else out.push({v,r,n:1}); n-=v; } return out.map(p=>({v:p.v*p.n,r:p.r.repeat(p.n)})); }
+function norm(s){ s=String(s).trim(); let o=''; for(const ch of s){ const i=UNI.indexOf(ch); const j='ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻ'.indexOf(ch); if(i>=0) o+=toR(i+1); else if(j>=0) o+=toR(j+1); else if(ch==='Ⅼ'||ch==='ⅼ') o+='L'; else if(ch==='Ⅽ'||ch==='ⅽ') o+='C'; else if(ch==='Ⅾ'||ch==='ⅾ') o+='D'; else if(ch==='Ⅿ'||ch==='ⅿ') o+='M'; else o+=ch.toUpperCase(); } return o.replace(/\s/g,''); }
+function fromR(s){ s=norm(s); if(!s||!/^[IVXLCDM]+$/.test(s)) return null; let t=0; for(let i=0;i<s.length;i++){ const a=VAL[s[i]], b=VAL[s[i+1]]||0; t+= a<b?-a:a; }
+  const ok=/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s); return {n:t,ok:ok&&toR(t)===s,canon:toR(t)}; }
+function run(){ const v=$('in').value.trim(); $('msg').innerHTML=''; $('parts').innerHTML=''; let n=null,r=null;
+  if(!v){ $('out').textContent=''; return; }
+  if(/^\d[\d,]*$/.test(v)){ n=+v.replace(/,/g,''); r=toR(n); if(!r){ $('out').textContent='—'; $('msg').innerHTML='<span class="err">1부터 3999까지 바꿀 수 있어요. 4000 이상은 글자 위에 줄을 그어 1000배를 뜻하는 표기를 써요.</span>'; return; }
+    $('out').textContent=r; if(n<=12) $('msg').innerHTML='한 글자 로마 숫자: <b style="font-size:20px">'+UNI[n-1]+'</b> (시계·목차에 쓰는 특수 문자)'; }
+  else { const f=fromR(v); if(!f){ $('out').textContent='—'; $('msg').innerHTML='<span class="err">로마 숫자는 I·V·X·L·C·D·M 일곱 글자만 써요.</span>'; return; }
+    n=f.n; r=f.canon; $('out').textContent=n.toLocaleString('ko-KR');
+    if(!f.ok) $('msg').innerHTML=r?`⚠ 바른 표기는 <b>${r}</b> 예요.`+(norm(v)==='IIII'?' 시계 문자판은 보기 좋으라고 IIII 를 쓰기도 해요.':''):'<span class="err">3999를 넘는 값이에요.</span>'; }
+  if(r) $('parts').innerHTML=parts(n).map(p=>`<span><b>${p.r}</b>${p.v}</span>`).join('<span style="border:0;background:none;align-self:center">+</span>'); }
+$('in').oninput=run; $('qb').onclick=e=>{const b=e.target.closest('button'); if(b){$('in').value=b.dataset.v; run();}};
+$('cp').onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText($('out').textContent); $('cp').textContent='복사했어요'; setTimeout(()=>$('cp').textContent='결과 복사',1200); };
+function dateR(){ const d=$('dt').value; if(!d){$('dout').textContent='';return;} const [y,m,dd]=d.split('-').map(Number); const Y=toR(y)||y, M=toR(m), D=toR(dd);
+  const f=$('df').value; $('dout').textContent=f==='ymd'?`${Y}.${M}.${D}`:f==='dmy'?`${D}.${M}.${Y}`:`${M}.${D}.${Y}`; }
+$('dt').value=new Date().toISOString().slice(0,10); $('dt').oninput=dateR; $('df').onchange=dateR; dateR();
+$('rt').innerHTML=Array.from({length:100},(_,i)=>`<div><span>${i+1}</span><b>${toR(i+1)}</b></div>`).join('');
+run();
+window.__rn={toR,fromR};
+</script>
+
+</body>
+</html>

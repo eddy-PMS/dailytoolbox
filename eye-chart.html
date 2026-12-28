@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>시력검사표 — 온라인 시력테스트 (란돌트 고리·E 차트, 화면 크기 맞춤)</title>
+<meta name="description" content="온라인 시력검사표로 화면 크기를 카드에 맞춘 뒤 거리를 골라 란돌트 고리나 E 글자로 시력을 간단히 테스트해 보세요. 0.1부터 1.5까지 한 단계씩 확인하는 참고용 시력 테스트이며 정확한 검사는 안과에서 받아야 해요.">
+<meta name="keywords" content="시력검사, 시력검사표, 시력테스트, 온라인 시력검사, 란돌트 고리, 시력표, 시력 측정, 눈 검사">
+<link rel="canonical" href="https://dailyfreetoolbox.com/eye-chart">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시력검사표 — 온라인 시력테스트 (란돌트 고리·E 차트, 화면 크기 맞춤)">
+<meta property="og:description" content="온라인 시력검사표로 화면 크기를 카드에 맞춘 뒤 거리를 골라 란돌트 고리나 E 글자로 시력을 간단히 테스트해 보세요. 0.1부터 1.5까지 한 단계씩 확인하는 참고용 시력 테스트이며 정확한 검사는 안과에서 받아야 해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/eye-chart">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-eye-chart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "시력검사표", "url": "https://dailyfreetoolbox.com/eye-chart", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "온라인 시력검사표로 화면 크기를 카드에 맞춘 뒤 거리를 골라 란돌트 고리나 E 글자로 시력을 간단히 테스트해 보세요. 0.1부터 1.5까지 한 단계씩 확인하는 참고용 시력 테스트이며 정확한 검사는 안과에서 받아야 해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2980b9; --accent-deep:#1f6391; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.calbox{display:flex;justify-content:safe center;margin:10px 0;overflow-x:auto}
+.ccard{background:linear-gradient(135deg,#dfe9f5,#c3d5ea);border:2px solid #5d7fa8;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#36506f;font-size:13px;text-align:center;padding:6px}
+.calrow{display:flex;gap:8px;align-items:center}
+.calrow input[type=range]{flex:1}
+.stage{display:flex;align-items:center;justify-content:safe center;min-height:240px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;margin-top:12px}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:12px auto 0}
+.dirs button{min-height:56px;font-size:24px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit}
+.dirs .nv{font-size:14px}
+.chart{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px}
+.crow{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid #f1f3f6;min-width:min-content}
+.crow b{flex:0 0 38px;font-size:13px;color:var(--ink-soft);text-align:right}
+.crow canvas{flex:0 0 auto}
+.res2{font-size:15px;line-height:1.7}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 결과를 운전면허·신체검사에 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓸 수 없어요. 참고용이에요. 공식 시력은 안과나 지정 기관에서 재야 해요."}}, {"@type": "Question", "name": "휴대폰으로도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 카드 보정을 한 뒤 1m 거리로 해 보세요. 다만 화면이 작아 큰 시력 단계는 정확도가 떨어져요."}}, {"@type": "Question", "name": "난시도 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 시력만 재요. 선이 한쪽으로 번져 보이거나 눈이 불편하면 안과에서 검사받으세요."}}, {"@type": "Question", "name": "카드 보정 값은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 기기를 바꾸면 다시 맞춰야 해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2980b9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>시력검사표</nav>
+  <h1><img class="h1ic" src="/icons/eye-chart.webp" width="32" height="32" alt="">시력검사표 · 온라인 시력 간이 테스트</h1>
+  <p class="sub">① 카드로 화면 크기를 맞추고 ② 거리를 고른 뒤 ③ 한쪽 눈을 가리고 뚫린 쪽을 골라요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">이 시력표는 <b>참고용</b> 간이 테스트예요. 화면 밝기·반사·보정 오차에 따라 결과가 달라지고 의학적 검사를 대신하지 않아요. 시력이 떨어진 것 같거나 눈이 불편하면 <b>안과</b>에서 정확한 검사를 받으세요.</div>
+  <div class="card"><h2>① 화면 크기 맞추기</h2>
+    <p class="note" style="margin-top:0">신용카드·체크카드·교통카드(가로 85.6mm × 세로 54mm)를 <b>세로로 세워</b> 아래 상자에 대고, 상자 폭이 카드의 짧은 변과 같아지게 맞추세요.</p>
+    <div class="calbox"><div class="ccard" id="ccard">카드를<br>세로로 대 보세요</div></div>
+    <div class="calrow"><button class="btn-ghost" id="cm">−</button><input type="range" id="cw" min="120" max="520" step="1" aria-label="상자 폭"><button class="btn-ghost" id="cp">+</button></div>
+    <p class="note" id="calInfo"></p>
+  </div>
+  <div class="card"><h2>② 거리와 모양</h2>
+    <div class="grid2">
+      <div class="field"><label for="dist">화면까지 거리</label><select id="dist"><option value="1">1m (휴대폰 들고)</option><option value="2">2m</option><option value="3" selected>3m</option><option value="4">4m</option><option value="5">5m</option></select></div>
+      <div class="field"><label for="shape">모양</label><select id="shape"><option value="c">란돌트 고리 (C)</option><option value="e">E 글자</option></select></div>
+    </div>
+    <div class="tabs" style="margin-top:14px"><button class="tab active" id="tTest">한 개씩 테스트</button><button class="tab" id="tChart">시력표 전체 보기</button></div>
+    <div id="testBox">
+      <div class="row"><label for="eye">검사할 눈</label><select id="eye" class="inline"><option value="R">오른눈 (왼눈 가리기)</option><option value="L">왼눈 (오른눈 가리기)</option></select><button class="btn" id="start">시작</button></div>
+      <div class="note" id="prog">시작을 누르면 0.1부터 하나씩 나와요. 한 단계에서 5개 중 3개를 맞히면 다음 단계로 가요.</div>
+      <div class="stage" id="stage"><canvas id="cv" width="10" height="10"></canvas></div>
+      <div class="dirs" id="dirs"><span></span><button data-d="3" aria-label="위">↑</button><span></span><button data-d="2" aria-label="왼쪽">←</button><button data-d="-1" class="nv">안 보여요</button><button data-d="0" aria-label="오른쪽">→</button><span></span><button data-d="1" aria-label="아래">↓</button><span></span></div>
+      <div class="res2" id="res"></div>
+    </div>
+    <div id="chartBox" class="hide"><div class="chart" id="chart"></div><p class="note">줄마다 왼쪽 숫자가 시력이에요. 고른 거리에서 보았을 때 뚫린 쪽을 알아볼 수 있는 가장 작은 줄이 내 시력에 가까워요.</p></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a href="/pet-age"><img class="sic" src="/icons/pet-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>강아지·고양이 나이</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>시력 숫자는 이렇게 정해져요 (5분각 원리)</h2>
+<p>시력표의 글자는 <b>시각</b>, 곧 눈에서 글자를 바라보는 각도로 크기를 정해요. 1분각은 1도의 60분의 1이에요. 시력 1.0은 전체 크기가 <b>5분각</b>, 뚫린 틈이 1분각인 고리를 알아보는 힘이에요. 시력이 0.5이면 틈이 2분각(전체 10분각), 0.1이면 틈이 10분각(전체 50분각)이라, 시력 값의 역수만큼 글자가 커져요.</p>
+<p>이 도구는 이 원리로 크기를 계산해요. 글자 전체 높이 = 거리 × tan(5분각 ÷ 시력)이에요. 예를 들어 3m에서 시력 1.0 고리는 약 4.4mm, 5m에서는 약 7.3mm예요. 그래서 화면의 1mm가 몇 픽셀인지 먼저 맞춰야 크기가 정확해져요.</p>
+<h2>정확하게 하려면</h2>
+<p>카드 보정을 꼼꼼히 하고, 거리는 줄자로 재세요. 화면 밝기를 올리고 빛 반사가 없는 곳에서, 안경이나 렌즈를 낀 채로 하면 교정시력이에요. 한쪽 눈을 손바닥으로 가볍게 가리고, 실눈을 뜨지 마세요. 1m 설정은 휴대폰으로 해 보는 용도라 가장 거칠어요.</p>
+<h2>란돌트 고리와 E 글자</h2>
+<p>란돌트 고리(C 모양)는 틈이 위·아래·왼쪽·오른쪽 중 어디로 뚫렸는지 맞히는 모양으로, 국제적으로 많이 쓰는 표준 시표예요. E 글자는 글을 모르는 아이도 할 수 있어 많이 써요. 두 모양 모두 같은 5분각 원리로 그렸어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>이 결과를 운전면허·신체검사에 쓸 수 있나요?</summary><p>쓸 수 없어요. 참고용이에요. 공식 시력은 안과나 지정 기관에서 재야 해요.</p></details><details><summary>휴대폰으로도 되나요?</summary><p>네. 카드 보정을 한 뒤 1m 거리로 해 보세요. 다만 화면이 작아 큰 시력 단계는 정확도가 떨어져요.</p></details><details><summary>난시도 알 수 있나요?</summary><p>이 도구는 시력만 재요. 선이 한쪽으로 번져 보이거나 눈이 불편하면 안과에서 검사받으세요.</p></details><details><summary>카드 보정 값은 저장되나요?</summary><p>이 기기 브라우저에만 저장돼요. 기기를 바꾸면 다시 맞춰야 해요.</p></details></section>
+  <footer>참고용 간이 시력표예요. 정확한 시력 검사는 안과에서 받으세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400);}
+function copyText(t){ const done=()=>toast('복사했어요: '+(t.length>24?t.slice(0,24)+'…':t));
+  if(navigator.clipboard&&window.isSecureContext){ return navigator.clipboard.writeText(t).then(done).catch(()=>fb()); } fb();
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){toast('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.');} ta.remove(); } }
+
+const LV=[0.1,0.15,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.2,1.5];
+const SHORT=53.98;
+let pxmm=+localStorage.getItem('eye_pxmm')||0;
+if(!pxmm) pxmm=96/25.4;
+function setW(w){ w=Math.max(120,Math.min(520,Math.round(w))); $('cw').value=w; const c=$('ccard'); c.style.width=w+'px'; c.style.height=Math.round(w*85.6/SHORT)+'px'; pxmm=w/SHORT; try{localStorage.setItem('eye_pxmm',pxmm);}catch(e){}
+  $('calInfo').textContent=`지금 화면: 1mm = ${pxmm.toFixed(2)}px · 맞춘 값은 이 기기에 저장돼요.`; redraw(); }
+function sizeMm(v,d){ return d*1000*Math.tan((5/v)/60*Math.PI/180); }
+function sizePx(v,d,p){ return sizeMm(v,d)*(p||pxmm); }
+function draw(cv,S,dir,shape){ const dpr=window.devicePixelRatio||1, pad=Math.max(4,Math.round(S*0.15)), W=Math.ceil(S+pad*2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(W*dpr); cv.style.width=W+'px'; cv.style.height=W+'px';
+  const x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.fillStyle='#fff'; x.fillRect(0,0,W,W); x.fillStyle='#000'; x.strokeStyle='#000';
+  const u=S/5; x.save(); x.translate(W/2,W/2); x.rotate(dir*Math.PI/2);
+  if(shape==='c'){ x.lineWidth=u; x.beginPath(); x.arc(0,0,S/2-u/2,0,Math.PI*2); x.stroke(); x.fillStyle='#fff'; x.fillRect(0,-u/2,S/2+1,u); }
+  else { const o=-S/2; x.fillRect(o,o,u,S); x.fillRect(o,o,S,u); x.fillRect(o,o+2*u,S,u); x.fillRect(o,o+4*u,S,u); }
+  x.restore(); }
+let T=null;
+const dist=()=>+$('dist').value, shape=()=>$('shape').value;
+function showCur(){ const S=sizePx(LV[T.li],dist()); T.dir=Math.floor(Math.random()*4); draw($('cv'),S,T.dir,shape());
+  $('prog').textContent=`시력 ${LV[T.li]} 단계 · ${T.k+1}번째 / 5 · 맞힌 수 ${T.ok}`; }
+function start(){ T={li:0,k:0,ok:0,bad:0,passed:-1,done:false}; $('res').textContent=''; showCur(); }
+function finish(){ T.done=true; const eye=$('eye').value==='R'?'오른눈':'왼눈'; const v=T.passed>=0?LV[T.passed]:null;
+  const txt=v===null?'0.1 미만':String(v); const prev=JSON.parse(localStorage.getItem('eye_res')||'{}'); prev[$('eye').value]=txt; try{localStorage.setItem('eye_res',JSON.stringify(prev));}catch(e){}
+  $('res').innerHTML=`<b>${eye} 참고 시력: ${txt}</b> (거리 ${dist()}m)<br>`+(prev.R&&prev.L?`오른눈 ${prev.R} · 왼눈 ${prev.L}<br>`:`다른 쪽 눈도 해 보세요.<br>`)+(v===null||v<0.5?'흐릿하게 보인다면 안과에서 정확히 검사해 보세요.':'')+'<br><span class="note">화면 보정과 거리가 정확할 때만 의미가 있는 참고값이에요.</span>';
+  $('prog').textContent='끝났어요. 시작을 누르면 다시 해요.'; if(typeof gtag==='function') gtag('event','eye_chart',{v:txt}); }
+function answer(d){ if(!T||T.done) return; if(d===T.dir) T.ok++; else T.bad++; T.k++;
+  if(T.ok>=3){ T.passed=T.li; if(T.li>=LV.length-1) return finish(); T.li++; T.k=0; T.ok=0; T.bad=0; return showCur(); }
+  if(T.bad>=3) return finish(); showCur(); }
+$('dirs').onclick=e=>{ const b=e.target.closest('button'); if(b) answer(+b.dataset.d); };
+document.addEventListener('keydown',e=>{ const m={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3}; if(m[e.key]!==undefined&&T&&!T.done&&!$('testBox').classList.contains('hide')){ e.preventDefault(); answer(m[e.key]); } });
+$('start').onclick=start;
+function chart(){ const box=$('chart'); box.innerHTML=''; LV.forEach(v=>{ const r=document.createElement('div'); r.className='crow'; const b=document.createElement('b'); b.textContent=v; r.appendChild(b);
+  const S=sizePx(v,dist()); if(S<5){ const s=document.createElement('span'); s.className='note'; s.textContent='이 거리에서는 너무 작아 화면에 그릴 수 없어요'; r.appendChild(s); }
+  else for(let i=0;i<5;i++){ const c=document.createElement('canvas'); draw(c,S,Math.floor(Math.random()*4),shape()); r.appendChild(c); }
+  box.appendChild(r); }); }
+function redraw(){ if(!$('chartBox').classList.contains('hide')) chart(); else if(T&&!T.done) draw($('cv'),sizePx(LV[T.li],dist()),T.dir,shape()); }
+$('dist').onchange=redraw; $('shape').onchange=redraw;
+$('tTest').onclick=()=>{ $('tTest').classList.add('active'); $('tChart').classList.remove('active'); $('testBox').classList.remove('hide'); $('chartBox').classList.add('hide'); };
+$('tChart').onclick=()=>{ $('tChart').classList.add('active'); $('tTest').classList.remove('active'); $('chartBox').classList.remove('hide'); $('testBox').classList.add('hide'); chart(); };
+$('cw').oninput=e=>setW(+e.target.value); $('cm').onclick=()=>setW(+$('cw').value-1); $('cp').onclick=()=>setW(+$('cw').value+1);
+setW(pxmm*SHORT);
+window.__eye={sizeMm,sizePx,LV,answer,start,state:()=>T,pxmm:()=>pxmm,setW};
+</script>
+
+</body>
+</html>

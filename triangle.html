@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>삼각형 계산기 — 피타고라스 정리 계산, 빗변 구하기, 세 변·각도로 나머지 구하기</title>
+<meta name="description" content="피타고라스 정리 계산기로 직각삼각형 빗변·밑변·높이를 풀이 과정과 함께 구하세요. 변과 각 중 세 개를 넣으면 나머지 변·각도와 넓이·둘레를 구하는 삼각형 계산기, 삼각비 표도 있어요.">
+<meta name="keywords" content="피타고라스 정리, 피타고라스 계산기, 삼각형 계산기, 빗변 구하기, 직각삼각형 계산, 삼각비, 코사인 법칙, 사인 법칙, 삼각형 각도 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/triangle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="삼각형 계산기 — 피타고라스 정리 계산, 빗변 구하기, 세 변·각도로 나머지 구하기">
+<meta property="og:description" content="피타고라스 정리 계산기로 직각삼각형 빗변·밑변·높이를 풀이 과정과 함께 구하세요. 변과 각 중 세 개를 넣으면 나머지 변·각도와 넓이·둘레를 구하는 삼각형 계산기, 삼각비 표도 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/triangle">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-triangle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "삼각형 계산기", "url": "https://dailyfreetoolbox.com/triangle", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "피타고라스 정리 계산기로 직각삼각형 빗변·밑변·높이를 풀이 과정과 함께 구하세요. 변과 각 중 세 개를 넣으면 나머지 변·각도와 넓이·둘레를 구하는 삼각형 계산기, 삼각비 표도 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#00897b; --accent-deep:#00695c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.svgw{display:flex;justify-content:center;margin-top:10px}
+.svgw svg{max-width:100%;height:auto;background:#f7fbfa;border-radius:10px}
+.form{font-size:20px;text-align:center;margin:8px 0;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "빗변은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "두 변을 각각 제곱해 더한 뒤 제곱근을 씌워요. 3과 4라면 √(9+16) = 5예요."}}, {"@type": "Question", "name": "각도만 세 개 넣으면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "각도만으로는 모양만 정해지고 크기는 정해지지 않아요. 변을 하나 이상 넣어야 해요."}}, {"@type": "Question", "name": "답이 두 개 나오는 건 왜인가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 변과 그 사이에 있지 않은 각을 알 때는 조건에 맞는 삼각형이 두 개일 수 있어요(예각형과 둔각형)."}}, {"@type": "Question", "name": "TV 화면 대각선 길이도 구할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 가로를 a, 세로를 b 에 넣으면 c 가 대각선이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#00897b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>삼각형 계산기</nav>
+  <h1><img class="h1ic" src="/icons/triangle.webp" width="32" height="32" alt="">삼각형 계산기 · 피타고라스 정리·삼각비</h1>
+  <p class="sub">직각삼각형은 두 변만 넣으면 돼요. 일반 삼각형은 변·각 중 세 개를 넣으세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="tabs"><button class="tab active" data-t="r" type="button">직각삼각형(피타고라스)</button><button class="tab" data-t="g" type="button">일반 삼각형</button></div>
+    <div id="pr">
+      <div class="form">a² + b² = c²</div>
+      <p class="note" style="text-align:center">a·b 는 직각을 낀 두 변(밑변·높이), c 는 빗변이에요. 두 칸만 채우세요.</p>
+      <div class="row3">
+        <div class="field"><label for="ra">a (밑변)</label><input type="number" id="ra" value="3" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="rb">b (높이)</label><input type="number" id="rb" value="4" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="rc">c (빗변)</label><input type="number" id="rc" step="any" inputmode="decimal"></div>
+      </div>
+      <div class="kv" id="rres"></div><div class="ex" id="rex"></div>
+    </div>
+    <div id="pg" class="hide">
+      <p class="note">각 A 맞은편 변이 a, 각 B 맞은편이 b, 각 C 맞은편이 c예요. 변을 하나 이상 넣고, 모두 세 칸을 채우세요(각도는 도 단위).</p>
+      <div class="row3">
+        <div class="field"><label for="ga">변 a</label><input type="number" id="ga" value="7" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="gb">변 b</label><input type="number" id="gb" value="8" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="gc">변 c</label><input type="number" id="gc" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="gA">각 A(°)</label><input type="number" id="gA" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="gB">각 B(°)</label><input type="number" id="gB" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="gC">각 C(°)</label><input type="number" id="gC" value="60" step="any" inputmode="decimal"></div>
+      </div>
+      <div class="btn-row"><button class="btn-ghost" id="gclr">모두 지우기</button></div>
+      <div id="gres"></div>
+    </div>
+    <div class="svgw" id="svg"></div>
+  </div>
+  <div class="card">
+    <h2>삼각비 표 (특수각)</h2>
+    <div class="tw"><table><thead><tr><th>각도</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody>
+    <tr><td>30°</td><td>1/2</td><td>√3/2 ≈ 0.866</td><td>1/√3 ≈ 0.577</td></tr>
+    <tr><td>45°</td><td>√2/2 ≈ 0.707</td><td>√2/2 ≈ 0.707</td><td>1</td></tr>
+    <tr><td>60°</td><td>√3/2 ≈ 0.866</td><td>1/2</td><td>√3 ≈ 1.732</td></tr></tbody></table></div>
+    <p class="note">자주 나오는 직각삼각형 세 변(피타고라스 수): 3·4·5, 5·12·13, 8·15·17, 7·24·25, 6·8·10</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/area"><img class="sic" src="/icons/area.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>넓이·부피 계산기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/quadratic"><img class="sic" src="/icons/quadratic.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이차방정식 계산기</span></a><a href="/ratio"><img class="sic" src="/icons/ratio.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비례식·비율 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>피타고라스 정리란</h2>
+<p>직각삼각형에서 빗변(직각 맞은편의 가장 긴 변) 길이의 제곱은 나머지 두 변 길이의 제곱을 더한 것과 같아요. 식으로 a² + b² = c² 예요. 밑변 3, 높이 4면 빗변은 √(9 + 16) = √25 = 5 예요. 반대로 빗변과 한 변을 알면 나머지 변은 √(c² − a²)로 구해요. 위 계산기는 이 풀이 과정을 숫자 그대로 보여 줘요.</p>
+<h2>일반 삼각형 풀기: 사인·코사인 법칙</h2>
+<p>직각이 아니어도 변과 각 중 세 개(변 하나 이상)를 알면 나머지를 구할 수 있어요. 세 변이나 두 변과 끼인각을 알면 코사인 법칙(c² = a² + b² − 2ab·cos C), 한 변과 두 각을 알면 사인 법칙(a/sin A = b/sin B = c/sin C)을 써요. 두 변과 끼지 않은 각을 넣으면 삼각형이 두 가지 생길 수 있는데, 이때는 두 답을 모두 보여 줘요.</p>
+<h2>넓이 계산기와 무엇이 다른가요</h2>
+<p>밑변·높이로 넓이만 구할 때는 넓이 계산기가 편해요. 이 삼각형 계산기는 빠진 변 길이와 각도를 구하고, 넓이(½·b·c·sin A)와 둘레, 예각·직각·둔각 여부까지 함께 알려 줘요. 사다리 기울기, 대각선 길이, 경사로 길이처럼 생활 속 길이 계산에도 쓸 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>빗변은 어떻게 구하나요?</summary><p>두 변을 각각 제곱해 더한 뒤 제곱근을 씌워요. 3과 4라면 √(9+16) = 5예요.</p></details><details><summary>각도만 세 개 넣으면 안 되나요?</summary><p>각도만으로는 모양만 정해지고 크기는 정해지지 않아요. 변을 하나 이상 넣어야 해요.</p></details><details><summary>답이 두 개 나오는 건 왜인가요?</summary><p>두 변과 그 사이에 있지 않은 각을 알 때는 조건에 맞는 삼각형이 두 개일 수 있어요(예각형과 둔각형).</p></details><details><summary>TV 화면 대각선 길이도 구할 수 있나요?</summary><p>네. 가로를 a, 세로를 b 에 넣으면 c 가 대각선이에요.</p></details></section>
+  <footer>계산은 소수 넷째 자리에서 반올림해 보여 줘요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=Math.PI/180, f=x=>+(+x).toFixed(4), num=id=>{const v=parseFloat($(id).value); return v>0?v:null;};
+function right(a,b,c){ const n=[a,b,c].filter(x=>x!=null).length; if(n!==2) return {err:'두 칸만 채워 주세요.'};
+  const st=[]; if(c==null){ c=Math.sqrt(a*a+b*b); st.push(`c² = a² + b² = ${f(a)}² + ${f(b)}² = ${f(a*a)} + ${f(b*b)} = ${f(a*a+b*b)}`, `c = √${f(a*a+b*b)} = <b>${f(c)}</b>`); }
+  else { if(a!=null&&b!=null) return {err:'두 칸만 채워 주세요.'}; const k=a!=null?a:b, nm=a!=null?'b':'a'; if(k>=c) return {err:'빗변 c 는 다른 변보다 길어야 해요.'};
+    const o=Math.sqrt(c*c-k*k); st.push(`${nm}² = c² − ${a!=null?'a':'b'}² = ${f(c)}² − ${f(k)}² = ${f(c*c)} − ${f(k*k)} = ${f(c*c-k*k)}`, `${nm} = √${f(c*c-k*k)} = <b>${f(o)}</b>`); if(a==null) a=o; else b=o; }
+  const A=Math.atan2(a,b)/R; return {a,b,c,A,B:90-A,area:a*b/2,per:a+b+c,st}; }
+function solve(s){ // s:{a,b,c,A,B,C} null 은 모름 → 해 목록
+  let {a,b,c,A,B,C}=s; const sides=[a,b,c].filter(x=>x!=null).length, angs=[A,B,C].filter(x=>x!=null).length;
+  if(sides+angs!==3) return {err:'모두 세 칸을 채워 주세요.'}; if(!sides) return {err:'각도만으로는 크기를 정할 수 없어요. 변을 하나 이상 넣어 주세요.'};
+  if(angs>=2){ const sum=(A||0)+(B||0)+(C||0); if(sum>=180) return {err:'두 각의 합이 180°보다 작아야 해요.'}; if(A==null)A=180-sum; else if(B==null)B=180-sum; else if(C==null)C=180-sum; }
+  if(angs===1&&[A,B,C].find(x=>x!=null)>=180) return {err:'각도는 180°보다 작아야 해요.'};
+  const how=[];
+  if(sides===3){ if(a+b<=c||a+c<=b||b+c<=a) return {err:'가장 긴 변이 나머지 두 변의 합보다 짧아야 삼각형이 돼요.'};
+    A=Math.acos((b*b+c*c-a*a)/(2*b*c))/R; B=Math.acos((a*a+c*c-b*b)/(2*a*c))/R; C=180-A-B; how.push('세 변 → 코사인 법칙으로 각을 구했어요: cos A = (b² + c² − a²) ÷ 2bc'); return {sol:[fin({a,b,c,A,B,C})],how}; }
+  const S={a,b,c}, G={a:A,b:B,c:C}, ks=['a','b','c'];
+  if(sides===2&&angs===1){ const miss=ks.find(k=>S[k]==null);
+    if(G[miss]!=null){ const [p,q]=ks.filter(k=>k!==miss); S[miss]=Math.sqrt(S[p]**2+S[q]**2-2*S[p]*S[q]*Math.cos(G[miss]*R));
+      how.push(`두 변과 끼인각 → 코사인 법칙: ${miss}² = ${p}² + ${q}² − 2${p}${q}·cos ${miss.toUpperCase()} → ${miss} = ${f(S[miss])}`);
+      const r=solve({a:S.a,b:S.b,c:S.c}); return {sol:r.sol,how:how.concat(r.how)}; }
+    // SSA
+    const k=ks.find(x=>S[x]!=null&&G[x]!=null), y=ks.find(x=>S[x]!=null&&x!==k), z=miss; const ratio=S[k]/Math.sin(G[k]*R); const sy=S[y]/ratio;
+    how.push(`사인 법칙: ${y}/sin ${y.toUpperCase()} = ${k}/sin ${k.toUpperCase()} → sin ${y.toUpperCase()} = ${f(sy)}`);
+    if(sy>1+1e-12) return {err:'이 값으로는 삼각형이 만들어지지 않아요(사인 값이 1보다 커요).'};
+    const Y1=Math.asin(Math.min(1,sy))/R, cand=[Y1]; if(Math.abs(180-Y1-Y1)>1e-9) cand.push(180-Y1); const out=[];
+    for(const Y of cand){ const Z=180-G[k]-Y; if(Z<=1e-9) continue; const o={...S}, g={...G}; g[y]=Y; g[z]=Z; o[z]=ratio*Math.sin(Z*R); out.push(fin({a:o.a,b:o.b,c:o.c,A:g.a,B:g.b,C:g.c})); }
+    if(!out.length) return {err:'이 값으로는 삼각형이 만들어지지 않아요.'}; if(out.length===2) how.push('두 변과 끼지 않은 각을 넣으면 삼각형이 두 가지 나올 수 있어요. 두 답을 모두 보여 드려요.');
+    return {sol:out,how}; }
+  // 한 변 + 세 각
+  const k=ks.find(x=>S[x]!=null); const ratio=S[k]/Math.sin(G[k]*R); for(const x of ks) if(S[x]==null) S[x]=ratio*Math.sin(G[x]*R);
+  how.push(`세 각을 알면 사인 법칙: a/sin A = b/sin B = c/sin C = ${f(ratio)}`); return {sol:[fin({a:S.a,b:S.b,c:S.c,A:G.a,B:G.b,C:G.c})],how}; }
+function fin(t){ t.area=0.5*t.b*t.c*Math.sin(t.A*R); t.per=t.a+t.b+t.c; const mx=Math.max(t.A,t.B,t.C);
+  t.kind=(Math.abs(mx-90)<1e-6?'직각':mx>90?'둔각':'예각')+'삼각형'; const e=(x,y)=>Math.abs(x-y)<1e-9*Math.max(x,y);
+  if(e(t.a,t.b)&&e(t.b,t.c)) t.kind='정삼각형'; else if(e(t.a,t.b)||e(t.b,t.c)||e(t.a,t.c)) t.kind='이등변 '+t.kind; return t; }
+function draw(t){ const Ax=0,Ay=0,Bx=t.c,By=0,Cx=t.b*Math.cos(t.A*R),Cy=t.b*Math.sin(t.A*R);
+  const xs=[Ax,Bx,Cx], minx=Math.min(...xs), maxx=Math.max(...xs), W=300,H=190, s=Math.min((W-60)/(maxx-minx),(H-50)/Cy);
+  const X=x=>30+(x-minx)*s, Y=y=>H-22-y*s; const T=(x,y,tx)=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" fill="#00695c">${tx}</text>`;
+  $('svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polygon points="${X(Ax)},${Y(Ay)} ${X(Bx)},${Y(By)} ${X(Cx)},${Y(Cy)}" fill="rgba(0,137,123,.12)" stroke="#00897b" stroke-width="2"/>
+  ${T(X(Ax)-10,Y(Ay)+14,'A')}${T(X(Bx)+10,Y(By)+14,'B')}${T(X(Cx),Y(Cy)-6,'C')}
+  ${T((X(Ax)+X(Bx))/2,Y(0)+16,'c='+f(t.c))}${T((X(Bx)+X(Cx))/2+18,(Y(By)+Y(Cy))/2,'a='+f(t.a))}${T((X(Ax)+X(Cx))/2-18,(Y(Ay)+Y(Cy))/2,'b='+f(t.b))}</svg>`; }
+function runR(){ const r=right(num('ra'),num('rb'),num('rc'));
+  if(r.err){ $('rres').innerHTML=''; $('rex').innerHTML='<span class="err">'+r.err+'</span>'; $('svg').innerHTML=''; return; }
+  $('rres').innerHTML=`<div><b>${f(r.a)}</b><small>a 밑변</small></div><div><b>${f(r.b)}</b><small>b 높이</small></div><div><b>${f(r.c)}</b><small>c 빗변</small></div><div><b>${f(r.area)}</b><small>넓이</small></div><div><b>${f(r.per)}</b><small>둘레</small></div><div><b>${f(r.A)}° / ${f(r.B)}°</b><small>두 예각</small></div>`;
+  $('rex').innerHTML='<b>풀이</b><br>'+r.st.join('<br>')+`<br>sin(작은 각) = ${f(Math.min(r.a,r.b))} ÷ ${f(r.c)} = ${f(Math.min(r.a,r.b)/r.c)}`;
+  // 직각 C 그림: A=밑변 끝
+  draw(fin({a:r.b,b:r.a,c:r.c,A:Math.atan2(r.b,r.a)/R,B:90-Math.atan2(r.b,r.a)/R,C:90})); }
+function runG(){ const s={}; for(const k of ['a','b','c','A','B','C']) s[k]=num('g'+k); const r=solve(s);
+  if(r.err){ $('gres').innerHTML='<p class="msg err">'+r.err+'</p>'; $('svg').innerHTML=''; return; }
+  $('gres').innerHTML=r.sol.map((t,i)=>`${r.sol.length>1?'<p class="msg"><b>답 '+(i+1)+'</b></p>':''}<div class="kv"><div><b>${f(t.a)}</b><small>변 a</small></div><div><b>${f(t.b)}</b><small>변 b</small></div><div><b>${f(t.c)}</b><small>변 c</small></div><div><b>${f(t.A)}°</b><small>각 A</small></div><div><b>${f(t.B)}°</b><small>각 B</small></div><div><b>${f(t.C)}°</b><small>각 C</small></div><div><b>${f(t.area)}</b><small>넓이</small></div><div><b>${f(t.per)}</b><small>둘레</small></div><div><b style="font-size:16px">${t.kind}</b><small>모양</small></div></div>`).join('')+'<div class="ex">'+r.how.join('<br>')+'</div>';
+  draw(r.sol[0]); }
+let tab='r';
+$('tabs').onclick=e=>{ const b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.t; [...$('tabs').children].forEach(x=>x.classList.toggle('active',x===b)); $('pr').classList.toggle('hide',tab!=='r'); $('pg').classList.toggle('hide',tab!=='g'); tab==='r'?runR():runG(); };
+['ra','rb','rc'].forEach(i=>$(i).addEventListener('input',runR)); ['ga','gb','gc','gA','gB','gC'].forEach(i=>$('g'+i.slice(1))&&$(i).addEventListener('input',runG));
+$('gclr').onclick=()=>{ ['ga','gb','gc','gA','gB','gC'].forEach(i=>$(i).value=''); runG(); };
+runR();
+window.__tri={right,solve};
+</script>
+
+</body>
+</html>

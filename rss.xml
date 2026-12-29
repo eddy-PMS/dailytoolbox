@@ -5,14 +5,161 @@
   <link>https://dailyfreetoolbox.com/</link>
   <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0900</lastBuildDate>
   <atom:link href="https://dailyfreetoolbox.com/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>데일리 프리 툴박스 | 회원가입 없이 바로 쓰는 무료 웹 도구 모음</title>
     <link>https://dailyfreetoolbox.com/</link>
     <description>연봉 실수령액·만 나이·환율 계산기부터 퍼즐·두뇌 훈련·어학 도구까지. 회원가입·설치 없이 바로 쓰는 무료 웹 도구 모음.</description>
-    <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/</guid>
+  </item>
+  <item>
+    <title>연립방정식 계산기 — 미지수 2개·3개 연립일차방정식 풀이 과정(가감법)</title>
+    <link>https://dailyfreetoolbox.com/equation-system</link>
+    <description>연립방정식 계산기에 계수만 넣으면 미지수 2개(x, y)·3개(x, y, z) 연립일차방정식의 해를 분수 그대로 구해요. 가감법 소거 과정과 대입, 크라메르 공식 검산, 해가 없거나 무수히 많은 경우까지 알려 줘요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/equation-system</guid>
+  </item>
+  <item>
+    <title>행렬 계산기 — 역행렬 구하기, 행렬식, 행렬 곱셈·덧셈, 풀이 과정</title>
+    <link>https://dailyfreetoolbox.com/matrix</link>
+    <description>행렬 계산기로 역행렬과 행렬식(det), 행렬 곱셈·덧셈·뺄셈·전치·스칼라배를 분수 그대로 계산하세요. 역행렬은 가우스-조던 소거 과정을, 행렬식은 전개식을 단계별로 보여 줘요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/matrix</guid>
+  </item>
+  <item>
+    <title>순열 조합 계산기 — nPr·nCr·중복순열·중복조합·팩토리얼 경우의 수</title>
+    <link>https://dailyfreetoolbox.com/permutation</link>
+    <description>순열 조합 계산기에 n 과 r 만 넣으면 순열(nPr)·조합(nCr)·중복순열·중복조합·팩토리얼(n!)을 식과 함께 한 번에 구해요. 항목을 넣으면 실제 경우를 모두 나열해 보여 줘서 경우의 수 공부에 좋아요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/permutation</guid>
+  </item>
+  <item>
+    <title>데이터 용량 계산기 — KB MB GB TB 변환(1000·1024), 다운로드 시간 계산</title>
+    <link>https://dailyfreetoolbox.com/data-size</link>
+    <description>데이터 용량 계산기로 KB·MB·GB·TB 를 1000 기준과 1024 기준(KiB·MiB·GiB) 둘 다 바꿔 보세요. 1TB 하드가 931GB로 보이는 이유와, 인터넷 속도(Mbps)로 다운로드 시간 계산도 돼요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/data-size</guid>
+  </item>
+  <item>
+    <title>화면 비율 계산기 — 16:9 해상도 표, 비율에 맞는 크기, 모니터 인치 가로세로</title>
+    <link>https://dailyfreetoolbox.com/aspect-ratio</link>
+    <description>화면 비율 계산기로 해상도의 화면 비율(16:9·21:9·4:3)을 구하고, 비율에 맞는 가로·세로 픽셀을 계산하세요. 해상도 표(FHD·QHD·4K), 모니터·TV 인치별 가로세로 cm와 PPI, 영상 검은 띠 크기도 알려 줘요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/aspect-ratio</guid>
+  </item>
+  <item>
+    <title>옷 사이즈 변환표 — 미국 사이즈 한국 사이즈, 44 55 66 XS S M, 바지 허리 인치 cm</title>
+    <link>https://dailyfreetoolbox.com/clothing-size</link>
+    <description>옷 사이즈 변환표로 여성 44·55·66·77, 남성 90·95·100·105 를 미국·영국·유럽·일본 사이즈와 S·M·L 로 바꿔 보세요. 해외 직구에 필요한 바지 허리 인치 cm 변환과 가슴둘레로 내 사이즈 찾기도 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/clothing-size</guid>
+  </item>
+  <item>
+    <title>온라인 메모장 — 설치 없이 바로 쓰고 자동 저장, txt 저장·글자수</title>
+    <link>https://dailyfreetoolbox.com/notepad</link>
+    <description>온라인 메모장은 설치나 가입 없이 바로 쓰는 메모장이에요. 쓰는 대로 이 기기에 자동 저장되고, 메모 여러 개·글자수 확인·txt 파일 저장과 열기가 돼요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/notepad</guid>
+  </item>
+  <item>
+    <title>전체화면 시계 — 큰 숫자 탁상시계, 초·날짜 표시, 어두운 화면</title>
+    <link>https://dailyfreetoolbox.com/fullscreen-clock</link>
+    <description>전체화면 시계로 남는 태블릿이나 모니터를 큰 숫자 탁상시계로 쓰세요. 12시간·24시간, 초와 날짜 표시, 어두운 화면과 바늘 시계를 고를 수 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/fullscreen-clock</guid>
+  </item>
+  <item>
+    <title>화면 자 — 온라인 자 cm·인치, 신용카드로 실제 크기 맞추기, 각도기</title>
+    <link>https://dailyfreetoolbox.com/screen-ruler</link>
+    <description>화면 자는 신용카드 한 장으로 화면 크기를 맞춘 뒤 실제 길이 그대로 재는 온라인 자예요. cm·mm 자와 인치 자, 각도를 재는 각도기도 함께 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/screen-ruler</guid>
+  </item>
+  <item>
+    <title>체크리스트 만들기 — 여행 준비물·장보기 목록 체크, 인쇄·이미지 저장</title>
+    <link>https://dailyfreetoolbox.com/checklist</link>
+    <description>체크리스트를 만들어 여행 준비물, 장보기, 이사 할 일을 하나씩 체크하세요. 체크리스트 양식을 골라 바로 시작하고, 인쇄나 이미지 저장도 돼요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/checklist</guid>
+  </item>
+  <item>
+    <title>HEIC JPG 변환 — 아이폰 사진 HEIC를 JPG·PNG로, 업로드 없이</title>
+    <link>https://dailyfreetoolbox.com/heic-to-jpg</link>
+    <description>HEIC JPG 변환으로 아이폰 사진(HEIC)을 JPG나 PNG로 바꾸세요. HEIC 변환은 서버에 올리지 않고 이 브라우저 안에서만 해서 사진이 밖으로 나가지 않아요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/heic-to-jpg</guid>
+  </item>
+  <item>
+    <title>한영타 변환 — dkssud을 안녕으로, 한영 전환 오타 바로 고치기</title>
+    <link>https://dailyfreetoolbox.com/kor-eng-typo</link>
+    <description>한영타 변환은 한/영 키를 잘못 두고 친 글을 바로 되돌려요. 한영 변환으로 dkssud은 안녕으로, ㅗ디ㅣㅐ는 hello로 바꿔 줘요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/kor-eng-typo</guid>
+  </item>
+  <item>
+    <title>웹캠 테스트 — 카메라 테스트, 해상도·프레임(fps) 확인, 사진 찍기</title>
+    <link>https://dailyfreetoolbox.com/webcam-test</link>
+    <description>웹캠 테스트로 컴퓨터·노트북 카메라가 잘 나오는지 바로 확인하세요. 카메라 테스트 화면에 해상도와 실제 프레임(fps)을 보여 주고 사진도 한 장 찍을 수 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/webcam-test</guid>
+  </item>
+  <item>
+    <title>스피커 테스트 — 이어폰 좌우 테스트, 저음·고음 주파수 소리 확인</title>
+    <link>https://dailyfreetoolbox.com/speaker-test</link>
+    <description>스피커 테스트로 왼쪽·오른쪽 소리가 제대로 나오는지, 저음부터 고음까지 잘 들리는지 확인하세요. 이어폰 좌우 테스트와 20Hz~20kHz 주파수 소리를 들려줘요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/speaker-test</guid>
+  </item>
+  <item>
+    <title>모스 부호 변환 — 한글·영어 모스부호 번역, 소리·불빛 재생, 부호표</title>
+    <link>https://dailyfreetoolbox.com/morse</link>
+    <description>모스 부호 변환으로 한글과 영어를 모스부호로, 모스부호를 글자로 바꾸세요. 소리와 깜빡이는 불빛으로 들려주고, 한글·영문·숫자 모스부호표도 함께 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/morse</guid>
+  </item>
+  <item>
+    <title>달력 만들기 — 월간·연간 달력 인쇄, A4 달력 양식, 기념일 표시</title>
+    <link>https://dailyfreetoolbox.com/calendar-print</link>
+    <description>달력 만들기로 원하는 해와 달의 달력을 A4 한 장에 인쇄하세요. 달력 인쇄는 월간·연간, 시작 요일, 메모 칸을 고르고 기념일을 직접 적어 넣을 수 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/calendar-print</guid>
+  </item>
+  <item>
+    <title>금연 계산기 — 금연 후 몸의 변화·금연 날짜·아낀 돈 계산</title>
+    <link>https://dailyfreetoolbox.com/quit-smoking</link>
+    <description>금연 계산기로 담배를 끊은 날부터 지난 시간과 안 피운 담배 개비, 아낀 돈을 바로 확인하세요. 금연 20분부터 15년까지 몸의 변화를 국가암정보센터 자료로 정리하고 무료 금연상담전화 1544-9030도 안내해요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/quit-smoking</guid>
+  </item>
+  <item>
+    <title>눈 휴식 타이머 — 20-20-20 규칙 알림·눈 운동 따라 하기</title>
+    <link>https://dailyfreetoolbox.com/eye-rest</link>
+    <description>눈 휴식 타이머가 20분마다 알려 주면 20초 동안 6m 넘게 떨어진 먼 곳을 보며 눈을 쉬게 하세요. 모니터·휴대폰을 오래 보는 사람을 위한 20-20-20 규칙 알림과 눈 운동 따라 하기가 함께 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/eye-rest</guid>
+  </item>
+  <item>
+    <title>인터벌 타이머 — 타바타 타이머·HIIT 운동 휴식 반복 알림</title>
+    <link>https://dailyfreetoolbox.com/interval-timer</link>
+    <description>인터벌 타이머로 운동과 휴식 시간, 라운드와 세트 수를 정하면 소리와 화면 색으로 바뀔 때를 알려 줘요. 타바타(20초 운동·10초 휴식 8라운드), 30/30, 40/20 운동을 바로 시작할 수 있어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/interval-timer</guid>
+  </item>
+  <item>
+    <title>운동 칼로리 계산기 — 걷기·달리기·수영 운동별 소모 칼로리</title>
+    <link>https://dailyfreetoolbox.com/calorie-burn</link>
+    <description>운동 칼로리 계산기에 몸무게와 운동 종류, 시간을 넣으면 소모 칼로리를 바로 계산해요. 걷기·달리기·자전거·수영·줄넘기·요가 등 48가지 운동의 MET 값을 2024 신체활동 목록(Compendium)에서 가져왔어요.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/calorie-burn</guid>
+  </item>
+  <item>
+    <title>사이트 소개 - Daily Free Toolbox</title>
+    <link>https://dailyfreetoolbox.com/about</link>
+    <description>Daily Free Toolbox는 생활 계산기, 변환기, 게임·헬스·재테크 도구, 어학 학습 도구를 회원가입 없이 무료로 제공하는 사이트입니다.</description>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+    <guid isPermaLink="true">https://dailyfreetoolbox.com/about</guid>
   </item>
   <item>
     <title>자리 배치 뽑기 — 교실 자리 바꾸기·랜덤 자리 배치표 인쇄</title>
@@ -153,13 +300,6 @@
     <description>피타고라스 정리 계산기로 직각삼각형 빗변·밑변·높이를 풀이 과정과 함께 구하세요. 변과 각 중 세 개를 넣으면 나머지 변·각도와 넓이·둘레를 구하는 삼각형 계산기, 삼각비 표도 있어요.</description>
     <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
     <guid isPermaLink="true">https://dailyfreetoolbox.com/triangle</guid>
-  </item>
-  <item>
-    <title>사이트 소개 - Daily Free Toolbox</title>
-    <link>https://dailyfreetoolbox.com/about</link>
-    <description>Daily Free Toolbox는 생활 계산기, 변환기, 게임·헬스·재테크 도구, 어학 학습 도구를 회원가입 없이 무료로 제공하는 사이트입니다.</description>
-    <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
-    <guid isPermaLink="true">https://dailyfreetoolbox.com/about</guid>
   </item>
   <item>
     <title>게임패드 테스트 — 패드 버튼, 스틱 쏠림, 트리거, 진동 확인</title>

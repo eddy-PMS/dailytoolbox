@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>눈 휴식 타이머 — 20-20-20 규칙 알림·눈 운동 따라 하기</title>
+<meta name="description" content="눈 휴식 타이머가 20분마다 알려 주면 20초 동안 6m 넘게 떨어진 먼 곳을 보며 눈을 쉬게 하세요. 모니터·휴대폰을 오래 보는 사람을 위한 20-20-20 규칙 알림과 눈 운동 따라 하기가 함께 있어요.">
+<meta name="keywords" content="눈 운동, 눈 휴식, 20-20-20 규칙, 눈 피로, 눈 스트레칭, 눈 운동 방법, 모니터 눈 피로, 눈 휴식 알림, 안구 운동">
+<link rel="canonical" href="https://dailyfreetoolbox.com/eye-rest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="눈 휴식 타이머 — 20-20-20 규칙 알림·눈 운동 따라 하기">
+<meta property="og:description" content="눈 휴식 타이머가 20분마다 알려 주면 20초 동안 6m 넘게 떨어진 먼 곳을 보며 눈을 쉬게 하세요. 모니터·휴대폰을 오래 보는 사람을 위한 20-20-20 규칙 알림과 눈 운동 따라 하기가 함께 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/eye-rest">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-eye-rest.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "눈 휴식 타이머", "url": "https://dailyfreetoolbox.com/eye-rest", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "눈 휴식 타이머가 20분마다 알려 주면 20초 동안 6m 넘게 떨어진 먼 곳을 보며 눈을 쉬게 하세요. 모니터·휴대폰을 오래 보는 사람을 위한 20-20-20 규칙 알림과 눈 운동 따라 하기가 함께 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0f8f8f; --accent-deep:#0a6b6b; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.erbox{border-radius:16px;padding:22px 12px;text-align:center;background:#eef7f7;transition:background .3s}
+.erbox.rest{background:#d7f5df}
+.erbox .ph{font-size:18px;font-weight:700}
+.erbox .tm{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.erbox .hint{font-size:15px;color:var(--ink-soft);min-height:22px}
+.exa{position:relative;height:220px;border-radius:14px;background:#f4f8fb;border:1px solid #e3eaf0;overflow:hidden}
+.exa .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--accent);left:50%;top:50%;box-shadow:0 0 0 6px rgba(15,143,143,.18)}
+.exa .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:15px;font-weight:700}
+.exlist{font-size:14px;color:var(--ink-soft);margin-top:8px;line-height:1.7}
+.exlist b{color:var(--ink)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "6m 먼 곳이 없으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "창밖이나 복도 끝처럼 되도록 멀리 있는 곳을 보면 돼요. 정확한 거리보다 가까운 화면에서 눈을 떼는 것이 중요해요."}}, {"@type": "Question", "name": "다른 창을 보고 있어도 알려 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 탭을 열어 두면 소리로 알려 줘요. 브라우저 알림을 ‘쓰기’로 바꾸고 허용하면 다른 창을 볼 때도 알림이 떠요."}}, {"@type": "Question", "name": "쉰 횟수는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 날짜로 이 기기 브라우저에만 저장되고, 날짜가 바뀌면 0부터 다시 세요."}}, {"@type": "Question", "name": "눈 운동을 하면 시력이 좋아지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 눈의 피로를 덜어 줄 수 있는 습관일 뿐이에요. 시력이 떨어졌다고 느끼면 안과 검사를 받아 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0f8f8f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>눈 휴식 타이머</nav>
+  <h1><img class="h1ic" src="/icons/eye-rest.webp" width="32" height="32" alt="">눈 휴식 타이머 · 20-20-20 눈 운동 알림</h1>
+  <p class="sub">시작을 누르면 20분 뒤 소리로 알려 줘요. 알림이 오면 20초 동안 창밖처럼 먼 곳을 보세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="erbox" id="erbox"><div class="ph" id="erph">준비</div><div class="tm" id="ertm">20:00</div><div class="hint" id="erhint">시작을 누르면 화면 보는 시간을 재요.</div></div>
+    <div class="kv"><div><b id="ercnt">0번</b><small>오늘 쉰 횟수</small></div><div><b id="eruse">0분</b><small>오늘 잰 화면 시간</small></div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label for="erw">화면 보는 시간</label><select id="erw"><option value="10">10분</option><option value="15">15분</option><option value="20" selected>20분 (20-20-20)</option><option value="30">30분</option><option value="45">45분</option><option value="60">60분</option></select></div>
+      <div class="field"><label for="err">쉬는 시간</label><select id="err"><option value="20" selected>20초</option><option value="30">30초</option><option value="60">1분</option><option value="300">5분</option></select></div>
+      <div class="field"><label for="ers">알림 소리</label><select id="ers"><option value="on" selected>켜기</option><option value="off">끄기</option></select></div>
+      <div class="field"><label for="ern">브라우저 알림</label><select id="ern"><option value="off" selected>쓰지 않기</option><option value="on">쓰기 (다른 창 볼 때)</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="ergo">시작</button><button class="btn-ghost" id="erpause">잠깐 멈춤</button><button class="btn-ghost" id="ernow">지금 쉬기</button><button class="btn-ghost" id="erstop">끝내기</button></div>
+    <p class="note">이 탭을 열어 둔 채 다른 일을 해도 시간은 계속 재요. 휴대폰은 화면이 꺼지면 소리가 늦을 수 있어요.</p>
+  </div>
+  <div class="card"><h2>눈 운동 따라 하기 (1분)</h2>
+    <div class="exa" id="exa"><div class="dot" id="exdot"></div><div class="cap" id="excap">시작을 누르고 점을 눈으로만 따라가세요</div></div>
+    <div class="btn-row"><button class="btn" id="exgo">눈 운동 시작</button><button class="btn-ghost" id="exstop">멈추기</button></div>
+    <div class="exlist" id="exlist"></div>
+    <p class="note">고개는 그대로 두고 눈동자만 움직여요. 어지럽거나 눈이 아프면 바로 멈추세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/eye-chart"><img class="sic" src="/icons/eye-chart.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>시력검사표</span></a><a href="/breathing"><img class="sic" src="/icons/breathing.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>호흡 타이머</span></a><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/caffeine"><img class="sic" src="/icons/caffeine.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카페인 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>20-20-20 규칙이란</h2>
+<p>미국검안협회(AOA)는 화면을 볼 때 <b>20분마다 20초 동안 20피트(약 6m) 떨어진 곳</b>을 보라는 20-20-20 규칙을 권해요. 가까운 화면을 오래 보면 초점을 맞추는 눈 근육이 계속 긴장하는데, 먼 곳을 보면 이 근육이 쉬고 눈을 깜빡이는 횟수도 늘어나요. 같은 자료는 컴퓨터를 2시간 계속 쓴 뒤에는 15분 정도 눈을 쉬고, 눈이 마르지 않게 자주 깜빡이라고도 안내해요. (확인일 2026-12-25 · 출처: 미국검안협회 American Optometric Association)</p>
+<h2>뽀모도로 타이머와 무엇이 다른가요</h2>
+<p>뽀모도로 타이머는 25분 공부·5분 휴식처럼 <b>집중 시간</b>을 나누는 도구예요. 이 눈 휴식 타이머는 <b>눈</b>을 위해 만들었어요. 쉬는 시간이 20초로 짧아 일의 흐름을 끊지 않고, 쉬는 동안 화면 색이 바뀌어 ‘먼 곳 보기’를 알려 줘요. 오늘 몇 번 쉬었는지도 세어 줘서 습관을 만들기 좋아요. 쉬는 시간을 1분이나 5분으로 늘릴 수도 있어요.</p>
+<h2>눈 운동 따라 하기와 주의할 점</h2>
+<p>아래 눈 운동은 점을 눈으로만 따라가며 좌우·위아래·대각선·원을 그리는 1분짜리 가벼운 스트레칭이에요. 고개는 움직이지 말고, 마지막에 눈을 감고 쉬세요. 눈 운동과 휴식은 피로를 덜어 주는 생활 습관일 뿐 시력을 좋게 하거나 눈병을 치료하지는 않아요. 눈이 계속 아프거나 충혈되고, 흐려 보이거나 두통이 이어지면 안과 진료를 받아 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>6m 먼 곳이 없으면 어떻게 하나요?</summary><p>창밖이나 복도 끝처럼 되도록 멀리 있는 곳을 보면 돼요. 정확한 거리보다 가까운 화면에서 눈을 떼는 것이 중요해요.</p></details><details><summary>다른 창을 보고 있어도 알려 주나요?</summary><p>이 탭을 열어 두면 소리로 알려 줘요. 브라우저 알림을 ‘쓰기’로 바꾸고 허용하면 다른 창을 볼 때도 알림이 떠요.</p></details><details><summary>쉰 횟수는 저장되나요?</summary><p>오늘 날짜로 이 기기 브라우저에만 저장되고, 날짜가 바뀌면 0부터 다시 세요.</p></details><details><summary>눈 운동을 하면 시력이 좋아지나요?</summary><p>아니요. 눈의 피로를 덜어 줄 수 있는 습관일 뿐이에요. 시력이 떨어졌다고 느끼면 안과 검사를 받아 보세요.</p></details></section>
+  <footer>20-20-20 규칙 출처: 미국검안협회(AOA) · 확인일 2026-12-25 · 생활 습관 안내이며 진료를 대신하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+let speed=1, E=null, timer=null;
+const DKEY='eye_rest_'+new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+let day={n:0,use:0}; try{ day=JSON.parse(localStorage.getItem(DKEY)||'{"n":0,"use":0}'); }catch(e){}
+function saveDay(){ try{localStorage.setItem(DKEY,JSON.stringify(day));}catch(e){} $('ercnt').textContent=day.n+'번'; $('eruse').textContent=Math.floor(day.use/60)+'분'; }
+function notify(t){ if($('ern').value!=='on'||!('Notification' in window)||Notification.permission!=='granted') return; try{ new Notification('눈 휴식 타이머',{body:t}); }catch(e){} }
+function sound(kind){ if($('ers').value==='off') return; if(kind==='rest'){ beep(880,.18); setTimeout(()=>beep(1175,.25),220); } else { beep(660,.2); } }
+function setPhase(ph){ const now=performance.now(); E.ph=ph; E.t0=now; E.len=(ph==='work'?+$('erw').value*60:+$('err').value); E.left=E.len;
+  $('erbox').classList.toggle('rest',ph==='rest'); $('erph').textContent=ph==='work'?'화면 보는 중':'먼 곳 보기 👀';
+  $('erhint').textContent=ph==='work'?'다음 휴식까지 남은 시간이에요.':'6m(20피트) 넘게 떨어진 먼 곳을 보며 눈을 자주 깜빡이세요.';
+  if(ph==='rest'){ sound('rest'); notify('20초 동안 먼 곳을 보세요.'); if(navigator.vibrate) navigator.vibrate([150,80,150]); } }
+function tick(){ if(!E||E.paused) return; const now=performance.now(); const el=(now-E.t0)/1000*speed; E.left=E.len-el; $('ertm').textContent=mmss(E.left);
+  document.title=(E.ph==='rest'?'👀 ':'')+mmss(E.left)+' · 눈 휴식 타이머';
+  if(E.left<=0){ if(E.ph==='work'){ day.use+=E.len; saveDay(); setPhase('rest'); } else { day.n++; saveDay(); sound('work'); setPhase('work'); toast('잘 쉬었어요. 다시 화면 시간을 재요.'); } } }
+function start(){ if(E&&!E.paused) return; if(E&&E.paused){ E.paused=false; E.t0=performance.now()-(E.len-E.left)/speed*1000; $('erpause').textContent='잠깐 멈춤'; return; }
+  if($('ern').value==='on'&&'Notification' in window&&Notification.permission==='default') Notification.requestPermission();
+  E={}; setPhase('work'); clearInterval(timer); timer=setInterval(tick,200); $('ergo').textContent='진행 중'; beep(660,.08,.05); if(typeof gtag==='function') gtag('event','eye_rest_start'); }
+$('ergo').onclick=start;
+$('erpause').onclick=()=>{ if(!E) return; if(E.paused){ start(); } else { E.paused=true; $('erpause').textContent='이어서'; $('erph').textContent='멈춤'; } };
+$('ernow').onclick=()=>{ if(!E){ E={}; clearInterval(timer); timer=setInterval(tick,200); $('ergo').textContent='진행 중'; } else if(E.ph==='work'){ day.use+=Math.max(0,E.len-E.left); saveDay(); } E.paused=false; setPhase('rest'); };
+$('erstop').onclick=()=>{ clearInterval(timer); timer=null; E=null; $('erbox').classList.remove('rest'); $('erph').textContent='끝'; $('ertm').textContent=mmss(+$('erw').value*60); $('erhint').textContent='수고했어요. 다시 시작하려면 시작을 누르세요.'; $('ergo').textContent='시작'; document.title='눈 휴식 타이머'; };
+$('erw').onchange=()=>{ if(!E) $('ertm').textContent=mmss(+$('erw').value*60); };
+$('ern').onchange=()=>{ if($('ern').value==='on'){ if(!('Notification' in window)){ toast('이 브라우저는 알림을 지원하지 않아요.'); $('ern').value='off'; } else Notification.requestPermission(); } };
+saveDay();
+// 눈 운동
+const EX=[['천천히 깜빡이기','blink',8],['왼쪽 ↔ 오른쪽','lr',8],['위 ↕ 아래','ud',8],['대각선 보기','diag',8],['시계 방향 원 그리기','cw',8],['반대 방향 원 그리기','ccw',8],['눈 감고 쉬기','close',8]];
+$('exlist').innerHTML=EX.map((e,i)=>`${i+1}. <b>${e[0]}</b> ${e[2]}초`).join(' · ');
+let X=null;
+function pos(kind,t){ const s=Math.sin, c=Math.cos, P=Math.PI*2;
+  if(kind==='lr') return [50+40*s(t*P/4),50]; if(kind==='ud') return [50,50+38*s(t*P/4)];
+  if(kind==='diag'){ const k=s(t*P/4); return (Math.floor(t/4)%2)?[50+40*k,50+38*k]:[50+40*k,50-38*k]; }
+  if(kind==='cw') return [50+35*c(t*P/4),50+35*s(t*P/4)]; if(kind==='ccw') return [50+35*c(-t*P/4),50+35*s(-t*P/4)]; return [50,50]; }
+function exFrame(){ if(!X) return; const el=(performance.now()-X.t0)/1000*speed; let acc=0, i=0; while(i<EX.length&&el>=acc+EX[i][2]){ acc+=EX[i][2]; i++; }
+  if(i>=EX.length){ X=null; $('excap').textContent='끝! 눈이 한결 편해졌나요?'; $('exdot').style.opacity=1; $('exdot').style.left='50%'; $('exdot').style.top='50%'; window.__exDone=true; return; }
+  const e=EX[i], t=el-acc; X.i=i; const [x,y]=pos(e[1],t); const d=$('exdot'); d.style.left=x+'%'; d.style.top=y+'%';
+  d.style.opacity=e[1]==='blink'?(Math.floor(t*1.2)%2?0.25:1):e[1]==='close'?0.15:1;
+  $('excap').textContent=`${i+1}/${EX.length} ${e[0]} · ${Math.ceil(e[2]-t)}초`; requestAnimationFrame(exFrame); }
+$('exgo').onclick=()=>{ X={t0:performance.now(),i:0}; window.__exDone=false; requestAnimationFrame(exFrame); };
+$('exstop').onclick=()=>{ X=null; $('excap').textContent='멈췄어요'; };
+window.__er={setSpeed:k=>speed=k,state:()=>E?{ph:E.ph,left:E.left,paused:!!E.paused}:null,day:()=>day,EX,pos,ex:()=>X};
+</script>
+
+</body>
+</html>

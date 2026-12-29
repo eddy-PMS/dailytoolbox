@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>화면 비율 계산기 — 16:9 해상도 표, 비율에 맞는 크기, 모니터 인치 가로세로</title>
+<meta name="description" content="화면 비율 계산기로 해상도의 화면 비율(16:9·21:9·4:3)을 구하고, 비율에 맞는 가로·세로 픽셀을 계산하세요. 해상도 표(FHD·QHD·4K), 모니터·TV 인치별 가로세로 cm와 PPI, 영상 검은 띠 크기도 알려 줘요.">
+<meta name="keywords" content="화면 비율, 화면비율 계산기, 16:9 해상도, 해상도 비율, 21:9, 4:3, 모니터 인치 가로세로, TV 인치 cm, PPI 계산, 영상 비율">
+<link rel="canonical" href="https://dailyfreetoolbox.com/aspect-ratio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="화면 비율 계산기 — 16:9 해상도 표, 비율에 맞는 크기, 모니터 인치 가로세로">
+<meta property="og:description" content="화면 비율 계산기로 해상도의 화면 비율(16:9·21:9·4:3)을 구하고, 비율에 맞는 가로·세로 픽셀을 계산하세요. 해상도 표(FHD·QHD·4K), 모니터·TV 인치별 가로세로 cm와 PPI, 영상 검은 띠 크기도 알려 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/aspect-ratio">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-aspect-ratio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "화면 비율 계산기", "url": "https://dailyfreetoolbox.com/aspect-ratio", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "화면 비율 계산기로 해상도의 화면 비율(16:9·21:9·4:3)을 구하고, 비율에 맞는 가로·세로 픽셀을 계산하세요. 해상도 표(FHD·QHD·4K), 모니터·TV 인치별 가로세로 cm와 PPI, 영상 검은 띠 크기도 알려 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#455a9e; --accent-deep:#2f3f75; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.sol{font-size:30px;font-weight:700;text-align:center;margin:8px 0}
+.lb{background:#111;margin:10px auto;position:relative;max-width:100%}
+.lb div{position:absolute;background:linear-gradient(135deg,#6f86d6,#48c6ef);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "16:9 해상도에는 무엇이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "HD 1280×720, FHD 1920×1080, QHD 2560×1440, 4K 3840×2160, 8K 7680×4320 이 모두 16:9 예요."}}, {"@type": "Question", "name": "쇼츠·릴스 영상 크기는요?", "acceptedAnswer": {"@type": "Answer", "text": "세로 9:16 비율로 1080×1920 을 많이 써요. 인스타그램 세로 게시물은 4:5(1080×1350)예요."}}, {"@type": "Question", "name": "32인치 TV 가로 길이는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 기준으로 화면 가로 약 70.8cm, 세로 약 39.8cm 예요. 테두리는 빠진 값이에요."}}, {"@type": "Question", "name": "비례식 계산기와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 해상도 표, 모니터 인치 크기·PPI, 영상 검은 띠처럼 화면에 맞춘 기능이 있어요. 일반 비례식은 비례식 계산기를 쓰세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#455a9e"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>화면 비율 계산기</nav>
+  <h1><img class="h1ic" src="/icons/aspect-ratio.webp" width="32" height="32" alt="">화면 비율 계산기 · 16:9 해상도·인치 크기</h1>
+  <p class="sub">가로·세로 픽셀을 넣으면 비율이, 비율과 한쪽 길이를 넣으면 나머지가 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="tabs"><button class="tab active" data-t="a" type="button">비율 구하기</button><button class="tab" data-t="b" type="button">크기 맞추기</button><button class="tab" data-t="c" type="button">인치 → cm</button><button class="tab" data-t="d" type="button">검은 띠</button></div>
+    <div id="pa">
+      <div class="row3"><div class="field"><label for="aw">가로(px)</label><input type="number" id="aw" value="1920" inputmode="numeric"></div><div class="field"><label for="ah">세로(px)</label><input type="number" id="ah" value="1080" inputmode="numeric"></div></div>
+      <div class="sol" id="ar"></div><div class="msg" id="am" style="text-align:center"></div>
+    </div>
+    <div id="pb" class="hide">
+      <div class="row3"><div class="field"><label for="br">비율</label><select id="br"></select></div><div class="field"><label for="bw">가로</label><input type="number" id="bw" value="1280" step="any" inputmode="decimal"></div><div class="field"><label for="bh">세로</label><input type="number" id="bh" step="any" inputmode="decimal"></div></div>
+      <div class="row3" id="bcu" style="display:none"><div class="field"><label for="bx">비율 가로</label><input type="number" id="bx" value="3" inputmode="decimal"></div><div class="field"><label for="by">비율 세로</label><input type="number" id="by" value="2" inputmode="decimal"></div></div>
+      <p class="note">가로나 세로 한쪽만 넣으세요(마지막에 고친 칸을 기준으로 계산해요).</p><div class="sol" id="bo"></div>
+    </div>
+    <div id="pc" class="hide">
+      <div class="row3"><div class="field"><label for="cd">대각선(인치)</label><input type="number" id="cd" value="27" step="any" inputmode="decimal"></div><div class="field"><label for="cr">비율</label><select id="cr"></select></div><div class="field"><label for="cp">해상도 (PPI 계산, 선택)</label><select id="cp"></select></div></div>
+      <div class="kv" id="co"></div>
+    </div>
+    <div id="pd" class="hide">
+      <div class="row3"><div class="field"><label for="ds">화면 비율</label><select id="ds"></select></div><div class="field"><label for="dv">영상 비율</label><select id="dv"></select></div></div>
+      <div class="lb" id="lb"><div id="lbi"></div></div><div class="msg" id="do" style="text-align:center"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>해상도와 화면 비율 표</h2>
+    <div class="tw"><table><thead><tr><th>이름</th><th>해상도</th><th>비율</th><th>주로 쓰는 곳</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/ratio"><img class="sic" src="/icons/ratio.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비례식·비율 계산기</span></a><a href="/image-resize"><img class="sic" src="/icons/image-resize.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 크기 조절</span></a><a href="/thumbnail"><img class="sic" src="/icons/thumbnail.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>썸네일 만들기</span></a><a href="/refresh-rate"><img class="sic" src="/icons/refresh-rate.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>모니터 주사율 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>화면 비율 구하는 법</h2>
+<p>화면 비율은 가로 픽셀과 세로 픽셀을 최대공약수로 나눈 값이에요. 1920 × 1080 은 둘 다 120으로 나누면 16 : 9 예요. 2560 × 1080 처럼 ‘21:9 울트라와이드’라고 부르는 해상도도 실제로 나누면 64 : 27(약 2.37 : 1)이라 정확히 21:9 는 아니에요. 위 계산기는 정확한 비율과 가까운 이름을 함께 알려 줘요.</p>
+<h2>모니터·TV 인치를 cm 로</h2>
+<p>모니터 크기(인치)는 화면 대각선 길이예요. 같은 27인치라도 16:9 와 21:9 는 가로세로 길이가 달라요. 16:9 27인치 화면은 가로 약 59.8cm, 세로 약 33.6cm 예요. 해상도를 고르면 인치당 픽셀 수(PPI)도 계산해 줘서, 같은 크기에서 어느 해상도가 더 선명한지 비교할 수 있어요.</p>
+<h2>영상 비율과 검은 띠</h2>
+<p>영화(2.39:1)를 16:9 TV 로 보면 위아래에, 4:3 옛 영상을 보면 양옆에 검은 띠가 생겨요. ‘검은 띠’ 탭에서 화면과 영상 비율을 고르면 띠가 어디에 얼마나 생기는지 그림으로 보여 줘요. a:b = c:x 같은 일반 비례식은 비례식 계산기가 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>16:9 해상도에는 무엇이 있나요?</summary><p>HD 1280×720, FHD 1920×1080, QHD 2560×1440, 4K 3840×2160, 8K 7680×4320 이 모두 16:9 예요.</p></details><details><summary>쇼츠·릴스 영상 크기는요?</summary><p>세로 9:16 비율로 1080×1920 을 많이 써요. 인스타그램 세로 게시물은 4:5(1080×1350)예요.</p></details><details><summary>32인치 TV 가로 길이는 얼마인가요?</summary><p>16:9 기준으로 화면 가로 약 70.8cm, 세로 약 39.8cm 예요. 테두리는 빠진 값이에요.</p></details><details><summary>비례식 계산기와 무엇이 다른가요?</summary><p>이 도구는 해상도 표, 모니터 인치 크기·PPI, 영상 검은 띠처럼 화면에 맞춘 기능이 있어요. 일반 비례식은 비례식 계산기를 쓰세요.</p></details></section>
+  <footer>해상도 이름은 업계에서 흔히 부르는 이름을 썼어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const RT=[['16:9',16,9],['16:10',16,10],['4:3',4,3],['21:9',21,9],['32:9',32,9],['3:2',3,2],['5:4',5,4],['1:1',1,1],['4:5',4,5],['9:16',9,16],['2.39:1 (시네마)',2.39,1],['1.85:1 (영화)',1.85,1],['직접 입력',0,0]];
+const RES=[['HD','1280×720','16:9','유튜브 720p, 작은 노트북'],['FHD (풀HD)','1920×1080','16:9','모니터·TV·유튜브 1080p'],['QHD','2560×1440','16:9','27인치 모니터'],['4K UHD','3840×2160','16:9','TV·큰 모니터'],['8K UHD','7680×4320','16:9','대형 TV'],
+ ['WUXGA','1920×1200','16:10','업무용 모니터·노트북'],['WQXGA','2560×1600','16:10','노트북'],['XGA','1024×768','4:3','옛 모니터·프로젝터'],['UXGA','1600×1200','4:3','옛 모니터'],
+ ['UW-FHD','2560×1080','21:9 (실제 64:27)','울트라와이드 모니터'],['UW-QHD','3440×1440','21:9 (실제 43:18)','울트라와이드 모니터'],['DQHD','5120×1440','32:9','슈퍼 울트라와이드'],
+ ['세로 영상','1080×1920','9:16','쇼츠·릴스·틱톡'],['정사각','1080×1080','1:1','인스타그램 게시물'],['세로 게시물','1080×1350','4:5','인스타그램 세로 게시물']];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function ratio(w,h){ if(!(w>0&&h>0)) return null; let k=1; while((w*k%1||h*k%1)&&k<1e6) k*=10; const W=Math.round(w*k),H=Math.round(h*k),g=gcd(W,H); const v=w/h;
+  let best=null; for(const [n,a,b] of RT){ if(!a) continue; const d=Math.abs(a/b-v)/v; if(!best||d<best.d) best={n,d}; } return {a:W/g,b:H/g,v,near:best}; }
+const fill=(id,sel)=>$(id).innerHTML=RT.filter(r=>id==='br'||r[1]).map(([n],i)=>`<option value="${RT.findIndex(x=>x[0]===n)}"${n===sel?' selected':''}>${n}</option>`).join('');
+fill('br','16:9'); fill('cr','16:9'); fill('ds','16:9'); fill('dv','2.39:1 (시네마)');
+$('cp').innerHTML='<option value="">고르지 않음</option>'+RES.map(r=>`<option value="${r[1]}"${r[0]==='QHD'?' selected':''}>${r[0]} ${r[1]}</option>`).join('');
+$('tb').innerHTML=RES.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="white-space:normal;text-align:left">${r[3]}</td></tr>`).join('');
+function runA(){ const r=ratio(+$('aw').value,+$('ah').value); if(!r){ $('ar').textContent='—'; $('am').textContent=''; return; }
+  $('ar').textContent=`${r.a} : ${r.b}`; $('am').innerHTML=`${r.v.toFixed(3)} : 1 · ${r.near.d<0.005?'<b>'+r.near.n+'</b> 비율이에요':r.near.d<0.03?'<b>'+r.near.n+'</b> 에 가까워요':'흔한 비율과 거리가 있어요'}`; }
+let last='w';
+function rsel(sel){ const r=RT[+$(sel).value]; return r[1]?[r[1],r[2]]:[+$('bx').value,+$('by').value]; }
+function runB(){ $('bcu').style.display=RT[+$('br').value][1]?'none':''; const [a,b]=rsel('br'); if(!(a>0&&b>0)) return;
+  if(last==='w'){ const w=+$('bw').value; if(w>0){ $('bh').value=+(w*b/a).toFixed(2); } } else { const h=+$('bh').value; if(h>0) $('bw').value=+(h*a/b).toFixed(2); }
+  const w=+$('bw').value,h=+$('bh').value; $('bo').innerHTML=w>0&&h>0?`${w} × ${h}`+(w%1||h%1?'<p class="note">정수 픽셀이 아니에요. 가까운 짝수로 맞추면 영상 인코딩에 좋아요: '+(Math.round(w/2)*2)+' × '+(Math.round(h/2)*2)+'</p>':''):''; }
+function runC(){ const d=+$('cd').value, [a,b]=rsel('cr'); if(!(d>0)){ $('co').innerHTML=''; return; } const k=d/Math.hypot(a,b), wi=a*k, hi=b*k;
+  let h=`<div><b>${(wi*2.54).toFixed(1)} cm</b><small>화면 가로 (${wi.toFixed(2)}in)</small></div><div><b>${(hi*2.54).toFixed(1)} cm</b><small>화면 세로 (${hi.toFixed(2)}in)</small></div><div><b>${(d*2.54).toFixed(1)} cm</b><small>대각선</small></div><div><b>${(wi*hi*6.4516).toFixed(0)} cm²</b><small>화면 넓이</small></div>`;
+  const p=$('cp').value; if(p){ const [pw,ph]=p.split('×').map(Number); h+=`<div><b>${(Math.hypot(pw,ph)/d).toFixed(1)}</b><small>PPI (인치당 픽셀)</small></div><div><b>${(25.4*d/Math.hypot(pw,ph)).toFixed(3)} mm</b><small>픽셀 하나 크기</small></div>`; }
+  $('co').innerHTML=h+'<p class="note" style="grid-column:1/-1">테두리(베젤)와 받침대는 빼고 화면만 잰 크기예요.</p>'; }
+function fit(sa,sb,va,vb){ const S=sa/sb, Vr=va/vb; return Vr>S?{w:1,h:S/Vr,bar:'위아래'}:{w:Vr/S,h:1,bar:'양옆'}; }
+function runD(){ const [sa,sb]=rsel('ds'), [va,vb]=rsel('dv'); const f=fit(sa,sb,va,vb); const W=Math.min(320,window.innerWidth-80), H=W*sb/sa;
+  $('lb').style.width=W+'px'; $('lb').style.height=H+'px'; const i=$('lbi'); i.style.width=W*f.w+'px'; i.style.height=H*f.h+'px'; i.style.left=(W-W*f.w)/2+'px'; i.style.top=(H-H*f.h)/2+'px'; i.textContent='영상';
+  const used=f.w*f.h; $('do').innerHTML=Math.abs(used-1)<1e-6?'검은 띠 없이 꽉 차요.':`${f.bar}에 검은 띠가 생겨요. 띠 하나 두께는 화면 ${f.bar==='위아래'?'높이':'너비'}의 <b>${((1-(f.bar==='위아래'?f.h:f.w))/2*100).toFixed(1)}%</b>, 영상이 화면의 ${(used*100).toFixed(1)}%를 써요.<br>FHD(1920×1080) 기준 띠 두께: ${f.bar==='위아래'?Math.round((1080-1080*f.h)/2)+'px':Math.round((1920-1920*f.w)/2)+'px'}`; }
+let tab='a';
+$('tabs').onclick=e=>{ const b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.t; [...$('tabs').children].forEach(x=>x.classList.toggle('active',x===b)); for(const t of 'abcd') $('p'+t).classList.toggle('hide',t!==tab); ({a:runA,b:runB,c:runC,d:runD})[tab](); };
+['aw','ah'].forEach(i=>$(i).addEventListener('input',runA)); $('bw').addEventListener('input',()=>{last='w';runB();}); $('bh').addEventListener('input',()=>{last='h';runB();});
+['br','bx','by'].forEach(i=>$(i).addEventListener('input',runB)); ['cd','cr','cp'].forEach(i=>$(i).addEventListener('input',runC)); ['ds','dv'].forEach(i=>$(i).addEventListener('input',runD));
+runA(); runB();
+window.__ar={ratio,fit};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>웹캠 테스트 — 카메라 테스트, 해상도·프레임(fps) 확인, 사진 찍기</title>
+<meta name="description" content="웹캠 테스트로 컴퓨터·노트북 카메라가 잘 나오는지 바로 확인하세요. 카메라 테스트 화면에 해상도와 실제 프레임(fps)을 보여 주고 사진도 한 장 찍을 수 있어요.">
+<meta name="keywords" content="웹캠 테스트, 카메라 테스트, 캠 테스트, 노트북 카메라 테스트, 웹캠 해상도, 웹캠 fps, 화상회의 카메라">
+<link rel="canonical" href="https://dailyfreetoolbox.com/webcam-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="웹캠 테스트 — 카메라 테스트, 해상도·프레임(fps) 확인, 사진 찍기">
+<meta property="og:description" content="웹캠 테스트로 컴퓨터·노트북 카메라가 잘 나오는지 바로 확인하세요. 카메라 테스트 화면에 해상도와 실제 프레임(fps)을 보여 주고 사진도 한 장 찍을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/webcam-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-webcam-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "웹캠 테스트", "url": "https://dailyfreetoolbox.com/webcam-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "웹캠 테스트로 컴퓨터·노트북 카메라가 잘 나오는지 바로 확인하세요. 카메라 테스트 화면에 해상도와 실제 프레임(fps)을 보여 주고 사진도 한 장 찍을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1e88e5; --accent-deep:#1565c0; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+.vw{position:relative;background:#111;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#aab}
+.vw video{width:100%;height:100%;object-fit:contain;background:#000}
+.vw video.mir{transform:scaleX(-1)}
+.vw .ph{position:absolute;font-size:15px;text-align:center;padding:10px}
+#shot{max-width:100%;border-radius:10px;margin-top:10px;display:block}
+.okb{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.erb{background:#fdecea;border:1px solid #f5b7b1;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "영상이 녹화되거나 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 브라우저 안에서만 보여 주고 서버로 보내지 않아요. 사진 찍기를 눌러도 이 기기에서만 만들어지고, 저장을 눌러야 파일로 남아요."}}, {"@type": "Question", "name": "화면이 좌우 반대로 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "거울처럼 보이게 반전해 두었어요. 체크를 풀면 상대방이 보는 방향 그대로 보여요."}}, {"@type": "Question", "name": "설정 프레임과 실제 프레임이 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "설정 프레임은 카메라가 맞춘 목표값이고, 실제 프레임은 지난 1초 동안 들어온 화면 수예요. 어두우면 실제 프레임이 떨어져요."}}, {"@type": "Question", "name": "휴대폰 카메라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰 브라우저에서도 되고, 카메라 목록에서 앞·뒤 카메라를 골라 볼 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1e88e5"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>웹캠 테스트</nav>
+  <h1><img class="h1ic" src="/icons/webcam-test.webp" width="32" height="32" alt="">웹캠 테스트 · 카메라 잘 나오는지 확인</h1>
+  <p class="sub">카메라 켜기를 누르고 브라우저가 묻는 카메라 권한을 허용하세요. 영상은 어디에도 보내지 않아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="vw"><video id="v" playsinline muted class="mir"></video><div class="ph" id="ph">카메라 켜기를 눌러 주세요</div></div>
+    <div class="btn-row"><button class="btn" id="go">📷 카메라 켜기</button><button class="btn-ghost" id="stop" disabled>끄기</button><button class="btn-ghost" id="snap" disabled>사진 찍기</button></div>
+    <div class="row3">
+      <div class="field"><label for="dev">카메라</label><select id="dev"><option value="">기본 카메라</option></select></div>
+      <div class="field"><label for="res">요청 해상도</label><select id="res"><option value="">자동</option><option value="640x480">640×480 (VGA)</option><option value="1280x720">1280×720 (HD)</option><option value="1920x1080">1920×1080 (풀HD)</option><option value="3840x2160">3840×2160 (4K)</option></select></div>
+    </div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="mir" checked>거울처럼 좌우 반전</label>
+    <div class="kv"><div><small>해상도</small><b id="kr">-</b></div><div><small>실제 프레임</small><b id="kf">-</b></div><div><small>설정 프레임</small><b id="ks">-</b></div><div><small>화면 비율</small><b id="ka">-</b></div></div>
+    <div id="st"></div>
+    <img id="shot" class="hide" alt="찍은 사진"><div class="btn-row hide" id="shotbar"><button class="btn-ghost" id="sdl">사진 저장</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/mic-test"><img class="sic" src="/icons/mic-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마이크 테스트</span></a><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/mouse-test"><img class="sic" src="/icons/mouse-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마우스 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>웹캠 테스트 하는 법</h2>
+<p>카메라 켜기를 누르면 브라우저가 카메라를 써도 되는지 물어요. 허용을 누르면 바로 영상이 나오고, 아래에 해상도(가로×세로 픽셀)와 실제로 들어오는 초당 프레임(fps)을 보여 줘요. 카메라가 여러 개면 위 목록에서 골라 바꿔 볼 수 있어요. 영상은 이 브라우저 안에서만 보여 주고 어디에도 보내거나 저장하지 않아요.</p>
+<h2>숫자 읽는 법</h2>
+<p>화상회의에는 1280×720(HD) 이상, 30fps 안팎이면 충분해요. 실제 프레임이 15fps 아래로 떨어지면 방이 어두워 카메라가 노출 시간을 늘렸거나, 컴퓨터가 바쁜 경우가 많아요. 조명을 밝게 하면 프레임이 올라가는지 확인해 보세요. 요청 해상도를 바꾸면 카메라가 지원하는 가장 가까운 값으로 나와요.</p>
+<h2>카메라가 안 나올 때</h2>
+<p>권한을 거부했다면 주소창 왼쪽 자물쇠에서 카메라를 허용으로 바꾸고 새로고침하세요. 윈도는 설정의 개인정보 → 카메라에서 데스크톱 앱 카메라 사용이 켜져 있어야 해요. 다른 프로그램(줌·팀즈 등)이 카메라를 쓰고 있으면 열리지 않으니 닫고 다시 시도하세요. 노트북은 카메라 가림막이나 카메라 끄기 키도 확인하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>영상이 녹화되거나 전송되나요?</summary><p>아니요. 이 브라우저 안에서만 보여 주고 서버로 보내지 않아요. 사진 찍기를 눌러도 이 기기에서만 만들어지고, 저장을 눌러야 파일로 남아요.</p></details><details><summary>화면이 좌우 반대로 보여요.</summary><p>거울처럼 보이게 반전해 두었어요. 체크를 풀면 상대방이 보는 방향 그대로 보여요.</p></details><details><summary>설정 프레임과 실제 프레임이 왜 다른가요?</summary><p>설정 프레임은 카메라가 맞춘 목표값이고, 실제 프레임은 지난 1초 동안 들어온 화면 수예요. 어두우면 실제 프레임이 떨어져요.</p></details><details><summary>휴대폰 카메라도 되나요?</summary><p>네. 휴대폰 브라우저에서도 되고, 카메라 목록에서 앞·뒤 카메라를 골라 볼 수 있어요.</p></details></section>
+  <footer>영상은 이 브라우저 안에서만 보여 주고 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), v=$('v');
+let st=null, fpsT=null, frames=0, t0=0, vfc=false, shotUrl=null;
+function gcd(a,b){ return b?gcd(b,a%b):a; }
+function ratio(w,h){ if(!w||!h) return '-'; const r=w/h; if(Math.abs(r-16/9)<0.02) return '16:9'; if(Math.abs(r-4/3)<0.02) return '4:3'; if(Math.abs(r-1)<0.02) return '1:1'; const g=gcd(w,h); return (w/g)+':'+(h/g); }
+const ERR={NotAllowedError:'카메라 권한이 막혀 있어요. 주소창 왼쪽 자물쇠(사이트 설정)에서 카메라를 허용으로 바꾸고 새로고침하세요. 윈도는 설정 → 개인정보 → 카메라에서 앱의 카메라 사용도 켜져 있어야 해요.',
+ NotFoundError:'카메라를 찾지 못했어요. 연결이 잘 됐는지, 노트북은 카메라 가림막이나 카메라 끄기 키(F키)가 켜져 있는지 확인하세요.',
+ NotReadableError:'카메라를 열 수 없어요. 줌·팀즈·카카오톡 같은 다른 프로그램이 카메라를 쓰고 있으면 닫고 다시 시도하세요.',
+ OverconstrainedError:'고른 해상도를 이 카메라가 지원하지 않아요. 요청 해상도를 자동으로 바꿔 보세요.',
+ SecurityError:'이 페이지에서는 카메라를 쓸 수 없어요. https 주소로 열려 있는지 확인하세요.'};
+function msg(html,ok){ $('st').innerHTML=html?`<div class="${ok?'okb':'erb'}">${html}</div>`:''; }
+async function listDev(){ if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices) return; const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'); const cur=$('dev').value;
+  $('dev').innerHTML='<option value="">기본 카메라</option>'+ds.map((d,i)=>`<option value="${d.deviceId}">${(d.label||('카메라 '+(i+1))).replace(/</g,'&lt;')}</option>`).join(''); $('dev').value=cur; return ds.length; }
+function stop(){ if(st){ st.getTracks().forEach(t=>t.stop()); st=null; } clearInterval(fpsT); v.srcObject=null; $('ph').classList.remove('hide'); $('ph').textContent='카메라가 꺼져 있어요'; $('stop').disabled=$('snap').disabled=true; ['kr','kf','ks','ka'].forEach(k=>$(k).textContent='-'); }
+function countFrames(){ frames=0; t0=performance.now();
+  if('requestVideoFrameCallback' in HTMLVideoElement.prototype){ vfc=true; const cb=()=>{ if(!st) return; frames++; v.requestVideoFrameCallback(cb); }; v.requestVideoFrameCallback(cb); }
+  clearInterval(fpsT); fpsT=setInterval(()=>{ const now=performance.now(), s=(now-t0)/1000; if(vfc){ $('kf').textContent=(frames/s).toFixed(1)+' fps'; } else { const q=v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality(); if(q){ $('kf').textContent='약 '+(q.totalVideoFrames/((now-window.__vstart)/1000)).toFixed(0)+' fps'; } }
+    frames=0; t0=now; info(); },1000); }
+function info(){ if(!st) return; const tr=st.getVideoTracks()[0], s=tr.getSettings?tr.getSettings():{}; const w=v.videoWidth||s.width, h=v.videoHeight||s.height;
+  $('kr').textContent=w&&h?w+'×'+h:'-'; $('ks').textContent=s.frameRate?Math.round(s.frameRate)+' fps':'-'; $('ka').textContent=ratio(w,h); return {w,h,fps:s.frameRate,label:tr.label}; }
+async function start(){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg('이 브라우저는 카메라를 지원하지 않아요. 크롬·엣지·사파리 최신판으로 열어 주세요.'); return; }
+  stop(); $('ph').textContent='권한을 기다리는 중… 브라우저 창 위쪽의 허용을 눌러 주세요'; const id=$('dev').value, r=$('res').value.split('x');
+  const c={audio:false,video:{}}; if(id) c.video.deviceId={exact:id}; if(r.length===2){ c.video.width={ideal:+r[0]}; c.video.height={ideal:+r[1]}; } if(!id&&r.length!==2) c.video=true;
+  try{ st=await navigator.mediaDevices.getUserMedia(c); }catch(e){ $('ph').textContent='카메라를 켜지 못했어요'; msg(ERR[e.name]||('카메라를 켜지 못했어요 ('+e.name+')')); return; }
+  v.srcObject=st; try{ await v.play(); }catch(e){} window.__vstart=performance.now(); $('ph').classList.add('hide'); $('stop').disabled=$('snap').disabled=false;
+  await new Promise(ok=>{ if(v.videoWidth) ok(); else v.onloadedmetadata=()=>ok(); setTimeout(ok,1500); });
+  const n=await listDev(); const inf=info(); countFrames();
+  msg('✅ 카메라가 잘 나와요'+(inf&&inf.label?' — '+inf.label.replace(/</g,'&lt;'):'')+(n>1?` · 카메라 ${n}개를 찾았어요`:''),true);
+  st.getVideoTracks()[0].onended=()=>{ stop(); msg('카메라 연결이 끊겼어요. 케이블이나 다른 프로그램을 확인하세요.'); };
+  if(typeof gtag==='function') gtag('event','webcam_test',{}); }
+function snap(){ if(!st||!v.videoWidth) return null; const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; const x=c.getContext('2d'); if($('mir').checked){ x.translate(c.width,0); x.scale(-1,1); } x.drawImage(v,0,0); return c; }
+$('go').onclick=start; $('stop').onclick=()=>{ stop(); msg(''); };
+$('dev').onchange=()=>{ if(st) start(); }; $('res').onchange=()=>{ if(st) start(); };
+$('mir').onchange=()=>v.classList.toggle('mir',$('mir').checked);
+$('snap').onclick=()=>{ const c=snap(); if(!c) return; c.toBlob(b=>{ if(shotUrl) URL.revokeObjectURL(shotUrl); shotUrl=URL.createObjectURL(b); $('shot').src=shotUrl; $('shot').classList.remove('hide'); $('shotbar').classList.remove('hide'); },'image/jpeg',0.92); };
+$('sdl').onclick=()=>{ if(!shotUrl) return; const a=document.createElement('a'); a.href=shotUrl; a.download='webcam-'+Date.now()+'.jpg'; document.body.appendChild(a); a.click(); a.remove(); };
+window.__cam={start,stop,info,snap,ratio};
+</script>
+
+</body>
+</html>

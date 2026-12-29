@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>달력 만들기 — 월간·연간 달력 인쇄, A4 달력 양식, 기념일 표시</title>
+<meta name="description" content="달력 만들기로 원하는 해와 달의 달력을 A4 한 장에 인쇄하세요. 달력 인쇄는 월간·연간, 시작 요일, 메모 칸을 고르고 기념일을 직접 적어 넣을 수 있어요.">
+<meta name="keywords" content="달력 만들기, 달력 인쇄, 달력 출력, A4 달력, 월간 달력, 연간 달력, 달력 양식, 2027년 달력">
+<link rel="canonical" href="https://dailyfreetoolbox.com/calendar-print">
+<meta property="og:type" content="website">
+<meta property="og:title" content="달력 만들기 — 월간·연간 달력 인쇄, A4 달력 양식, 기념일 표시">
+<meta property="og:description" content="달력 만들기로 원하는 해와 달의 달력을 A4 한 장에 인쇄하세요. 달력 인쇄는 월간·연간, 시작 요일, 메모 칸을 고르고 기념일을 직접 적어 넣을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/calendar-print">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-calendar-print.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "달력 만들기·인쇄", "url": "https://dailyfreetoolbox.com/calendar-print", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "달력 만들기로 원하는 해와 달의 달력을 A4 한 장에 인쇄하세요. 달력 인쇄는 월간·연간, 시작 요일, 메모 칸을 고르고 기념일을 직접 적어 넣을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c62828; --accent-deep:#8e1c1c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+#pa{background:#fff;border:1px solid #e3e7ee;border-radius:10px;padding:14px;margin-top:12px;overflow:hidden}
+.mt{font-size:26px;font-weight:700;text-align:center;margin:0 0 8px}
+.mt small{display:block;font-size:14px;font-weight:400;color:#666}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+table.cal th{font-size:13px;padding:5px 0;border-bottom:2px solid #333}
+table.cal td{border:1px solid #cfd4dc;vertical-align:top;height:64px;padding:3px 4px;font-size:15px;overflow:hidden}
+table.cal td b{font-weight:700}
+table.cal td small{display:block;font-size:10.5px;line-height:1.2;color:#c62828;word-break:break-all}
+table.cal td.o b{color:#ccc}
+.sun{color:#d32f2f}.sat{color:#1565c0}
+.memo{margin-top:10px}.memo div{border-bottom:1px solid #bbb;height:26px}
+.memo p{margin:0;font-size:12px;color:#666}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.yr h4{margin:0 0 3px;text-align:center;font-size:15px}
+.yr table.cal td{height:auto;font-size:11px;text-align:center;padding:2px 0;border:0}
+.yr table.cal th{font-size:10px;border-bottom:1px solid #999}
+@media print{body>*:not(main){display:none!important}main>*:not(#pa){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}body *{visibility:hidden!important}#pa,#pa *{visibility:visible!important}#pa{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+ #pa table.cal td{height:var(--rh)} #pa .yr{grid-template-columns:repeat(var(--yc),1fr);gap:6mm} #pa .yr table.cal td{height:auto}
+ .mt{font-size:30px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공휴일이 왜 표시되지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "대체공휴일·임시공휴일이 해마다 새로 정해져 틀린 날이 찍힐 수 있어서예요. 필요한 공휴일은 표시할 날 칸에 직접 적어 주세요."}}, {"@type": "Question", "name": "인쇄했더니 한 장을 넘어가요.", "acceptedAnswer": {"@type": "Answer", "text": "인쇄 창에서 배율을 기본값(100%)이나 페이지에 맞추기로 두고, 머리글·바닥글을 끄세요. 메모 칸을 끄면 더 여유가 생겨요."}}, {"@type": "Question", "name": "PDF로 저장하려면?", "acceptedAnswer": {"@type": "Answer", "text": "인쇄를 누른 뒤 대상(프린터)을 PDF로 저장으로 바꾸면 돼요. 휴대폰은 공유 → 인쇄에서 PDF로 저장할 수 있어요."}}, {"@type": "Question", "name": "음력도 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 양력만 보여요. 음력 생일은 음력 변환 도구로 그해 양력 날짜를 확인한 뒤 해-월-일로 적어 넣으세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c62828"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>달력 만들기·인쇄</nav>
+  <h1><img class="h1ic" src="/icons/calendar-print.webp" width="32" height="32" alt="">달력 만들기 · 월간·연간 달력 인쇄</h1>
+  <p class="sub">해와 달을 고르고 인쇄를 누르세요. PDF로 저장하려면 인쇄 창에서 PDF로 저장을 고르세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="y">해</label><input type="number" id="y" min="1900" max="2200"></div>
+      <div class="field"><label for="m">달</label><select id="m"><option value="0">1년 전체(연간)</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></div>
+      <div class="field"><label for="sd">한 주 시작</label><select id="sd"><option value="0">일요일</option><option value="1">월요일</option></select></div>
+      <div class="field"><label for="or">용지 방향</label><select id="or"><option value="portrait">A4 세로</option><option value="landscape">A4 가로</option></select></div>
+      <div class="field"><label for="mm">메모 칸</label><select id="mm"><option value="0">없음</option><option value="1">아래에 메모 줄</option></select></div>
+    </div>
+    <div class="field" style="margin-top:8px"><label for="mk">표시할 날 (한 줄에 하나: 월-일 이름, 또는 해-월-일 이름)</label><textarea id="mk" class="big" rows="3" placeholder="예:&#10;5-8 어버이날&#10;2027-3-14 엄마 생신"></textarea></div>
+    <div class="btn-row"><button class="btn" id="pr">🖨 인쇄 · PDF 저장</button><button class="btn-ghost" id="prev">◀ 이전</button><button class="btn-ghost" id="next">다음 ▶</button></div>
+    <p class="note">공휴일은 해마다 대체공휴일·임시공휴일이 달라져 자동으로 넣지 않았어요. 필요한 날은 위 칸에 직접 적으면 빨간 글씨로 들어가요. 쉬는 날은 인사혁신처·한국천문연구원 발표를 확인하세요.</p>
+  </div>
+  <div id="pa"></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>달력 만들기와 인쇄</h2>
+<p>해와 달을 고르면 바로 아래에 달력이 그려지고, 인쇄를 누르면 그 달력만 A4 한 장에 맞춰 찍혀요. 1년 전체를 고르면 12달을 한 장에 담은 연간 달력이 돼요. 인쇄 창에서 대상을 PDF로 저장으로 바꾸면 파일로 남길 수 있어요. 이전·다음 단추로 달을 넘기며 여러 달을 차례로 인쇄하세요.</p>
+<h2>기념일과 쉬는 날 넣기</h2>
+<p>아래 칸에 한 줄에 하나씩 "5-8 어버이날"처럼 적으면 그날에 빨간 글씨로 들어가요. 해를 빼고 적으면 해마다, "2027-3-14 엄마 생신"처럼 해를 넣으면 그해에만 표시돼요. 공휴일은 대체공휴일과 임시공휴일 때문에 해마다 달라져서 일부러 미리 넣지 않았어요. 정부 발표(인사혁신처 관공서 공휴일, 한국천문연구원 월력요항)를 보고 필요한 날만 적어 주세요.</p>
+<h2>월요일 시작 달력</h2>
+<p>회사·학교 일정은 월요일부터 보는 것이 편할 때가 많아요. 한 주 시작을 월요일로 바꾸면 주말이 오른쪽 끝에 모여요. 메모 칸을 켜면 달력 아래에 줄이 그어져 할 일을 손으로 적기 좋아요. 고른 설정은 이 기기에 저장돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>공휴일이 왜 표시되지 않나요?</summary><p>대체공휴일·임시공휴일이 해마다 새로 정해져 틀린 날이 찍힐 수 있어서예요. 필요한 공휴일은 표시할 날 칸에 직접 적어 주세요.</p></details><details><summary>인쇄했더니 한 장을 넘어가요.</summary><p>인쇄 창에서 배율을 기본값(100%)이나 페이지에 맞추기로 두고, 머리글·바닥글을 끄세요. 메모 칸을 끄면 더 여유가 생겨요.</p></details><details><summary>PDF로 저장하려면?</summary><p>인쇄를 누른 뒤 대상(프린터)을 PDF로 저장으로 바꾸면 돼요. 휴대폰은 공유 → 인쇄에서 PDF로 저장할 수 있어요.</p></details><details><summary>음력도 나오나요?</summary><p>지금은 양력만 보여요. 음력 생일은 음력 변환 도구로 그해 양력 날짜를 확인한 뒤 해-월-일로 적어 넣으세요.</p></details></section>
+  <footer>공휴일은 자동으로 넣지 않아요. 설정은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const K='calprint_v1', WD='일월화수목금토';
+let S={y:new Date().getFullYear()+(new Date().getMonth()===11?1:0),m:new Date().getMonth()===11?1:new Date().getMonth()+1,sd:0,or:'portrait',mm:0,mk:''};
+try{ Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}')); }catch(e){}
+function weeks(y,m,sd){ const first=new Date(y,m-1,1).getDay(), off=(first-sd+7)%7, n=new Date(y,m,0).getDate(), c=[]; for(let i=0;i<off;i++) c.push(0); for(let d=1;d<=n;d++) c.push(d); while(c.length%7) c.push(0); const w=[]; for(let i=0;i<c.length;i+=7) w.push(c.slice(i,i+7)); return w; }
+function marks(txt,y){ const M={}; txt.split(/\r?\n/).forEach(l=>{ const r=l.trim().match(/^(?:(\d{4})\s*[-./년]\s*)?(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?\s*(.*)$/); if(!r) return; if(r[1]&&+r[1]!==y) return; const k=(+r[2])+'-'+(+r[3]); (M[k]=M[k]||[]).push(r[4].trim()||'●'); }); return M; }
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function head(sd){ return '<tr>'+[...Array(7)].map((_,i)=>{ const d=(i+sd)%7; return `<th class="${d===0?'sun':d===6?'sat':''}">${WD[d]}</th>`; }).join('')+'</tr>'; }
+function month(y,m,sd,M,mini){ const w=weeks(y,m,sd); return '<table class="cal">'+head(sd)+w.map(r=>'<tr>'+r.map((d,i)=>{ if(!d) return '<td class="o"></td>'; const wd=(i+sd)%7, mk=M[m+'-'+d]; const cls=(mk||wd===0)?'sun':wd===6?'sat':'';
+  return `<td><b class="${cls}">${d}</b>${!mini&&mk?mk.map(t=>'<small>'+esc(t)+'</small>').join(''):''}</td>`; }).join('')+'</tr>').join('')+'</table>'; }
+function render(){ const y=S.y, m=+S.m, sd=+S.sd, M=marks(S.mk,y); let h='';
+  if(m){ const w=weeks(y,m,sd).length; h=`<div class="mt">${y}년 ${m}월<small>${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]}</small></div>`+month(y,m,sd,M,false);
+    if(+S.mm) h+='<div class="memo"><p>메모</p>'+'<div></div>'.repeat(S.or==='portrait'?6:3)+'</div>';
+    const avail=(S.or==='portrait'?262:178)-(+S.mm?(S.or==='portrait'?62:36):0)-8; $('pa').style.setProperty('--rh',(avail/w).toFixed(1)+'mm'); }
+  else { h=`<div class="mt">${y}년</div><div class="yr">`+[...Array(12)].map((_,i)=>`<div><h4>${i+1}월</h4>${month(y,i+1,sd,M,true)}</div>`).join('')+'</div>'; $('pa').style.setProperty('--yc',S.or==='portrait'?3:4); }
+  $('pa').innerHTML=h; let ps=$('pgs'); if(!ps){ ps=document.createElement('style'); ps.id='pgs'; document.head.appendChild(ps); } ps.textContent='@page{size:A4 '+S.or+';margin:10mm}';
+  try{ localStorage.setItem(K,JSON.stringify(S)); }catch(e){} }
+function sync(){ $('y').value=S.y; $('m').value=S.m; $('sd').value=S.sd; $('or').value=S.or; $('mm').value=S.mm; $('mk').value=S.mk; }
+['y','m','sd','or','mm','mk'].forEach(k=>$(k).addEventListener('input',()=>{ let v=$(k).value; if(k==='y'){ v=parseInt(v,10); if(!(v>=1900&&v<=2200)) return; } S[k]=(k==='or'||k==='mk')?v:+v; render(); }));
+$('prev').onclick=()=>{ if(+S.m){ S.m--; if(S.m<1){ S.m=12; S.y--; } } else S.y--; sync(); render(); };
+$('next').onclick=()=>{ if(+S.m){ S.m++; if(S.m>12){ S.m=1; S.y++; } } else S.y++; sync(); render(); };
+$('pr').onclick=()=>{ if(typeof gtag==='function') gtag('event','calendar_print',{}); window.print(); };
+sync(); render();
+window.__cal={weeks,marks,S:()=>S};
+</script>
+
+</body>
+</html>

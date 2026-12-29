@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>운동 칼로리 계산기 — 걷기·달리기·수영 운동별 소모 칼로리</title>
+<meta name="description" content="운동 칼로리 계산기에 몸무게와 운동 종류, 시간을 넣으면 소모 칼로리를 바로 계산해요. 걷기·달리기·자전거·수영·줄넘기·요가 등 48가지 운동의 MET 값을 2024 신체활동 목록(Compendium)에서 가져왔어요.">
+<meta name="keywords" content="운동 칼로리, 운동 칼로리 계산기, 소모 칼로리, 걷기 칼로리, 달리기 칼로리, 줄넘기 칼로리, 수영 칼로리, MET 계산, 칼로리 소모량">
+<link rel="canonical" href="https://dailyfreetoolbox.com/calorie-burn">
+<meta property="og:type" content="website">
+<meta property="og:title" content="운동 칼로리 계산기 — 걷기·달리기·수영 운동별 소모 칼로리">
+<meta property="og:description" content="운동 칼로리 계산기에 몸무게와 운동 종류, 시간을 넣으면 소모 칼로리를 바로 계산해요. 걷기·달리기·자전거·수영·줄넘기·요가 등 48가지 운동의 MET 값을 2024 신체활동 목록(Compendium)에서 가져왔어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/calorie-burn">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-calorie-burn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "운동 칼로리 계산기", "url": "https://dailyfreetoolbox.com/calorie-burn", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "운동 칼로리 계산기에 몸무게와 운동 종류, 시간을 넣으면 소모 칼로리를 바로 계산해요. 걷기·달리기·자전거·수영·줄넘기·요가 등 48가지 운동의 MET 값을 2024 신체활동 목록(Compendium)에서 가져왔어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d6336c; --accent-deep:#a61e4d; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.cbadd{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
+.dl{list-style:none;margin:10px 0 0;padding:0}
+.dl li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f1f4;font-size:14px}
+.dl li span{flex:1;min-width:0;word-break:keep-all}
+.dl li b{font-variant-numeric:tabular-nums}
+.dl li button{border:none;background:#f6eef1;border-radius:6px;min-width:36px;min-height:36px;cursor:pointer;font-size:15px}
+#cba{width:100%}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "걷기 30분이면 몇 칼로리인가요?", "acceptedAnswer": {"@type": "Answer", "text": "몸무게 65kg이 보통 속도(시속 4.5~5.5km, 3.8 MET)로 30분 걸으면 약 124kcal, 빠르게(4.8 MET) 걸으면 약 156kcal예요. 위 계산기에 내 몸무게를 넣어 보세요."}}, {"@type": "Question", "name": "줄넘기가 칼로리를 많이 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "줄넘기는 11.0 MET로 이 목록에서 가장 높은 편이에요. 65kg이 10분 하면 약 119kcal예요."}}, {"@type": "Question", "name": "기록은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘 날짜로 이 기기 브라우저에만 저장돼요. 날짜가 바뀌면 새로 시작해요."}}, {"@type": "Question", "name": "운동 시계 값과 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "시계는 심박수 등으로 따로 추정해요. 이 계산기는 평균 MET 값으로 어림하므로 차이가 날 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d6336c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>운동 칼로리 계산기</nav>
+  <h1><img class="h1ic" src="/icons/calorie-burn.webp" width="32" height="32" alt="">운동 칼로리 계산기 · 운동별 소모 칼로리</h1>
+  <p class="sub">몸무게와 운동, 시간을 고르면 소모 칼로리가 나와요. 여러 운동을 더해 하루 합계도 볼 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">계산값은 평균적인 성인을 기준으로 한 <b>어림값(참고용)</b>이에요. 실제 소모량은 나이·체력·운동 강도에 따라 달라요. 건강 문제가 있다면 운동 전에 의사와 상의하세요.</div>
+  <div class="card">
+    <div class="grid2">
+      <div class="field"><label for="cbkg">몸무게 (kg)</label><input type="number" id="cbkg" value="65" min="20" max="250"></div>
+      <div class="field"><label for="cbmin">운동 시간 (분)</label><input type="number" id="cbmin" value="30" min="1" max="600"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="cba">운동 종류</label><select id="cba"></select></div>
+    <div class="big2" id="cbres"></div>
+    <p class="note" id="cbmet"></p>
+    <div class="btn-row"><button class="btn" id="cbadd">오늘 기록에 더하기</button><button class="btn-ghost" id="cbclr">기록 지우기</button></div>
+    <ul class="dl" id="cblist"></ul>
+    <div class="big2" id="cbsum"></div>
+  </div>
+  <div class="card"><h2>내 몸무게로 30분 하면</h2><div class="tblw"><table class="tbl" id="cbtbl"></table></div></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/body-fat"><img class="sic" src="/icons/body-fat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체지방률 계산기</span></a><a href="/pace"><img class="sic" src="/icons/pace.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>러닝 페이스 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>운동 칼로리는 이렇게 계산해요</h2>
+<p>이 계산기는 <b>MET(메트)</b>를 써요. MET는 가만히 앉아 쉴 때 쓰는 에너지를 1로 두고, 어떤 활동이 그 몇 배인지 나타낸 값이에요. 1 MET는 대략 몸무게 1kg이 1시간에 1kcal를 쓰는 정도라서 <b>소모 칼로리 = MET × 몸무게(kg) × 시간(시간)</b>으로 어림해요. 예를 들어 몸무게 65kg인 사람이 빠르게 걷기(4.8 MET)를 30분 하면 4.8 × 65 × 0.5 = 약 156kcal예요. 이 값에는 쉬고 있어도 쓰는 기본 열량이 포함돼 있어요.</p>
+<h2>MET 값은 어디서 왔나요</h2>
+<p>운동별 MET 값은 미국 연구진이 정리해 공개한 <b>2024 성인 신체활동 목록(2024 Adult Compendium of Physical Activities)</b>에서 가져왔어요. 이 목록은 19~59세 성인을 기준으로 1,114가지 활동의 MET 값을 담고 있어요. 계산 결과 아래에 활동 코드를 함께 적어 두어 원문과 대조해 볼 수 있어요. (확인일 2026-12-25 · 출처: 2024 Adult Compendium of Physical Activities, Journal of Sport and Health Science)</p>
+<table><thead><tr><th>분류</th><th>운동 예시</th><th class="r">MET</th><th class="r">60kg 30분</th></tr></thead><tbody><tr><td>걷기</td><td>천천히 걷기 (시속 3.2~3.9km)</td><td class="r">2.8</td><td class="r">84</td></tr><tr><td>걷기</td><td>보통 걷기 (시속 4.5~5.5km)</td><td class="r">3.8</td><td class="r">114</td></tr><tr><td>걷기</td><td>빠르게 걷기 (시속 5.6~6.3km)</td><td class="r">4.8</td><td class="r">144</td></tr><tr><td>달리기</td><td>조깅 (편한 속도)</td><td class="r">7.5</td><td class="r">225</td></tr><tr><td>달리기</td><td>달리기 시속 8km</td><td class="r">8.5</td><td class="r">255</td></tr><tr><td>달리기</td><td>달리기 시속 9.7km</td><td class="r">9.3</td><td class="r">279</td></tr><tr><td>자전거</td><td>자전거 느긋하게 (시속 16km 미만)</td><td class="r">4.0</td><td class="r">120</td></tr><tr><td>자전거</td><td>자전거 보통 (시속 19~22km)</td><td class="r">8.0</td><td class="r">240</td></tr><tr><td>자전거</td><td>실내 자전거 (보통)</td><td class="r">6.8</td><td class="r">204</td></tr><tr><td>수영·물</td><td>자유형 천천히</td><td class="r">5.8</td><td class="r">174</td></tr><tr><td>수영·물</td><td>자유형 빠르게</td><td class="r">9.8</td><td class="r">294</td></tr><tr><td>수영·물</td><td>평영 (여가)</td><td class="r">5.3</td><td class="r">159</td></tr><tr><td>헬스·홈트</td><td>줄넘기</td><td class="r">11.0</td><td class="r">330</td></tr><tr><td>헬스·홈트</td><td>에어로빅 (저강도)</td><td class="r">4.8</td><td class="r">144</td></tr><tr><td>헬스·홈트</td><td>근력 운동 (여러 동작 8~15회)</td><td class="r">3.5</td><td class="r">105</td></tr><tr><td>구기·스포츠</td><td>배드민턴 (친선)</td><td class="r">5.5</td><td class="r">165</td></tr><tr><td>구기·스포츠</td><td>테니스 (보통)</td><td class="r">6.8</td><td class="r">204</td></tr><tr><td>구기·스포츠</td><td>탁구</td><td class="r">4.0</td><td class="r">120</td></tr><tr><td>생활</td><td>가벼운 청소·정리</td><td class="r">2.5</td><td class="r">75</td></tr><tr><td>생활</td><td>청소기 돌리기</td><td class="r">3.0</td><td class="r">90</td></tr><tr><td>생활</td><td>텃밭·정원 일 (보통)</td><td class="r">3.8</td><td class="r">114</td></tr></tbody></table>
+<h2>숫자를 볼 때 알아 둘 점</h2>
+<p>MET 값은 평균적인 성인의 값이라 같은 운동이라도 체력·나이·자세·날씨에 따라 실제 소모량이 꽤 달라요. 60세 이상은 같은 활동의 MET가 조금 다르다는 연구도 있어요. 다이어트 계획을 세울 때는 어림값으로만 쓰고, 운동 기구나 시계에 나오는 값과 조금 달라도 이상한 게 아니에요. 질환이 있거나 체중 관리가 필요하면 의사·영양사와 상의하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>걷기 30분이면 몇 칼로리인가요?</summary><p>몸무게 65kg이 보통 속도(시속 4.5~5.5km, 3.8 MET)로 30분 걸으면 약 124kcal, 빠르게(4.8 MET) 걸으면 약 156kcal예요. 위 계산기에 내 몸무게를 넣어 보세요.</p></details><details><summary>줄넘기가 칼로리를 많이 쓰나요?</summary><p>줄넘기는 11.0 MET로 이 목록에서 가장 높은 편이에요. 65kg이 10분 하면 약 119kcal예요.</p></details><details><summary>기록은 저장되나요?</summary><p>오늘 날짜로 이 기기 브라우저에만 저장돼요. 날짜가 바뀌면 새로 시작해요.</p></details><details><summary>운동 시계 값과 왜 다른가요?</summary><p>시계는 심박수 등으로 따로 추정해요. 이 계산기는 평균 MET 값으로 어림하므로 차이가 날 수 있어요.</p></details></section>
+  <footer>MET 값: 2024 Adult Compendium of Physical Activities · 확인일 2026-12-25 · 참고용 어림값이며 의학·영양 상담을 대신하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const ACTS=[["걷기", [["천천히 걷기 (시속 3.2~3.9km)", 2.8, "17152"], ["보통 걷기 (시속 4.5~5.5km)", 3.8, "17190"], ["빠르게 걷기 (시속 5.6~6.3km)", 4.8, "17200"], ["아주 빠르게 걷기 (시속 6.4~7.0km)", 5.5, "17220"], ["강아지 산책", 3.0, "17165"], ["계단 오르기 (천천히)", 4.5, "17133"], ["계단 오르기 (보통)", 6.8, "17131"], ["등산 (작은 배낭)", 7.8, "17012"], ["언덕길 걷기 (보통 속도)", 5.3, "17082"]]], ["달리기", [["조깅 (편한 속도)", 7.5, "12020"], ["달리기 시속 8km", 8.5, "12030"], ["달리기 시속 9.7km", 9.3, "12050"], ["달리기 시속 10.8km", 10.5, "12060"], ["달리기 시속 12.1km", 11.8, "12080"], ["달리기 시속 12.9km", 12.0, "12090"], ["제자리 뛰기", 4.8, "12025"]]], ["자전거", [["자전거 느긋하게 (시속 16km 미만)", 4.0, "01010"], ["자전거 보통 (시속 19~22km)", 8.0, "01030"], ["실내 자전거 (보통)", 6.8, "01200"], ["산악자전거", 8.5, "01009"]]], ["수영·물", [["자유형 천천히", 5.8, "18240"], ["자유형 빠르게", 9.8, "18230"], ["평영 (여가)", 5.3, "18265"], ["배영 (여가)", 4.8, "18255"], ["물놀이 수영", 6.0, "18310"], ["아쿠아로빅", 5.3, "02120"]]], ["헬스·홈트", [["줄넘기", 11.0, "02068"], ["에어로빅 (저강도)", 4.8, "02005"], ["근력 운동 (여러 동작 8~15회)", 3.5, "02054"], ["근력 운동 (고강도·보디빌딩)", 6.0, "02050"], ["맨몸 운동 (버피·팔굽혀펴기 등 격렬)", 7.5, "02020"], ["서킷 트레이닝", 7.5, "02040"], ["홈트 영상 따라 하기 (보통)", 4.0, "02143"], ["요가 (하타)", 2.3, "02150"], ["파워 요가", 4.0, "02160"], ["필라테스", 2.8, "02105"]]], ["구기·스포츠", [["배드민턴 (친선)", 5.5, "15030"], ["테니스 (보통)", 6.8, "15675"], ["탁구", 4.0, "15660"], ["농구", 7.5, "15055"], ["축구 (친선)", 7.0, "15610"], ["골프 (걸으며 카트 끌기)", 4.5, "15285"], ["볼링", 3.8, "15092"]]], ["생활", [["가벼운 청소·정리", 2.5, "05040"], ["청소기 돌리기", 3.0, "05043"], ["텃밭·정원 일 (보통)", 3.8, "08245"], ["아이와 놀기 (보통)", 3.5, "05175"], ["신나는 사교댄스", 5.5, "03030"]]]];
+const FLAT=[]; ACTS.forEach(([g,items])=>items.forEach(([n,m,c])=>FLAT.push({g,n,m,c})));
+const sel=$('cba'); ACTS.forEach(([g,items])=>{ const og=document.createElement('optgroup'); og.label=g; items.forEach(([n,m])=>{ const o=document.createElement('option'); o.value=FLAT.findIndex(x=>x.n===n); o.textContent=`${n} · ${m} MET`; og.appendChild(o); }); sel.appendChild(og); });
+sel.value=FLAT.findIndex(x=>x.n.startsWith('빠르게 걷기'));
+const kcal=(met,kg,min)=>met*kg*min/60;
+const DKEY='calorie_burn_'+new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+let list=[]; try{ list=JSON.parse(localStorage.getItem(DKEY)||'[]'); }catch(e){}
+function save(){ try{localStorage.setItem(DKEY,JSON.stringify(list));}catch(e){} }
+function render(){ const kg=Math.max(20,+$('cbkg').value||65), min=Math.max(1,+$('cbmin').value||30), a=FLAT[+sel.value];
+  const k=kcal(a.m,kg,min); $('cbres').textContent=`${a.n} ${min}분 → 약 ${fmt(k)} kcal`;
+  $('cbmet').textContent=`계산: ${a.m} MET × ${kg}kg × ${min}분 ÷ 60 = ${k.toFixed(1)} kcal · 활동 코드 ${a.c}`;
+  const L=$('cblist'); L.innerHTML=''; list.forEach((x,i)=>{ const li=document.createElement('li'); const s=document.createElement('span'); s.textContent=`${x.n} ${x.min}분`; const b=document.createElement('b'); b.textContent=fmt(kcal(x.m,kg,x.min))+' kcal'; const d=document.createElement('button'); d.type='button'; d.textContent='✕'; d.setAttribute('aria-label','지우기'); d.onclick=()=>{ list.splice(i,1); save(); render(); }; li.append(s,b,d); L.appendChild(li); });
+  const sum=list.reduce((s,x)=>s+kcal(x.m,kg,x.min),0); $('cbsum').textContent=list.length?`오늘 합계 약 ${fmt(sum)} kcal`:'';
+  const T=$('cbtbl'); T.innerHTML='<thead><tr><th>운동</th><th class="r">MET</th><th class="r">30분</th></tr></thead>'; const tb=document.createElement('tbody');
+  FLAT.slice().sort((p,q)=>q.m-p.m).forEach(x=>{ const tr=document.createElement('tr'); tr.innerHTML='<td></td><td class="r"></td><td class="r"></td>'; tr.children[0].textContent=x.n; tr.children[1].textContent=x.m; tr.children[2].textContent=fmt(kcal(x.m,kg,30))+' kcal'; tb.appendChild(tr); }); T.appendChild(tb);
+  window.__cbLast=k; }
+$('cbadd').onclick=()=>{ const a=FLAT[+sel.value]; list.push({n:a.n,m:a.m,min:Math.max(1,+$('cbmin').value||30)}); save(); render(); if(typeof gtag==='function') gtag('event','calorie_burn_add'); };
+$('cbclr').onclick=()=>{ list=[]; save(); render(); };
+['cbkg','cbmin','cba'].forEach(id=>$(id).addEventListener('input',render));
+render();
+window.__cb={kcal,FLAT,list:()=>list};
+</script>
+
+</body>
+</html>

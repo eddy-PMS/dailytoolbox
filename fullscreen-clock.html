@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>전체화면 시계 — 큰 숫자 탁상시계, 초·날짜 표시, 어두운 화면</title>
+<meta name="description" content="전체화면 시계로 남는 태블릿이나 모니터를 큰 숫자 탁상시계로 쓰세요. 12시간·24시간, 초와 날짜 표시, 어두운 화면과 바늘 시계를 고를 수 있어요.">
+<meta name="keywords" content="전체화면 시계, 탁상시계, 큰 시계, 디지털 시계, 온라인 시계, 화면 시계, 모니터 시계, 시계 화면">
+<link rel="canonical" href="https://dailyfreetoolbox.com/fullscreen-clock">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전체화면 시계 — 큰 숫자 탁상시계, 초·날짜 표시, 어두운 화면">
+<meta property="og:description" content="전체화면 시계로 남는 태블릿이나 모니터를 큰 숫자 탁상시계로 쓰세요. 12시간·24시간, 초와 날짜 표시, 어두운 화면과 바늘 시계를 고를 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/fullscreen-clock">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-fullscreen-clock.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "전체화면 시계", "url": "https://dailyfreetoolbox.com/fullscreen-clock", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "전체화면 시계로 남는 태블릿이나 모니터를 큰 숫자 탁상시계로 쓰세요. 12시간·24시간, 초와 날짜 표시, 어두운 화면과 바늘 시계를 고를 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#37474f; --accent-deep:#263238; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+#face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:56vh;min-height:260px;border-radius:14px;overflow:hidden;user-select:none;cursor:pointer;transition:background .3s}
+#face.dark{background:#0d0f12;color:#e8edf2}#face.light{background:#fff;color:#1d2430;border:1px solid #e3e7ee}
+#face.green{background:#050a05;color:#39ff6a;text-shadow:0 0 12px rgba(57,255,106,.5)}#face.red{background:#0a0303;color:#ff4b3a;text-shadow:0 0 12px rgba(255,75,58,.45)}
+#face.warm{background:#1a1206;color:#ffbe6b}
+#tm{font-weight:700;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:.02em;white-space:nowrap}
+#ap{font-size:clamp(16px,3.5vw,40px);opacity:.75;min-height:1em}
+#dt{font-size:clamp(14px,3vw,36px);opacity:.75;margin-top:.4em}
+#face.round #tm{font-family:'Trebuchet MS','Malgun Gothic',sans-serif}
+#face.mono #tm{font-family:Consolas,'Courier New',monospace;font-weight:600}
+#an{display:none}#face.analog #an{display:block}#face.analog #tm,#face.analog #ap{display:none}
+#face:fullscreen,#face.pseudo{height:100vh;border-radius:0;border:0}
+#face.pseudo{position:fixed;inset:0;z-index:99999;width:100vw}
+#face.hidecur{cursor:none}
+#ex{position:absolute;top:10px;right:12px;border:0;border-radius:50%;width:40px;height:40px;font-size:20px;background:rgba(127,127,127,.25);color:inherit;cursor:pointer;display:none}
+#face:fullscreen #ex,#face.pseudo #ex{display:block}
+.opt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "시계가 정확한가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기의 시계를 그대로 보여 줘요. 기기 시각이 인터넷 시간과 자동으로 맞춰져 있으면 정확해요."}}, {"@type": "Question", "name": "전체화면에서 빠져나오려면?", "acceptedAnswer": {"@type": "Answer", "text": "Esc 키를 누르거나 오른쪽 위 ✕, 또는 시계를 두 번 누르세요."}}, {"@type": "Question", "name": "12시간으로 보고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "24시간 표시를 끄면 오전·오후와 함께 12시간으로 보여요."}}, {"@type": "Question", "name": "탁상시계를 사려고 찾았어요.", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 화면에 띄우는 무료 시계예요. 사기 전에 남는 기기로 먼저 써 보고 크기·밝기를 정하는 데도 도움이 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#37474f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>전체화면 시계</nav>
+  <h1><img class="h1ic" src="/icons/fullscreen-clock.webp" width="32" height="32" alt="">전체화면 시계 · 큰 숫자 탁상시계</h1>
+  <p class="sub">전체화면을 누르면 화면 가득 시계가 떠요. 시계를 두 번 눌러도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div id="face" class="dark" title="두 번 누르면 전체화면">
+      <button id="ex" aria-label="전체화면 끝내기">✕</button>
+      <div id="ap"></div><div id="tm">--:--</div><canvas id="an" aria-label="바늘 시계"></canvas><div id="dt"></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="fs">⛶ 전체화면</button></div>
+    <div class="opt">
+      <label class="chk"><input type="checkbox" id="h24" checked>24시간</label>
+      <label class="chk"><input type="checkbox" id="sec" checked>초 보기</label>
+      <label class="chk"><input type="checkbox" id="date" checked>날짜 보기</label>
+      <label class="chk"><input type="checkbox" id="ana">바늘 시계</label>
+    </div>
+    <div class="opt"><span style="font-size:14px">화면</span><div class="seg" id="th"><button data-v="dark">어둡게</button><button data-v="light">밝게</button><button data-v="green">초록 숫자</button><button data-v="red">빨간 숫자</button><button data-v="warm">따뜻한 색</button></div></div>
+    <div class="opt"><span style="font-size:14px">글꼴</span><div class="seg" id="ft"><button data-v="">기본</button><button data-v="round">둥근</button><button data-v="mono">고정폭</button></div></div>
+    <p class="note">전체화면일 때는 화면이 꺼지지 않게 잠금 방지를 요청해요(지원하는 브라우저만). 설정은 이 기기에 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/alarm"><img class="sic" src="/icons/alarm.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 알람시계</span></a><a href="/world-clock"><img class="sic" src="/icons/world-clock.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>세계시간·시차 계산</span></a><a href="/timer"><img class="sic" src="/icons/timer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 타이머</span></a><a href="/stopwatch"><img class="sic" src="/icons/stopwatch.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 스톱워치</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>남는 기기를 탁상시계로</h2>
+<p>쓰지 않는 태블릿, 예전 휴대폰, 보조 모니터에 이 페이지를 띄우고 전체화면을 누르면 큰 숫자 탁상시계가 돼요. 숫자 크기는 화면 너비에 맞춰 저절로 커지고, 초와 날짜를 켜고 끌 수 있어요. 밤에는 어둡게나 따뜻한 색 화면이 눈이 덜 부셔요.</p>
+<h2>화면이 꺼지지 않게 하려면</h2>
+<p>전체화면일 때 브라우저에 화면 꺼짐 방지를 요청해요. 지원하지 않는 브라우저나 절전 설정이 강한 기기에서는 화면이 꺼질 수 있어요. 그럴 때는 기기 설정에서 화면 자동 꺼짐 시간을 늘리고, 충전기를 꽂아 두세요. 아이폰처럼 전체화면을 막는 브라우저에서는 페이지 안에서 화면을 가득 채워 보여 줘요.</p>
+<h2>다른 시계 도구와 다른 점</h2>
+<p>이 시계는 지금 시각을 크게 보여 주는 데만 집중해요. 다른 나라 시각과 시차는 세계시간 도구, 정해진 시각에 울리는 소리는 온라인 알람시계, 남은 시간 재기는 타이머를 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>시계가 정확한가요?</summary><p>이 기기의 시계를 그대로 보여 줘요. 기기 시각이 인터넷 시간과 자동으로 맞춰져 있으면 정확해요.</p></details><details><summary>전체화면에서 빠져나오려면?</summary><p>Esc 키를 누르거나 오른쪽 위 ✕, 또는 시계를 두 번 누르세요.</p></details><details><summary>12시간으로 보고 싶어요.</summary><p>24시간 표시를 끄면 오전·오후와 함께 12시간으로 보여요.</p></details><details><summary>탁상시계를 사려고 찾았어요.</summary><p>이 페이지는 화면에 띄우는 무료 시계예요. 사기 전에 남는 기기로 먼저 써 보고 크기·밝기를 정하는 데도 도움이 돼요.</p></details></section>
+  <footer>시각은 이 기기 시계를 따라요. 설정은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const K='fsclock_v1', DAYS='일월화수목금토';
+let O={h24:true,sec:true,date:true,ana:false,theme:'dark',font:''};
+try{ Object.assign(O,JSON.parse(localStorage.getItem(K)||'{}')); }catch(e){}
+const face=$('face'); let last='', lock=null, idle=null;
+function fmt(d,o){ let h=d.getHours(),ap=''; if(!o.h24){ ap=h<12?'오전':'오후'; h=h%12||12; }
+  return {t:(o.h24?pad(h):String(h))+':'+pad(d.getMinutes())+(o.sec?':'+pad(d.getSeconds()):''), ap, date:d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+DAYS[d.getDay()]+'요일'}; }
+function save(){ try{ localStorage.setItem(K,JSON.stringify(O)); }catch(e){} }
+function apply(){ face.className=O.theme+(O.font?' '+O.font:'')+(O.ana?' analog':'')+(face.classList.contains('pseudo')?' pseudo':'');
+  ['h24','sec','date','ana'].forEach(k=>$(k).checked=!!O[k]);
+  document.querySelectorAll('#th button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.theme));
+  document.querySelectorAll('#ft button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.font));
+  $('dt').style.display=O.date?'':'none'; last=''; fit(); tick(); }
+function fit(){ const w=face.clientWidth,h=face.clientHeight,n=Math.max(5,$('tm').textContent.length);
+  $('tm').style.fontSize=Math.max(28,Math.min(w*0.92/(n*0.6),h*(O.date?0.42:0.58)))+'px';
+  const s=Math.min(w,h*(O.date?0.78:0.9))*0.92, r=window.devicePixelRatio||1, c=$('an'); c.style.width=c.style.height=s+'px'; c.width=c.height=Math.round(s*r); }
+function drawAnalog(d){ const c=$('an'), x=c.getContext('2d'), S=c.width, R=S/2, col=getComputedStyle(face).color;
+  x.clearRect(0,0,S,S); x.save(); x.translate(R,R); x.strokeStyle=x.fillStyle=col; x.lineCap='round';
+  for(let i=0;i<60;i++){ x.save(); x.rotate(i*Math.PI/30); x.lineWidth=i%5?S*0.006:S*0.018; x.beginPath(); x.moveTo(0,-R*0.95); x.lineTo(0,i%5?-R*0.9:-R*0.8); x.stroke(); x.restore(); }
+  const hand=(a,len,wd)=>{ x.save(); x.rotate(a); x.lineWidth=wd; x.beginPath(); x.moveTo(0,R*0.1); x.lineTo(0,-len); x.stroke(); x.restore(); };
+  const s=d.getSeconds(), m=d.getMinutes()+s/60, h=d.getHours()%12+m/60;
+  hand(h*Math.PI/6,R*0.5,S*0.035); hand(m*Math.PI/30,R*0.75,S*0.022);
+  if(O.sec){ x.strokeStyle='#e0533d'; hand(s*Math.PI/30,R*0.85,S*0.008); }
+  x.beginPath(); x.arc(0,0,S*0.022,0,7); x.fill(); x.restore(); }
+function tick(){ const d=new Date(), f=fmt(d,O), key=f.t+f.date+O.ana;
+  if(key===last) return; last=key; const oldLen=$('tm').textContent.length;
+  $('tm').textContent=f.t; $('ap').textContent=f.ap; $('dt').textContent=f.date;
+  if(oldLen!==f.t.length) fit(); if(O.ana) drawAnalog(d);
+  document.title=f.t+' · 전체화면 시계'; }
+['h24','sec','date','ana'].forEach(k=>$(k).onchange=()=>{ O[k]=$(k).checked; save(); apply(); });
+$('th').onclick=e=>{ const v=e.target.dataset.v; if(v){ O.theme=v; save(); apply(); } };
+$('ft').onclick=e=>{ const v=e.target.dataset.v; if(v!=null&&e.target.tagName==='BUTTON'){ O.font=v; save(); apply(); } };
+async function wake(on){ try{ if(on&&'wakeLock' in navigator){ lock=await navigator.wakeLock.request('screen'); } else if(!on&&lock){ await lock.release(); lock=null; } }catch(e){} }
+function isFs(){ return document.fullscreenElement===face||document.webkitFullscreenElement===face||face.classList.contains('pseudo'); }
+function enter(){ const rq=face.requestFullscreen||face.webkitRequestFullscreen;
+  if(rq){ Promise.resolve(rq.call(face)).catch(()=>{ face.classList.add('pseudo'); after(); }); } else { face.classList.add('pseudo'); after(); } }
+function leave(){ if(face.classList.contains('pseudo')){ face.classList.remove('pseudo'); after(); } else { const ex=document.exitFullscreen||document.webkitExitFullscreen; if(ex) ex.call(document); } }
+function after(){ setTimeout(()=>{ fit(); last=''; tick(); },60); wake(isFs()); }
+$('fs').onclick=enter; face.ondblclick=()=>isFs()?leave():enter();
+$('ex').onclick=e=>{ e.stopPropagation(); leave(); };
+document.addEventListener('fullscreenchange',after); document.addEventListener('webkitfullscreenchange',after);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&isFs()) wake(true); });
+face.addEventListener('mousemove',()=>{ face.classList.remove('hidecur'); clearTimeout(idle); idle=setTimeout(()=>{ if(isFs()) face.classList.add('hidecur'); },2500); });
+window.addEventListener('resize',()=>{ fit(); last=''; tick(); });
+apply(); setInterval(tick,200);
+window.__fc={fmt,O:()=>O,isFs};
+</script>
+
+</body>
+</html>

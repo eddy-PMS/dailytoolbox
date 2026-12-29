@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>행렬 계산기 — 역행렬 구하기, 행렬식, 행렬 곱셈·덧셈, 풀이 과정</title>
+<meta name="description" content="행렬 계산기로 역행렬과 행렬식(det), 행렬 곱셈·덧셈·뺄셈·전치·스칼라배를 분수 그대로 계산하세요. 역행렬은 가우스-조던 소거 과정을, 행렬식은 전개식을 단계별로 보여 줘요.">
+<meta name="keywords" content="행렬 계산기, 역행렬, 역행렬 구하기, 역행렬 계산기, 행렬식, 행렬 곱셈, 행렬 계산, 전치행렬, 가우스 조던">
+<link rel="canonical" href="https://dailyfreetoolbox.com/matrix">
+<meta property="og:type" content="website">
+<meta property="og:title" content="행렬 계산기 — 역행렬 구하기, 행렬식, 행렬 곱셈·덧셈, 풀이 과정">
+<meta property="og:description" content="행렬 계산기로 역행렬과 행렬식(det), 행렬 곱셈·덧셈·뺄셈·전치·스칼라배를 분수 그대로 계산하세요. 역행렬은 가우스-조던 소거 과정을, 행렬식은 전개식을 단계별로 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/matrix">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-matrix.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "행렬 계산기", "url": "https://dailyfreetoolbox.com/matrix", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "행렬 계산기로 역행렬과 행렬식(det), 행렬 곱셈·덧셈·뺄셈·전치·스칼라배를 분수 그대로 계산하세요. 역행렬은 가우스-조던 소거 과정을, 행렬식은 전개식을 단계별로 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#37474f; --accent-deep:#263238; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.mg{display:grid;gap:4px;margin:6px 0}
+.mg input{padding:7px 2px;text-align:center;min-width:0;width:100%;font-size:15px}
+.mt{border-collapse:separate;border-left:2px solid #333;border-right:2px solid #333;border-radius:6px;margin:6px auto;font-variant-numeric:tabular-nums}
+.mw{overflow-x:auto;max-width:100%}
+.mt td{padding:4px 10px;text-align:center;border:0;white-space:nowrap}
+.mt td.sep{border-left:1px dashed #999}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.ops button{padding:10px 4px;border:1px solid #cfd8dc;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.ops button:hover{background:#eceff1}
+.mx2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.res{text-align:center}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "분수로 답이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 소수로 반올림하지 않고 분수로 정확하게 계산해요. 칸에 3/4 같은 분수를 넣어도 돼요."}}, {"@type": "Question", "name": "역행렬이 없다고 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "행렬식이 0이면 역행렬이 없어요. 한 행이 다른 행의 배수이거나 합일 때 그래요."}}, {"@type": "Question", "name": "몇 칸까지 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "행과 열 모두 5까지 고를 수 있어요."}}, {"@type": "Question", "name": "연립방정식도 풀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "계수 행렬의 역행렬을 우변에 곱하면 풀 수 있어요. 풀이 과정이 필요하면 연립방정식 계산기가 더 편해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#37474f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>행렬 계산기</nav>
+  <h1><img class="h1ic" src="/icons/matrix.webp" width="32" height="32" alt="">행렬 계산기 · 역행렬·행렬식·곱셈</h1>
+  <p class="sub">크기를 고르고 칸을 채운 뒤 계산 단추를 누르세요. 5×5까지 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="mx2">
+      <div><b>행렬 A</b><div class="row3"><div class="field"><label for="ar">행</label><select id="ar"></select></div><div class="field"><label for="ac">열</label><select id="ac"></select></div></div><div class="mg" id="ga"></div></div>
+      <div><b>행렬 B</b><div class="row3"><div class="field"><label for="br">행</label><select id="br"></select></div><div class="field"><label for="bc">열</label><select id="bc"></select></div></div><div class="mg" id="gb"></div></div>
+    </div>
+    <div class="field"><label for="k">스칼라 k</label><input id="k" value="2" inputmode="decimal" style="max-width:120px"></div>
+    <div class="ops" id="ops">
+      <button data-o="inv">A⁻¹ 역행렬</button><button data-o="det">det(A)</button><button data-o="mul">A × B</button><button data-o="add">A + B</button>
+      <button data-o="sub">A − B</button><button data-o="tr">Aᵀ 전치</button><button data-o="kA">k × A</button><button data-o="sq">A²</button>
+      <button data-o="rank">rank(A)</button><button data-o="invB">B⁻¹</button><button data-o="detB">det(B)</button><button data-o="swap">A ↔ B</button>
+    </div>
+    <div id="out" class="res"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/quadratic"><img class="sic" src="/icons/quadratic.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이차방정식 계산기</span></a><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>역행렬 구하는 법</h2>
+<p>정사각행렬 A 에 곱해서 단위행렬 I 가 되는 행렬이 역행렬 A⁻¹ 이에요. 2×2 행렬 [[a, b], [c, d]] 는 1/(ad − bc) × [[d, −b], [−c, a]] 로 바로 구해요. 3×3 이상은 [A | I] 를 나란히 놓고 행을 바꾸거나, 나누거나, 다른 행의 배수를 빼서 왼쪽을 단위행렬로 만들면 오른쪽이 역행렬이 돼요(가우스-조던 소거법). 위 계산기는 이 과정을 단계별로 펼쳐 보여 줘요.</p>
+<h2>행렬식(det)</h2>
+<p>행렬식은 정사각행렬 하나에 붙는 수로, 0이면 역행렬이 없어요. 2×2 는 ad − bc, 3×3 은 첫째 행을 따라 ‘수 × 작은 행렬식’을 더하고 빼는 여인수 전개로 구해요. 연립방정식에서 행렬식이 0이 아니면 해가 하나뿐이에요.</p>
+<h2>행렬 곱셈 규칙</h2>
+<p>A × B 는 A 의 열 수와 B 의 행 수가 같을 때만 돼요. 결과의 i행 j열은 A 의 i행과 B 의 j열 수를 차례로 곱해 더한 값이에요. 곱셈은 순서를 바꾸면 결과가 달라질 수 있어요(A×B ≠ B×A). 덧셈·뺄셈은 크기가 같은 행렬끼리 같은 자리 칸을 더하고 빼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>분수로 답이 나오나요?</summary><p>네. 소수로 반올림하지 않고 분수로 정확하게 계산해요. 칸에 3/4 같은 분수를 넣어도 돼요.</p></details><details><summary>역행렬이 없다고 나와요.</summary><p>행렬식이 0이면 역행렬이 없어요. 한 행이 다른 행의 배수이거나 합일 때 그래요.</p></details><details><summary>몇 칸까지 계산할 수 있나요?</summary><p>행과 열 모두 5까지 고를 수 있어요.</p></details><details><summary>연립방정식도 풀 수 있나요?</summary><p>계수 행렬의 역행렬을 우변에 곱하면 풀 수 있어요. 풀이 과정이 필요하면 연립방정식 계산기가 더 편해요.</p></details></section>
+  <footer>계산은 브라우저 안에서 분수로 정확하게 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+function bg(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;}
+class F{constructor(n,d=1n){if(d<0n){n=-n;d=-d;}const g=bg(n,d)||1n;this.n=n/g;this.d=d/g;}
+ add(o){return new F(this.n*o.d+o.n*this.d,this.d*o.d);} sub(o){return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
+ mul(o){return new F(this.n*o.n,this.d*o.d);} div(o){return new F(this.n*o.d,this.d*o.n);} neg(){return new F(-this.n,this.d);}
+ z(){return this.n===0n;} one(){return this.n===this.d;} lt0(){return this.n<0n;} abs(){return new F(this.n<0n?-this.n:this.n,this.d);}
+ toString(){return this.d===1n?String(this.n).replace('-','−'):(String(this.n).replace('-','−')+'/'+this.d);}
+ num(){return Number(this.n)/Number(this.d);} }
+const F0=new F(0n),F1=new F(1n);
+function pf(s){ s=String(s).trim().replace(/\s/g,'').replace('−','-'); if(s===''||s==='+'||s==='-') return null;
+  let m=s.match(/^([+-]?\d+)\/(\d+)$/); if(m){ if(/^0+$/.test(m[2])) return null; return new F(BigInt(m[1]),BigInt(m[2])); }
+  m=s.match(/^([+-]?)(\d*)\.?(\d*)$/); if(!m||(m[2]===''&&m[3]==='')) return null;
+  return new F(BigInt((m[1]==='-'?'-':'')+((m[2]||'0')+m[3])),10n**BigInt(m[3].length)); }
+function fs(x){ const s=x.toString(); return x.d===1n?s:s+' <small>(≈ '+(+x.num().toPrecision(6))+')</small>'; }
+
+const $=id=>document.getElementById(id);
+function opts(id,v){ $(id).innerHTML=[1,2,3,4,5].map(i=>`<option${i===v?' selected':''}>${i}</option>`).join(''); }
+opts('ar',3);opts('ac',3);opts('br',3);opts('bc',3);
+const DEF={a:[[2,1,1],[1,3,2],[1,0,0]],b:[[1,2,0],[0,1,0],[2,0,1]]};
+function grid(w,keep){ const r=+$(w+'r').value, c=+$(w+'c').value, g=$('g'+w), old=keep?readRaw(w):null; let h='';
+  for(let i=0;i<r;i++) for(let j=0;j<c;j++){ const v=old&&old[i]&&old[i][j]!=null?old[i][j]:(DEF[w][i]&&DEF[w][i][j]!=null?DEF[w][i][j]:0); h+=`<input id="${w}${i}_${j}" value="${v}" inputmode="decimal" aria-label="${w.toUpperCase()} ${i+1}행 ${j+1}열">`; }
+  g.style.gridTemplateColumns=`repeat(${c},1fr)`; g.innerHTML=h; }
+function readRaw(w){ const out=[]; for(const el of $('g'+w).querySelectorAll('input')){ const [i,j]=el.id.slice(1).split('_').map(Number); (out[i]=out[i]||[])[j]=el.value; } return out; }
+function read(w){ const raw=readRaw(w); const M=raw.map(r=>r.map(v=>v.trim()===''?F0:pf(v))); if(M.some(r=>r.some(v=>!v))) throw new Error(`행렬 ${w.toUpperCase()}에 숫자가 아닌 칸이 있어요.`); return M; }
+const add=(A,B,s)=>A.map((r,i)=>r.map((v,j)=>s?v.sub(B[i][j]):v.add(B[i][j])));
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s.add(v.mul(B[k][j])),F0)));
+const tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+function show(M,sep){ return '<div class="mw"><table class="mt">'+M.map(r=>'<tr>'+r.map((v,j)=>`<td${sep&&j===sep?' class="sep"':''}>${v}</td>`).join('')+'</tr>').join('')+'</table></div>'; }
+function detE(A){ const n=A.length, M=A.map(r=>r.slice()); let d=F1; for(let c=0;c<n;c++){ let p=-1; for(let i=c;i<n;i++) if(!M[i][c].z()){p=i;break;} if(p<0) return F0; if(p!==c){[M[p],M[c]]=[M[c],M[p]]; d=d.neg();}
+  d=d.mul(M[c][c]); for(let i=c+1;i<n;i++){ const k=M[i][c].div(M[c][c]); M[i]=M[i].map((v,j)=>v.sub(k.mul(M[c][j]))); } } return d; }
+function detSteps(A){ const n=A.length; if(n===1) return `det = ${A[0][0]}`;
+  if(n===2) return `det = ad − bc = (${A[0][0]})×(${A[1][1]}) − (${A[0][1]})×(${A[1][0]}) = ${detE(A)}`;
+  const minor=(j)=>A.slice(1).map(r=>r.filter((_,k)=>k!==j));
+  const terms=A[0].map((v,j)=>`${j? (j%2?' − ':' + '):''}(${v})×${detE(minor(j))}`).join('');
+  return `첫째 행으로 전개(여인수 전개): det = ${A[0].map((v,j)=>`${j?(j%2?' − ':' + '):''}a1${j+1}·M1${j+1}`).join('')}<br>= ${terms} = ${detE(A)}`; }
+function rank(A){ const M=A.map(r=>r.slice()), R=M.length, C=M[0].length; let row=0; for(let c=0;c<C&&row<R;c++){ let p=-1; for(let i=row;i<R;i++) if(!M[i][c].z()){p=i;break;} if(p<0) continue; [M[p],M[row]]=[M[row],M[p]];
+  for(let i=row+1;i<R;i++){ const k=M[i][c].div(M[row][c]); M[i]=M[i].map((v,j)=>v.sub(k.mul(M[row][j]))); } row++; } return row; }
+function inv(A){ const n=A.length, M=A.map((r,i)=>r.concat(r.map((_,j)=>i===j?F1:F0))), st=[];
+  for(let c=0;c<n;c++){ let p=-1; for(let i=c;i<n;i++) if(!M[i][c].z()){p=i;break;} if(p<0) return {sing:true,st};
+    if(p!==c){ [M[p],M[c]]=[M[c],M[p]]; st.push([`${p+1}행 ↔ ${c+1}행`,M.map(r=>r.slice())]); }
+    const pv=M[c][c]; if(!pv.one()){ M[c]=M[c].map(v=>v.div(pv)); st.push([`${c+1}행 ÷ (${pv})`,M.map(r=>r.slice())]); }
+    for(let i=0;i<n;i++){ if(i===c||M[i][c].z()) continue; const k=M[i][c]; M[i]=M[i].map((v,j)=>v.sub(k.mul(M[c][j]))); st.push([`${i+1}행 ${k.lt0()?'+':'−'} ${k.abs().one()?'':'('+k.abs()+')×'}${c+1}행`,M.map(r=>r.slice())]); } }
+  return {M:M.map(r=>r.slice(n)),st}; }
+function sq(A){ return A.length===A[0].length; }
+function run(o){ let h='';
+  try{ const A=read('a'), B=read('b'), k=pf($('k').value)||F1;
+    const need=(ok,msg)=>{ if(!ok) throw new Error(msg); };
+    if(o==='swap'){ const ra=readRaw('a'), rb=readRaw('b'); const [a1,a2,b1,b2]=[$('ar').value,$('ac').value,$('br').value,$('bc').value]; $('ar').value=b1;$('ac').value=b2;$('br').value=a1;$('bc').value=a2; DEF.a=rb; DEF.b=ra; grid('a');grid('b'); DEF.a=[[2,1,1],[1,3,2],[1,0,0]]; DEF.b=[[1,2,0],[0,1,0],[2,0,1]]; $('out').innerHTML='<p class="msg">A 와 B 를 맞바꿨어요.</p>'; return; }
+    if(o==='add'||o==='sub'){ need(A.length===B.length&&A[0].length===B[0].length,'덧셈·뺄셈은 두 행렬 크기가 같아야 해요.'); h=`<b>A ${o==='add'?'+':'−'} B</b>`+show(add(A,B,o==='sub'))+'<p class="note">같은 자리 칸끼리 더하거나 빼요.</p>'; }
+    else if(o==='mul'){ need(A[0].length===B.length,`곱셈 A×B 는 A 의 열 수(${A[0].length})와 B 의 행 수(${B.length})가 같아야 해요.`); const C=mul(A,B);
+      h='<b>A × B</b>'+show(C)+`<p class="note">결과 크기 ${A.length}×${B[0].length}. (i행 j열) = A 의 i행과 B 의 j열을 차례로 곱해 더한 값이에요.<br>예: 1행 1열 = ${A[0].map((v,t)=>`(${v})×(${B[t][0]})`).join(' + ')} = ${C[0][0]}</p>`; }
+    else if(o==='tr'){ h='<b>Aᵀ (전치행렬)</b>'+show(tr(A))+'<p class="note">행과 열을 맞바꿔요.</p>'; }
+    else if(o==='kA'){ h=`<b>${k} × A</b>`+show(A.map(r=>r.map(v=>v.mul(k)))); }
+    else if(o==='sq'){ need(sq(A),'A² 는 정사각행렬만 돼요.'); h='<b>A²</b>'+show(mul(A,A)); }
+    else if(o==='rank'){ h=`<div style="font-size:24px;font-weight:700">rank(A) = ${rank(A)}</div><p class="note">행 소거 후 0이 아닌 행의 수예요.</p>`; }
+    else if(o==='det'||o==='detB'){ const M=o==='det'?A:B, nm=o==='det'?'A':'B'; need(sq(M),'행렬식은 정사각행렬(행 수 = 열 수)만 구할 수 있어요.'); h=`<div style="font-size:24px;font-weight:700">det(${nm}) = ${fs(detE(M))}</div><div class="ex" style="text-align:left">${detSteps(M)}</div>`; }
+    else if(o==='inv'||o==='invB'){ const M=o==='inv'?A:B, nm=o==='inv'?'A':'B'; need(sq(M),'역행렬은 정사각행렬만 구할 수 있어요.'); const d=detE(M);
+      if(d.z()){ h=`<p class="msg err">det(${nm}) = 0 이라 역행렬이 없어요.</p>`; }
+      else { const r=inv(M), n=M.length; h=`<b>${nm}⁻¹</b>`+show(r.M)+`<p class="note">det(${nm}) = ${d}</p>`;
+        if(n===2) h+=`<div class="ex" style="text-align:left">2×2 공식: ${nm}⁻¹ = 1/(ad − bc) × [[d, −b], [−c, a]] = 1/(${d}) × [[${M[1][1]}, ${M[0][1].neg()}], [${M[1][0].neg()}, ${M[0][0]}]]</div>`;
+        h+='<details style="text-align:left;margin-top:8px"><summary>가우스-조던 소거 과정 보기 ('+r.st.length+'단계)</summary><div class="ex">[ '+nm+' | I ] 에서 시작해 왼쪽을 단위행렬로 만들면 오른쪽이 역행렬이에요.'+show(M.map((row,i)=>row.concat(row.map((_,j)=>i===j?F1:F0))),n)+r.st.map(([t,m])=>'▸ '+t+show(m,n)).join('')+'</div></details>'; } }
+  }catch(e){ h='<p class="msg err">'+e.message+'</p>'; }
+  $('out').innerHTML=h; }
+['ar','ac'].forEach(i=>$(i).onchange=()=>grid('a',true)); ['br','bc'].forEach(i=>$(i).onchange=()=>grid('b',true));
+$('ops').onclick=e=>{ const b=e.target.closest('button'); if(b) run(b.dataset.o); };
+grid('a');grid('b'); run('inv');
+window.__mx={detE,inv:A=>{const r=inv(A);return r.sing?null:r.M.map(x=>x.map(String));},mul:(A,B)=>mul(A,B).map(x=>x.map(String)),rank,pf,run};
+</script>
+
+</body>
+</html>

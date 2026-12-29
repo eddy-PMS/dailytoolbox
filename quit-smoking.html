@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>금연 계산기 — 금연 후 몸의 변화·금연 날짜·아낀 돈 계산</title>
+<meta name="description" content="금연 계산기로 담배를 끊은 날부터 지난 시간과 안 피운 담배 개비, 아낀 돈을 바로 확인하세요. 금연 20분부터 15년까지 몸의 변화를 국가암정보센터 자료로 정리하고 무료 금연상담전화 1544-9030도 안내해요.">
+<meta name="keywords" content="금연, 금연 계산기, 금연 후 몸의 변화, 금연 효과, 금연 날짜 계산, 담배 끊기, 금연 아낀 돈, 금연상담전화, 금연길라잡이">
+<link rel="canonical" href="https://dailyfreetoolbox.com/quit-smoking">
+<meta property="og:type" content="website">
+<meta property="og:title" content="금연 계산기 — 금연 후 몸의 변화·금연 날짜·아낀 돈 계산">
+<meta property="og:description" content="금연 계산기로 담배를 끊은 날부터 지난 시간과 안 피운 담배 개비, 아낀 돈을 바로 확인하세요. 금연 20분부터 15년까지 몸의 변화를 국가암정보센터 자료로 정리하고 무료 금연상담전화 1544-9030도 안내해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/quit-smoking">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-quit-smoking.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "금연 계산기", "url": "https://dailyfreetoolbox.com/quit-smoking", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "금연 계산기로 담배를 끊은 날부터 지난 시간과 안 피운 담배 개비, 아낀 돈을 바로 확인하세요. 금연 20분부터 15년까지 몸의 변화를 국가암정보센터 자료로 정리하고 무료 금연상담전화 1544-9030도 안내해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e8b57; --accent-deep:#1f6b42; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:8px 0 10px 34px;border-left:2px solid #dfe8e2;margin-left:12px;font-size:15px;line-height:1.6}
+.tl li:before{content:'';position:absolute;left:-9px;top:11px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #b9cfc1}
+.tl li.done:before{background:var(--accent);border-color:var(--accent)}
+.tl li.done b{color:var(--accent-deep)}
+.tl li b{display:inline-block;min-width:76px}
+.tl li .ck{font-size:12px;color:var(--accent-deep);margin-left:6px}
+.qsel{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-deep);margin-top:6px;word-break:keep-all}
+.call{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "금연 후 몸이 좋아지는 데 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "국가암정보센터 안내로 20분이면 혈압·맥박이 정상으로 내려가고, 2주~3개월이면 기침이 줄고 숨쉬기가 편해져요. 1년이면 심장병 위험이 흡연자의 절반으로 줄어요."}}, {"@type": "Question", "name": "금연 상담은 어디서 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "금연상담전화 1544-9030(무료)이나 보건소 금연클리닉에서 받을 수 있어요. 금연길라잡이 누리집에서 상담 예약도 돼요."}}, {"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 서버로 보내지 않아요. 다른 기기에서는 다시 넣어야 해요."}}, {"@type": "Question", "name": "다시 피웠다면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "실망하지 말고 ‘지금부터 금연 시작’을 눌러 다시 시작하세요. 여러 번 시도 끝에 끊는 사람이 많고, 상담을 받으면 도움이 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e8b57"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>금연 계산기</nav>
+  <h1><img class="h1ic" src="/icons/quit-smoking.webp" width="32" height="32" alt="">금연 계산기 · 금연 후 몸의 변화와 아낀 돈</h1>
+  <p class="sub">끊은 날짜와 하루에 피우던 개비 수, 담뱃값을 넣으면 지난 시간과 아낀 돈이 실시간으로 늘어나요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">혼자 끊기 어렵다면 <b>금연상담전화 1544-9030</b>(무료, 보건복지부·국가금연지원센터 운영)이나 가까운 <b>보건소 금연클리닉</b>에서 상담과 금연 도움을 받을 수 있어요. 이 계산기는 동기를 돕는 참고용이에요.<br><a class="call" href="tel:15449030">📞 1544-9030 전화하기</a></div>
+  <div class="card"><h2>내 금연 기록</h2>
+    <div class="grid2">
+      <div class="field"><label for="qd">끊은 날짜</label><input type="date" id="qd"></div>
+      <div class="field"><label for="qt">끊은 시각</label><input type="time" id="qt" value="09:00"></div>
+      <div class="field"><label for="qn">하루에 피우던 개비</label><input type="number" id="qn" value="15" min="1" max="80"></div>
+      <div class="field"><label for="qp">한 갑 가격 (원)</label><input type="number" id="qp" value="4500" min="0" max="50000" step="100"></div>
+      <div class="field"><label for="qk">한 갑 개비 수</label><input type="number" id="qk" value="20" min="1" max="40"></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="qnow">지금부터 금연 시작</button><button class="btn-ghost" id="qreset">기록 지우기</button></div>
+    <div class="qsel" id="qel">날짜를 넣어 주세요</div>
+    <div class="kv"><div><b id="qc">0</b><small>안 피운 개비</small></div><div><b id="qw">0원</b><small>아낀 돈</small></div><div><b id="qpk">0</b><small>안 산 갑</small></div><div><b id="qy">0원</b><small>1년이면 아끼는 돈</small></div></div>
+    <p class="note" id="qnx"></p>
+    <p class="note">입력값은 이 기기 브라우저에만 저장돼요. 담뱃값은 예시라서 내가 사던 값으로 바꿔 넣으세요.</p>
+  </div>
+  <div class="card"><h2>담배를 끊으면 몸은 이렇게 바뀌어요</h2>
+    <ol class="tl" id="tl"></ol>
+    <p class="note">출처: 국가암정보센터 「흡연과 금연」 · 확인일 2026-12-25. 지난 단계에는 초록 점이 켜져요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/caffeine"><img class="sic" src="/icons/caffeine.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카페인 계산기</span></a><a href="/breathing"><img class="sic" src="/icons/breathing.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>호흡 타이머</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>금연하면 몸은 언제부터 달라지나요</h2>
+<p>국가암정보센터는 담배를 끊고 <b>20분</b>이면 혈압과 맥박이 정상으로 내려가고, <b>12시간</b>이면 혈액 순환과 폐 기능이 좋아진다고 안내해요. <b>2주~3개월</b>이면 기침이 줄고 숨쉬기가 편해지며, <b>1년</b>이 지나면 심장병(관상동맥질환) 위험이 흡연자의 절반으로 줄어요. <b>10년</b>이면 폐암 사망률이 흡연자의 절반 수준이 되고, <b>15년</b>이면 심장병 위험이 비흡연자와 같아져요. 위의 기록 칸에 끊은 날짜를 넣으면 지금 어느 단계까지 왔는지 초록 점으로 보여 줘요. (확인일 2026-12-25 · 출처: 국가암정보센터 「흡연과 금연」)</p>
+<h2>무료로 받을 수 있는 금연 도움</h2>
+<p><b>금연상담전화 1544-9030</b>은 지역번호 없이 걸면 전문 상담사와 1대1로 금연 계획을 세울 수 있는 무료 전화예요. 2022년부터 한국건강증진개발원 국가금연지원센터가 보건복지부 사업으로 운영하고, 온라인 서비스 ‘금연길라잡이’에서도 상담을 예약할 수 있어요. 가까운 <b>보건소 금연클리닉</b>이나 금연치료를 하는 병의원에서도 상담과 도움을 받을 수 있어요. 운영 시간은 바뀔 수 있으니 전화 전에 국가금연지원센터 안내를 확인하세요. (확인일 2026-12-25 · 출처: 보건복지부, 서울특별시 복지 누리집)</p>
+<h2>아낀 돈은 이렇게 계산해요</h2>
+<p>‘안 피운 개비 = 지난 날수 × 하루 개비 수’, ‘아낀 돈 = 안 피운 개비 ÷ 한 갑 개비 수 × 한 갑 가격’으로 계산해요. 하루 15개비, 한 갑 20개비 4,500원이라면 하루에 약 3,375원, 1년이면 약 123만 원을 아껴요. 아낀 돈을 따로 모아 두고 목표를 정하면 금연을 이어 가는 데 힘이 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>금연 후 몸이 좋아지는 데 얼마나 걸리나요?</summary><p>국가암정보센터 안내로 20분이면 혈압·맥박이 정상으로 내려가고, 2주~3개월이면 기침이 줄고 숨쉬기가 편해져요. 1년이면 심장병 위험이 흡연자의 절반으로 줄어요.</p></details><details><summary>금연 상담은 어디서 받나요?</summary><p>금연상담전화 1544-9030(무료)이나 보건소 금연클리닉에서 받을 수 있어요. 금연길라잡이 누리집에서 상담 예약도 돼요.</p></details><details><summary>기록은 어디에 저장되나요?</summary><p>이 기기 브라우저에만 저장돼요. 서버로 보내지 않아요. 다른 기기에서는 다시 넣어야 해요.</p></details><details><summary>다시 피웠다면 어떻게 하나요?</summary><p>실망하지 말고 ‘지금부터 금연 시작’을 눌러 다시 시작하세요. 여러 번 시도 끝에 끊는 사람이 많고, 상담을 받으면 도움이 돼요.</p></details></section>
+  <footer>몸의 변화 출처: 국가암정보센터 「흡연과 금연」 · 상담 안내: 보건복지부 · 확인일 2026-12-25 · 참고용 정보이며 진료를 대신하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const TL=[["20분", 1200, "혈액 속 산소량이 정상으로 올라가고 일산화탄소 양은 정상으로 떨어져요. 혈압과 맥박이 정상으로 내려가고 손발 체온이 정상으로 올라가요."], ["12시간", 43200, "혈액 순환이 좋아지고 폐 기능이 나아져요."], ["2주~3개월", 1209600, "기침이 줄고 숨쉬기가 편해져요. 폐의 섬모가 제 기능을 찾아 여러 감염 위험이 줄어요."], ["1년", 31536000, "관상동맥질환(심장병)에 걸릴 위험이 흡연자의 절반으로 줄어요."], ["5~15년", 157680000, "뇌졸중에 걸릴 위험이 비흡연자와 같은 수준으로 낮아져요."], ["10년", 315360000, "폐암 사망률이 흡연자의 절반 수준이 되고, 구강암·후두암·식도암·방광암·신장암·췌장암 위험도 줄어요."], ["15년", 473040000, "관상동맥질환에 걸릴 위험이 비흡연자와 같은 수준으로 낮아져요."]];
+const KEY='quit_smoking';
+function calc(startMs,nowMs,perDay,price,perPack){ const sec=Math.max(0,(nowMs-startMs)/1000); const cigs=Math.floor(sec/86400*perDay); const packs=cigs/perPack;
+  return {sec,cigs,packs,won:Math.round(packs*price),year:Math.round(365*perDay/perPack*price)}; }
+function dur(sec){ sec=Math.floor(sec); const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60; return (d?d+'일 ':'')+(d||h?h+'시간 ':'')+m+'분 '+s+'초'; }
+function startMs(){ const d=$('qd').value; if(!d) return null; return new Date(d+'T'+($('qt').value||'00:00')).getTime(); }
+function drawTL(sec){ const L=$('tl'); L.innerHTML=''; TL.forEach(([n,t,x])=>{ const li=document.createElement('li'); if(sec!==null&&sec>=t) li.className='done'; li.innerHTML='<b></b><span></span>'; li.firstChild.textContent=n; li.lastChild.textContent=x; if(sec!==null&&sec>=t){ const c=document.createElement('span'); c.className='ck'; c.textContent='✓ 지났어요'; li.appendChild(c);} L.appendChild(li); }); }
+let lastDone=-1;
+function tick(){ const st=startMs(); const per=Math.max(1,+$('qn').value||1), price=Math.max(0,+$('qp').value||0), pk=Math.max(1,+$('qk').value||20);
+  if(st===null){ $('qel').textContent='끊은 날짜를 넣어 주세요'; drawTL(null); return; }
+  const now=Date.now(); if(st>now){ $('qel').textContent='아직 시작 전이에요. 금연 시작까지 '+dur((st-now)/1000); drawTL(null); return; }
+  const r=calc(st,now,per,price,pk); $('qel').textContent='금연 '+dur(r.sec)+' 째';
+  $('qc').textContent=fmt(r.cigs)+'개비'; $('qw').textContent=fmt(r.won)+'원'; $('qpk').textContent=(Math.floor(r.packs*10)/10)+'갑'; $('qy').textContent=fmt(r.year)+'원';
+  const done=TL.filter(x=>r.sec>=x[1]).length; if(done!==lastDone){ lastDone=done; drawTL(r.sec); }
+  const nx=TL.find(x=>r.sec<x[1]); $('qnx').textContent=nx?`다음 단계 ‘${nx[0]}’까지 ${dur(nx[1]-r.sec)} 남았어요.`:'모든 단계를 지났어요. 정말 대단해요!'; window.__qsLast=r; }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify({d:$('qd').value,t:$('qt').value,n:$('qn').value,p:$('qp').value,k:$('qk').value}));}catch(e){} lastDone=-1; tick(); }
+try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ $('qd').value=s.d||''; $('qt').value=s.t||'09:00'; $('qn').value=s.n||15; $('qp').value=s.p||4500; $('qk').value=s.k||20; } }catch(e){}
+['qd','qt','qn','qp','qk'].forEach(id=>$(id).addEventListener('input',save));
+const pad=n=>String(n).padStart(2,'0');
+$('qnow').onclick=()=>{ const n=new Date(); $('qd').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()); $('qt').value=pad(n.getHours())+':'+pad(n.getMinutes()); save(); toast('금연을 시작했어요. 응원할게요!'); if(typeof gtag==='function') gtag('event','quit_start'); };
+$('qreset').onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} $('qd').value=''; lastDone=-1; tick(); };
+tick(); setInterval(tick,1000);
+window.__qs={calc,dur,TL};
+</script>
+
+</body>
+</html>

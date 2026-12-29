@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>인터벌 타이머 — 타바타 타이머·HIIT 운동 휴식 반복 알림</title>
+<meta name="description" content="인터벌 타이머로 운동과 휴식 시간, 라운드와 세트 수를 정하면 소리와 화면 색으로 바뀔 때를 알려 줘요. 타바타(20초 운동·10초 휴식 8라운드), 30/30, 40/20 운동을 바로 시작할 수 있어요.">
+<meta name="keywords" content="인터벌 타이머, 타바타 타이머, 타바타, HIIT 타이머, 운동 타이머, 서킷 트레이닝 타이머, 홈트 타이머, 운동 휴식 타이머">
+<link rel="canonical" href="https://dailyfreetoolbox.com/interval-timer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="인터벌 타이머 — 타바타 타이머·HIIT 운동 휴식 반복 알림">
+<meta property="og:description" content="인터벌 타이머로 운동과 휴식 시간, 라운드와 세트 수를 정하면 소리와 화면 색으로 바뀔 때를 알려 줘요. 타바타(20초 운동·10초 휴식 8라운드), 30/30, 40/20 운동을 바로 시작할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/interval-timer">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-interval-timer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "인터벌 타이머", "url": "https://dailyfreetoolbox.com/interval-timer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "인터벌 타이머로 운동과 휴식 시간, 라운드와 세트 수를 정하면 소리와 화면 색으로 바뀔 때를 알려 줘요. 타바타(20초 운동·10초 휴식 8라운드), 30/30, 40/20 운동을 바로 시작할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e8590c; --accent-deep:#b84508; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.itbox{border-radius:16px;padding:20px 12px;text-align:center;background:#f1f3f5;color:var(--ink);transition:background .25s}
+.itbox.work{background:#e8590c;color:#fff}
+.itbox.rest{background:#2f9e44;color:#fff}
+.itbox.prep,.itbox.setrest{background:#495057;color:#fff}
+.itbox .ph{font-size:22px;font-weight:800}
+.itbox .tm{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;margin:4px 0}
+.itbox .rd{font-size:16px}
+.itbox .nx{font-size:14px;opacity:.85;margin-top:4px;min-height:20px}
+.itbar{height:8px;border-radius:4px;background:#e9ecef;overflow:hidden;margin-top:10px}
+.itbar i{display:block;height:100%;width:0;background:var(--accent)}
+.itg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:480px){.itg{grid-template-columns:repeat(2,1fr)}}
+.itg input{width:100%}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "타바타는 몇 분인가요?", "acceptedAnswer": {"@type": "Answer", "text": "20초 운동과 10초 휴식을 8번 하면 4분이에요. 여기에 준비 10초가 더해져요."}}, {"@type": "Question", "name": "화면을 안 봐도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "운동·휴식이 바뀔 때와 3초 전에 삐 소리가 나요. 휴대폰은 진동도 켤 수 있어요."}}, {"@type": "Question", "name": "마지막 라운드 뒤에도 휴식이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 마지막 운동이 끝나면 바로 끝나요. 세트 사이에는 따로 정한 세트 휴식이 들어가요."}}, {"@type": "Question", "name": "화면이 꺼지면 멈추나요?", "acceptedAnswer": {"@type": "Answer", "text": "지원하는 브라우저는 운동 중 화면이 꺼지지 않게 해요. 꺼지거나 다른 앱으로 가면 소리가 늦을 수 있으니 화면을 켜 두세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e8590c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>인터벌 타이머</nav>
+  <h1><img class="h1ic" src="/icons/interval-timer.webp" width="32" height="32" alt="">인터벌 타이머 · 타바타·HIIT 운동 타이머</h1>
+  <p class="sub">방법을 고르거나 시간을 정한 뒤 시작을 누르세요. 바뀌기 3초 전부터 삐 소리로 알려 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="chipset" id="itpre"></div>
+    <div class="itg">
+      <div class="field"><label for="i_prep">준비 (초)</label><input type="number" id="i_prep" value="10" min="0" max="120"></div>
+      <div class="field"><label for="i_work">운동 (초)</label><input type="number" id="i_work" value="20" min="1" max="3600"></div>
+      <div class="field"><label for="i_rest">휴식 (초)</label><input type="number" id="i_rest" value="10" min="0" max="3600"></div>
+      <div class="field"><label for="i_rounds">라운드</label><input type="number" id="i_rounds" value="8" min="1" max="99"></div>
+      <div class="field"><label for="i_sets">세트</label><input type="number" id="i_sets" value="1" min="1" max="20"></div>
+      <div class="field"><label for="i_srest">세트 사이 휴식 (초)</label><input type="number" id="i_srest" value="60" min="0" max="3600"></div>
+    </div>
+    <p class="note" id="ittotal"></p>
+  </div>
+  <div class="card">
+    <div class="itbox" id="itbox"><div class="ph" id="itph">준비 완료</div><div class="tm" id="ittm">0:00</div><div class="rd" id="itrd">&nbsp;</div><div class="nx" id="itnx">&nbsp;</div></div>
+    <div class="itbar"><i id="itbar"></i></div>
+    <div class="row" style="margin-top:10px"><label><input type="checkbox" id="itsnd" checked> 소리</label> <label style="margin-left:12px"><input type="checkbox" id="itvib"> 진동 (휴대폰)</label></div>
+    <div class="btn-row"><button class="btn" id="itgo">시작</button><button class="btn-ghost" id="itpause">잠깐 멈춤</button><button class="btn-ghost" id="itskip">다음 구간</button><button class="btn-ghost" id="itstop">끝내기</button></div>
+    <p class="note">운동 중에는 화면이 꺼지지 않게 해 두면 좋아요(지원하는 브라우저는 자동으로 켜 둬요). 숨이 너무 차거나 가슴이 아프면 바로 멈추세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/pace"><img class="sic" src="/icons/pace.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>러닝 페이스 계산기</span></a><a href="/onerm"><img class="sic" src="/icons/onerm.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>1RM 계산기</span></a><a href="/big3"><img class="sic" src="/icons/big3.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>3대 측정 계산기</span></a><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>타바타 운동은 이렇게 해요</h2>
+<p>타바타는 <b>20초 동안 힘껏 운동하고 10초 쉬기를 8번</b> 되풀이하는 방법이에요. 준비 시간을 빼면 딱 4분이에요. 버피, 스쿼트 점프, 마운틴 클라이머, 제자리 빨리 뛰기처럼 온몸을 쓰는 동작을 고르는 사람이 많아요. 처음이라면 1세트만 해 보고, 익숙해지면 세트 수를 늘리고 세트 사이에 1분쯤 쉬세요.</p>
+<h2>인터벌 시간 정하는 법</h2>
+<p>힘든 운동이 처음이라면 운동과 휴식을 같게 하는 <b>30초/30초</b>나 <b>1분/1분</b>부터 시작해 보세요. 체력이 붙으면 운동을 늘리고 휴식을 줄인 <b>40초/20초</b>로 바꿀 수 있어요. ‘직접 정하기’에서 준비·운동·휴식 초와 라운드·세트 수를 넣으면 전체 시간을 바로 계산해 줘요. 걷기와 달리기를 번갈아 하는 인터벌 걷기에도 쓸 수 있어요.</p>
+<h2>안전하게 하려면</h2>
+<p>시작 전에 5분쯤 가볍게 몸을 풀고, 끝난 뒤에도 천천히 걸으며 숨을 고르세요. 숨이 너무 차거나 가슴이 아프고 어지러우면 바로 멈추세요. 심장·혈압 질환이 있거나 오랫동안 운동을 쉬었다면, 강도 높은 인터벌 운동을 시작하기 전에 의사와 먼저 상의하는 게 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>타바타는 몇 분인가요?</summary><p>20초 운동과 10초 휴식을 8번 하면 4분이에요. 여기에 준비 10초가 더해져요.</p></details><details><summary>화면을 안 봐도 되나요?</summary><p>운동·휴식이 바뀔 때와 3초 전에 삐 소리가 나요. 휴대폰은 진동도 켤 수 있어요.</p></details><details><summary>마지막 라운드 뒤에도 휴식이 있나요?</summary><p>아니요. 마지막 운동이 끝나면 바로 끝나요. 세트 사이에는 따로 정한 세트 휴식이 들어가요.</p></details><details><summary>화면이 꺼지면 멈추나요?</summary><p>지원하는 브라우저는 운동 중 화면이 꺼지지 않게 해요. 꺼지거나 다른 앱으로 가면 소리가 늦을 수 있으니 화면을 켜 두세요.</p></details></section>
+  <footer>운동 강도는 몸 상태에 맞춰 조절하세요. 이 타이머는 시간 안내용이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const PRE={tabata:['타바타 20/10×8',{prep:10,work:20,rest:10,rounds:8,sets:1,srest:60}],h3030:['30초/30초×10',{prep:10,work:30,rest:30,rounds:10,sets:1,srest:60}],h4020:['40초/20초×8',{prep:10,work:40,rest:20,rounds:8,sets:1,srest:60}],m11:['1분/1분×10',{prep:10,work:60,rest:60,rounds:10,sets:1,srest:60}],tab3:['타바타 3세트',{prep:10,work:20,rest:10,rounds:8,sets:3,srest:60}]};
+const F=['prep','work','rest','rounds','sets','srest'];
+let speed=1, R=null, timer=null, lock=null, cur='tabata';
+function cfg(){ const c={}; F.forEach(k=>c[k]=Math.max(k==='work'||k==='rounds'||k==='sets'?1:0,Math.floor(+$('i_'+k).value||0))); return c; }
+function plan(c){ const L=[]; if(c.prep>0) L.push({k:'prep',n:'준비',s:c.prep});
+  for(let s=1;s<=c.sets;s++){ for(let r=1;r<=c.rounds;r++){ L.push({k:'work',n:'운동',s:c.work,r,set:s});
+      const lastR=r===c.rounds; if(!lastR&&c.rest>0) L.push({k:'rest',n:'휴식',s:c.rest,r,set:s});
+      else if(lastR&&s<c.sets&&c.srest>0) L.push({k:'setrest',n:'세트 휴식',s:c.srest,r,set:s}); } }
+  return L; }
+const total=c=>plan(c).reduce((a,b)=>a+b.s,0);
+function chips(){ const w=$('itpre'); w.innerHTML=''; [...Object.entries(PRE),['custom',['직접 정하기']]].forEach(([k,[n]])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.className=k===cur?'on':''; b.onclick=()=>{ cur=k; if(PRE[k]) F.forEach(f=>$('i_'+f).value=PRE[k][1][f]); chips(); info(); }; w.appendChild(b); }); }
+function info(){ const c=cfg(); $('ittotal').textContent=`전체 ${mmss(total(c))} · 운동 ${c.rounds*c.sets}번 (운동 시간 합계 ${mmss(c.work*c.rounds*c.sets)})`; if(!R) $('ittm').textContent=mmss(c.prep||c.work); }
+F.forEach(k=>$('i_'+k).addEventListener('input',()=>{ cur='custom'; chips(); info(); }));
+function cue(k){ if($('itsnd').checked){ if(k==='work'){ beep(988,.35,.3); } else if(k==='done'){ beep(784,.2); setTimeout(()=>beep(988,.2),220); setTimeout(()=>beep(1319,.4),440); } else beep(523,.35,.3); }
+  if($('itvib').checked&&navigator.vibrate) navigator.vibrate(k==='work'?[200,80,200]:300); }
+function enter(i){ R.i=i; const p=R.L[i]; R.t0=performance.now(); R.last=null; $('itbox').className='itbox '+p.k; $('itph').textContent=p.n;
+  const c=R.c; $('itrd').textContent=p.r?`라운드 ${p.r}/${c.rounds}`+(c.sets>1?` · 세트 ${p.set}/${c.sets}`:''):'곧 시작해요';
+  const nx=R.L[i+1]; $('itnx').textContent=nx?`다음: ${nx.n} ${nx.s}초`:'마지막 구간이에요'; cue(p.k); }
+function tick(){ if(!R||R.paused) return; const p=R.L[R.i]; const el=(performance.now()-R.t0)/1000*speed; const left=p.s-el; $('ittm').textContent=mmss(left);
+  const sec=Math.ceil(left); if(sec<=3&&sec>0&&sec!==R.last){ R.last=sec; if($('itsnd').checked) beep(660,.08,.18); }
+  const done=R.L.slice(0,R.i).reduce((a,b)=>a+b.s,0)+Math.min(el,p.s); $('itbar').style.width=(done/R.tot*100)+'%';
+  if(left<=0){ if(R.i+1<R.L.length) enter(R.i+1); else finish(); } }
+async function wake(on){ try{ if(on&&'wakeLock' in navigator) lock=await navigator.wakeLock.request('screen'); else if(!on&&lock){ lock.release(); lock=null; } }catch(e){} }
+function start(){ if(R&&R.paused){ R.paused=false; R.t0=performance.now()-R.pel; $('itpause').textContent='잠깐 멈춤'; return; } if(R) return;
+  const c=cfg(); const L=plan(c); R={c,L,tot:total(c),i:0,done:false}; $('itgo').textContent='진행 중'; enter(0); clearInterval(timer); timer=setInterval(tick,100); wake(true); if(typeof gtag==='function') gtag('event','interval_start',{total:R.tot}); }
+function finish(){ clearInterval(timer); timer=null; $('itbox').className='itbox'; $('itph').textContent='끝! 수고했어요 💪'; $('ittm').textContent='0:00'; $('itnx').textContent=''; $('itbar').style.width='100%'; cue('done'); window.__itDone=true; R=null; $('itgo').textContent='다시 시작'; wake(false); }
+$('itgo').onclick=start;
+$('itpause').onclick=()=>{ if(!R) return; if(R.paused) start(); else { R.paused=true; R.pel=performance.now()-R.t0; $('itpause').textContent='이어서'; } };
+$('itskip').onclick=()=>{ if(!R) return; R.paused=false; $('itpause').textContent='잠깐 멈춤'; if(R.i+1<R.L.length) enter(R.i+1); else finish(); };
+$('itstop').onclick=()=>{ if(!R) return; clearInterval(timer); timer=null; R=null; $('itbox').className='itbox'; $('itph').textContent='멈췄어요'; $('itgo').textContent='시작'; $('itbar').style.width='0'; info(); wake(false); };
+chips(); info();
+window.__it={plan,total,cfg,setSpeed:k=>speed=k,state:()=>R?{i:R.i,k:R.L[R.i].k,r:R.L[R.i].r,set:R.L[R.i].set,n:R.L.length}:null};
+</script>
+
+</body>
+</html>

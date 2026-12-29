@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>연립방정식 계산기 — 미지수 2개·3개 연립일차방정식 풀이 과정(가감법)</title>
+<meta name="description" content="연립방정식 계산기에 계수만 넣으면 미지수 2개(x, y)·3개(x, y, z) 연립일차방정식의 해를 분수 그대로 구해요. 가감법 소거 과정과 대입, 크라메르 공식 검산, 해가 없거나 무수히 많은 경우까지 알려 줘요.">
+<meta name="keywords" content="연립방정식 계산기, 연립방정식, 연립방정식 풀이, 가감법, 대입법, 연립일차방정식, 삼원일차 연립방정식, 연립방정식 해">
+<link rel="canonical" href="https://dailyfreetoolbox.com/equation-system">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연립방정식 계산기 — 미지수 2개·3개 연립일차방정식 풀이 과정(가감법)">
+<meta property="og:description" content="연립방정식 계산기에 계수만 넣으면 미지수 2개(x, y)·3개(x, y, z) 연립일차방정식의 해를 분수 그대로 구해요. 가감법 소거 과정과 대입, 크라메르 공식 검산, 해가 없거나 무수히 많은 경우까지 알려 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/equation-system">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-equation-system.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "연립방정식 계산기", "url": "https://dailyfreetoolbox.com/equation-system", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "연립방정식 계산기에 계수만 넣으면 미지수 2개(x, y)·3개(x, y, z) 연립일차방정식의 해를 분수 그대로 구해요. 가감법 소거 과정과 대입, 크라메르 공식 검산, 해가 없거나 무수히 많은 경우까지 알려 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#5e35b1; --accent-deep:#4527a0; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.eqg{display:grid;gap:6px;align-items:center;font-size:16px}
+.eqg input{padding:8px 4px;text-align:center;min-width:0;width:100%}
+.eqg span{text-align:center;white-space:nowrap}
+.sol{font-size:22px;font-weight:700;text-align:center;margin:10px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "분수나 소수 계수도 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 3/4, -2.5 처럼 넣으면 돼요. 계산은 분수로 정확하게 하고, 답이 분수면 소수 값도 함께 보여 줘요."}}, {"@type": "Question", "name": "대입법으로 풀어도 답이 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 어떤 방법으로 풀어도 해는 같아요. 이 계산기는 가감법으로 소거한 뒤 대입해서 나머지를 구해요."}}, {"@type": "Question", "name": "크라메르 공식은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "계수 행렬식 D 와, 한 열을 우변으로 바꾼 행렬식 Dx 로 x = Dx ÷ D 를 구하는 방법이에요. 답을 검산할 때 써요."}}, {"@type": "Question", "name": "빈칸은 어떻게 처리되나요?", "acceptedAnswer": {"@type": "Answer", "text": "빈칸은 0으로 봐요. 예를 들어 z 가 없는 식이면 z 칸을 비워 두세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#5e35b1"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>연립방정식 계산기</nav>
+  <h1><img class="h1ic" src="/icons/equation-system.webp" width="32" height="32" alt="">연립방정식 계산기 · 가감법 풀이 과정</h1>
+  <p class="sub">각 식의 계수를 칸에 넣으세요. 분수(3/4)·소수도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="nv"><button class="tab active" data-n="2" type="button">미지수 2개 (x, y)</button><button class="tab" data-n="3" type="button">미지수 3개 (x, y, z)</button></div>
+    <div id="grid"></div>
+    <div class="btn-row"><button class="btn" id="go">풀기</button><button class="btn-ghost" id="ex1">예시 넣기</button><button class="btn-ghost" id="clr">지우기</button></div>
+    <div id="out"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/quadratic"><img class="sic" src="/icons/quadratic.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이차방정식 계산기</span></a><a href="/fraction"><img class="sic" src="/icons/fraction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>분수 계산기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>연립방정식 푸는 법: 가감법</h2>
+<p>가감법은 두 식을 더하거나 빼서 미지수 하나를 없애는 방법이에요. 2x + 3y = 8, x − y = −1 이라면 둘째 식에 2를 곱해 첫째 식에서 빼면 x 가 없어지고 5y = 10, 곧 y = 2 가 나와요. 이 값을 다시 식에 넣으면(대입) x = 1 이에요. 위 계산기는 이 ‘식 ② − 2×식 ①’ 같은 과정을 한 줄씩 보여 줘요.</p>
+<h2>미지수가 3개일 때</h2>
+<p>x, y, z 가 있는 식 세 개는 먼저 두 식씩 짝지어 x 를 없애 y, z 만 남은 식 두 개를 만들고, 다시 y 를 없애 z 를 구해요. 그다음 거꾸로 대입해 y, x 를 구해요. 분수가 나와도 소수로 바꾸지 않고 분수 그대로 계산해서 답이 정확해요.</p>
+<h2>해가 없거나 무수히 많을 때</h2>
+<p>소거하다 0 = 5 처럼 말이 안 되는 식이 나오면 해가 없어요(불능). 0 = 0 이 나와 식이 하나 사라지면 해가 무수히 많아요(부정). 이차방정식은 이차방정식 계산기, 계수를 행렬로 다루는 법은 행렬 계산기에서 볼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>분수나 소수 계수도 넣을 수 있나요?</summary><p>네. 3/4, -2.5 처럼 넣으면 돼요. 계산은 분수로 정확하게 하고, 답이 분수면 소수 값도 함께 보여 줘요.</p></details><details><summary>대입법으로 풀어도 답이 같나요?</summary><p>네, 어떤 방법으로 풀어도 해는 같아요. 이 계산기는 가감법으로 소거한 뒤 대입해서 나머지를 구해요.</p></details><details><summary>크라메르 공식은 무엇인가요?</summary><p>계수 행렬식 D 와, 한 열을 우변으로 바꾼 행렬식 Dx 로 x = Dx ÷ D 를 구하는 방법이에요. 답을 검산할 때 써요.</p></details><details><summary>빈칸은 어떻게 처리되나요?</summary><p>빈칸은 0으로 봐요. 예를 들어 z 가 없는 식이면 z 칸을 비워 두세요.</p></details></section>
+  <footer>계산은 브라우저 안에서 분수로 정확하게 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+function bg(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;}
+class F{constructor(n,d=1n){if(d<0n){n=-n;d=-d;}const g=bg(n,d)||1n;this.n=n/g;this.d=d/g;}
+ add(o){return new F(this.n*o.d+o.n*this.d,this.d*o.d);} sub(o){return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
+ mul(o){return new F(this.n*o.n,this.d*o.d);} div(o){return new F(this.n*o.d,this.d*o.n);} neg(){return new F(-this.n,this.d);}
+ z(){return this.n===0n;} one(){return this.n===this.d;} lt0(){return this.n<0n;} abs(){return new F(this.n<0n?-this.n:this.n,this.d);}
+ toString(){return this.d===1n?String(this.n).replace('-','−'):(String(this.n).replace('-','−')+'/'+this.d);}
+ num(){return Number(this.n)/Number(this.d);} }
+const F0=new F(0n),F1=new F(1n);
+function pf(s){ s=String(s).trim().replace(/\s/g,'').replace('−','-'); if(s===''||s==='+'||s==='-') return null;
+  let m=s.match(/^([+-]?\d+)\/(\d+)$/); if(m){ if(/^0+$/.test(m[2])) return null; return new F(BigInt(m[1]),BigInt(m[2])); }
+  m=s.match(/^([+-]?)(\d*)\.?(\d*)$/); if(!m||(m[2]===''&&m[3]==='')) return null;
+  return new F(BigInt((m[1]==='-'?'-':'')+((m[2]||'0')+m[3])),10n**BigInt(m[3].length)); }
+function fs(x){ const s=x.toString(); return x.d===1n?s:s+' <small>(≈ '+(+x.num().toPrecision(6))+')</small>'; }
+
+const $=id=>document.getElementById(id);
+const NM=['x','y','z'];
+let N=2;
+const EX={2:[['2','3','8'],['1','-1','-1']],3:[['1','1','1','6'],['2','-1','1','3'],['1','2','-1','2']]};
+function grid(vals){ const g=$('grid'); let h=`<div class="eqg" style="grid-template-columns:${'1fr auto '.repeat(N)}1fr">`;
+  for(let i=0;i<N;i++){ for(let j=0;j<=N;j++){ h+=`<input id="c${i}${j}" inputmode="decimal" aria-label="식${i+1} ${j<N?NM[j]+' 계수':'우변'}" value="${vals?vals[i][j]:''}">`; if(j<N) h+=`<span>${NM[j]} ${j<N-1?'+':'='}</span>`; } }
+  g.innerHTML=h+'</div>'; }
+function fmtEq(r){ let s=''; for(let j=0;j<N;j++){ const c=r[j]; if(c.z()) continue; const a=c.abs(); const t=(a.one()?'':a.d===1n?a.toString():'('+a+')')+NM[j]; s+= s? (c.lt0()?' − ':' + ')+t : (c.lt0()?'−':'')+t; } return (s||'0')+' = '+r[N].toString(); }
+function solveSys(A,n){ const M=A.map(r=>r.slice()), steps=[]; const snap=()=>M.map(fmtEq); let row=0;
+  for(let col=0;col<n&&row<n;col++){ let p=-1; for(let i=row;i<n;i++) if(!M[i][col].z()){p=i;break;} if(p<0) continue;
+    if(p!==row){ [M[p],M[row]]=[M[row],M[p]]; steps.push({t:`식 ${p+1}과 식 ${row+1}의 자리를 바꿔요.`,m:snap()}); }
+    for(let i=row+1;i<n;i++){ if(M[i][col].z()) continue; const k=M[i][col].div(M[row][col]); M[i]=M[i].map((v,j)=>v.sub(k.mul(M[row][j])));
+      steps.push({t:`식 ${i+1} ${k.lt0()?'+':'−'} ${k.abs().one()?'':'('+k.abs()+')×'}식 ${row+1} → ${NM[col]} 를 없애요(가감법).`,m:snap()}); }
+    row++; }
+  for(let i=0;i<n;i++) if(M[i].slice(0,n).every(v=>v.z())&&!M[i][n].z()) return {type:'none',steps,bad:i};
+  if(row<n) return {type:'inf',steps};
+  const x=Array(n), back=[]; for(let i=n-1;i>=0;i--){ let r=M[i][n]; const used=[]; for(let j=i+1;j<n;j++){ if(!M[i][j].z()){ r=r.sub(M[i][j].mul(x[j])); used.push(NM[j]); } } x[i]=r.div(M[i][i]);
+    back.push(`식 ${i+1}: ${fmtEq(M[i])}${used.length?' 에 '+used.map(u=>u+' = '+x[NM.indexOf(u)]).join(', ')+' 를 대입':''} → <b>${NM[i]} = ${x[i]}</b>`); }
+  return {type:'one',x,steps,back}; }
+function det(M){ const n=M.length; if(n===2) return M[0][0].mul(M[1][1]).sub(M[0][1].mul(M[1][0]));
+  let s=F0; for(let j=0;j<3;j++){ const m=[1,2].map(i=>[0,1,2].filter(k=>k!==j).map(k=>M[i][k])); const t=M[0][j].mul(det(m)); s=j%2?s.sub(t):s.add(t);} return s; }
+function read(){ const A=[]; for(let i=0;i<N;i++){ const r=[]; for(let j=0;j<=N;j++){ const v=$('c'+i+j).value; const p=v.trim()===''?F0:pf(v); if(!p) return {err:`식 ${i+1}의 ${j+1}번째 칸 값을 숫자로 넣어 주세요.`}; r.push(p);} A.push(r);} return {A}; }
+function go(){ const R=read(); if(R.err){ $('out').innerHTML='<p class="msg err">'+R.err+'</p>'; return; }
+  const A=R.A, r=solveSys(A,N); let h='<div class="ex"><b>입력한 식</b><br>'+A.map((x,i)=>'식 '+(i+1)+': '+fmtEq(x)).join('<br>')+'</div>';
+  if(r.type==='one') h='<div class="sol">'+r.x.map((v,i)=>NM[i]+' = '+v).join(', ')+'</div>'+(r.x.some(v=>v.d!==1n)?'<p class="note" style="text-align:center">소수로: '+r.x.map((v,i)=>NM[i]+' ≈ '+(+v.num().toPrecision(8))).join(', ')+'</p>':'')+h;
+  else if(r.type==='none') h='<div class="sol">해가 없어요 (불능)</div><p class="note" style="text-align:center">소거하다 보면 0 = (0이 아닌 수) 꼴이 나와요. 두 식이 서로 모순이에요.</p>'+h;
+  else h='<div class="sol">해가 무수히 많아요 (부정)</div><p class="note" style="text-align:center">어떤 식이 다른 식의 배수이거나 합이라, 식 개수가 사실상 모자라요.</p>'+h;
+  if(r.steps.length) h+='<div class="ex"><b>소거 과정</b><br>'+r.steps.map(s=>'▸ '+s.t+'<br>'+s.m.map((e,i)=>'&nbsp;&nbsp;식 '+(i+1)+': '+e).join('<br>')).join('<br>')+'</div>';
+  if(r.back) h+='<div class="ex"><b>대입해서 나머지 구하기</b><br>'+r.back.join('<br>')+'</div>';
+  const D=det(A.map(x=>x.slice(0,N)));
+  if(!D.z()){ const parts=NM.slice(0,N).map((nm,j)=>{ const Dj=det(A.map(x=>x.slice(0,N).map((v,k)=>k===j?x[N]:v))); return `D${nm} = ${Dj} → ${nm} = D${nm} ÷ D = ${Dj.div(D)}`; }); h+='<div class="ex"><b>검산(크라메르 공식)</b><br>D = '+D+'<br>'+parts.join('<br>')+'</div>'; }
+  else h+='<div class="ex">계수로 만든 행렬식 D = 0 이라 해가 하나로 정해지지 않아요.</div>';
+  $('out').innerHTML=h; }
+$('nv').onclick=e=>{ const b=e.target.closest('.tab'); if(!b) return; N=+b.dataset.n; [...$('nv').children].forEach(x=>x.classList.toggle('active',x===b)); grid(EX[N]); go(); };
+$('go').onclick=go; $('ex1').onclick=()=>{grid(EX[N]);go();}; $('clr').onclick=()=>{grid(null);$('out').innerHTML='';};
+grid(EX[2]); go();
+window.__eq={solve:(rows)=>{ const n=rows.length, save=N; N=n; const r=solveSys(rows.map(x=>x.map(v=>pf(String(v)))),n); N=save; return {type:r.type,x:r.x?r.x.map(String):null}; }};
+</script>
+
+</body>
+</html>

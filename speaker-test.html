@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>스피커 테스트 — 이어폰 좌우 테스트, 저음·고음 주파수 소리 확인</title>
+<meta name="description" content="스피커 테스트로 왼쪽·오른쪽 소리가 제대로 나오는지, 저음부터 고음까지 잘 들리는지 확인하세요. 이어폰 좌우 테스트와 20Hz~20kHz 주파수 소리를 들려줘요.">
+<meta name="keywords" content="스피커 테스트, 이어폰 좌우 테스트, 스피커 좌우 테스트, 주파수 테스트, 저음 테스트, 고음 테스트, 헤드폰 테스트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/speaker-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스피커 테스트 — 이어폰 좌우 테스트, 저음·고음 주파수 소리 확인">
+<meta property="og:description" content="스피커 테스트로 왼쪽·오른쪽 소리가 제대로 나오는지, 저음부터 고음까지 잘 들리는지 확인하세요. 이어폰 좌우 테스트와 20Hz~20kHz 주파수 소리를 들려줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/speaker-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-speaker-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "스피커 테스트", "url": "https://dailyfreetoolbox.com/speaker-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "스피커 테스트로 왼쪽·오른쪽 소리가 제대로 나오는지, 저음부터 고음까지 잘 들리는지 확인하세요. 이어폰 좌우 테스트와 20Hz~20kHz 주파수 소리를 들려줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d84315; --accent-deep:#a8320f; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+.lr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.lr button{padding:18px 6px;font-size:17px;border:1px solid #f0c8b8;border-radius:12px;background:#fff7f3;cursor:pointer;font-family:inherit}
+.lr button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hz{font-size:clamp(34px,10vw,54px);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.pre{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pre button{padding:7px 10px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.vol{display:flex;gap:8px;align-items:center;font-size:14px}.vol input{flex:1}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왼쪽 소리가 오른쪽에서 나요.", "acceptedAnswer": {"@type": "Answer", "text": "이어폰 좌우(L·R)를 바꿔 꼈거나 스피커 선이 바뀐 경우예요. 블루투스 이어폰은 기기 설정에서 좌우가 바뀌어 있지 않은지도 보세요."}}, {"@type": "Question", "name": "고음이 안 들려요. 고장인가요?", "acceptedAnswer": {"@type": "Answer", "text": "15kHz 넘는 소리는 나이가 들면 잘 안 들리는 것이 흔해요. 다른 사람이나 다른 스피커로 같은 소리를 들어 비교해 보세요."}}, {"@type": "Question", "name": "위상 테스트는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "한쪽 소리를 거꾸로 뒤집어 내는 시험이에요. 스피커 선의 +와 -가 바뀌면 이때 소리가 오히려 또렷하게 가운데에서 들려요."}}, {"@type": "Question", "name": "휴대폰에서 소리가 안 나요.", "acceptedAnswer": {"@type": "Answer", "text": "무음 모드를 끄고 미디어 소리를 올린 뒤 단추를 다시 눌러 보세요. 아이폰은 옆면의 무음 스위치도 확인하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d84315"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>스피커 테스트</nav>
+  <h1><img class="h1ic" src="/icons/speaker-test.webp" width="32" height="32" alt="">스피커 테스트 · 좌우·주파수 소리 확인</h1>
+  <p class="sub">처음에는 소리를 작게 두고 시작하세요. 고음과 저음은 갑자기 크게 들릴 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="vol"><span>🔉 소리 크기</span><input type="range" id="vol" min="0" max="100" value="30" aria-label="소리 크기"><span id="vv">30%</span></div>
+    <h3>좌우 테스트</h3>
+    <div class="lr" id="lr"><button data-p="-1">◀ 왼쪽</button><button data-p="0">가운데</button><button data-p="1">오른쪽 ▶</button></div>
+    <div class="btn-row"><button class="btn-ghost" id="alt">좌우 번갈아 듣기</button><button class="btn-ghost" id="phase">위상 테스트</button></div>
+    <div class="msg" id="lrm">단추를 누르면 그쪽에서만 소리가 나요.</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">주파수 테스트</h3>
+    <div class="hz" id="hz">1,000 Hz</div>
+    <input type="range" id="fr" min="0" max="1000" value="500" style="width:100%" aria-label="주파수">
+    <div class="pre" id="pre"><button data-f="30">30Hz</button><button data-f="60">60Hz</button><button data-f="100">100Hz</button><button data-f="440">440Hz</button><button data-f="1000">1kHz</button><button data-f="5000">5kHz</button><button data-f="10000">10kHz</button><button data-f="15000">15kHz</button><button data-f="18000">18kHz</button></div>
+    <div class="btn-row"><button class="btn" id="play">▶ 소리 내기</button><button class="btn-ghost" id="sweep">저음→고음 쓸기 (20Hz~20kHz)</button><button class="btn-ghost" id="stop">■ 멈춤</button></div>
+    <div class="msg" id="fm"></div>
+    <p class="note">사람 귀는 보통 20Hz~20kHz를 듣지만, 나이가 들수록 높은 소리가 잘 안 들려요. 작은 스피커는 100Hz 아래 저음을 거의 내지 못해요. 고장인지 헷갈리면 다른 기기와 같은 소리를 비교해 보세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/mic-test"><img class="sic" src="/icons/mic-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마이크 테스트</span></a><a href="/keyboard-test"><img class="sic" src="/icons/keyboard-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>키보드 테스트</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>이어폰·스피커 좌우 테스트</h2>
+<p>왼쪽 단추를 누르면 왼쪽에서만, 오른쪽 단추를 누르면 오른쪽에서만 소리가 나요. 반대쪽에서 들리면 이어폰을 거꾸로 꼈거나 스피커 선이 바뀐 거예요. 한쪽이 아예 안 들리면 그쪽 유닛이나 선, 또는 윈도 소리 설정의 좌우 밸런스를 확인하세요. 가운데는 양쪽이 같은 크기로 나와야 해요.</p>
+<h2>주파수 테스트로 저음·고음 확인</h2>
+<p>막대나 단추로 20Hz~20kHz 사이 소리를 낼 수 있어요. 저음→고음 쓸기를 누르면 15초 동안 낮은 소리부터 높은 소리까지 차례로 올라가요. 노트북·휴대폰 스피커는 크기가 작아 100Hz 아래가 잘 안 나오는 것이 정상이에요. 특정 높이에서 지직거리거나 떨리는 소리가 나면 스피커가 떨리는 부분일 수 있어요.</p>
+<h2>귀를 지키며 테스트하기</h2>
+<p>처음에는 소리 크기를 작게 두고 천천히 올리세요. 특히 이어폰으로 들을 때 아주 낮거나 높은 소리는 잘 안 들려서 크게 올리기 쉬운데, 갑자기 들리는 큰 소리는 귀에 무리가 될 수 있어요. 오래 틀어 두지 말고 확인이 끝나면 멈춤을 누르세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>왼쪽 소리가 오른쪽에서 나요.</summary><p>이어폰 좌우(L·R)를 바꿔 꼈거나 스피커 선이 바뀐 경우예요. 블루투스 이어폰은 기기 설정에서 좌우가 바뀌어 있지 않은지도 보세요.</p></details><details><summary>고음이 안 들려요. 고장인가요?</summary><p>15kHz 넘는 소리는 나이가 들면 잘 안 들리는 것이 흔해요. 다른 사람이나 다른 스피커로 같은 소리를 들어 비교해 보세요.</p></details><details><summary>위상 테스트는 뭔가요?</summary><p>한쪽 소리를 거꾸로 뒤집어 내는 시험이에요. 스피커 선의 +와 -가 바뀌면 이때 소리가 오히려 또렷하게 가운데에서 들려요.</p></details><details><summary>휴대폰에서 소리가 안 나요.</summary><p>무음 모드를 끄고 미디어 소리를 올린 뒤 단추를 다시 눌러 보세요. 아이폰은 옆면의 무음 스위치도 확인하세요.</p></details></section>
+  <footer>소리는 이 브라우저가 직접 만들어 들려줘요. 큰 소리는 귀에 무리가 될 수 있어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let ctx=null, master=null, cur=null, altT=null, swT=null, state='idle';
+function ac(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); master=ctx.createGain(); master.connect(ctx.destination); setVol(); } if(ctx.state==='suspended') ctx.resume(); return ctx; }
+function setVol(){ const v=+$('vol').value/100; $('vv').textContent=$('vol').value+'%'; if(master) master.gain.value=v*v; }
+const f2v=f=>Math.round(Math.log(f/20)/Math.log(1000)*1000), v2f=v=>Math.round(20*Math.pow(1000,v/1000));
+function stopAll(){ clearInterval(altT); clearInterval(swT); altT=swT=null; if(cur){ const c=cur; cur=null; try{ c.g.gain.setTargetAtTime(0,ctx.currentTime,0.02); setTimeout(()=>{ c.nodes.forEach(n=>{ try{ n.stop&&n.stop(); n.disconnect(); }catch(e){} }); },120); }catch(e){} }
+  document.querySelectorAll('#lr button').forEach(b=>b.classList.remove('on')); state='idle'; }
+function noiseBuf(){ const c=ac(), b=c.createBuffer(1,c.sampleRate*1,c.sampleRate), d=b.getChannelData(0); let l=0; for(let i=0;i<d.length;i++){ const w=Math.random()*2-1; l=(l+0.04*w)/1.04; d[i]=l*3.2; } return b; }
+let NB=null;
+// 좌우: 짧은 소리 묶음(분홍 잡음 + 삐 소리)
+function lr(p){ stopAll(); const c=ac(), g=c.createGain(), pan=c.createStereoPanner?c.createStereoPanner():null; g.gain.value=0;
+  if(!NB) NB=noiseBuf(); const src=c.createBufferSource(); src.buffer=NB; src.loop=true; const o=c.createOscillator(); o.frequency.value=660; const og=c.createGain(); og.gain.value=0.25;
+  src.connect(g); o.connect(og).connect(g); if(pan){ pan.pan.value=p; g.connect(pan).connect(master); } else g.connect(master);
+  const t=c.currentTime; for(let i=0;i<6;i++){ g.gain.setValueAtTime(0,t+i*0.5); g.gain.linearRampToValueAtTime(0.6,t+i*0.5+0.02); g.gain.setValueAtTime(0.6,t+i*0.5+0.3); g.gain.linearRampToValueAtTime(0,t+i*0.5+0.34); }
+  src.start(); o.start(); src.stop(t+3.1); o.stop(t+3.1); cur={g,nodes:[src,o,og,pan].filter(Boolean)}; state='lr:'+p;
+  document.querySelectorAll('#lr button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p));
+  $('lrm').textContent=p<0?'지금 왼쪽에서만 소리가 나야 해요.':p>0?'지금 오른쪽에서만 소리가 나야 해요.':'양쪽에서 똑같이, 가운데에서 들려야 해요.';
+  setTimeout(()=>{ if(state==='lr:'+p&&!altT){ document.querySelectorAll('#lr button').forEach(b=>b.classList.remove('on')); state='idle'; } },3100); return pan?p:null; }
+function tone(f,phaseInv){ stopAll(); const c=ac(), g=c.createGain(); g.gain.value=0; g.connect(master); const nodes=[];
+  if(phaseInv){ const o=c.createOscillator(); o.frequency.value=f; const sp=c.createChannelMerger(2), inv=c.createGain(); inv.gain.value=-1; o.connect(sp,0,0); o.connect(inv).connect(sp,0,1); sp.connect(g); o.start(); nodes.push(o,sp,inv); cur={g,nodes,o}; }
+  else { const o=c.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(g); o.start(); nodes.push(o); cur={g,nodes,o}; }
+  g.gain.setTargetAtTime(0.5,c.currentTime,0.03); state=phaseInv?'phase':'tone'; return cur; }
+function showF(f){ $('hz').textContent=f.toLocaleString()+' Hz'; }
+$('vol').oninput=setVol;
+$('lr').onclick=e=>{ const p=e.target.dataset.p; if(p!=null) lr(+p); };
+$('alt').onclick=()=>{ let side=-1; lr(side); clearInterval(altT); altT=setInterval(()=>{ side=-side; const keep=altT; altT=null; lr(side); altT=keep; },3200); state='alt'; $('lrm').textContent+=' (3초마다 바뀌어요 — 멈춤을 누르면 그쳐요)'; };
+$('phase').onclick=()=>{ tone(220,true); $('lrm').textContent='위상 테스트: 한쪽 소리를 거꾸로 뒤집었어요. 소리가 머리 안이 아닌 바깥에서 흐릿하게 들리면 정상이에요. 가운데에서 또렷하면 선이 반대로 연결됐을 수 있어요.'; };
+$('fr').oninput=()=>{ const f=v2f(+$('fr').value); showF(f); if(cur&&cur.o&&state==='tone') cur.o.frequency.setTargetAtTime(f,ctx.currentTime,0.01); };
+$('pre').onclick=e=>{ const f=+e.target.dataset.f; if(!f) return; $('fr').value=f2v(f); showF(f); const t=tone(f); $('fm').textContent=f+'Hz 소리를 내고 있어요.'; };
+$('play').onclick=()=>{ const f=v2f(+$('fr').value); tone(f); $('fm').textContent=f.toLocaleString()+'Hz 소리를 내고 있어요. 막대를 움직이면 바로 바뀌어요.'; };
+$('sweep').onclick=()=>{ const t=tone(20); const T0=performance.now(), D=15000; state='tone';
+  swT=setInterval(()=>{ const k=Math.min(1,(performance.now()-T0)/D), f=Math.round(20*Math.pow(1000,k)); if(cur&&cur.o) cur.o.frequency.setTargetAtTime(f,ctx.currentTime,0.01); $('fr').value=f2v(f); showF(f); $('fm').textContent='들리지 않기 시작한 숫자를 기억하세요.';
+    if(k>=1){ stopAll(); $('fm').textContent='끝났어요. 소리가 끊긴 숫자가 이 스피커(또는 내 귀)로 들을 수 있는 끝이에요.'; } },50); };
+$('stop').onclick=()=>{ stopAll(); $('fm').textContent=''; };
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopAll(); });
+showF(v2f(500)); setVol();
+window.__spk={lr,tone,stopAll,f2v,v2f,state:()=>state,ctx:()=>ctx};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>한영타 변환 — dkssud을 안녕으로, 한영 전환 오타 바로 고치기</title>
+<meta name="description" content="한영타 변환은 한/영 키를 잘못 두고 친 글을 바로 되돌려요. 한영 변환으로 dkssud은 안녕으로, ㅗ디ㅣㅐ는 hello로 바꿔 줘요.">
+<meta name="keywords" content="한영 변환, 한영타 변환, 한영 오타, 영타 한글 변환, 한글 영어 자판 변환, dkssud, 한영키 오타">
+<link rel="canonical" href="https://dailyfreetoolbox.com/kor-eng-typo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한영타 변환 — dkssud을 안녕으로, 한영 전환 오타 바로 고치기">
+<meta property="og:description" content="한영타 변환은 한/영 키를 잘못 두고 친 글을 바로 되돌려요. 한영 변환으로 dkssud은 안녕으로, ㅗ디ㅣㅐ는 hello로 바꿔 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/kor-eng-typo">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-kor-eng-typo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "한영타 변환", "url": "https://dailyfreetoolbox.com/kor-eng-typo", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "한영타 변환은 한/영 키를 잘못 두고 친 글을 바로 되돌려요. 한영 변환으로 dkssud은 안녕으로, ㅗ디ㅣㅐ는 hello로 바꿔 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7b4fd6; --accent-deep:#5a35a8; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+.ex2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ex2 button{padding:5px 10px;border:1px solid #ddd3f3;border-radius:14px;background:#f7f3ff;font-family:inherit;font-size:13px;cursor:pointer}
+#out{background:#faf8ff}
+.dir{font-size:14px;color:var(--ink-soft);margin:8px 0 4px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "dkssud이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "영문 자판 상태에서 \"안녕\"을 친 글이에요. d=ㅇ, k=ㅏ, s=ㄴ, s=ㄴ, u=ㅕ, d=ㅇ 자리라서 그래요."}}, {"@type": "Question", "name": "대문자는 어떻게 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "Q W E R T O P 는 Shift 글자(ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ)로, 나머지 대문자는 소문자와 같은 글자로 바꿔요."}}, {"@type": "Question", "name": "입력한 글이 어딘가로 보내지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 브라우저 안에서만 바꾸고 아무 데도 보내지 않아요. 비밀번호를 확인해도 안전해요."}}, {"@type": "Question", "name": "겹받침도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 닭(ekfr), 앉다(dkswek)처럼 겹받침과 ㅘ·ㅢ 같은 겹모음도 바르게 묶어 줘요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7b4fd6"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>한영타 변환</nav>
+  <h1><img class="h1ic" src="/icons/kor-eng-typo.webp" width="32" height="32" alt="">한영타 변환 · 한영 오타 되돌리기</h1>
+  <p class="sub">잘못 친 글을 붙여 넣으면 어느 쪽인지 알아서 판단해 바로 바꿔요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="src">잘못 친 글</label><textarea id="src" class="big" rows="4" placeholder="예: dkssudgktpdy" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+    <div class="seg" id="md"><button data-m="auto" class="on">자동</button><button data-m="e2k">영문 → 한글</button><button data-m="k2e">한글 → 영문</button></div>
+    <div class="dir" id="dir"></div>
+    <textarea id="out" class="big" rows="4" readonly aria-label="바꾼 글"></textarea>
+    <div class="btn-row"><button class="btn" id="cp">복사</button><button class="btn-ghost" id="sw">결과를 입력으로</button><button class="btn-ghost" id="cl">지우기</button></div>
+    <div class="ex2" id="ex"><button>dkssudgktpdy</button><button>rkatkgkqslek</button><button>ㅗ디ㅣㅐ ㅈㅐ깅</button><button>tkfkdgo</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/spell-check"><img class="sic" src="/icons/spell-check.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>맞춤법 검사기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>한영타 변환이 필요할 때</h2>
+<p>한/영 키가 영문으로 된 줄 모르고 한글을 치면 "안녕하세요"가 dkssudgktpdy 처럼 나와요. 반대로 한글 상태에서 영어를 치면 hello가 ㅗ디ㅣㅐ가 돼요. 다시 칠 필요 없이 잘못 친 글을 붙여 넣으면 두벌식 자판 자리 그대로 되돌려 줘요. 비밀번호를 한글 상태로 쳤을 때 실제로 어떤 영문이 들어갔는지 확인할 때도 쓸 수 있어요.</p>
+<h2>자동 판단은 어떻게 하나요</h2>
+<p>글에 한글이 더 많으면 한글 → 영문, 영문이 더 많으면 영문 → 한글로 바꿔요. 판단이 틀리면 위 단추로 방향을 직접 고르세요. 영문 → 한글로 바꿀 때 숫자·기호·띄어쓰기는 그대로 두고, Shift를 눌러 친 대문자 Q W E R T O P는 ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ로 바꿔요.</p>
+<h2>잘 안 바뀌는 경우</h2>
+<p>세벌식이나 다른 자판으로 친 글은 자리가 달라 바뀌지 않아요. 또 영어 단어와 한글 오타가 섞인 글은 영어 단어까지 한글로 바뀌니, 오타 부분만 붙여 넣는 것이 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>dkssud이 뭔가요?</summary><p>영문 자판 상태에서 "안녕"을 친 글이에요. d=ㅇ, k=ㅏ, s=ㄴ, s=ㄴ, u=ㅕ, d=ㅇ 자리라서 그래요.</p></details><details><summary>대문자는 어떻게 바뀌나요?</summary><p>Q W E R T O P 는 Shift 글자(ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ)로, 나머지 대문자는 소문자와 같은 글자로 바꿔요.</p></details><details><summary>입력한 글이 어딘가로 보내지나요?</summary><p>아니요. 이 브라우저 안에서만 바꾸고 아무 데도 보내지 않아요. 비밀번호를 확인해도 안전해요.</p></details><details><summary>겹받침도 되나요?</summary><p>네. 닭(ekfr), 앉다(dkswek)처럼 겹받침과 ㅘ·ㅢ 같은 겹모음도 바르게 묶어 줘요.</p></details></section>
+  <footer>입력한 글은 이 브라우저 안에서만 바꿔요. 두벌식 표준 자판 기준이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const HG=(()=>{
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const VC={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'};
+const JC={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+const DBL={'ㄱ':'ㄲ','ㄷ':'ㄸ','ㅂ':'ㅃ','ㅅ':'ㅆ','ㅈ':'ㅉ'};
+const isV=c=>c&&c.length===1&&JUNG.includes(c);
+// 자모 배열을 글자로. morse=true 면 ㅑㅣ→ㅒ, ㅕㅣ→ㅖ, 같은 자음 두 번→된소리
+function compose(arr,morse){
+  const vc=morse?Object.assign({'ㅑㅣ':'ㅒ','ㅕㅣ':'ㅖ'},VC):VC, jc=morse?Object.assign({'ㄱㄱ':'ㄲ','ㅅㅅ':'ㅆ'},JC):JC;
+  let out='',cho='',jung='',jong='';
+  function flush(){ if(cho&&jung) out+=String.fromCharCode(0xAC00+(CHO.indexOf(cho)*21+JUNG.indexOf(jung))*28+(jong?JONG.indexOf(jong):0)); else out+=cho+jung; cho=jung=jong=''; }
+  for(const c of arr){
+    if(isV(c)){
+      if(jong){ let keep='',mv=jong; const p=Object.keys(jc).find(k=>jc[k]===jong); if(p){keep=p[0];mv=p[1];} jong=keep; flush(); cho=mv; jung=c; }
+      else if(jung){ const k=vc[jung+c]; if(k) jung=k; else { flush(); jung=c; } }
+      else jung=c;
+    } else if(c&&c.length===1&&CHO.includes(c)){
+      if(jong){ const k=jc[jong+c]; if(k) jong=k; else { flush(); cho=c; } }
+      else if(jung){ if(cho&&JONG.indexOf(c)>0) jong=c; else { flush(); cho=c; } }
+      else if(cho){ if(morse&&cho===c&&DBL[c]) cho=DBL[c]; else { flush(); cho=c; } }
+      else cho=c;
+    } else { flush(); out+=c; }
+  }
+  flush(); return out;
+}
+// 글자를 기본 자모로 (겹받침·겹모음·쌍자음 풀기 옵션)
+const VS={},JS2={}; for(const k in VC) VS[VC[k]]=k; for(const k in JC) JS2[JC[k]]=k;
+function jamo(s,opt){ opt=opt||{}; const out=[];
+  const pushV=v=>{ if(VS[v]) out.push(...VS[v]); else if(opt.vowel2&&v==='ㅒ') out.push('ㅑ','ㅣ'); else if(opt.vowel2&&v==='ㅖ') out.push('ㅕ','ㅣ'); else out.push(v); };
+  const pushC=c=>{ if(JS2[c]) out.push(...JS2[c]); else if(opt.dbl&&Object.values(DBL).includes(c)){ const b=Object.keys(DBL).find(k=>DBL[k]===c); out.push(b,b); } else out.push(c); };
+  for(const ch of s){ const code=ch.charCodeAt(0);
+    if(code>=0xAC00&&code<=0xD7A3){ const i=code-0xAC00, jo=i%28, ju=Math.floor(i/28)%21, ch0=Math.floor(i/588); pushC(CHO[ch0]); pushV(JUNG[ju]); if(jo) pushC(JONG[jo]); }
+    else if(isV(ch)) pushV(ch); else if(JONG.indexOf(ch)>0||CHO.includes(ch)) pushC(ch); else out.push(ch); }
+  return out; }
+return {compose,jamo,isV,CHO,JUNG};
+})();
+
+const $=id=>document.getElementById(id);
+const KM={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+const RK={}; for(const k in KM) RK[KM[k]]=k;
+function e2k(s){ return HG.compose([...s].map(ch=>KM[ch]||(/[A-Z]/.test(ch)?KM[ch.toLowerCase()]:ch))); }
+function k2e(s){ return HG.jamo(s).map(j=>RK[j]||j).join(''); }
+function detect(s){ const h=(s.match(/[가-힣ㄱ-ㅣ]/g)||[]).length, e=(s.match(/[A-Za-z]/g)||[]).length; return h>e?'k2e':'e2k'; }
+let mode='auto';
+function run(){ const s=$('src').value, m=mode==='auto'?detect(s):mode; $('out').value=m==='e2k'?e2k(s):k2e(s);
+  $('dir').textContent=s?(m==='e2k'?'영문 자판으로 친 한글 → 한글로 바꿨어요':'한글 자판으로 친 영어 → 영문으로 바꿨어요')+(mode==='auto'?' (자동)':''):''; }
+$('src').addEventListener('input',run);
+$('md').onclick=e=>{ const m=e.target.dataset.m; if(!m) return; mode=m; document.querySelectorAll('#md button').forEach(b=>b.classList.toggle('on',b===e.target)); run(); };
+$('ex').onclick=e=>{ if(e.target.tagName==='BUTTON'){ $('src').value=e.target.textContent; run(); } };
+$('cp').onclick=()=>{ const t=$('out').value; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('msg').textContent='복사했어요.').catch(()=>{ $('out').select(); document.execCommand('copy'); $('msg').textContent='복사했어요.'; }); };
+$('sw').onclick=()=>{ $('src').value=$('out').value; run(); };
+$('cl').onclick=()=>{ $('src').value=''; run(); $('src').focus(); };
+run();
+window.__ke={e2k,k2e,detect};
+</script>
+
+</body>
+</html>

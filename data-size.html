@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>데이터 용량 계산기 — KB MB GB TB 변환(1000·1024), 다운로드 시간 계산</title>
+<meta name="description" content="데이터 용량 계산기로 KB·MB·GB·TB 를 1000 기준과 1024 기준(KiB·MiB·GiB) 둘 다 바꿔 보세요. 1TB 하드가 931GB로 보이는 이유와, 인터넷 속도(Mbps)로 다운로드 시간 계산도 돼요.">
+<meta name="keywords" content="데이터 용량 계산기, 용량 계산기, MB GB 변환, GB TB 변환, KB MB 변환, 1024, 다운로드 시간 계산, Mbps MB/s, 용량 단위">
+<link rel="canonical" href="https://dailyfreetoolbox.com/data-size">
+<meta property="og:type" content="website">
+<meta property="og:title" content="데이터 용량 계산기 — KB MB GB TB 변환(1000·1024), 다운로드 시간 계산">
+<meta property="og:description" content="데이터 용량 계산기로 KB·MB·GB·TB 를 1000 기준과 1024 기준(KiB·MiB·GiB) 둘 다 바꿔 보세요. 1TB 하드가 931GB로 보이는 이유와, 인터넷 속도(Mbps)로 다운로드 시간 계산도 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/data-size">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-data-size.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "데이터 용량 변환", "url": "https://dailyfreetoolbox.com/data-size", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "데이터 용량 계산기로 KB·MB·GB·TB 를 1000 기준과 1024 기준(KiB·MiB·GiB) 둘 다 바꿔 보세요. 1TB 하드가 931GB로 보이는 이유와, 인터넷 속도(Mbps)로 다운로드 시간 계산도 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0277bd; --accent-deep:#01579b; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap}
+.tw tr.hl td{background:#fff4c2;font-weight:700}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+
+.tw td:first-child{font-weight:600}
+.tw td.v{text-align:right}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1GB 는 몇 MB 인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1000 기준으로는 1,000MB, 1024 기준으로는 1,024MiB 예요. 휴대폰 데이터 요금제는 회사마다 기준이 다를 수 있어요."}}, {"@type": "Question", "name": "Mbps 와 MB/s 는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "Mbps 는 초당 메가비트, MB/s 는 초당 메가바이트예요. 8배 차이라서 100Mbps 는 약 12.5MB/s 예요."}}, {"@type": "Question", "name": "KiB, MiB 는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1024 기준임을 분명히 하려고 만든 이름이에요. 1KiB = 1,024바이트, 1MiB = 1,024KiB 예요."}}, {"@type": "Question", "name": "다운로드 시간이 계산보다 오래 걸려요.", "acceptedAnswer": {"@type": "Answer", "text": "계산 값은 속도가 꽉 찼을 때의 이론값이에요. 실제 속도 70%일 때 시간도 함께 보여 드려요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0277bd"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>데이터 용량 변환</nav>
+  <h1><img class="h1ic" src="/icons/data-size.webp" width="32" height="32" alt="">데이터 용량 변환 · KB MB GB TB, 다운로드 시간</h1>
+  <p class="sub">값과 단위를 넣으면 1000 기준과 1024 기준을 나란히 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="v">값</label><input type="number" id="v" value="1" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="u">단위</label><select id="u"></select></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>단위</th><th>1000 기준 (제조사·macOS)</th><th>1024 기준 (Windows)</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="ex" id="why"></div>
+  </div>
+  <div class="card">
+    <h2>다운로드·업로드 시간</h2>
+    <div class="row3">
+      <div class="field"><label for="fs">파일 크기</label><input type="number" id="fs" value="4.7" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="fu">단위</label><select id="fu"><option>MB</option><option selected>GB</option><option>TB</option></select></div>
+      <div class="field"><label for="sp">속도</label><input type="number" id="sp" value="500" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="su">속도 단위</label><select id="su"><option value="1e3">Kbps</option><option value="1e6" selected>Mbps</option><option value="1e9">Gbps</option><option value="8e6">MB/s</option></select></div>
+    </div>
+    <div class="qb" id="qs"><button data-s="100">100Mbps</button><button data-s="500">500Mbps</button><button data-s="1000">1Gbps</button><button data-s="10000">10Gbps</button></div>
+    <div class="kv" id="dt"></div>
+    <p class="note">인터넷 속도의 b 는 비트(bit), 파일 크기의 B 는 바이트(byte)예요. 1바이트 = 8비트라서 500Mbps 는 초당 62.5MB 예요. 실제로는 와이파이·서버 상황에 따라 더 걸릴 수 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/pdf-compress"><img class="sic" src="/icons/pdf-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 압축</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>1000 기준과 1024 기준</h2>
+<p>컴퓨터 용량 단위는 두 가지 계산법이 함께 쓰여요. 국제 단위(SI)대로 1KB = 1,000바이트, 1MB = 1,000KB 로 계산하는 방법과, 2의 거듭제곱으로 1KiB = 1,024바이트, 1MiB = 1,024KiB 로 계산하는 방법이에요. 하드디스크·SSD·USB 회사와 macOS 는 1000 기준을, Windows 는 1024 기준을 쓰면서 이름은 똑같이 GB 라고 적어서 헷갈려요.</p>
+<h2>1TB 가 931GB 로 보이는 이유</h2>
+<p>1TB 는 1,000,000,000,000바이트예요. Windows 는 이것을 1024³(1,073,741,824)으로 나눠 약 931.32GB 라고 보여 줘요. 용량이 줄어든 것이 아니라 단위 계산법이 다를 뿐이에요. 256GB 휴대폰이 약 238GB, 500GB SSD 가 약 465GB 로 보이는 것도 같은 까닭이에요. 여기에 운영 체제와 기본 앱이 쓰는 자리가 빠져 실제 남은 공간은 더 적어요.</p>
+<h2>인터넷 속도로 다운로드 시간 계산</h2>
+<p>인터넷 속도는 보통 Mbps(초당 메가비트)로 적어요. 파일 크기(바이트)에 8을 곱해 비트로 바꾼 뒤 속도로 나누면 걸리는 시간이 나와요. 4.7GB 영화를 500Mbps 로 받으면 4.7 × 8,000 ÷ 500 ≈ 75초예요. 실제로는 와이파이 신호, 서버 속도, 다른 기기 사용 때문에 이보다 오래 걸리는 경우가 많아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>1GB 는 몇 MB 인가요?</summary><p>1000 기준으로는 1,000MB, 1024 기준으로는 1,024MiB 예요. 휴대폰 데이터 요금제는 회사마다 기준이 다를 수 있어요.</p></details><details><summary>Mbps 와 MB/s 는 어떻게 다른가요?</summary><p>Mbps 는 초당 메가비트, MB/s 는 초당 메가바이트예요. 8배 차이라서 100Mbps 는 약 12.5MB/s 예요.</p></details><details><summary>KiB, MiB 는 무엇인가요?</summary><p>1024 기준임을 분명히 하려고 만든 이름이에요. 1KiB = 1,024바이트, 1MiB = 1,024KiB 예요.</p></details><details><summary>다운로드 시간이 계산보다 오래 걸려요.</summary><p>계산 값은 속도가 꽉 찼을 때의 이론값이에요. 실제 속도 70%일 때 시간도 함께 보여 드려요.</p></details></section>
+  <footer>단위는 SI(1000)와 IEC(1024) 정의를 따랐어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const U=[['bit',1/8],['B',1],['KB',1e3],['MB',1e6],['GB',1e9],['TB',1e12],['PB',1e15],['KiB',1024],['MiB',1024**2],['GiB',1024**3],['TiB',1024**4],['PiB',1024**5],['Kb (킬로비트)',125],['Mb (메가비트)',125e3],['Gb (기가비트)',125e6]];
+const UM=Object.fromEntries(U);
+$('u').innerHTML=U.map(([n])=>`<option${n==='TB'?' selected':''}>${n}</option>`).join('');
+function nf(x){ if(x===0) return '0'; const a=Math.abs(x); if(a>=1e15||a<1e-6) return x.toExponential(4).replace('e+',' × 10^').replace('e-',' × 10^-');
+  const d=a>=1000?2:a>=1?4:8; return (+x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}); }
+const toB=(v,u)=>v*UM[u];
+function conv(){ const v=parseFloat($('v').value), u=$('u').value; if(!(v>=0)){ $('tb').innerHTML=''; return; } const b=toB(v,u);
+  const rows=[['바이트(B)',b,b],['킬로바이트 KB / KiB',b/1e3,b/1024],['메가바이트 MB / MiB',b/1e6,b/1024**2],['기가바이트 GB / GiB',b/1e9,b/1024**3],['테라바이트 TB / TiB',b/1e12,b/1024**4],['페타바이트 PB / PiB',b/1e15,b/1024**5]];
+  $('tb').innerHTML=rows.map(([n,a,c])=>`<tr><td>${n}</td><td class="v">${nf(a)}</td><td class="v">${nf(c)}</td></tr>`).join('')+`<tr><td>비트(bit)</td><td class="v" colspan="2">${nf(b*8)} bit · ${nf(b*8/1e6)} Mb</td></tr>`;
+  const g=b/1024**3; $('why').innerHTML=`<b>${nf(v)} ${u}</b> = ${nf(b)} 바이트예요. 저장 장치 회사는 1KB = 1000B 로 계산하지만, Windows 는 1024로 나눠서 같은 용량을 <b>${nf(g)} GB</b>(정확히는 GiB)로 보여 줘요. 그래서 1TB 하드가 약 931GB로 보여요.`; }
+function hms(s){ if(!isFinite(s)) return '—'; if(s<1) return (s*1000).toFixed(0)+'ms'; const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (d?d+'일 ':'')+(h?h+'시간 ':'')+(m?m+'분 ':'')+(d||h>5?'':(x<10&&!m&&!h?x.toFixed(1):Math.round(x))+'초'); }
+function dl(){ const b=toB(parseFloat($('fs').value)||0,$('fu').value), bps=(parseFloat($('sp').value)||0)*parseFloat($('su').value);
+  if(!(b>0&&bps>0)){ $('dt').innerHTML=''; return; } const s=b*8/bps;
+  $('dt').innerHTML=`<div><b>${hms(s)}</b><small>이론상 걸리는 시간</small></div><div><b>${hms(s/0.7)}</b><small>실제 속도 70%일 때</small></div><div><b>${nf(bps/8/1e6)} MB/s</b><small>초당 내려받는 양</small></div>`; }
+$('v').addEventListener('input',conv); $('u').onchange=conv; ['fs','sp'].forEach(i=>$(i).addEventListener('input',dl)); ['fu','su'].forEach(i=>$(i).onchange=dl);
+$('qs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; $('sp').value=b.dataset.s; $('su').value='1e6'; dl(); };
+conv(); dl();
+window.__ds={toB,hms,conv,dl};
+</script>
+
+</body>
+</html>

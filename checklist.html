@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>체크리스트 만들기 — 여행 준비물·장보기 목록 체크, 인쇄·이미지 저장</title>
+<meta name="description" content="체크리스트를 만들어 여행 준비물, 장보기, 이사 할 일을 하나씩 체크하세요. 체크리스트 양식을 골라 바로 시작하고, 인쇄나 이미지 저장도 돼요.">
+<meta name="keywords" content="체크리스트, 체크리스트 양식, 체크리스트 만들기, 여행 준비물 체크리스트, 장보기 목록, 이사 체크리스트, 할 일 목록">
+<link rel="canonical" href="https://dailyfreetoolbox.com/checklist">
+<meta property="og:type" content="website">
+<meta property="og:title" content="체크리스트 만들기 — 여행 준비물·장보기 목록 체크, 인쇄·이미지 저장">
+<meta property="og:description" content="체크리스트를 만들어 여행 준비물, 장보기, 이사 할 일을 하나씩 체크하세요. 체크리스트 양식을 골라 바로 시작하고, 인쇄나 이미지 저장도 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/checklist">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-checklist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "체크리스트 만들기", "url": "https://dailyfreetoolbox.com/checklist", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "체크리스트를 만들어 여행 준비물, 장보기, 이사 할 일을 하나씩 체크하세요. 체크리스트 양식을 골라 바로 시작하고, 인쇄나 이미지 저장도 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e9d5b; --accent-deep:#1f7343; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+.ctop{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctop select,.ctop input{flex:1;min-width:120px;padding:8px;border:1px solid #d8dde6;border-radius:8px;font-family:inherit;font-size:15px}
+.ctop button,.cbar button{padding:8px 11px;border:1px solid #d8dde6;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.tpl{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tpl button{padding:6px 11px;border:1px dashed #9ccfb0;border-radius:16px;background:#f3fbf6;font-family:inherit;font-size:13px;cursor:pointer}
+.addr{display:flex;gap:6px;margin-top:6px}.addr input{flex:1;min-width:0;padding:10px;border:1px solid #d8dde6;border-radius:8px;font-family:inherit;font-size:16px}
+.pgb{height:10px;background:#e8eef0;border-radius:5px;overflow:hidden;margin-top:12px}.pgb i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.pgt{font-size:14px;color:var(--ink-soft);margin-top:4px}
+#sheet h2{font-size:20px;margin:14px 0 6px}
+#items{list-style:none;padding:0;margin:0}
+#items li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #eef0f3}
+#items li label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer;word-break:break-all}
+#items input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+#items li.done span{color:#9aa3ad;text-decoration:line-through}
+#items li button{border:0;background:none;color:#b0b6bf;font-size:16px;cursor:pointer;padding:2px 6px}
+.cbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+@media print{body>*:not(main){display:none!important}main>*:not(.card){display:none!important}.card>*:not(#sheet){display:none!important}.card{border:0!important;box-shadow:none!important;padding:0!important}main{padding:0!important;margin:0!important;max-width:none!important}body *{visibility:hidden!important}#sheet,#sheet *{visibility:visible!important}#sheet{position:absolute;left:0;top:0;width:100%}#items li button{display:none!important}#items li{border-bottom:1px solid #ccc}#items li.done span{color:#000}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "목록을 여러 개 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 새 목록이나 양식 단추로 몇 개든 만들고, 위 목록 상자에서 골라 옮겨 다녀요."}}, {"@type": "Question", "name": "다른 사람과 함께 체크할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "저장이 이 기기에만 돼서 실시간 공유는 안 돼요. 글로 복사나 이미지 저장으로 보내 주세요."}}, {"@type": "Question", "name": "해외 여행 준비물에서 꼭 볼 것은?", "acceptedAnswer": {"@type": "Answer", "text": "여권 남은 기간, 나라별 입국 조건, 보조 배터리 기내 반입 규정은 나라와 항공사마다 달라요. 떠나기 전 외교부 해외안전여행과 항공사 안내를 꼭 확인하세요."}}, {"@type": "Question", "name": "항목 순서를 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 추가한 순서대로 보여요. 순서가 중요하면 메모장에 원하는 순서로 적은 뒤 한꺼번에 붙여 넣으세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e9d5b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>체크리스트 만들기</nav>
+  <h1><img class="h1ic" src="/icons/checklist.webp" width="32" height="32" alt="">체크리스트 만들기 · 준비물 목록 체크·인쇄</h1>
+  <p class="sub">양식을 고르거나 직접 적어 목록을 만들어요. 체크한 상태는 이 기기에 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="ctop"><select id="sel" aria-label="목록 고르기"></select><button id="new">+ 새 목록</button><button id="del">목록 지우기</button></div>
+    <div class="tpl" id="tpl"></div>
+    <div class="ctop"><input id="nm" maxlength="40" aria-label="목록 이름" placeholder="목록 이름"></div>
+    <div class="addr"><input id="it" maxlength="80" placeholder="항목 쓰고 Enter (여러 줄 붙여 넣기 가능)" aria-label="항목 추가"><button class="btn" id="add">추가</button></div>
+    <div class="pgb"><i id="bar"></i></div><div class="pgt" id="pgt"></div>
+    <div id="sheet"><h2 id="ttl"></h2><ul id="items"></ul></div>
+    <div class="cbar"><button id="unchk">체크 모두 풀기</button><button id="clr">끝낸 항목 지우기</button><button id="print">🖨 인쇄</button><button id="img">이미지 저장</button><button id="copy">글로 복사</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/dutch-pay"><img class="sic" src="/icons/dutch-pay.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>더치페이 정산</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a href="/vat"><img class="sic" src="/icons/vat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>부가세 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>체크리스트 만드는 법</h2>
+<p>위 양식 단추(국내 여행, 해외 여행, 장보기, 이사, 캠핑, 대청소)를 누르면 기본 항목이 채워진 목록이 생겨요. 필요 없는 항목은 ✕로 지우고, 빠진 것은 아래 칸에 적어 Enter를 누르면 돼요. 메모장에 적어 둔 목록을 여러 줄 그대로 붙여 넣으면 줄마다 항목이 하나씩 들어가요.</p>
+<h2>인쇄하거나 휴대폰으로 보내기</h2>
+<p>인쇄를 누르면 목록만 깔끔하게 종이에 찍혀요. 체크 칸이 함께 나와서 손으로 체크하기 좋아요. 이미지 저장은 PNG 그림으로 내려받아 사진첩에 두거나 가족에게 보낼 때, 글로 복사는 메신저에 ☐ 표시와 함께 붙여 넣을 때 쓰세요.</p>
+<h2>저장은 어떻게 되나요</h2>
+<p>목록과 체크 상태는 이 기기 브라우저에 자동으로 저장돼요. 장을 보면서 휴대폰으로 하나씩 체크하고, 다음에 다시 열면 그대로 이어서 볼 수 있어요. 끝낸 뒤에는 체크 모두 풀기로 다음 여행에 다시 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>목록을 여러 개 만들 수 있나요?</summary><p>네. 새 목록이나 양식 단추로 몇 개든 만들고, 위 목록 상자에서 골라 옮겨 다녀요.</p></details><details><summary>다른 사람과 함께 체크할 수 있나요?</summary><p>저장이 이 기기에만 돼서 실시간 공유는 안 돼요. 글로 복사나 이미지 저장으로 보내 주세요.</p></details><details><summary>해외 여행 준비물에서 꼭 볼 것은?</summary><p>여권 남은 기간, 나라별 입국 조건, 보조 배터리 기내 반입 규정은 나라와 항공사마다 달라요. 떠나기 전 외교부 해외안전여행과 항공사 안내를 꼭 확인하세요.</p></details><details><summary>항목 순서를 바꿀 수 있나요?</summary><p>지금은 추가한 순서대로 보여요. 순서가 중요하면 메모장에 원하는 순서로 적은 뒤 한꺼번에 붙여 넣으세요.</p></details></section>
+  <footer>목록은 이 기기 브라우저에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const TPL={"국내 여행": ["신분증", "휴대폰 충전기", "보조 배터리", "지갑·카드", "갈아입을 옷", "잠옷", "속옷·양말", "세면도구", "수건", "상비약", "선크림", "우산", "숙소 예약 확인"], "해외 여행": ["여권(남은 기간 확인)", "항공권·예약 확인서", "환전·해외 결제 카드", "여행자 보험", "유심·로밍", "멀티 어댑터", "휴대폰 충전기", "보조 배터리(기내에 들고 타기)", "상비약", "옷·속옷", "세면도구", "숙소 주소 메모", "비상 연락처"], "장보기": ["쌀", "달걀", "우유", "두부", "양파", "대파", "마늘", "과일", "고기", "생선", "라면", "휴지", "세제"], "이사": ["이삿짐 업체 예약", "전입신고", "인터넷·TV 이전 신청", "도시가스 정산·연결", "전기·수도 정산", "관리비 정산", "우편물 주소 바꾸기", "은행·카드 주소 바꾸기", "버릴 물건 정리", "새 집 청소", "도어락 비밀번호 바꾸기"], "캠핑": ["텐트", "타프", "매트·침낭", "의자·테이블", "랜턴", "버너·가스", "코펠·식기", "아이스박스", "장작·화로대", "물티슈·쓰레기봉투", "상비약", "여벌 옷"], "대청소": ["창문·창틀", "현관", "욕실 곰팡이", "주방 후드", "냉장고 정리", "이불 빨래", "바닥 물걸레", "분리수거", "에어컨 필터"]};
+const K='checklist_v1'; let D=null; try{ D=JSON.parse(localStorage.getItem(K)); }catch(e){}
+if(!D||!Array.isArray(D.lists)||!D.lists.length) D={cur:0,lists:[{name:'국내 여행 준비물',items:TPL['국내 여행'].map(t=>({t,d:false}))}]};
+let cur=Math.min(D.cur||0,D.lists.length-1);
+const L=()=>D.lists[cur];
+function save(){ D.cur=cur; try{ localStorage.setItem(K,JSON.stringify(D)); }catch(e){} }
+function progress(){ const it=L().items, n=it.filter(i=>i.d).length; return {done:n,total:it.length,pct:it.length?Math.round(n/it.length*100):0}; }
+function render(){ $('sel').innerHTML=D.lists.map((l,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(l.name||'이름 없는 목록')}</option>`).join('');
+  $('nm').value=L().name; $('ttl').textContent=L().name||'체크리스트';
+  $('items').innerHTML=L().items.length?L().items.map((x,i)=>`<li class="${x.d?'done':''}"><label><input type="checkbox" data-i="${i}"${x.d?' checked':''}><span>${esc(x.t)}</span></label><button data-x="${i}" aria-label="항목 지우기">✕</button></li>`).join(''):'<li class="empty">항목을 추가하거나 위 양식을 골라 보세요</li>';
+  const p=progress(); $('bar').style.width=p.pct+'%'; $('pgt').textContent=p.total?`${p.done} / ${p.total} 끝 (${p.pct}%)`+(p.done===p.total?' — 모두 챙겼어요! 🎉':''):''; }
+$('tpl').innerHTML=Object.keys(TPL).map(k=>`<button data-k="${k}">+ ${k}</button>`).join('');
+$('tpl').onclick=e=>{ const k=e.target.dataset.k; if(!k) return; D.lists.push({name:k+(k==='장보기'||k==='이사'||k==='대청소'?' 목록':' 준비물'),items:TPL[k].map(t=>({t,d:false}))}); cur=D.lists.length-1; save(); render(); };
+$('sel').onchange=()=>{ cur=+$('sel').value; save(); render(); };
+$('new').onclick=()=>{ D.lists.push({name:'새 체크리스트',items:[]}); cur=D.lists.length-1; save(); render(); $('nm').select(); };
+$('del').onclick=()=>{ if(L().items.length&&!confirm('이 목록을 지울까요?')) return; D.lists.splice(cur,1); if(!D.lists.length) D.lists.push({name:'새 체크리스트',items:[]}); cur=Math.max(0,cur-1); save(); render(); };
+$('nm').oninput=()=>{ L().name=$('nm').value; $('ttl').textContent=L().name||'체크리스트'; save(); const o=$('sel').options[cur]; if(o) o.textContent=L().name||'이름 없는 목록'; };
+function add(){ const lines=$('it').value.split(/\r?\n/).map(s=>s.replace(/^[\s\-*•☐□\[\]]+/,'').trim()).filter(Boolean); if(!lines.length) return; lines.forEach(t=>L().items.push({t,d:false})); $('it').value=''; save(); render(); $('it').focus(); }
+$('add').onclick=add; $('it').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); add(); } });
+$('it').addEventListener('paste',e=>{ const t=(e.clipboardData||window.clipboardData).getData('text'); if(t&&t.includes('\n')){ e.preventDefault(); $('it').value=t; add(); } });
+$('items').onchange=e=>{ const i=e.target.dataset.i; if(i!=null){ L().items[+i].d=e.target.checked; save(); render(); } };
+$('items').onclick=e=>{ const x=e.target.dataset.x; if(x!=null){ L().items.splice(+x,1); save(); render(); } };
+$('unchk').onclick=()=>{ L().items.forEach(i=>i.d=false); save(); render(); };
+$('clr').onclick=()=>{ L().items=L().items.filter(i=>!i.d); save(); render(); };
+$('print').onclick=()=>window.print();
+function toText(){ return (L().name||'체크리스트')+'\n'+L().items.map(i=>(i.d?'☑ ':'☐ ')+i.t).join('\n'); }
+$('copy').onclick=()=>{ const t=toText(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('msg').textContent='복사했어요. 메신저에 붙여 넣어 보세요.').catch(()=>$('msg').textContent='복사하지 못했어요.'); };
+function img(){ const it=L().items, W=800, rh=46, H=110+it.length*rh+30, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.fillStyle='#1d2430'; x.font='bold 32px sans-serif'; x.fillText(L().name||'체크리스트',40,62);
+  const p=progress(); x.font='18px sans-serif'; x.fillStyle='#6b7480'; x.fillText(`${p.done} / ${p.total} 끝`,40,92);
+  it.forEach((t,i)=>{ const y=110+i*rh; x.strokeStyle='#2e9d5b'; x.lineWidth=2.5; x.strokeRect(40,y+10,24,24); if(t.d){ x.beginPath(); x.moveTo(45,y+22); x.lineTo(51,y+29); x.lineTo(60,y+15); x.stroke(); }
+    x.fillStyle=t.d?'#9aa3ad':'#1d2430'; x.font='22px sans-serif'; let s=t.t; while(x.measureText(s).width>W-130&&s.length>1) s=s.slice(0,-1); if(s!==t.t) s+='…'; x.fillText(s,80,y+30);
+    if(t.d){ const w=x.measureText(s).width; x.strokeStyle='#9aa3ad'; x.lineWidth=1.5; x.beginPath(); x.moveTo(80,y+23); x.lineTo(80+w,y+23); x.stroke(); }
+    x.strokeStyle='#eef0f3'; x.lineWidth=1; x.beginPath(); x.moveTo(40,y+rh); x.lineTo(W-40,y+rh); x.stroke(); });
+  return c; }
+$('img').onclick=()=>{ img().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=(L().name||'체크리스트').replace(/[\\/:*?"<>|]/g,'')+'.png'; document.body.appendChild(a); a.click(); a.remove(); }); };
+render();
+window.__ck={data:()=>D,progress,toText,img};
+</script>
+
+</body>
+</html>

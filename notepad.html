@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>온라인 메모장 — 설치 없이 바로 쓰고 자동 저장, txt 저장·글자수</title>
+<meta name="description" content="온라인 메모장은 설치나 가입 없이 바로 쓰는 메모장이에요. 쓰는 대로 이 기기에 자동 저장되고, 메모 여러 개·글자수 확인·txt 파일 저장과 열기가 돼요.">
+<meta name="keywords" content="메모장, 온라인 메모장, 인터넷 메모장, 웹 메모장, 메모장 바로가기, 자동 저장 메모, txt 메모장">
+<link rel="canonical" href="https://dailyfreetoolbox.com/notepad">
+<meta property="og:type" content="website">
+<meta property="og:title" content="온라인 메모장 — 설치 없이 바로 쓰고 자동 저장, txt 저장·글자수">
+<meta property="og:description" content="온라인 메모장은 설치나 가입 없이 바로 쓰는 메모장이에요. 쓰는 대로 이 기기에 자동 저장되고, 메모 여러 개·글자수 확인·txt 파일 저장과 열기가 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/notepad">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-notepad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "온라인 메모장", "url": "https://dailyfreetoolbox.com/notepad", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "온라인 메모장은 설치나 가입 없이 바로 쓰는 메모장이에요. 쓰는 대로 이 기기에 자동 저장되고, 메모 여러 개·글자수 확인·txt 파일 저장과 열기가 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e0a100; --accent-deep:#a87700; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 12px;border:1px solid #dfe3ea;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:14px;margin-right:10px;cursor:pointer}
+textarea.big{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:10px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+
+.ntop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.ntop select{flex:1;min-width:140px;padding:8px;border:1px solid #d8dde6;border-radius:8px;font-family:inherit;font-size:15px}
+.ntop button,.nbar button{padding:8px 11px;border:1px solid #d8dde6;border-radius:8px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+#ta{min-height:46vh;background:#fffdf3;border-color:#ecdca0}
+.nbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.nst{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--ink-soft);margin-top:6px}
+.nst b{color:var(--ink);font-variant-numeric:tabular-nums}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "메모가 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저 안(로컬 저장소)에만 저장돼요. 서버로 보내지 않아서 다른 사람이 볼 수 없고, 다른 기기와 자동으로 맞춰지지도 않아요."}}, {"@type": "Question", "name": "브라우저를 닫아도 남아 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 같은 기기 같은 브라우저로 다시 열면 그대로 남아 있어요. 다만 시크릿 창에서 쓰거나 사이트 데이터를 지우면 사라져요."}}, {"@type": "Question", "name": "휴대폰에서 쓴 메모를 컴퓨터에서 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동으로는 안 돼요. txt로 저장해 메일이나 메신저로 옮긴 뒤, 컴퓨터에서 txt 열기로 불러오세요."}}, {"@type": "Question", "name": "저장한 txt 파일 글자가 깨져요.", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8 형식으로 저장해요. 아주 오래된 프로그램에서 깨지면 윈도 메모장으로 연 뒤 다른 이름으로 저장할 때 인코딩을 바꿔 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e0a100"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>온라인 메모장</nav>
+  <h1><img class="h1ic" src="/icons/notepad.webp" width="32" height="32" alt="">온라인 메모장 · 설치 없이 바로 쓰는 메모</h1>
+  <p class="sub">쓰는 대로 이 기기 브라우저에 자동 저장돼요. 창을 닫았다 다시 열어도 그대로예요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="ntop"><select id="sel" aria-label="메모 고르기"></select><button id="new">+ 새 메모</button><button id="del">지우기</button></div>
+    <textarea id="ta" class="big" placeholder="여기에 바로 쓰세요. 쓰는 대로 자동 저장돼요." aria-label="메모 내용"></textarea>
+    <div class="nst"><span id="st"></span><span id="saved">자동 저장 켜짐</span></div>
+    <div class="nbar">
+      <button id="dl">txt로 저장</button><button id="op">txt 열기</button><button id="cp">전체 복사</button>
+      <button id="fm" aria-label="글씨 작게">가-</button><button id="fp" aria-label="글씨 크게">가+</button><button id="clr">내용 비우기</button>
+      <input type="file" id="fi" accept=".txt,text/plain" class="hide">
+    </div>
+    <p class="note">메모는 이 기기 이 브라우저에만 저장돼요. 서버로 보내지 않아요. 브라우저 기록(사이트 데이터)을 지우면 메모도 지워지니 중요한 글은 txt로 저장해 두세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/alarm"><img class="sic" src="/icons/alarm.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 알람시계</span></a><a href="/timer"><img class="sic" src="/icons/timer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 타이머</span></a><a href="/world-clock"><img class="sic" src="/icons/world-clock.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>세계시간·시차 계산</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>온라인 메모장 쓰는 법</h2>
+<p>페이지를 열면 바로 쓸 수 있어요. 쓰는 대로 0.4초 뒤에 이 기기 브라우저에 자동 저장되고, 아래에 저장된 시각이 보여요. 새 메모를 누르면 메모를 여러 개 따로 둘 수 있고, 위 목록에서 골라 옮겨 다녀요. 메모 제목은 첫 줄로 자동으로 붙어요.</p>
+<h2>윈도 메모장을 찾고 있다면</h2>
+<p>윈도 컴퓨터의 기본 메모장은 시작 단추를 누르고 메모장이라고 치면 열려요. 윈도 키와 R 키를 함께 눌러 실행 창을 연 뒤 notepad 를 입력해도 돼요. 이 온라인 메모장은 프로그램이 없는 컴퓨터나 휴대폰에서 바로 쓰기 좋고, 여기서 저장한 txt 파일은 윈도 메모장에서도 그대로 열려요.</p>
+<h2>글자수 세기와 무엇이 다른가요</h2>
+<p>글자수 세기 도구는 이미 쓴 글을 붙여 넣고 세는 데 맞춰져 있어요. 메모장은 글을 쓰고 남겨 두는 곳이라 자동 저장, 여러 메모, 파일 저장·열기가 있고, 글자수·단어·줄 수는 쓰는 동안 아래에 함께 보여 줘요. 자기소개서처럼 글자수 제한을 자세히 따질 때는 글자수 세기 도구를 함께 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>메모가 어디에 저장되나요?</summary><p>이 기기 브라우저 안(로컬 저장소)에만 저장돼요. 서버로 보내지 않아서 다른 사람이 볼 수 없고, 다른 기기와 자동으로 맞춰지지도 않아요.</p></details><details><summary>브라우저를 닫아도 남아 있나요?</summary><p>네. 같은 기기 같은 브라우저로 다시 열면 그대로 남아 있어요. 다만 시크릿 창에서 쓰거나 사이트 데이터를 지우면 사라져요.</p></details><details><summary>휴대폰에서 쓴 메모를 컴퓨터에서 볼 수 있나요?</summary><p>자동으로는 안 돼요. txt로 저장해 메일이나 메신저로 옮긴 뒤, 컴퓨터에서 txt 열기로 불러오세요.</p></details><details><summary>저장한 txt 파일 글자가 깨져요.</summary><p>UTF-8 형식으로 저장해요. 아주 오래된 프로그램에서 깨지면 윈도 메모장으로 연 뒤 다른 이름으로 저장할 때 인코딩을 바꿔 보세요.</p></details></section>
+  <footer>메모는 이 기기 브라우저에만 저장돼요. 중요한 글은 txt로 따로 저장해 두세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const KEY='notepad_v1'; let D=null;
+try{ D=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!D||!Array.isArray(D.notes)||!D.notes.length) D={cur:0,fs:17,notes:[{id:Date.now(),text:'',t:0}]};
+let cur=Math.max(0,D.notes.findIndex(n=>n.id===D.cur)), tmr=null; const ta=$('ta');
+function title(n){ const l=(n.text.split('\n').find(x=>x.trim())||'').trim(); return l?l.slice(0,20):'빈 메모'; }
+function stats(s){ return {all:[...s].length, ns:[...s.replace(/\s/g,'')].length, words:s.trim()?s.trim().split(/\s+/).length:0, lines:s?s.split('\n').length:0}; }
+function persist(){ D.cur=D.notes[cur].id; try{ localStorage.setItem(KEY,JSON.stringify(D)); const d=new Date(); $('saved').textContent='저장됨 '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }catch(e){ $('saved').textContent='저장 실패 — 저장 공간이 가득 찼어요. txt로 저장하세요.'; } }
+function persistNow(){ clearTimeout(tmr); D.notes[cur].text=ta.value; persist(); }
+function showStats(){ const s=stats(ta.value); $('st').innerHTML=`글자 <b>${s.all.toLocaleString()}</b> · 공백 빼고 <b>${s.ns.toLocaleString()}</b> · 단어 <b>${s.words.toLocaleString()}</b> · 줄 <b>${s.lines.toLocaleString()}</b>`; }
+function renderSel(){ $('sel').innerHTML=D.notes.map((n,i)=>`<option value="${i}"${i===cur?' selected':''}>${i+1}. ${title(n).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</option>`).join(''); }
+function load(){ ta.value=D.notes[cur].text; ta.style.fontSize=(D.fs||17)+'px'; showStats(); renderSel(); }
+ta.addEventListener('input',()=>{ D.notes[cur].text=ta.value; D.notes[cur].t=Date.now(); showStats(); $('saved').textContent='저장 중…'; clearTimeout(tmr); tmr=setTimeout(()=>{ persist(); renderSel(); },400); });
+$('sel').onchange=()=>{ persistNow(); cur=+$('sel').value; load(); persist(); };
+$('new').onclick=()=>{ persistNow(); D.notes.push({id:Date.now(),text:'',t:Date.now()}); cur=D.notes.length-1; load(); persist(); ta.focus(); };
+$('del').onclick=()=>{ if(ta.value.trim()&&!confirm('이 메모를 지울까요? 되돌릴 수 없어요.')) return; D.notes.splice(cur,1); if(!D.notes.length) D.notes.push({id:Date.now(),text:'',t:0}); cur=Math.max(0,cur-1); load(); persist(); };
+$('clr').onclick=()=>{ if(ta.value&&!confirm('지금 메모의 내용을 모두 비울까요?')) return; ta.value=''; persistNow(); showStats(); renderSel(); };
+$('dl').onclick=()=>{ persistNow(); const b=new Blob(['\ufeff'+ta.value.replace(/\r?\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=(title(D.notes[cur]).replace(/[\\/:*?"<>|]/g,'').trim()||'메모')+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); if(typeof gtag==='function') gtag('event','notepad_download',{}); };
+$('op').onclick=()=>$('fi').click();
+$('fi').onchange=()=>{ const f=$('fi').files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ persistNow(); D.notes.push({id:Date.now(),text:String(r.result).replace(/^\ufeff/,'').replace(/\r\n/g,'\n'),t:Date.now()}); cur=D.notes.length-1; load(); persist(); $('fi').value=''; }; r.readAsText(f,'utf-8'); };
+$('cp').onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{ $('saved').textContent='복사했어요'; }).catch(()=>{ ta.select(); document.execCommand('copy'); $('saved').textContent='복사했어요'; }); };
+$('fm').onclick=()=>{ D.fs=Math.max(12,(D.fs||17)-2); ta.style.fontSize=D.fs+'px'; persist(); };
+$('fp').onclick=()=>{ D.fs=Math.min(32,(D.fs||17)+2); ta.style.fontSize=D.fs+'px'; persist(); };
+window.addEventListener('beforeunload',()=>{ if(tmr) persistNow(); });
+load();
+window.__note={stats,data:()=>D,flush:persistNow};
+</script>
+
+</body>
+</html>

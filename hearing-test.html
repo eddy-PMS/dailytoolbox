@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>청력 테스트 — 가청 주파수 테스트·높은 소리 몇 Hz까지 들릴까</title>
+<meta name="description" content="청력 테스트로 높은 소리가 몇 Hz까지 들리는지, 왼쪽·오른쪽 귀에 주파수별 소리가 들리는지 이어폰으로 확인해 보세요. 진단이 아닌 재미·참고용이며 음량은 작게 시작해요.">
+<meta name="keywords" content="청력 테스트, 청력 검사, 가청 주파수 테스트, 가청 주파수, 고주파 테스트, 귀 나이 테스트, 모기 소리, 주파수 테스트">
+<link rel="canonical" href="https://dailyfreetoolbox.com/hearing-test">
+<meta property="og:type" content="website">
+<meta property="og:title" content="청력 테스트 — 가청 주파수 테스트·높은 소리 몇 Hz까지 들릴까">
+<meta property="og:description" content="청력 테스트로 높은 소리가 몇 Hz까지 들리는지, 왼쪽·오른쪽 귀에 주파수별 소리가 들리는지 이어폰으로 확인해 보세요. 진단이 아닌 재미·참고용이며 음량은 작게 시작해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/hearing-test">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-hearing-test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "청력 테스트", "url": "https://dailyfreetoolbox.com/hearing-test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "청력 테스트로 높은 소리가 몇 Hz까지 들리는지, 왼쪽·오른쪽 귀에 주파수별 소리가 들리는지 이어폰으로 확인해 보세요. 진단이 아닌 재미·참고용이며 음량은 작게 시작해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#5f3dc4; --accent-deep:#4527a0; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.htnow{text-align:center;padding:18px 8px;border-radius:14px;background:#f3f0ff;margin-top:10px}
+.htnow .f{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-deep)}
+.htnow .s{font-size:15px;color:var(--ink-soft);min-height:22px}
+.htg{display:grid;grid-template-columns:auto repeat(6,1fr);gap:4px;font-size:13px;text-align:center;margin-top:10px}
+.htg div{padding:6px 2px;border-radius:6px;background:#f6f7f9}
+.htg .y{background:#d3f9d8}.htg .n{background:#ffe3e3}.htg .c{outline:2px solid var(--accent)}
+.htg .h{background:none;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 테스트로 난청을 알 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 음량을 정확히 맞춘 검사가 아니라서 진단이 안 돼요. 잘 안 들린다고 느끼면 이비인후과 청력검사를 받으세요."}}, {"@type": "Question", "name": "17,000Hz가 안 들리면 이상한가요?", "acceptedAnswer": {"@type": "Answer", "text": "기기가 그 소리를 못 내거나, 나이가 들며 높은 소리부터 덜 들리는 흔한 변화일 수 있어요. 다른 이어폰으로도 해 보세요."}}, {"@type": "Question", "name": "스피커로 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "높은 소리 한계는 되지만 왼쪽·오른쪽 귀 테스트는 이어폰이 있어야 해요. 음량은 작게 시작하세요."}}, {"@type": "Question", "name": "소리가 아예 안 나요.", "acceptedAnswer": {"@type": "Answer", "text": "무음 모드와 기기 음량, 이어폰 연결을 확인하고 ‘1,000Hz로 음량 맞추기’를 눌러 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#5f3dc4"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>청력 테스트</nav>
+  <h1><img class="h1ic" src="/icons/hearing-test.webp" width="32" height="32" alt="">청력 테스트 · 가청 주파수 테스트</h1>
+  <p class="sub">이어폰을 끼고 기기 음량을 중간보다 작게 맞춘 뒤 시작하세요. 소리가 들리면 ‘들려요’를 눌러요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">이 테스트는 <b>진단이 아니에요(참고용)</b>. 결과는 기기·이어폰 성능과 주변 소음에 따라 크게 달라요. 처음엔 <b>기기 음량을 작게</b> 하고, 귀가 아프거나 울리면 바로 멈추세요. 잘 안 들리거나 귀울림이 계속되면 <b>이비인후과</b>에서 청력검사를 받아 보세요.</div>
+  <div class="card">
+    <div class="field"><label for="htvol">테스트 음량 (작게 시작하세요)</label><input type="range" id="htvol" min="1" max="30" value="6"></div>
+    <div class="btn-row"><button class="btn-ghost" id="htcal">1,000Hz로 음량 맞추기</button></div>
+    <div class="tabs" role="tablist"><button class="tab active" id="tabHi" type="button">높은 소리 한계</button><button class="tab" id="tabLR" type="button">왼쪽·오른쪽 귀</button></div>
+    <div id="paneHi">
+      <p class="note">8,000Hz부터 점점 높은 소리를 들려줘요. 안 들리는 곳에서 멈춰요.</p>
+      <div class="htnow"><div class="f" id="hif">- Hz</div><div class="s" id="his">시작을 눌러 주세요</div></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn" id="higo">시작</button><button class="btn" id="hiyes" disabled>들려요</button><button class="btn-ghost" id="hino" disabled>안 들려요</button><button class="btn-ghost" id="hire" disabled>다시 듣기</button></div>
+      <div class="big2" id="hires"></div>
+    </div>
+    <div id="paneLR" class="hide">
+      <p class="note">250Hz~8,000Hz 소리를 한쪽 귀에만 들려줘요. 이어폰을 바르게(왼쪽 L, 오른쪽 R) 끼세요.</p>
+      <div class="htnow"><div class="f" id="lrf">- Hz</div><div class="s" id="lrs">시작을 눌러 주세요</div></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn" id="lrgo">시작</button><button class="btn" id="lryes" disabled>들려요</button><button class="btn-ghost" id="lrno" disabled>안 들려요</button><button class="btn-ghost" id="lrre" disabled>다시 듣기</button></div>
+      <div class="htg" id="lrg"></div>
+      <p class="note" id="lrsum"></p>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/pitch-test"><img class="sic" src="/icons/pitch-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>음감 테스트</span></a><a href="/white-noise"><img class="sic" src="/icons/white-noise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>백색소음</span></a><a href="/color-vision"><img class="sic" src="/icons/color-vision.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색각 간이 테스트</span></a><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a href="/aim-test"><img class="sic" src="/icons/aim-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>에임 테스트</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>가청 주파수 테스트는 무엇을 보나요</h2>
+<p>소리의 높낮이는 1초에 몇 번 떨리는지, 곧 주파수(Hz)로 나타내요. 숫자가 클수록 높은 소리예요. ‘높은 소리 한계’는 8,000Hz부터 20,000Hz까지 소리를 차례로 들려주고 어디까지 들리는지 봐요. MSD 매뉴얼은 나이가 들며 생기는 청력 저하(노인성 난청)가 <b>낮은 소리보다 높은 소리를 먼저</b> 듣기 어렵게 하고, 보통 55~65세쯤 시작된다고 설명해요. 그래서 높은 소리 한계를 ‘귀 나이’ 놀이로 재 보는 사람이 많아요. (확인일 2026-12-25 · 출처: MSD 매뉴얼 일반인용 ‘청력 상실’)</p>
+<h2>결과가 기기마다 다른 까닭</h2>
+<p>많은 휴대폰 스피커와 값싼 이어폰은 아주 높은 소리를 제대로 내지 못해요. 블루투스 이어폰은 소리를 줄여 보내기도 해요. 그래서 들리지 않아도 귀 때문이 아니라 기기 때문일 수 있어요. 또 이 페이지의 음량은 실제 청력검사처럼 정확한 데시벨(dB)로 맞춘 것이 아니라서, 결과는 같은 기기로 비교하는 <b>재미·참고용</b>으로만 보세요.</p>
+<h2>귀를 지키는 법</h2>
+<p>MSD 매뉴얼은 <b>85데시벨이 넘는 소음</b>에 오래 노출되면 청력을 잃을 수 있다고 안내해요. 이어폰 음량은 주변 소리가 조금 들릴 정도로 낮추고, 오래 들었다면 귀를 쉬게 하세요. 한쪽 귀가 갑자기 잘 안 들리거나, 귀울림(이명)·먹먹함이 이어지면 되도록 빨리 이비인후과에서 청력검사를 받아 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>이 테스트로 난청을 알 수 있나요?</summary><p>아니요. 음량을 정확히 맞춘 검사가 아니라서 진단이 안 돼요. 잘 안 들린다고 느끼면 이비인후과 청력검사를 받으세요.</p></details><details><summary>17,000Hz가 안 들리면 이상한가요?</summary><p>기기가 그 소리를 못 내거나, 나이가 들며 높은 소리부터 덜 들리는 흔한 변화일 수 있어요. 다른 이어폰으로도 해 보세요.</p></details><details><summary>스피커로 해도 되나요?</summary><p>높은 소리 한계는 되지만 왼쪽·오른쪽 귀 테스트는 이어폰이 있어야 해요. 음량은 작게 시작하세요.</p></details><details><summary>소리가 아예 안 나요.</summary><p>무음 모드와 기기 음량, 이어폰 연결을 확인하고 ‘1,000Hz로 음량 맞추기’를 눌러 보세요.</p></details></section>
+  <footer>참고 자료: MSD 매뉴얼 ‘청력 상실’ · 확인일 2026-12-25 · 재미·참고용 테스트이며 의학적 청력검사가 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const HI=[8000,10000,12000,13000,14000,15000,16000,17000,18000,19000,20000];
+const LRF=[250,500,1000,2000,4000,8000];
+let H=null, L=null, ctx=null;
+function vol(){ return (+$('htvol').value)/100; }
+function tone(f,pan,dur){ try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f; const v=vol(), d=dur||1.6;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.08); g.gain.setValueAtTime(v,t+d-0.1); g.gain.linearRampToValueAtTime(0,t+d);
+  let node=g; if(pan){ if(ctx.createStereoPanner){ const p=ctx.createStereoPanner(); p.pan.value=pan; g.connect(p); node=p; } else { const m=ctx.createChannelMerger(2); g.connect(m,0,pan<0?0:1); node=m; } }
+  o.connect(g); node.connect(ctx.destination); o.start(t); o.stop(t+d+0.02); return true; }catch(e){ return false; } }
+$('htcal').onclick=()=>tone(1000,0,1.2);
+$('tabHi').onclick=()=>{ $('tabHi').classList.add('active'); $('tabLR').classList.remove('active'); $('paneHi').classList.remove('hide'); $('paneLR').classList.add('hide'); };
+$('tabLR').onclick=()=>{ $('tabLR').classList.add('active'); $('tabHi').classList.remove('active'); $('paneLR').classList.remove('hide'); $('paneHi').classList.add('hide'); };
+function hiBtns(on){ ['hiyes','hino','hire'].forEach(id=>$(id).disabled=!on); }
+function hiPlay(){ const f=HI[H.i]; $('hif').textContent=f.toLocaleString()+' Hz'; $('his').textContent=`${H.i+1}/${HI.length} · 소리가 들리나요?`; tone(f,0,1.6); }
+function hiAns(yes){ if(!H||H.done) return; if(yes){ H.best=HI[H.i]; H.i++; if(H.i>=HI.length) return hiEnd(); hiPlay(); } else hiEnd(); }
+function hiEnd(){ hiBtns(false); const b=H.best; H.done=true; $('higo').textContent='다시 하기'; $('higo').disabled=false;
+  $('hires').textContent=b?`${b.toLocaleString()}Hz까지 들렸어요.`:'8,000Hz부터 들리지 않았어요. 음량과 이어폰 연결을 확인해 보세요.';
+  $('his').textContent=b>=16000?'높은 소리를 잘 듣는 편이에요. (기기 성능에 따라 달라요)':b?'나이가 들수록 높은 소리부터 덜 들리는 게 흔해요.':'';
+  window.__htHi=b; if(typeof gtag==='function') gtag('event','hearing_hi',{hz:b}); }
+$('higo').onclick=()=>{ H={i:0,best:0,done:false}; $('hires').textContent=''; $('higo').disabled=true; hiBtns(true); hiPlay(); };
+$('hiyes').onclick=()=>hiAns(true); $('hino').onclick=()=>hiAns(false); $('hire').onclick=()=>{ if(H&&!H.done) hiPlay(); };
+const EARS=[['왼쪽',-1],['오른쪽',1]];
+function grid(){ let h='<div class="h"></div>'+LRF.map(f=>`<div class="h">${f>=1000?f/1000+'k':f}</div>`).join('');
+  EARS.forEach(([n],e)=>{ h+=`<div class="h">${n}</div>`; LRF.forEach((f,i)=>{ const r=L?L.res[e][i]:null; const c=L&&!L.done&&L.list[L.k][0]===e&&L.list[L.k][1]===i; h+=`<div class="${r===true?'y':r===false?'n':''}${c?' c':''}">${r===true?'○':r===false?'×':'·'}</div>`; }); }); $('lrg').innerHTML=h; }
+function lrBtns(on){ ['lryes','lrno','lrre'].forEach(id=>$(id).disabled=!on); }
+function lrPlay(){ const [e,i]=L.list[L.k]; $('lrf').textContent=LRF[i].toLocaleString()+' Hz'; $('lrs').textContent=`${EARS[e][0]} 귀 · ${L.k+1}/${L.list.length}`; grid(); tone(LRF[i],EARS[e][1],1.4); }
+function lrAns(yes){ if(!L||L.done) return; const [e,i]=L.list[L.k]; L.res[e][i]=yes; L.k++; if(L.k>=L.list.length) return lrEnd(); lrPlay(); }
+function lrEnd(){ L.done=true; lrBtns(false); grid(); $('lrgo').textContent='다시 하기'; $('lrgo').disabled=false; $('lrs').textContent='끝났어요';
+  const miss=[]; EARS.forEach(([n],e)=>LRF.forEach((f,i)=>{ if(L.res[e][i]===false) miss.push(`${n} ${f}Hz`); }));
+  $('lrsum').textContent=miss.length?`안 들린 소리: ${miss.join(', ')}. 음량을 조금 올려 다시 해 보고, 한쪽만 계속 안 들리면 이비인후과에서 검사를 받아 보세요.`:'모든 소리가 양쪽 귀에서 들렸어요.';
+  window.__htLR=L.res; }
+$('lrgo').onclick=()=>{ const list=[]; EARS.forEach((_,e)=>LRF.forEach((_,i)=>list.push([e,i]))); L={list:shuffle(list),k:0,res:[Array(6).fill(null),Array(6).fill(null)],done:false}; $('lrsum').textContent=''; $('lrgo').disabled=true; lrBtns(true); lrPlay(); };
+$('lryes').onclick=()=>lrAns(true); $('lrno').onclick=()=>lrAns(false); $('lrre').onclick=()=>{ if(L&&!L.done) lrPlay(); };
+grid();
+window.__ht={HI,LRF,tone,hi:()=>H,lr:()=>L,hiAns,lrAns};
+</script>
+
+</body>
+</html>

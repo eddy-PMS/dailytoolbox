@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>윷놀이 — 윷 던지기·말판 게임, 업기·잡기 규칙과 윷놀이 규칙 설명</title>
+<meta name="description" content="윷놀이를 한 화면에서 2~4팀이 함께 즐기세요. 윷 던지기부터 말판 이동, 업기·잡기·한 번 더 규칙까지 자동으로 처리하고 도개걸윷모와 빽도 같은 윷놀이 규칙도 한눈에 정리해 드려요.">
+<meta name="keywords" content="윷놀이, 윷놀이 규칙, 윷 던지기, 윷놀이 게임, 윷놀이 말판, 도개걸윷모, 빽도, 설날 놀이, 명절 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/yut">
+<meta property="og:type" content="website">
+<meta property="og:title" content="윷놀이 — 윷 던지기·말판 게임, 업기·잡기 규칙과 윷놀이 규칙 설명">
+<meta property="og:description" content="윷놀이를 한 화면에서 2~4팀이 함께 즐기세요. 윷 던지기부터 말판 이동, 업기·잡기·한 번 더 규칙까지 자동으로 처리하고 도개걸윷모와 빽도 같은 윷놀이 규칙도 한눈에 정리해 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/yut">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-yut.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "윷놀이", "url": "https://dailyfreetoolbox.com/yut", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "윷놀이를 한 화면에서 2~4팀이 함께 즐기세요. 윷 던지기부터 말판 이동, 업기·잡기·한 번 더 규칙까지 자동으로 처리하고 도개걸윷모와 빽도 같은 윷놀이 규칙도 한눈에 정리해 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#b5532a; --accent-deep:#8c3d1c; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}
+
+.sticks{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+.stk{width:22px;height:78px;border-radius:11px;background:#c98a4f;border:2px solid #8c5a2b;position:relative;transition:transform .25s}
+.stk.f{background:#f6e3c5}
+.stk.f.mk::after{content:'✕';position:absolute;left:0;right:0;top:30px;text-align:center;font-size:13px;color:#b5532a;font-weight:800}
+.stk.spin{transform:rotate(180deg)}
+.res{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:38px;margin:6px 0}
+.res button{border:2px solid #d9c3a8;background:#fff;border-radius:18px;padding:5px 14px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.res button.on{border-color:var(--accent);background:#fbe9de;color:var(--accent-deep)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.tm{border:2px solid #eee;border-radius:10px;padding:8px;font-size:13px;line-height:1.6}
+.tm.cur{border-color:currentColor;box-shadow:0 0 0 2px rgba(0,0,0,.05)}
+.tm b{font-size:14px}
+.dots i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:3px;vertical-align:-2px}
+#bigthrow{font-size:18px;padding:12px 28px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "윷이 나올 확률은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "여기서는 윷가락마다 배와 등이 나올 확률을 반반으로 계산해요. 그러면 개가 가장 잘 나오고(6/16), 도·걸이 4/16, 윷과 모는 각각 1/16이에요. 빽도를 쓰면 도 4번 가운데 1번이 빽도가 돼요."}}, {"@type": "Question", "name": "빽도가 나왔는데 판에 말이 없어요.", "acceptedAnswer": {"@type": "Answer", "text": "판 위에 말이 하나도 없으면 빽도로 움직일 말이 없어서 그 윷은 그냥 넘어가요. 집에 따라 다르게 하기도 하지만, 여기서는 가장 흔한 방식으로 처리해요."}}, {"@type": "Question", "name": "윷과 모가 연달아 나오면 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "던질 때마다 위에 윷이 쌓여요. 도·개·걸처럼 한 번 더가 없는 윷이 나오면 던지기가 끝나고, 쌓인 윷을 하나씩 골라 원하는 말에 나눠 쓰면 돼요."}}, {"@type": "Question", "name": "컴퓨터와 둘 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "윷놀이는 여럿이 함께하는 놀이라 한 화면에서 2~4팀이 번갈아 누르는 방식이에요. 명절에 휴대폰이나 태블릿 하나로 가족이 돌려 가며 즐겨 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#b5532a"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>윷놀이</nav>
+  <h1><img class="h1ic" src="/icons/yut.webp" width="32" height="32" alt="">윷놀이 · 윷 던지기와 말판 (2~4팀 한 화면)</h1>
+  <p class="sub">「윷 던지기」를 누르고, 나온 만큼 말을 골라 움직여요. 말 4개를 먼저 모두 내보낸 팀이 이겨요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="np">팀 수</label><select id="np"><option value="2" selected>2팀</option><option value="3">3팀</option><option value="4">4팀</option></select></div>
+      <div class="field"><label for="nm">팀마다 말 수</label><select id="nm"><option value="2">2개(빨리 끝남)</option><option value="3">3개</option><option value="4" selected>4개(기본)</option></select></div>
+      <div class="field"><label class="ck" style="margin-top:28px"><input type="checkbox" id="bd" checked> 빽도 쓰기</label></div>
+    </div>
+    <div class="gst" id="stat"></div>
+    <div class="sticks" id="sticks" aria-hidden="true"><i class="stk"></i><i class="stk"></i><i class="stk"></i><i class="stk"></i></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row" style="justify-content:center;margin-top:4px"><button class="btn" id="bigthrow" type="button">윷 던지기</button></div>
+    <div class="res" id="res" aria-label="쓸 수 있는 윷"></div>
+    <div class="gwrap"><canvas class="game" id="cv" width="400" height="400" aria-label="윷놀이 말판"></canvas></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="enter" type="button">새 말 올리기</button><button class="btn-ghost" id="new" type="button">새 게임</button></div>
+    <div class="teams" id="teams"></div>
+    <p class="note">순서: ① 윷 던지기 → ② 위에서 쓸 윷(도·개·걸…)을 고르고 → ③ 말판의 내 말을 누르거나 「새 말 올리기」. 점선 동그라미가 말이 도착할 자리예요. 윷·모가 나오거나 상대 말을 잡으면 한 번 더 던져요.</p>
+    <table class="mini"><tr><th>도</th><th>개</th><th>걸</th><th>윷</th><th>모</th><th>빽도</th></tr><tr><td>1칸</td><td>2칸</td><td>3칸</td><td>4칸<br>한 번 더</td><td>5칸<br>한 번 더</td><td>1칸 뒤로</td></tr></table>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/four-in-row"><img class="sic" src="/icons/four-in-row.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사목 게임</span></a><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/bingo"><img class="sic" src="/icons/bingo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>빙고 만들기</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>윷놀이 규칙 한눈에 보기</h2>
+<p>윷가락 4개를 던져 납작한 면(배)이 몇 개 나왔는지로 말이 갈 칸 수가 정해져요. 배가 1개면 <b>도(1칸)</b>, 2개면 <b>개(2칸)</b>, 3개면 <b>걸(3칸)</b>, 4개 모두면 <b>윷(4칸)</b>, 하나도 없이 모두 둥근 등이면 <b>모(5칸)</b>예요. 윷과 모가 나오면 한 번 더 던져요. 표시(✕)가 있는 윷가락 하나만 배가 나오면 <b>빽도</b>로, 말이 한 칸 뒤로 가요. 빽도를 쓰지 않으려면 위에서 「빽도 쓰기」를 끄면 돼요.</p>
+<h2>업기 · 잡기 · 지름길</h2>
+<p><b>업기</b>: 내 말이 내 말이 있는 칸에 도착하면 함께 업혀서 다음부터 한꺼번에 움직여요. 빨리 갈 수 있지만 잡히면 모두 처음으로 돌아가요. <b>잡기</b>: 상대 말이 있는 칸에 정확히 도착하면 그 말(업힌 말 모두)을 잡아 출발 전으로 돌려보내고, 한 번 더 던져요. <b>지름길</b>: 모서리(모 자리·뒷모 자리)나 가운데 방에 <b>멈추면</b> 다음 차례에 대각선 지름길로 들어가요. 가운데 방에 멈춘 말은 출발점 쪽으로 가장 짧게 가요.</p>
+<h2>말이 나는 법과 이기는 법</h2>
+<p>말판을 한 바퀴 돌아 출발점(참먹이)을 <b>지나가야</b> 말이 나요. 참먹이에 딱 멈추면 아직 판 위에 있고, 다음에 무엇이 나와도 나가요. 윷이 여러 개 쌓였을 때는 쓸 윷을 골라 원하는 순서로 쓸 수 있어요. 말을 모두 먼저 내보낸 팀이 이기고, 3~4팀이면 나머지 팀은 등수가 정해질 때까지 이어서 해요. 같은 윷놀이라도 집마다 규칙이 조금씩 달라서, 여기서는 가장 널리 쓰는 규칙으로 맞췄어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>윷이 나올 확률은 어떻게 되나요?</summary><p>여기서는 윷가락마다 배와 등이 나올 확률을 반반으로 계산해요. 그러면 개가 가장 잘 나오고(6/16), 도·걸이 4/16, 윷과 모는 각각 1/16이에요. 빽도를 쓰면 도 4번 가운데 1번이 빽도가 돼요.</p></details><details><summary>빽도가 나왔는데 판에 말이 없어요.</summary><p>판 위에 말이 하나도 없으면 빽도로 움직일 말이 없어서 그 윷은 그냥 넘어가요. 집에 따라 다르게 하기도 하지만, 여기서는 가장 흔한 방식으로 처리해요.</p></details><details><summary>윷과 모가 연달아 나오면 어떻게 쓰나요?</summary><p>던질 때마다 위에 윷이 쌓여요. 도·개·걸처럼 한 번 더가 없는 윷이 나오면 던지기가 끝나고, 쌓인 윷을 하나씩 골라 원하는 말에 나눠 쓰면 돼요.</p></details><details><summary>컴퓨터와 둘 수 있나요?</summary><p>윷놀이는 여럿이 함께하는 놀이라 한 화면에서 2~4팀이 번갈아 누르는 방식이에요. 명절에 휴대폰이나 태블릿 하나로 가족이 돌려 가며 즐겨 보세요.</p></details></section>
+  <footer>윷놀이 규칙은 지역·집마다 조금씩 달라요. 이 게임은 널리 쓰이는 규칙을 따랐어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const COL=['#e0533d','#2b6fd9','#2f9a4b','#d49a00'], TNM=['빨강팀','파랑팀','초록팀','노랑팀'], RN={'-1':'빽도',1:'도',2:'개',3:'걸',4:'윷',5:'모'};
+const cv=$('cv'), ctx=cv.getContext('2d');
+const P=[]; // 말판 칸 좌표
+(function(){ const a=50,b=350,s=60; for(let i=0;i<=5;i++) P[i]=[b,b-i*s]; for(let i=6;i<=10;i++) P[i]=[b-(i-5)*s,a]; for(let i=11;i<=15;i++) P[i]=[a,a+(i-10)*s]; for(let i=16;i<=19;i++) P[i]=[a+(i-15)*s,b];
+  const c=200, q=(x,y,t)=>[x+(c-x)*t,y+(c-y)*t];
+  P[20]=q(b,a,1/3); P[21]=q(b,a,2/3); P[22]=[c,c]; P[23]=q(a,b,2/3); P[24]=q(a,b,1/3); P[25]=q(a,a,1/3); P[26]=q(a,a,2/3); P[27]=q(b,b,2/3); P[28]=q(b,b,1/3); })();
+const seq=(a,b)=>{ const r=[]; for(let i=a;i<=b;i++) r.push(i); return r; };
+function route(p){ if(p===-1) return [...seq(1,19),0]; if(p===0) return [];
+  if(p===5) return [20,21,22,23,24,...seq(15,19),0]; if(p===10) return [25,26,22,27,28,0]; if(p===22) return [27,28,0];
+  if(p===20) return [21,22,23,24,...seq(15,19),0]; if(p===21) return [22,23,24,...seq(15,19),0];
+  if(p===23) return [24,...seq(15,19),0]; if(p===24) return [...seq(15,19),0];
+  if(p===25) return [26,22,27,28,0]; if(p===26) return [22,27,28,0]; if(p===27) return [28,0]; if(p===28) return [0];
+  return [...seq(p+1,19),0]; }
+const BACK={0:19,15:14,20:5,21:20,22:21,23:22,24:23,25:10,26:25,27:22,28:27};
+function dest(p,n,prev){ if(n===-1){ if(p<0||p===99) return null; if(prev!=null&&prev>=0) return prev; return p in BACK?BACK[p]:p-1; }
+  const r=route(p); return n>r.length?99:r[n-1]; }
+function prevOf(p,n){ if(n===-1) return null; const r=route(p); if(n>r.length) return null; return n>=2?r[n-2]:(p===-1?0:p); }
+let S, forced=[];
+function newGame(){ const np=+$('np').value, nm=+$('nm').value; S={np,nm,pcs:[],turn:0,res:[],sel:0,canThrow:true,over:false,rank:[]};
+  for(let t=0;t<np;t++) for(let k=0;k<nm;k++) S.pcs.push({t,pos:-1,prev:null});
+  setMsg(TNM[0]+' 차례예요. 윷을 던져요!'); render(); }
+function setMsg(m){ $('msg').textContent=m; }
+function throwStick(){ let flats=[0,0,0,0].map(()=>Math.random()<0.5), v;
+  if(forced.length){ v=forced.shift(); flats={'-1':[1,0,0,0],1:[0,1,0,0],2:[0,1,1,0],3:[0,1,1,1],4:[1,1,1,1],5:[0,0,0,0]}[v].map(Boolean); }
+  else { const c=flats.filter(x=>x).length; v=c===0?5:c; if(c===1&&flats[0]&&$('bd').checked) v=-1; }
+  return {v,flats}; }
+function doThrow(){ if(S.over||!S.canThrow) return; const {v,flats}=throwStick();
+  const st=[...document.querySelectorAll('.stk')]; st.forEach((e,i)=>{ e.className='stk spin'+(flats[i]?' f':'')+(i===0&&$('bd').checked?' mk':''); setTimeout(()=>e.classList.remove('spin'),250); });
+  S.res.push(v); S.sel=S.res.length-1;
+  if(v===4||v===5){ S.canThrow=true; setMsg(RN[v]+'! 한 번 더 던져요'); } else { S.canThrow=false; S.sel=0; setMsg(RN[v]+'! 움직일 말을 골라요'); }
+  if(typeof gtag==='function'&&S.res.length===1) gtag('event','yut_throw');
+  prune(); render(); return v; }
+const team=()=>S.turn;
+function legal(n){ return S.pcs.some(p=>p.t===team()&&p.pos!==99&&dest(p.pos,n,p.prev)!==null); }
+function prune(){ if(S.over||S.canThrow) return; const before=S.res.length; S.res=S.res.filter(n=>legal(n));
+  if(S.res.length<before&&!S.res.length) setMsg('움직일 수 있는 말이 없어요. 차례를 넘겨요');
+  if(S.sel>=S.res.length) S.sel=0; if(!S.res.length&&before) setTimeout(nextTurn,900); }
+function nextTurn(){ if(S.over||S.res.length||S.canThrow) return; let t=S.turn; do{ t=(t+1)%S.np; }while(S.rank.includes(t)); S.turn=t; S.canThrow=true; S.sel=0;
+  setMsg(TNM[t]+' 차례예요. 윷을 던져요!'); render(); }
+function moveFrom(pos){ if(S.over||S.canThrow||!S.res.length) return false; const n=S.res[S.sel], t=team();
+  const group=pos===-1?[S.pcs.find(p=>p.t===t&&p.pos===-1)].filter(Boolean):S.pcs.filter(p=>p.t===t&&p.pos===pos);
+  if(!group.length) return false; const d=dest(pos,n,group[0].prev); if(d===null) return false;
+  const pv=prevOf(pos,n); let caught=0, msg='';
+  if(d===99){ group.forEach(p=>{ p.pos=99; p.prev=null; }); msg=(group.length>1?'말 '+group.length+'개가 한꺼번에':'말이')+' 났어요!'; }
+  else { S.pcs.forEach(p=>{ if(p.t!==t&&p.pos===d){ p.pos=-1; p.prev=null; caught++; } });
+    const stackBefore=S.pcs.filter(p=>p.t===t&&p.pos===d).length;
+    group.forEach(p=>{ p.pos=d; p.prev=pv; });
+    if(caught){ S.canThrow=true; msg='상대 말 '+caught+'개를 잡았어요! 한 번 더 던져요'; }
+    else if(stackBefore) msg='말을 업었어요! 이제 '+(stackBefore+group.length)+'개가 함께 움직여요';
+    else msg=RN[n]+'로 움직였어요'; }
+  S.res.splice(S.sel,1); S.sel=0;
+  if(S.pcs.filter(p=>p.t===t).every(p=>p.pos===99)){ S.rank.push(t); S.res=[]; S.canThrow=false;
+    if(S.rank.length>=S.np-1){ S.over=true; setMsg('🎉 '+TNM[S.rank[0]]+' 승리! 말을 모두 내보냈어요'); render();
+      if(typeof gtag==='function') gtag('event','yut_over',{teams:S.np}); return true; }
+    setMsg(TNM[t]+' '+S.rank.length+'등! 나머지 팀은 계속해요'); render(); setTimeout(nextTurn,900); return true; }
+  if(S.canThrow) setMsg(msg); else if(S.res.length) setMsg(msg+' · 남은 윷: '+S.res.map(x=>RN[x]).join(', ')); else setMsg(msg);
+  prune(); render(); if(!S.res.length&&!S.canThrow) setTimeout(nextTurn,700); return true; }
+function render(){ const t=S.turn;
+  $('stat').innerHTML=`<span style="color:${COL[t]}"><i class="tn" style="background:${COL[t]}"></i>${S.over?'게임 끝':TNM[t]+' 차례'}</span><span>${S.canThrow&&!S.over?'윷을 던질 차례':'말을 움직일 차례'}</span>`;
+  $('bigthrow').disabled=!S.canThrow||S.over;
+  $('res').innerHTML=S.res.map((n,i)=>`<button type="button" data-i="${i}" class="${i===S.sel?'on':''}">${RN[n]}</button>`).join('');
+  const n=S.res[S.sel]; $('enter').disabled=S.canThrow||S.over||n==null||n===-1||!S.pcs.some(p=>p.t===t&&p.pos===-1);
+  $('teams').innerHTML=[...Array(S.np).keys()].map(k=>{ const ps=S.pcs.filter(p=>p.t===k), w=ps.filter(p=>p.pos===-1).length, d=ps.filter(p=>p.pos===99).length;
+    const rk=S.rank.indexOf(k); return `<div class="tm${k===t&&!S.over?' cur':''}" style="color:${COL[k]}"><b>${TNM[k]}</b>${rk>=0?' · '+(rk+1)+'등':''}<br><span style="color:#444">대기 <span class="dots">${'<i style="background:'+COL[k]+'"></i>'.repeat(w)}</span><br>난 말 ${d}/${S.nm}</span></div>`; }).join('');
+  draw(); }
+function draw(){ ctx.fillStyle='#f7ecd9'; ctx.fillRect(0,0,400,400); ctx.strokeStyle='#b99668'; ctx.lineWidth=3;
+  ctx.strokeRect(50,50,300,300); ctx.beginPath(); ctx.moveTo(50,50); ctx.lineTo(350,350); ctx.moveTo(350,50); ctx.lineTo(50,350); ctx.stroke();
+  P.forEach((q,i)=>{ const big=[0,5,10,15,22].includes(i); ctx.beginPath(); ctx.arc(q[0],q[1],big?19:13,0,7); ctx.fillStyle=big?'#ead3ae':'#fffaf0'; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle='#a5814f'; ctx.stroke(); });
+  ctx.fillStyle='#8c5a2b'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('출발',350,385); ctx.fillText('(참먹이)',350,398);
+  const n=S.res[S.sel];
+  if(n!=null&&!S.canThrow&&!S.over){ const seen=new Set(); S.pcs.filter(p=>p.t===S.turn&&p.pos!==99).forEach(p=>{ if(p.pos===-1&&n===-1) return; const d=dest(p.pos,n,p.prev); if(d==null||seen.has(d)) return; seen.add(d);
+    if(d===99){ ctx.fillStyle=COL[S.turn]; ctx.font='bold 13px sans-serif'; ctx.fillText('여기서 남 →',290,385); return; }
+    const q=P[d]; ctx.setLineDash([4,3]); ctx.strokeStyle=COL[S.turn]; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(q[0],q[1],22,0,7); ctx.stroke(); ctx.setLineDash([]); }); }
+  const at={}; S.pcs.forEach(p=>{ if(p.pos>=0&&p.pos!==99){ (at[p.pos]=at[p.pos]||[]).push(p); } });
+  Object.entries(at).forEach(([pos,ps])=>{ const q=P[pos], c=COL[ps[0].t]; ctx.beginPath(); ctx.arc(q[0],q[1],15,0,7); ctx.fillStyle=c; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=ps[0].t===S.turn&&!S.over?'#222':'#fff'; ctx.stroke();
+    if(ps.length>1){ ctx.fillStyle='#fff'; ctx.font='bold 15px sans-serif'; ctx.fillText(ps.length,q[0],q[1]+5); } }); }
+cv.addEventListener('click',e=>{ const r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*400/r.width, y=(e.clientY-r.top)*400/r.height;
+  let best=-1, bd=30*30; P.forEach((q,i)=>{ const d=(q[0]-x)**2+(q[1]-y)**2; if(d<bd){ bd=d; best=i; } });
+  if(best<0) return; if(!S.pcs.some(p=>p.t===S.turn&&p.pos===best)){ if(!S.canThrow&&!S.over) setMsg('내 말이 있는 칸을 눌러요'); return; } moveFrom(best); });
+$('res').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.sel=+b.dataset.i; render(); });
+$('bigthrow').onclick=doThrow; $('enter').onclick=()=>moveFrom(-1);
+$('new').onclick=()=>{ if(!S.over&&S.pcs.some(p=>p.pos!==-1)&&!confirm('지금 게임을 끝내고 새로 할까요?')) return; newGame(); };
+$('np').onchange=newGame; $('nm').onchange=newGame;
+addEventListener('keydown',e=>{ if(e.key===' '&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT'){ e.preventDefault(); doThrow(); } });
+newGame();
+window.__yut={route,dest,state:()=>S,force:(...v)=>{ forced.push(...v); },doThrow,moveFrom,nextTurn};
+</script>
+
+</body>
+</html>

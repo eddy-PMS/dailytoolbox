@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>주식 수익률 계산기 — 수수료·증권거래세 뺀 손익, 목표가·손절가 계산</title>
+<meta name="description" content="주식 수익률 계산기에 매수가·매도가·수량만 넣으면 수수료와 증권거래세를 뺀 실제 손익과 수익률을 바로 알려 드려요. 본전이 되는 매도가, 목표 수익률 매도가, 손절가와 손실 뒤 원금 회복에 필요한 상승률도 함께 계산해요.">
+<meta name="keywords" content="주식 수익률 계산기, 수익률 계산기, 주식 손익 계산, 주식 수수료 계산, 증권거래세 계산, 목표가 계산, 손절가 계산, 본전 매도가">
+<link rel="canonical" href="https://dailyfreetoolbox.com/stock-return">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주식 수익률 계산기 — 수수료·증권거래세 뺀 손익, 목표가·손절가 계산">
+<meta property="og:description" content="주식 수익률 계산기에 매수가·매도가·수량만 넣으면 수수료와 증권거래세를 뺀 실제 손익과 수익률을 바로 알려 드려요. 본전이 되는 매도가, 목표 수익률 매도가, 손절가와 손실 뒤 원금 회복에 필요한 상승률도 함께 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/stock-return">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-stock-return.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "주식 수익률 계산기", "url": "https://dailyfreetoolbox.com/stock-return", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "주식 수익률 계산기에 매수가·매도가·수량만 넣으면 수수료와 증권거래세를 뺀 실제 손익과 수익률을 바로 알려 드려요. 본전이 되는 매도가, 목표 수익률 매도가, 손절가와 손실 뒤 원금 회복에 필요한 상승률도 함께 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c0392b; --accent-deep:#922b21; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.wrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+
+.big{font-size:30px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.up{color:#d63031}.dn{color:#1e6fd9}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "수수료는 얼마로 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "증권사·계좌 종류·이벤트마다 달라요. 내 증권사 앱의 수수료 안내에서 확인한 값을 넣어 주세요. 기본값 0.015%는 예시예요."}}, {"@type": "Question", "name": "여러 번 나눠 샀어요.", "acceptedAnswer": {"@type": "Answer", "text": "평단가 계산기로 평균 매수가와 총수량을 구한 뒤 이 계산기에 넣으면 돼요."}}, {"@type": "Question", "name": "해외 주식도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "가격과 수량은 같은 방식으로 계산돼요. 다만 환율과 해외 주식 양도소득세는 들어 있지 않으니 참고만 해 주세요."}}, {"@type": "Question", "name": "이 결과대로 사고팔아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 참고용 계산이고 투자 조언이 아니에요. 투자 판단은 본인 책임이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c0392b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>주식 수익률 계산기</nav>
+  <h1><img class="h1ic" src="/icons/stock-return.webp" width="32" height="32" alt="">주식 수익률 계산기 · 수수료·세금 뺀 실제 손익</h1>
+  <p class="sub">매수가·매도가(또는 지금 가격)·수량을 넣으세요. 수수료·세율은 내 증권사에 맞게 고칠 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="disc">참고용 계산이에요. 투자 권유나 조언이 아니고, 실제 수수료·세금은 증권사 체결 내역과 다를 수 있어요.</div>
+    <div class="row3">
+      <div class="field"><label for="bp">매수가 (1주, 원)</label><input id="bp" inputmode="decimal" value="50000"></div>
+      <div class="field"><label for="sp">매도가·지금 가격 (원)</label><input id="sp" inputmode="decimal" value="56000"></div>
+      <div class="field"><label for="qt">수량 (주)</label><input id="qt" inputmode="decimal" value="20"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="mk">시장</label><select id="mk"><option value="0.20">국내 코스피 (거래세 0.20%)</option><option value="0.20">국내 코스닥 (거래세 0.20%)</option><option value="0.10">국내 코넥스 (0.10%)</option><option value="0">세금 없이 (ETF·해외 등 직접)</option></select></div>
+      <div class="field"><label for="fb">매수 수수료 (%)</label><input id="fb" inputmode="decimal" value="0.015"></div>
+      <div class="field"><label for="fs">매도 수수료 (%)</label><input id="fs" inputmode="decimal" value="0.015"></div>
+      <div class="field"><label for="tx">매도 세금 (%)</label><input id="tx" inputmode="decimal" value="0.20"></div>
+    </div>
+    <div class="big" id="pl">-</div>
+    <div class="kv" id="out"></div>
+    <div class="msg" id="be"></div>
+  </div>
+  <div class="card">
+    <h2>목표가·손절가</h2>
+    <div class="row3">
+      <div class="field"><label for="tg">목표 수익률 (%)</label><input id="tg" inputmode="decimal" value="10"></div>
+      <div class="field"><label for="sl">손절 기준 (%)</label><input id="sl" inputmode="decimal" value="-5"></div>
+    </div>
+    <div class="kv" id="tgo"></div>
+    <p class="note">수수료와 세금까지 빼고 그 수익률이 되는 매도가예요.</p>
+  </div>
+  <div class="card">
+    <h2>가격별 손익표</h2>
+    <div style="overflow-x:auto"><table class="tb" id="ladder"></table></div>
+  </div>
+  <div class="card">
+    <h2>손실 뒤 원금 회복에 필요한 상승률</h2>
+    <div style="overflow-x:auto"><table class="tb" id="rec"></table></div>
+    <p class="note">-50%가 되면 다시 +100%가 올라야 원금이에요. 떨어진 만큼 오르는 것으로는 부족해요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/avgprice"><img class="sic" src="/icons/avgprice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평단가 계산기</span></a><a href="/avgdown"><img class="sic" src="/icons/avgdown.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물타기 계산기</span></a><a href="/dividend"><img class="sic" src="/icons/dividend.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배당금 계산기</span></a><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>주식 수익률 계산 방법</h2>
+<p>실제 수익률은 <b>(매도 금액 − 매도 수수료 − 세금) − (매수 금액 + 매수 수수료)</b>를 낸 돈(매수 금액 + 매수 수수료)으로 나눠서 구해요. 주가가 10% 올라도 수수료와 거래세를 빼면 손에 쥐는 수익률은 조금 낮아요. 계산기는 수수료·세금을 원 단위로 버림해서 계산하므로 증권사 체결 내역과 몇 원 차이가 날 수 있어요.</p>
+<h2>2026년 국내 주식 증권거래세</h2>
+<p>2026년 1월부터 코스피 주식은 증권거래세 0.05%에 농어촌특별세 0.15%가 붙어 매도 금액의 0.20%, 코스닥 주식은 0.20%를 내요(기획재정부 증권거래세법 시행령 개정, 국민참여입법센터 입법예고 자료·언론 보도 기준, 확인일 2026-12-25). 세금은 팔 때만 내고 살 때는 내지 않아요. 국내 상장 ETF 매도와 해외 주식은 거래세 방식이 달라서 ‘세금 없이’를 고르고 필요하면 직접 넣어 주세요. 해외 주식 양도소득세나 대주주 과세처럼 따로 신고하는 세금은 이 계산에 들어 있지 않아요.</p>
+<h2>본전 매도가와 손절가</h2>
+<p>본전 매도가는 수수료와 세금까지 빼고 손익이 0원이 되는 가격이에요. 목표 수익률과 손절 기준을 넣으면 그 수익률이 되는 매도가를 거꾸로 계산해 드려요. 여러 번 나눠 산 주식이라면 먼저 평단가 계산기로 평균 매수가를 구한 뒤 이 계산기에 넣으세요. 투자 판단은 본인 책임이고, 필요하면 증권사나 투자 전문가와 상담하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>수수료는 얼마로 넣어야 하나요?</summary><p>증권사·계좌 종류·이벤트마다 달라요. 내 증권사 앱의 수수료 안내에서 확인한 값을 넣어 주세요. 기본값 0.015%는 예시예요.</p></details><details><summary>여러 번 나눠 샀어요.</summary><p>평단가 계산기로 평균 매수가와 총수량을 구한 뒤 이 계산기에 넣으면 돼요.</p></details><details><summary>해외 주식도 되나요?</summary><p>가격과 수량은 같은 방식으로 계산돼요. 다만 환율과 해외 주식 양도소득세는 들어 있지 않으니 참고만 해 주세요.</p></details><details><summary>이 결과대로 사고팔아도 되나요?</summary><p>아니요. 참고용 계산이고 투자 조언이 아니에요. 투자 판단은 본인 책임이에요.</p></details></section>
+  <footer>증권거래세: 기획재정부 증권거래세법 시행령 개정(국민참여입법센터 입법예고), 확인일 2026-12-25. 참고용 계산이며 투자 조언이 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function n(id){ return parseFloat(String($(id).value).replace(/,/g,''))||0; }
+function calc(bp,sp,q,fb,fs,tx){ const buy=bp*q, bfee=Math.floor(buy*fb/100), sell=sp*q, sfee=Math.floor(sell*fs/100), tax=Math.floor(sell*tx/100);
+  const cost=buy+bfee, get=sell-sfee-tax, net=get-cost; return {buy,bfee,sell,sfee,tax,cost,get,net,rate:cost?net/cost*100:0}; }
+function priceFor(rate,bp,q,fb,fs,tx){ const cost=bp*q*(1+fb/100); return cost*(1+rate/100)/(q*(1-fs/100-tx/100)); }
+const sg=v=>(v>0?'+':'')+won(v);
+const pc=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+function run(){ const bp=n('bp'),sp=n('sp'),q=n('qt'),fb=n('fb'),fs=n('fs'),tx=n('tx'); if(!bp||!q){ $('pl').textContent='-'; return; }
+  const r=calc(bp,sp,q,fb,fs,tx); $('pl').className='big '+(r.net>0?'up':r.net<0?'dn':'');
+  $('pl').textContent=`${sg(r.net)}원 (${pc(r.rate)})`;
+  $('out').innerHTML=`<div><b>${won(r.buy)}</b><small>매수 금액</small></div><div><b>${won(r.sell)}</b><small>매도 금액</small></div><div><b>${won(r.bfee+r.sfee)}</b><small>수수료 합</small></div><div><b>${won(r.tax)}</b><small>세금</small></div><div><b>${pc(sp/bp*100-100)}</b><small>주가 변동률(비용 전)</small></div>`;
+  const be=priceFor(0,bp,q,fb,fs,tx); $('be').innerHTML=`본전 매도가: <b>${won(Math.ceil(be))}원</b> 이상 (수수료·세금 포함, 주가가 ${pc(be/bp*100-100)} 올라야 해요)`;
+  const tg=n('tg'),sl=n('sl'); const tp=priceFor(tg,bp,q,fb,fs,tx), lp=priceFor(sl,bp,q,fb,fs,tx);
+  $('tgo').innerHTML=`<div><b class="up">${won(Math.ceil(tp))}원</b><small>목표가 (${pc(tg)})</small></div><div><b class="dn">${won(Math.floor(lp))}원</b><small>손절가 (${pc(sl)})</small></div><div><b>${sg(Math.round(bp*q*(1+fb/100)*tg/100))}원</b><small>목표 도달 시 손익</small></div>`;
+  const steps=[-30,-20,-10,-5,0,5,10,20,30,50]; let rows=steps.map(s=>{ const p=bp*(1+s/100), x=calc(bp,p,q,fb,fs,tx); return `<tr><td>${s>0?'+':''}${s}%</td><td>${won(p)}</td><td class="${x.net>0?'up':x.net<0?'dn':''}">${sg(x.net)}</td><td>${pc(x.rate)}</td></tr>`; });
+  $('ladder').innerHTML='<tr><th>주가 변화</th><th>가격</th><th>손익(원)</th><th>실제 수익률</th></tr>'+rows.join('')+`<tr class="me"><td>지금 입력</td><td>${won(sp)}</td><td>${sg(r.net)}</td><td>${pc(r.rate)}</td></tr>`;
+  $('rec').innerHTML='<tr><th>손실률</th><th>회복에 필요한 상승률</th></tr>'+[-10,-20,-30,-40,-50,-60,-70,-80].map(l=>`<tr><td>${l}%</td><td>+${(1/(1+l/100)*100-100).toFixed(1)}%</td></tr>`).join('');
+  return r; }
+$('mk').onchange=()=>{ $('tx').value=$('mk').value==='0'?'0':$('mk').value; run(); };
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));
+run();
+window.__st={calc,priceFor,run};
+</script>
+
+</body>
+</html>

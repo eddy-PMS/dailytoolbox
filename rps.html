@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>가위바위보 게임 — 컴퓨터와 대결, 연승 기록, 여럿이 한 번에 정하기</title>
+<meta name="description" content="가위바위보 게임을 컴퓨터와 하고 연승 기록에 도전해 보세요. 여럿이 이름만 넣으면 가위바위보로 최종 승자나 꼴찌 한 명을 한 번에 정해 줘서 순서·벌칙 정하기에도 좋아요.">
+<meta name="keywords" content="가위바위보, 가위바위보 게임, 가위바위보 컴퓨터, 가위바위보 연승, 여러명 가위바위보, 벌칙 정하기, 순서 정하기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/rps">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가위바위보 게임 — 컴퓨터와 대결, 연승 기록, 여럿이 한 번에 정하기">
+<meta property="og:description" content="가위바위보 게임을 컴퓨터와 하고 연승 기록에 도전해 보세요. 여럿이 이름만 넣으면 가위바위보로 최종 승자나 꼴찌 한 명을 한 번에 정해 줘서 순서·벌칙 정하기에도 좋아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/rps">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-rps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "가위바위보", "url": "https://dailyfreetoolbox.com/rps", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "가위바위보 게임을 컴퓨터와 하고 연승 기록에 도전해 보세요. 여럿이 이름만 넣으면 가위바위보로 최종 승자나 꼴찌 한 명을 한 번에 정해 줘서 순서·벌칙 정하기에도 좋아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e0663d; --accent-deep:#b84d27; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}
+
+.tabs2{display:flex;gap:6px;margin-bottom:12px}
+.tabs2 button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:8px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tabs2 button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.arena{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0}
+.arena div{text-align:center;font-size:13px;color:var(--ink-soft)}
+.arena .hd{font-size:64px;line-height:1.1;display:block;min-width:80px}
+.arena .vs{font-weight:800;font-size:18px;color:#999}
+.hands{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.hands button{font-size:40px;width:92px;height:92px;border-radius:50%;border:2px solid #f1c7b6;background:#fff;cursor:pointer;line-height:1}
+.hands button span{display:block;font-size:13px;font-weight:700;color:#555;margin-top:2px}
+.hands button:active{transform:scale(.95)}
+.hands button:disabled{opacity:.5}
+.shake{animation:sh .12s 3 alternate}
+@keyframes sh{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.log{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;line-height:1.7;margin-top:10px}
+.log .rd{border-bottom:1px dashed #eee;padding:4px 0}
+.log .x{color:#aaa;text-decoration:line-through}
+.win1{font-size:22px;text-align:center;font-weight:800;margin:10px 0;color:var(--accent-deep)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "컴퓨터가 내 선택을 보고 내는 건 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 컴퓨터의 손은 브라우저의 무작위 수로 정해지고, 내 선택과 상관없이 셋 중 하나가 같은 확률로 나와요."}}, {"@type": "Question", "name": "가위바위보 잘하는 요령이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "사람끼리는 처음에 바위를 많이 내고, 진 사람은 다음에 손을 바꾸는 경향이 있다고 알려져 있어요. 하지만 컴퓨터는 무작위라 요령이 통하지 않아요."}}, {"@type": "Question", "name": "여럿이 할 때 몇 명까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "2명부터 20명까지 넣을 수 있어요. 사람이 많을수록 비기는 판이 많아져서 판 수가 늘어나요."}}, {"@type": "Question", "name": "기록은 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "승·무·패와 연승 기록은 이 기기 브라우저에만 저장돼요. 「전적 지우기」로 언제든 처음부터 할 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e0663d"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>가위바위보</nav>
+  <h1><img class="h1ic" src="/icons/rps.webp" width="32" height="32" alt="">가위바위보 · 컴퓨터 대결과 여럿이 정하기</h1>
+  <p class="sub">손 모양을 누르면 컴퓨터도 동시에 내요. 「여럿이 정하기」에선 이름만 넣으면 끝까지 대신 해 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs2"><button type="button" class="on" data-m="cpu">컴퓨터와 대결</button><button type="button" data-m="multi">여럿이 정하기</button></div>
+    <div id="mCpu">
+      <div class="row3"><div class="field"><label for="bo">판 수</label><select id="bo"><option value="0" selected>계속하기(연승 도전)</option><option value="3">3판 2선승</option><option value="5">5판 3선승</option></select></div></div>
+      <div class="arena"><div><span class="hd" id="me">❔</span>나</div><span class="vs">VS</span><div><span class="hd" id="cp">❔</span>컴퓨터</div></div>
+      <div class="msg" id="msg">아래에서 하나를 골라요</div>
+      <div class="hands"><button type="button" data-h="0">✌️<span>가위</span></button><button type="button" data-h="1">✊<span>바위</span></button><button type="button" data-h="2">✋<span>보</span></button></div>
+      <div class="gst" id="stat"></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="rst" type="button">전적 지우기</button></div>
+      <p class="note">컴퓨터는 내 선택을 보지 않고 같은 순간에 무작위로 골라요. 키보드 1·2·3(가위·바위·보)도 돼요.</p>
+    </div>
+    <div id="mMulti" class="hide">
+      <div class="field"><label for="names">참가자 이름 (한 줄에 한 명, 2~20명)</label><textarea id="names" rows="5">민수
+지영
+현우
+서연</textarea></div>
+      <div class="row3"><div class="field"><label for="goal">정할 것</label><select id="goal"><option value="win">끝까지 이긴 1명(승자)</option><option value="lose">끝까지 진 1명(벌칙·술래)</option></select></div>
+      <div class="field"><label for="spd2">보여 주기</label><select id="spd2"><option value="900">한 판씩 천천히</option><option value="0">결과 바로</option></select></div></div>
+      <div class="btn-row"><button class="btn" id="go" type="button">가위바위보 시작</button></div>
+      <div class="win1" id="w1"></div>
+      <div class="log hide" id="log"></div>
+      <p class="note">한 판에 가위·바위·보가 모두 나오거나 모두 같으면 비긴 판이라 다시 해요. 이긴 쪽(또는 진 쪽)만 남아 1명이 될 때까지 이어져요.</p>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a href="/water-sort"><img class="sic" src="/icons/water-sort.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>물 붓기 퍼즐</span></a><a href="/block-fill"><img class="sic" src="/icons/block-fill.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>블록 채우기</span></a><a href="/order"><img class="sic" src="/icons/order.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 순서 누르기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>가위바위보 규칙</h2>
+<p>가위는 보를 이기고, 보는 바위를 이기고, 바위는 가위를 이겨요. 같은 손을 내면 비겨요. 컴퓨터 대결에서는 손 모양을 누르는 순간 컴퓨터도 무작위로 하나를 골라 바로 결과를 보여 줘요. 컴퓨터는 내 선택을 미리 보지 않아서 셋 중 무엇을 내도 이길 확률은 같아요.</p>
+<h2>연승 기록과 판 수</h2>
+<p>「계속하기」로 두면 몇 번 연달아 이기는지 기록해요. 최고 연승과 전체 승률은 이 기기에 저장돼서 다음에 와도 이어져요. 내기처럼 승부를 내고 싶으면 「3판 2선승」이나 「5판 3선승」을 골라요. 먼저 정해진 판 수를 이긴 쪽이 경기에서 이겨요.</p>
+<h2>여럿이 가위바위보로 정하기</h2>
+<p>사람이 많으면 가위바위보가 잘 끝나지 않아요. 「여럿이 정하기」에 이름을 한 줄에 한 명씩 넣고 시작하면, 판마다 모두의 손을 대신 내고 이긴 사람만(또는 진 사람만) 남겨 1명이 될 때까지 이어 줘요. 판마다 누가 무엇을 냈는지 기록이 남아서 결과를 함께 볼 수 있어요. 순서 정하기, 벌칙 정하기, 청소 당번 뽑기에 써 보세요. 그냥 한 명을 바로 뽑고 싶다면 사다리타기나 룰렛도 좋아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>컴퓨터가 내 선택을 보고 내는 건 아닌가요?</summary><p>아니에요. 컴퓨터의 손은 브라우저의 무작위 수로 정해지고, 내 선택과 상관없이 셋 중 하나가 같은 확률로 나와요.</p></details><details><summary>가위바위보 잘하는 요령이 있나요?</summary><p>사람끼리는 처음에 바위를 많이 내고, 진 사람은 다음에 손을 바꾸는 경향이 있다고 알려져 있어요. 하지만 컴퓨터는 무작위라 요령이 통하지 않아요.</p></details><details><summary>여럿이 할 때 몇 명까지 되나요?</summary><p>2명부터 20명까지 넣을 수 있어요. 사람이 많을수록 비기는 판이 많아져서 판 수가 늘어나요.</p></details><details><summary>기록은 어디에 남나요?</summary><p>승·무·패와 연승 기록은 이 기기 브라우저에만 저장돼요. 「전적 지우기」로 언제든 처음부터 할 수 있어요.</p></details></section>
+  <footer>결과는 무작위예요. 기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const E=['✌️','✊','✋'], N=['가위','바위','보'];
+const judge=(a,b)=>a===b?0:((a-b+3)%3===1?1:-1); // 1 = a 승
+const rnd3=()=>{ const u=new Uint32Array(1); crypto.getRandomValues(u); return u[0]%3; };
+let st=JSON.parse(localStorage.getItem('rps-st')||'{"w":0,"d":0,"l":0,"cur":0,"best":0}'), match={w:0,l:0}, busy=false;
+function save(){ localStorage.setItem('rps-st',JSON.stringify(st)); }
+function stat(){ const tot=st.w+st.d+st.l, bo=+$('bo').value;
+  $('stat').innerHTML=`<span>${st.w}승 ${st.d}무 ${st.l}패</span><span>승률 ${tot?Math.round(st.w/tot*100):0}%</span><span>지금 ${st.cur}연승</span><span>최고 ${st.best}연승</span>`+(bo?`<span>이번 경기 ${match.w} : ${match.l}</span>`:''); }
+function play(h,c){ c=c==null?rnd3():c; const r=judge(h,c); $('me').textContent=E[h]; $('cp').textContent=E[c];
+  if(r>0){ st.w++; st.cur++; if(st.cur>st.best) st.best=st.cur; match.w++; } else if(r<0){ st.l++; st.cur=0; match.l++; } else st.d++;
+  let m=r>0?'이겼어요! 🎉':r<0?'졌어요 😢':'비겼어요';
+  if(r>0&&st.cur>=3) m+=` ${st.cur}연승 중!`;
+  const bo=+$('bo').value, need=Math.ceil(bo/2);
+  if(bo&&(match.w>=need||match.l>=need)){ m=(match.w>=need?'🏆 경기 승리! ':'경기 패배… ')+match.w+' : '+match.l+' (다음 판부터 새 경기)'; match={w:0,l:0,done:true}; }
+  $('msg').textContent=m; save(); stat(); if(typeof gtag==='function') gtag('event','rps_play'); return r; }
+function pick(h){ if(busy) return; busy=true; if(match.done) match={w:0,l:0};
+  const me=$('me'), cp=$('cp'); me.textContent='✊'; cp.textContent='✊'; me.classList.add('shake'); cp.classList.add('shake'); $('msg').textContent='가위, 바위, 보!';
+  setTimeout(()=>{ me.classList.remove('shake'); cp.classList.remove('shake'); play(h); busy=false; },380); }
+document.querySelectorAll('.hands button').forEach(b=>b.onclick=()=>pick(+b.dataset.h));
+addEventListener('keydown',e=>{ if(e.target.tagName==='TEXTAREA'||$('mCpu').classList.contains('hide')) return; const k={'1':0,'2':1,'3':2}[e.key]; if(k!=null) pick(k); });
+$('bo').onchange=()=>{ match={w:0,l:0}; stat(); };
+$('rst').onclick=()=>{ st={w:0,d:0,l:0,cur:0,best:0}; match={w:0,l:0}; save(); stat(); $('msg').textContent='전적을 지웠어요'; };
+document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));
+  $('mCpu').classList.toggle('hide',b.dataset.m!=='cpu'); $('mMulti').classList.toggle('hide',b.dataset.m!=='multi'); });
+// 여럿이 정하기
+function round(hands){ const s=new Set(hands); if(s.size!==2) return {draw:true};
+  const [a,b]=[...s], wh=judge(a,b)>0?a:b; return {draw:false,win:hands.map((h,i)=>h===wh?i:-1).filter(i=>i>=0),lose:hands.map((h,i)=>h!==wh?i:-1).filter(i=>i>=0)}; }
+function simulate(names,goal,rand){ rand=rand||rnd3; let alive=names.map((n,i)=>i); const rounds=[];
+  for(let guard=0;alive.length>1&&guard<500;guard++){ const hands=alive.map(()=>rand()); const r=round(hands);
+    rounds.push({who:alive.slice(),hands,draw:r.draw,keep:r.draw?alive.slice():(goal==='win'?r.win:r.lose).map(i=>alive[i])});
+    if(!r.draw) alive=rounds[rounds.length-1].keep; }
+  return {rounds,last:alive[0]}; }
+let timer=null;
+$('go').onclick=()=>{ clearTimeout(timer); const names=$('names').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20);
+  if(names.length<2){ $('w1').textContent='이름을 2명 이상 적어 주세요'; return; }
+  const goal=$('goal').value, res=simulate(names,goal), log=$('log'); log.innerHTML=''; log.classList.remove('hide'); $('w1').textContent='';
+  const sp=+$('spd2').value; let i=0;
+  const show=()=>{ const r=res.rounds[i]; const keep=new Set(r.keep);
+    const row=document.createElement('div'); row.className='rd';
+    row.innerHTML=`<b>${i+1}판</b> `+r.who.map((w,k)=>`<span class="${!r.draw&&!keep.has(w)?'x':''}">${names[w].replace(/[<>&]/g,'')} ${E[r.hands[k]]}</span>`).join(' · ')+(r.draw?' → <b>비김, 다시!</b>':'');
+    log.appendChild(row); log.scrollTop=log.scrollHeight; i++;
+    if(i<res.rounds.length) timer=setTimeout(show,sp); else $('w1').textContent=(goal==='win'?'🏆 최종 승자: ':'😱 걸린 사람: ')+names[res.last]; };
+  show();
+  if(typeof gtag==='function') gtag('event','rps_multi',{n:names.length}); };
+stat();
+window.__rps={judge,round,simulate,play,state:()=>({...st,match:{...match}})};
+</script>
+
+</body>
+</html>

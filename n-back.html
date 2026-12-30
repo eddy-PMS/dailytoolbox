@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>N-back 훈련 — 엔백 게임으로 작업 기억·집중력 훈련</title>
+<meta name="description" content="N-back 훈련(엔백 게임)은 지금 나온 칸이나 글자가 N번 전과 같은지 맞히는 작업 기억 훈련이에요. 1-back부터 4-back까지 고르고 위치·글자 모드로 맞힌 수와 정확도를 확인하세요.">
+<meta name="keywords" content="엔백, N-back, 엔백 훈련, 엔백 게임, 듀얼 엔백, 작업 기억, 작업 기억 훈련, 기억력 훈련, 두뇌 훈련">
+<link rel="canonical" href="https://dailyfreetoolbox.com/n-back">
+<meta property="og:type" content="website">
+<meta property="og:title" content="N-back 훈련 — 엔백 게임으로 작업 기억·집중력 훈련">
+<meta property="og:description" content="N-back 훈련(엔백 게임)은 지금 나온 칸이나 글자가 N번 전과 같은지 맞히는 작업 기억 훈련이에요. 1-back부터 4-back까지 고르고 위치·글자 모드로 맞힌 수와 정확도를 확인하세요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/n-back">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-n-back.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "N-back 훈련", "url": "https://dailyfreetoolbox.com/n-back", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "N-back 훈련(엔백 게임)은 지금 나온 칸이나 글자가 N번 전과 같은지 맞히는 작업 기억 훈련이에요. 1-back부터 4-back까지 고르고 위치·글자 모드로 맞힌 수와 정확도를 확인하세요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1971c2; --accent-deep:#14569a; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.nbg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px;aspect-ratio:1;margin:10px auto 0;background:#e7f0fb;padding:8px;border-radius:14px;box-sizing:border-box}
+.nbg div{background:#fff;border-radius:10px;transition:background .08s}
+.nbg div.on{background:var(--accent)}
+.nbl{width:100%;max-width:300px;height:160px;margin:10px auto 0;border-radius:14px;background:#e7f0fb;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:800;color:var(--accent-deep)}
+.nbhud{display:flex;justify-content:space-between;font-size:15px;margin-top:10px;flex-wrap:wrap;gap:6px}
+.nbsame{width:100%;max-width:300px;display:block;margin:12px auto 0;min-height:60px;font-size:20px}
+.nbsame.hit{background:#2f9e44;border-color:#2f9e44}.nbsame.bad{background:#e03131;border-color:#e03131}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "엔백 훈련을 하면 머리가 좋아지나요?", "acceptedAnswer": {"@type": "Answer", "text": "연습한 과제는 늘지만, 지능 전체가 좋아지는지는 연구마다 결과가 엇갈려요. 즐거운 집중 연습으로 생각하세요."}}, {"@type": "Question", "name": "몇 back이 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "처음엔 1~2-back부터 해 보세요. 정확도 85%를 넘기면 하나씩 올리면 돼요."}}, {"@type": "Question", "name": "같은 것이 몇 번 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 판에 약 30% 확률로 같은 것이 나와요. 판마다 조금씩 달라요."}}, {"@type": "Question", "name": "PC에서는 어떻게 누르나요?", "acceptedAnswer": {"@type": "Answer", "text": "스페이스바를 누르면 ‘같아요’를 누른 것과 같아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1971c2"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>N-back 훈련</nav>
+  <h1><img class="h1ic" src="/icons/n-back.webp" width="32" height="32" alt="">N-back 훈련 · 엔백 작업 기억 게임</h1>
+  <p class="sub">칸(또는 글자)이 하나씩 나와요. 지금 것이 N번 전과 같으면 ‘같아요’를 누르세요. PC는 스페이스바도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="grid2">
+      <div class="field"><label for="nbn">N (몇 번 전과 비교)</label><select id="nbn"><option value="1">1-back (바로 앞)</option><option value="2" selected>2-back</option><option value="3">3-back</option><option value="4">4-back</option></select></div>
+      <div class="field"><label for="nbm">무엇을 기억할까요</label><select id="nbm"><option value="pos" selected>칸 위치</option><option value="let">글자 (자음)</option></select></div>
+      <div class="field"><label for="nbsp">속도</label><select id="nbsp"><option value="3000">느리게 (3초)</option><option value="2500" selected>보통 (2.5초)</option><option value="2000">빠르게 (2초)</option></select></div>
+    </div>
+    <div id="nbpos" class="nbg"></div>
+    <div id="nblet" class="nbl hide"></div>
+    <div class="nbhud"><span id="nbk">0 / 0</span><span id="nbsc">맞힘 0 · 놓침 0 · 잘못 누름 0</span></div>
+    <button class="btn nbsame" id="nbsame" disabled>같아요</button>
+    <div class="btn-row" style="justify-content:center"><button class="btn-ghost" id="nbgo">시작</button></div>
+    <div class="big2" id="nbres"></div>
+    <p class="note" id="nbtip"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/digit-span"><img class="sic" src="/icons/digit-span.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 외우기</span></a><a href="/visual-memory"><img class="sic" src="/icons/visual-memory.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칸 기억하기</span></a><a href="/gonogo"><img class="sic" src="/icons/gonogo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>참기 게임 (Go/No-Go)</span></a><a href="/mot"><img class="sic" src="/icons/mot.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>점 추적 (MOT)</span></a><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>N-back 훈련은 어떻게 하나요</h2>
+<p>화면에 칸(또는 글자)이 2.5초마다 하나씩 나와요. 지금 나온 것이 <b>N번 전에 나온 것과 같으면</b> ‘같아요’를 누르고, 다르면 가만히 있으면 돼요. 1-back은 바로 앞과 비교하고, 2-back은 두 번 전과 비교해요. 예를 들어 2-back에서 ㄱ, ㄴ, ㄱ 순서로 나왔다면 세 번째 ㄱ에서 눌러야 해요. 한 판은 20개에 N개를 더한 길이예요.</p>
+<h2>작업 기억이란</h2>
+<p>작업 기억은 전화번호를 잠깐 외워 두었다가 누르는 것처럼, 정보를 머릿속에 붙잡아 두고 바로 쓰는 기억이에요. N-back은 계속 새 정보를 넣고 오래된 것은 버리며 비교해야 해서, 심리학 연구에서 작업 기억과 집중력을 재는 과제로 많이 써 왔어요. 위치와 소리 두 가지를 함께 하는 방식은 ‘듀얼 엔백’이라고 불러요.</p>
+<h2>점수 읽는 법과 요령</h2>
+<p>정확도는 같은 것을 맞힌 수와, 다른 것에서 잘 참은 수를 더해 계산해요. 85% 넘게 맞히면 N을 하나 올리고, 60%가 안 되면 하나 내려 연습하는 식으로 단계를 맞추면 좋아요. 머릿속으로 ‘하나 전, 둘 전’을 소리 없이 되뇌면 도움이 돼요. 이 게임은 재미있는 두뇌 운동이고, 지능이나 기억력 질환을 판단하는 검사는 아니에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>엔백 훈련을 하면 머리가 좋아지나요?</summary><p>연습한 과제는 늘지만, 지능 전체가 좋아지는지는 연구마다 결과가 엇갈려요. 즐거운 집중 연습으로 생각하세요.</p></details><details><summary>몇 back이 적당한가요?</summary><p>처음엔 1~2-back부터 해 보세요. 정확도 85%를 넘기면 하나씩 올리면 돼요.</p></details><details><summary>같은 것이 몇 번 나오나요?</summary><p>한 판에 약 30% 확률로 같은 것이 나와요. 판마다 조금씩 달라요.</p></details><details><summary>PC에서는 어떻게 누르나요?</summary><p>스페이스바를 누르면 ‘같아요’를 누른 것과 같아요.</p></details></section>
+  <footer>재미로 하는 두뇌 훈련 게임이며 의학·심리 검사가 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const LET='ㄱㄴㄷㄹㅁㅂㅅㅇ'.split('');
+for(let i=0;i<9;i++) $('nbpos').appendChild(document.createElement('div'));
+let G=null, speed=1, tmr=[];
+function gen(n,len,p){ const s=[]; for(let i=0;i<len;i++){ if(i>=n&&Math.random()<p) s.push(s[i-n]); else { let v; do{ v=Math.floor(Math.random()*8); }while(i>=n&&v===s[i-n]); s.push(v); } } return s; }
+function clear(){ tmr.forEach(clearTimeout); tmr=[]; }
+function stim(v){ if(G.mode==='pos'){ [...$('nbpos').children].forEach((d,i)=>d.classList.toggle('on',i===(v>=4?v+1:v))); } else $('nblet').textContent=LET[v]; }
+function blank(){ [...$('nbpos').children].forEach(d=>d.classList.remove('on')); $('nblet').textContent=''; }
+function hud(){ $('nbsc').textContent=`맞힘 ${G.hit} · 놓침 ${G.miss} · 잘못 누름 ${G.fa}`; }
+const isMatch=i=>i>=G.n&&G.seq[i]===G.seq[i-G.n];
+function judge(){ const m=isMatch(G.i); if(m&&G.pressed) G.hit++; else if(m) G.miss++; else if(G.pressed) G.fa++; else if(G.i>=G.n) G.cr++; hud(); }
+function step(){ if(!G) return; if(G.i>=0) judge(); G.i++; $('nbsame').classList.remove('hit','bad');
+  if(G.i>=G.seq.length) return end(); G.pressed=false; stim(G.seq[G.i]); $('nbk').textContent=`${G.i+1} / ${G.seq.length}`;
+  tmr.push(setTimeout(blank,Math.min(1000,G.iv*0.45)/speed)); tmr.push(setTimeout(step,G.iv/speed)); }
+function press(){ if(!G||G.i<0||G.pressed||G.i>=G.seq.length) return; G.pressed=true; $('nbsame').classList.add(isMatch(G.i)?'hit':'bad'); }
+function result(g){ const tot=g.seq.length-g.n; const acc=(g.hit+g.cr)/tot*100; const tgt=g.seq.filter((_,i)=>i>=g.n&&g.seq[i]===g.seq[i-g.n]).length; return {acc,tgt,tot}; }
+function end(){ clear(); const r=result(G); $('nbsame').disabled=true; blank();
+  $('nbres').textContent=`${G.n}-back 정확도 ${Math.round(r.acc)}% (같은 것 ${r.tgt}개 중 ${G.hit}개 맞힘)`;
+  $('nbtip').textContent=r.acc>=85&&G.n<4?`잘했어요! 다음엔 ${G.n+1}-back에 도전해 보세요.`:r.acc>=85?'4-back까지 해냈어요! 아주 잘했어요.':r.acc<60&&G.n>1?`조금 어려웠어요. ${G.n-1}-back으로 연습해 보세요.`:'같은 단계로 몇 번 더 연습해 보세요.';
+  window.__nbRes={...r,hit:G.hit,miss:G.miss,fa:G.fa,cr:G.cr}; if(typeof gtag==='function') gtag('event','n_back',{n:G.n,acc:Math.round(r.acc)});
+  G=null; $('nbgo').textContent='다시 하기'; $('nbgo').disabled=false; }
+function start(){ clear(); const n=+$('nbn').value, mode=$('nbm').value; G={n,mode,iv:+$('nbsp').value,seq:gen(n,20+n,0.3),i:-1,hit:0,miss:0,fa:0,cr:0,pressed:false};
+  $('nbpos').classList.toggle('hide',mode!=='pos'); $('nblet').classList.toggle('hide',mode==='pos'); $('nbres').textContent=''; $('nbtip').textContent=''; hud();
+  $('nbsame').disabled=false; $('nbgo').disabled=true; tmr.push(setTimeout(step,600/speed)); }
+$('nbgo').onclick=start; $('nbsame').addEventListener('pointerdown',e=>{ e.preventDefault(); press(); });
+$('nbm').onchange=()=>{ const p=$('nbm').value==='pos'; $('nbpos').classList.toggle('hide',!p); $('nblet').classList.toggle('hide',p); };
+document.addEventListener('keydown',e=>{ if(e.code==='Space'&&G){ e.preventDefault(); press(); } });
+window.__nb={gen,press,result,state:()=>G,setSpeed:k=>speed=k,start};
+</script>
+
+</body>
+</html>

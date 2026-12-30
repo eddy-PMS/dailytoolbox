@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>시간 감각 테스트 — 10초 맞추기 게임·타이머 안 보고 멈추기</title>
+<meta name="description" content="시간 감각 테스트로 화면을 보지 않고 정확히 10초에 멈춰 보세요. 5초·10초·30초·60초 맞추기를 고르면 오차를 0.01초까지 보여 주고 내 기록과 평균 오차를 저장해요.">
+<meta name="keywords" content="10초 맞추기, 10초 게임, 시간 감각 테스트, 10초 챌린지, 타이머 게임, 시간 맞추기 게임, 초시계 게임, 스톱워치 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/time-sense">
+<meta property="og:type" content="website">
+<meta property="og:title" content="시간 감각 테스트 — 10초 맞추기 게임·타이머 안 보고 멈추기">
+<meta property="og:description" content="시간 감각 테스트로 화면을 보지 않고 정확히 10초에 멈춰 보세요. 5초·10초·30초·60초 맞추기를 고르면 오차를 0.01초까지 보여 주고 내 기록과 평균 오차를 저장해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/time-sense">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-time-sense.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "시간 감각 테스트", "url": "https://dailyfreetoolbox.com/time-sense", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "시간 감각 테스트로 화면을 보지 않고 정확히 10초에 멈춰 보세요. 5초·10초·30초·60초 맞추기를 고르면 오차를 0.01초까지 보여 주고 내 기록과 평균 오차를 저장해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#f08c00; --accent-deep:#c26f00; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.tsbtn{display:block;width:100%;min-height:170px;border:none;border-radius:20px;background:var(--accent);color:#fff;font-size:26px;font-weight:800;cursor:pointer;font-family:inherit;touch-action:manipulation;user-select:none}
+.tsbtn.run{background:#343a40}
+.tsbtn small{display:block;font-size:15px;font-weight:400;margin-top:6px;opacity:.85}
+.tsbig{font-size:48px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin-top:12px;min-height:58px}
+.tsdiff{text-align:center;font-size:18px;min-height:26px}
+.hist{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.hist li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f1f4;font-variant-numeric:tabular-nums}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "10초 맞추기 잘하면 몇 초 차이인가요?", "acceptedAnswer": {"@type": "Answer", "text": "0.2초 안이면 아주 정확한 편이에요. 0.05초 안이면 완벽으로 표시돼요."}}, {"@type": "Question", "name": "기기에 따라 기록이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "누른 순간을 브라우저가 재기 때문에 아주 작은 차이(수십 ms 안팎)는 기기마다 생길 수 있어요."}}, {"@type": "Question", "name": "기록은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "초 길이별로 최근 50번이 이 기기 브라우저에만 저장돼요."}}, {"@type": "Question", "name": "PC에서는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "스페이스바로 시작하고 다시 스페이스바로 멈추면 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#f08c00"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>시간 감각 테스트</nav>
+  <h1><img class="h1ic" src="/icons/time-sense.webp" width="32" height="32" alt="">시간 감각 테스트 · 10초 맞추기 게임</h1>
+  <p class="sub">시작을 누르고 속으로 세다가 10초라고 느낄 때 다시 누르세요. 시간은 가려져요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="chipset" id="tstg"></div>
+    <div class="row" style="margin-bottom:10px"><label><input type="checkbox" id="tspeek"> 처음 3초는 숫자 보여 주기 (쉬움)</label></div>
+    <button class="tsbtn" id="tsb" type="button">시작<small>누르는 순간부터 재요</small></button>
+    <div class="tsbig" id="tsbig">&nbsp;</div>
+    <div class="tsdiff" id="tsdiff">&nbsp;</div>
+    <div class="kv"><div><b id="tsbest">-</b><small>가장 가까웠던 기록</small></div><div><b id="tsavg">-</b><small>최근 10번 평균 오차</small></div><div><b id="tsn">0번</b><small>한 횟수</small></div></div>
+    <ul class="hist" id="tsh"></ul>
+    <p class="note">PC는 스페이스바로도 시작·멈춤할 수 있어요. 기록은 이 기기에만 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a href="/gonogo"><img class="sic" src="/icons/gonogo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>참기 게임 (Go/No-Go)</span></a><a href="/aim-test"><img class="sic" src="/icons/aim-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>에임 테스트</span></a><a href="/digit-span"><img class="sic" src="/icons/digit-span.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>숫자 외우기</span></a><a href="/periph"><img class="sic" src="/icons/periph.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주변시 숫자 읽기</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>10초 맞추기, 이렇게 해요</h2>
+<p>시작 버튼을 누르면 보이지 않는 초시계가 돌아가요. 속으로 ‘하나, 둘…’ 세다가 정확히 10초라고 느낄 때 다시 누르면, 실제로 몇 초였는지와 오차를 0.01초까지 보여 줘요. 5초·30초·60초로 바꿔 더 어렵게 할 수 있고, 처음 3초만 숫자를 보여 주는 쉬운 방법도 있어요. 친구와 번갈아 하며 누가 더 가까운지 겨뤄 보세요.</p>
+<h2>시간 감각은 왜 사람마다 다를까요</h2>
+<p>머릿속으로 시간을 어림할 때는 주의와 기분의 영향을 많이 받아요. 긴장하거나 신나면 일찍 누르기 쉽고, 지루하면 늦게 누르기 쉬워요. 시간이 길어질수록 오차도 커지는 게 보통이에요. 그래서 10초보다 60초 맞추기가 훨씬 어려워요.</p>
+<h2>더 정확하게 맞추는 요령</h2>
+<p>‘천-하나, 천-둘’처럼 한 번 세는 길이를 일정하게 만들거나, 발을 가볍게 굴러 박자를 맞추면 오차가 줄어요. 여러 번 해서 내가 보통 이르게 누르는지 늦게 누르는지 알아 두면, 다음엔 그만큼 고쳐 누를 수 있어요. 기록 칸에는 가장 가까웠던 기록과 최근 10번의 평균 오차가 나와요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>10초 맞추기 잘하면 몇 초 차이인가요?</summary><p>0.2초 안이면 아주 정확한 편이에요. 0.05초 안이면 완벽으로 표시돼요.</p></details><details><summary>기기에 따라 기록이 달라지나요?</summary><p>누른 순간을 브라우저가 재기 때문에 아주 작은 차이(수십 ms 안팎)는 기기마다 생길 수 있어요.</p></details><details><summary>기록은 저장되나요?</summary><p>초 길이별로 최근 50번이 이 기기 브라우저에만 저장돼요.</p></details><details><summary>PC에서는 어떻게 하나요?</summary><p>스페이스바로 시작하고 다시 스페이스바로 멈추면 돼요.</p></details></section>
+  <footer>재미로 하는 시간 감각 게임이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+
+const TG=[5,10,30,60]; let target=10, T=null, peekT=null;
+let hist={}; try{ hist=JSON.parse(localStorage.getItem('time_sense')||'{}')||{}; }catch(e){ hist={}; }
+function chips(){ const w=$('tstg'); w.innerHTML=''; TG.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.textContent=s+'초 맞추기'; b.className=s===target?'on':''; b.onclick=()=>{ if(T) return; target=s; chips(); stats(); }; w.appendChild(b); }); }
+function judge(ms,tg){ const d=ms/1000-tg; const a=Math.abs(d); const g=a<=0.05?'완벽해요! 🎯':a<=0.2?'아주 정확해요 👏':a<=0.5?'잘했어요 👍':a<=1?'조금 아쉬워요':a<=tg*0.2?'감이 흔들렸어요':'다시 해 볼까요? 😅'; return {d,a,g}; }
+function stats(){ const h=hist[target]||[]; $('tsn').textContent=h.length+'번';
+  if(!h.length){ $('tsbest').textContent='-'; $('tsavg').textContent='-'; $('tsh').innerHTML=''; return; }
+  const best=h.reduce((p,x)=>Math.abs(x-target*1000)<Math.abs(p-target*1000)?x:p); $('tsbest').textContent=(best/1000).toFixed(2)+'초';
+  const r=h.slice(-10); $('tsavg').textContent='±'+(r.reduce((s,x)=>s+Math.abs(x/1000-target),0)/r.length).toFixed(2)+'초';
+  $('tsh').innerHTML=h.slice(-5).reverse().map(x=>{ const j=judge(x,target); return `<li><span>${(x/1000).toFixed(2)}초</span><span>${j.d>=0?'+':''}${j.d.toFixed(2)}초</span></li>`; }).join(''); }
+function press(){ const b=$('tsb');
+  if(!T){ T={t0:performance.now()}; b.classList.add('run'); b.innerHTML=`${target}초라고 느끼면 누르세요<small>속으로 세어 보세요</small>`; $('tsdiff').innerHTML='&nbsp;';
+    if($('tspeek').checked){ const upd=()=>{ if(!T) return; const s=(performance.now()-T.t0)/1000; if(s<3){ $('tsbig').textContent=s.toFixed(1)+'초'; peekT=requestAnimationFrame(upd); } else $('tsbig').textContent='? 초'; }; upd(); } else $('tsbig').textContent='? 초';
+    return; }
+  const ms=performance.now()-T.t0; T=null; cancelAnimationFrame(peekT); finish(ms); }
+function finish(ms){ const b=$('tsb'); b.classList.remove('run'); b.innerHTML='다시 하기<small>누르는 순간부터 재요</small>'; const j=judge(ms,target);
+  $('tsbig').textContent=(ms/1000).toFixed(2)+'초'; $('tsdiff').textContent=`${j.d>=0?'+':''}${j.d.toFixed(2)}초 · ${j.g}`;
+  (hist[target]=hist[target]||[]).push(Math.round(ms)); hist[target]=hist[target].slice(-50); try{localStorage.setItem('time_sense',JSON.stringify(hist));}catch(e){} stats();
+  window.__tsLast={ms,...j}; if(typeof gtag==='function') gtag('event','time_sense',{target,err:Math.round(j.a*1000)}); }
+$('tsb').addEventListener('pointerdown',e=>{ e.preventDefault(); press(); });
+document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.repeat&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); press(); } });
+chips(); stats();
+window.__ts={press,judge,finish,setTarget:s=>{ target=s; chips(); stats(); },hist:()=>hist,running:()=>!!T};
+</script>
+
+</body>
+</html>

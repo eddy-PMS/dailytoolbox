@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>공부 계획표 만들기 — 시험일까지 과목별 하루 분량 자동 배분, 달력 인쇄</title>
+<meta name="description" content="공부 계획표 만들기에 시험일과 과목별 분량(쪽·강·단원)을 넣으면 쉬는 요일과 복습 기간을 빼고 하루 공부 분량을 자동으로 나눠 달력으로 보여 드려요. 다 한 날은 체크해 두고, 계획표는 인쇄하거나 PDF로 저장할 수 있어요.">
+<meta name="keywords" content="공부 계획표, 공부계획표 만들기, 시험 공부 계획표, 공부 계획 짜기, 하루 공부량, 시험 계획표, 공부 플래너, 공부 달력">
+<link rel="canonical" href="https://dailyfreetoolbox.com/study-plan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공부 계획표 만들기 — 시험일까지 과목별 하루 분량 자동 배분, 달력 인쇄">
+<meta property="og:description" content="공부 계획표 만들기에 시험일과 과목별 분량(쪽·강·단원)을 넣으면 쉬는 요일과 복습 기간을 빼고 하루 공부 분량을 자동으로 나눠 달력으로 보여 드려요. 다 한 날은 체크해 두고, 계획표는 인쇄하거나 PDF로 저장할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/study-plan">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-study-plan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "공부 계획표 만들기", "url": "https://dailyfreetoolbox.com/study-plan", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "공부 계획표 만들기에 시험일과 과목별 분량(쪽·강·단원)을 넣으면 쉬는 요일과 복습 기간을 빼고 하루 공부 분량을 자동으로 나눠 달력으로 보여 드려요. 다 한 날은 체크해 두고, 계획표는 인쇄하거나 PDF로 저장할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0984e3; --accent-deep:#0866b0; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.wrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+
+.sj{display:grid;grid-template-columns:1fr 80px 80px 80px 28px;gap:4px;margin-bottom:4px;align-items:center}
+.sj input,.sj select{min-width:0;padding:7px 5px;font-size:14px}
+.sj .del{border:0;background:none;color:#c0392b;font-size:18px;cursor:pointer}
+.sj.hd{font-size:12px;color:var(--ink-soft)}
+@media(max-width:520px){.sj{grid-template-columns:1fr 1fr 1fr 28px}.sj .nm{grid-column:1/-1}.sj.hd{display:none}}
+.wd{display:flex;gap:4px;flex-wrap:wrap}.wd label{display:flex;gap:3px;align-items:center;font-size:14px;border:1px solid #d8dde6;border-radius:8px;padding:4px 8px}
+.mon h3{margin:12px 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:#fff}
+.cal>div{border:1px solid #e3e7ee;min-height:60px;padding:2px 3px;font-size:11px;line-height:1.35;overflow-wrap:anywhere;border-radius:4px}
+.cal .hd{min-height:0;text-align:center;font-weight:700;border:0}
+.cal .dn{font-weight:700;font-size:12px}
+.cal .off{background:#f6f7f9;color:#aaa}.cal .rv{background:#fff6e0}.cal .ex{background:#ffe1dd;font-weight:700;color:#c0392b}
+.cal .tk{display:block}.cal .tk.done{text-decoration:line-through;color:#aaa}
+.cal .sun{color:#d63031}.cal .sat{color:#1e6fd9}
+.dl{margin-top:8px}.dl div{padding:6px 0;border-bottom:1px solid #eef0f4;font-size:14px}
+.dl label{display:inline-flex;gap:4px;align-items:center;margin-right:10px}
+@media print{.cal>div{min-height:22mm;font-size:9pt}.mon{page-break-inside:avoid}}
+
+@media print{
+  body *{visibility:hidden} #pv,#pv *{visibility:visible}
+  #pv{position:absolute;left:0;top:0;width:100%;margin:0;overflow:visible}
+  .ad-slot,#site-nav{display:none!important}
+  @page{size:A4;margin:10mm}
+}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계획이 밀렸어요.", "acceptedAnswer": {"@type": "Answer", "text": "시작일을 오늘로, 과목의 시작 칸을 이어서 할 쪽으로 바꾸면 남은 날에 다시 나눠 드려요."}}, {"@type": "Question", "name": "시험일 당일도 공부 날로 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 시험일 하루 전까지만 나누고, 시험일은 달력에 ‘시험’으로 표시돼요."}}, {"@type": "Question", "name": "과목마다 쉬는 요일을 다르게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 모든 과목에 같은 쉬는 요일을 적용해요."}}, {"@type": "Question", "name": "적은 내용은 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "과목과 체크한 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0984e3"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>공부 계획표 만들기</nav>
+  <h1><img class="h1ic" src="/icons/study-plan.webp" width="32" height="32" alt="">공부 계획표 만들기 · 시험까지 하루 분량 나누기</h1>
+  <p class="sub">시험일과 과목별 분량을 넣으세요. 하루에 할 만큼씩 달력에 나눠 드려요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="sd">시작일</label><input type="date" id="sd"></div>
+      <div class="field"><label for="ed">시험일</label><input type="date" id="ed"></div>
+      <div class="field"><label for="rv">시험 전 복습 날 수</label><input type="number" id="rv" min="0" max="30" value="2"></div>
+    </div>
+    <div class="field"><label>쉬는 요일</label><div class="wd" id="wd"></div></div>
+    <div class="sj hd"><span>과목·교재</span><span>시작</span><span>끝</span><span>단위</span><span></span></div>
+    <div id="sjs"></div>
+    <div class="btn-row"><button class="btn-ghost" id="add">+ 과목 추가</button><button class="btn" id="pr">🖨️ 인쇄·PDF</button></div>
+    <div class="kv" id="sum"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div id="pv"></div>
+  <div class="card"><h2>오늘부터 할 일</h2><div class="dl" id="dl"></div><p class="note">체크한 내용은 이 기기에만 저장돼요. 달력에도 줄이 그어져요.</p></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/timetable"><img class="sic" src="/icons/timetable.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>시간표 만들기</span></a><a href="/pomodoro"><img class="sic" src="/icons/pomodoro.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>뽀모도로 타이머</span></a><a href="/flashcard"><img class="sic" src="/icons/flashcard.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>낱말 카드 만들기</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a href="/ipa"><img class="sic" src="/icons/ipa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>IPA 발음 변환</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>공부 계획표, 거꾸로 나누면 쉬워요</h2>
+<p>시험까지 남은 날에서 쉬는 날과 복습할 날을 먼저 빼고, 남은 날에 분량을 똑같이 나누면 하루에 할 양이 정해져요. 이 도구는 과목마다 ‘1~120쪽’, ‘1~15강’처럼 범위를 넣으면 날마다 몇 쪽부터 몇 쪽까지 할지 달력에 적어 드려요. 분량이 날 수보다 적으면 며칠에 한 번씩 나눠 넣어요.</p>
+<h2>복습 날과 쉬는 날 정하기</h2>
+<p>시험 직전 1~3일은 새 진도를 나가지 말고 틀린 문제와 요약 노트를 다시 보는 날로 남겨 두면 좋아요. 학원 가는 요일이나 쉬는 요일을 체크하면 그날은 계획에서 빠져요. 계획이 밀리면 시작일을 오늘로 바꾸고 남은 범위만 다시 넣어 새로 나누세요.</p>
+<h2>시간표와 무엇이 다른가요?</h2>
+<p>시간표 만들기는 요일마다 같은 시간에 반복되는 수업·일정을 적는 표예요. 공부 계획표는 시험일이라는 끝이 있고, 그때까지 정해진 분량을 날짜별로 나누는 표예요. 하루 공부는 뽀모도로 타이머로 25분씩 끊어 하면 집중하기 쉬워요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>계획이 밀렸어요.</summary><p>시작일을 오늘로, 과목의 시작 칸을 이어서 할 쪽으로 바꾸면 남은 날에 다시 나눠 드려요.</p></details><details><summary>시험일 당일도 공부 날로 들어가나요?</summary><p>아니요. 시험일 하루 전까지만 나누고, 시험일은 달력에 ‘시험’으로 표시돼요.</p></details><details><summary>과목마다 쉬는 요일을 다르게 할 수 있나요?</summary><p>지금은 모든 과목에 같은 쉬는 요일을 적용해요.</p></details><details><summary>적은 내용은 저장되나요?</summary><p>과목과 체크한 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요.</p></details></section>
+  <footer>분량은 남은 공부 날에 똑같이 나눈 값이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const KEY='studyplan-v1', WK='일월화수목금토';
+function addDays(s,n){ const [y,m,d]=s.split('-').map(Number); const t=new Date(Date.UTC(y,m-1,d+n)); return t.toISOString().slice(0,10); }
+function dow(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d).getDay(); }
+let S=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!S){ const t=today(); S={sd:t,ed:addDays(t,20),rv:'2',off:[0],subs:[{n:'수학 문제집',a:'1',b:'120',u:'쪽'},{n:'영어 인강',a:'1',b:'15',u:'강'},{n:'국어 교과서',a:'1',b:'6',u:'단원'}],done:{}}; }
+function plan(sd,ed,subs,off,rv){ const days=[]; for(let d=sd;d<ed&&days.length<400;d=addDays(d,1)) days.push({d,off:off.includes(dow(d)),tasks:[],rv:false});
+  const st=days.filter(x=>!x.off); const R=Math.min(rv,Math.max(0,st.length-1)); st.slice(st.length-R).forEach(x=>x.rv=true); const work=st.slice(0,st.length-R);
+  subs.forEach((s,si)=>{ const a=parseInt(s.a)||1, b=parseInt(s.b)||0; const T=b-a+1; if(T<=0||!work.length) return; const D=work.length;
+    for(let i=0;i<D;i++){ const f=Math.floor(T*i/D), t=Math.floor(T*(i+1)/D); if(t>f) work[i].tasks.push({si,n:s.n,from:a+f,to:a+t-1,u:s.u}); } });
+  return {days,study:work.length,review:R}; }
+function tkText(t){ return `${t.n} ${t.from===t.to?t.from:t.from+'~'+t.to}${t.u}`; }
+function render(){ localStorage.setItem(KEY,JSON.stringify(S)); if(!S.sd||!S.ed||S.ed<=S.sd){ $('msg').textContent='시험일을 시작일보다 뒤로 정해 주세요.'; $('pv').innerHTML=''; return; }
+  const p=plan(S.sd,S.ed,S.subs,S.off,+S.rv||0);
+  $('sum').innerHTML=`<div><b>${p.days.length}일</b><small>시험까지</small></div><div><b>${p.study}일</b><small>나눠 공부하는 날</small></div><div><b>${p.review}일</b><small>복습 날</small></div>`+S.subs.filter(s=>parseInt(s.b)>=parseInt(s.a)).map(s=>{ const T=parseInt(s.b)-(parseInt(s.a)||1)+1; return `<div><b>${p.study?(T/p.study).toFixed(1):'-'}${esc(s.u)}</b><small>${esc(s.n)} 하루</small></div>`; }).join('');
+  $('msg').textContent=p.study?'':'공부할 날이 없어요. 쉬는 요일이나 복습 날 수를 줄여 주세요.';
+  const map={}; p.days.forEach(x=>map[x.d]=x); const months=[]; let cur=S.sd.slice(0,7); while(cur<=S.ed.slice(0,7)&&months.length<14){ months.push(cur); const [y,m]=cur.split('-').map(Number); cur=m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,'0')}`; }
+  $('pv').innerHTML=months.map(ym=>{ const [y,m]=ym.split('-').map(Number), n=new Date(y,m,0).getDate(), f=new Date(y,m-1,1).getDay();
+    let h=`<div class="mon card"><h3>${y}년 ${m}월 공부 계획</h3><div class="cal">`+[...WK].map((w,k)=>`<div class="hd ${k===0?'sun':k===6?'sat':''}">${w}</div>`).join('')+'<div style="border:0"></div>'.repeat(f);
+    for(let d=1;d<=n;d++){ const ds=`${ym}-${String(d).padStart(2,'0')}`, x=map[ds], w=(f+d-1)%7; let cls='', body='';
+      if(ds===S.ed){ cls='ex'; body='시험'; } else if(x){ if(x.off){ cls='off'; body='쉼'; } else if(x.rv){ cls='rv'; body='복습'; } else body=x.tasks.map(t=>`<span class="tk${S.done[ds+'|'+t.si]?' done':''}">${esc(tkText(t))}</span>`).join(''); } else cls='off';
+      h+=`<div class="${cls}"><span class="dn ${w===0?'sun':w===6?'sat':''}">${d}</span> ${body}</div>`; }
+    return h+'</div></div>'; }).join('');
+  const t=today(); $('dl').innerHTML=p.days.filter(x=>x.d>=t&&!x.off).slice(0,7).map(x=>`<div><b>${+x.d.slice(5,7)}/${+x.d.slice(8)} (${WK[dow(x.d)]})</b> `+(x.rv?'복습':x.tasks.map(k=>`<label><input type="checkbox" data-k="${x.d}|${k.si}" ${S.done[x.d+'|'+k.si]?'checked':''}>${esc(tkText(k))}</label>`).join(''))+'</div>').join('')||'<p class="note">시작일이 오늘 이후면 여기에 일주일 치 할 일이 보여요.</p>';
+  return p; }
+function drawSubs(){ $('sjs').innerHTML=S.subs.map((s,i)=>`<div class="sj" data-i="${i}"><input class="nm" data-f="n" value="${esc(s.n)}" placeholder="과목·교재" aria-label="과목"><input data-f="a" inputmode="numeric" value="${esc(s.a)}" aria-label="시작"><input data-f="b" inputmode="numeric" value="${esc(s.b)}" placeholder="끝" aria-label="끝"><select data-f="u" aria-label="단위">${['쪽','강','단원','문제','장','회'].map(u=>`<option${u===s.u?' selected':''}>${u}</option>`).join('')}</select><button class="del" aria-label="지우기">×</button></div>`).join(''); render(); }
+$('wd').innerHTML=[...WK].map((w,k)=>`<label><input type="checkbox" value="${k}" ${S.off.includes(k)?'checked':''}>${w}</label>`).join('');
+$('wd').onchange=()=>{ S.off=[...$('wd').querySelectorAll('input:checked')].map(x=>+x.value); render(); };
+['sd','ed','rv'].forEach(id=>{ $(id).value=S[id]; $(id).addEventListener('input',()=>{ S[id]=$(id).value; render(); }); });
+const upd=e=>{ const r=e.target.closest('.sj'); if(!r) return; S.subs[+r.dataset.i][e.target.dataset.f]=e.target.value; render(); };
+$('sjs').addEventListener('input',upd); $('sjs').addEventListener('change',upd);
+$('sjs').addEventListener('click',e=>{ if(!e.target.classList.contains('del')) return; S.subs.splice(+e.target.closest('.sj').dataset.i,1); drawSubs(); });
+$('add').onclick=()=>{ S.subs.push({n:'',a:'1',b:'',u:'쪽'}); drawSubs(); };
+$('dl').addEventListener('change',e=>{ const k=e.target.dataset.k; if(!k) return; if(e.target.checked) S.done[k]=1; else delete S.done[k]; render(); });
+$('pr').onclick=()=>{ if(typeof gtag==='function') gtag('event','studyplan_print'); window.print(); };
+drawSubs();
+window.__stp={plan,render};
+</script>
+
+</body>
+</html>

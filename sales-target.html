@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>매출 목표 계산기 — 월 매출 목표를 하루 목표·필요 손님 수로 나누기, 달성률</title>
+<meta name="description" content="매출 목표 나누기: 월 매출 목표와 쉬는 요일, 객단가를 넣으면 영업일을 세어 하루 매출 목표와 하루에 필요한 손님 수를 계산해요. 지금까지 매출을 넣으면 달성률과 남은 날 하루 목표도 다시 잡아 드려요.">
+<meta name="keywords" content="매출 목표, 매출목표 계산, 하루 매출 목표, 일 매출 목표, 객단가 계산, 필요 손님 수, 매출 달성률, 월 매출 목표 나누기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/sales-target">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매출 목표 계산기 — 월 매출 목표를 하루 목표·필요 손님 수로 나누기, 달성률">
+<meta property="og:description" content="매출 목표 나누기: 월 매출 목표와 쉬는 요일, 객단가를 넣으면 영업일을 세어 하루 매출 목표와 하루에 필요한 손님 수를 계산해요. 지금까지 매출을 넣으면 달성률과 남은 날 하루 목표도 다시 잡아 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/sales-target">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-sales-target.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "매출 목표 나누기", "url": "https://dailyfreetoolbox.com/sales-target", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "매출 목표 나누기: 월 매출 목표와 쉬는 요일, 객단가를 넣으면 영업일을 세어 하루 매출 목표와 하루에 필요한 손님 수를 계산해요. 지금까지 매출을 넣으면 달성률과 남은 날 하루 목표도 다시 잡아 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#b7791f; --accent-deep:#8a5a12; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}
+
+.dw{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.dw label{display:flex;align-items:center;gap:3px;border:1px solid #d8dde6;border-radius:16px;padding:5px 9px;font-size:14px;cursor:pointer}
+.pg{height:12px;background:#eef0f4;border-radius:6px;overflow:hidden;margin:8px 0}
+.pg i{display:block;height:100%;background:var(--accent)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "영업일 수를 직접 바꾸고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "영업일 칸에 숫자를 넣으면 그 값으로 계산해요. 달이나 쉬는 요일을 다시 바꾸면 자동으로 세는 값으로 돌아가요."}}, {"@type": "Question", "name": "객단가는 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "일정 기간 매출을 그동안의 결제 건수(또는 손님 수)로 나누면 돼요. 예를 들어 한 주 매출 700만 원, 결제 500건이면 객단가는 1만 4천 원이에요."}}, {"@type": "Question", "name": "공휴일도 빼 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "공휴일은 해마다 달라 자동으로 빼지 않아요. 그달에 쉬는 공휴일 수를 ‘그 밖에 쉬는 날’에 넣어 주세요."}}, {"@type": "Question", "name": "주말 매출이 더 많은데요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산은 날마다 같은 목표로 나눈 평균이에요. 주말 매출이 많다면 주중 목표는 조금 낮게, 주말은 높게 잡아 쓰세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#b7791f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>매출 목표 나누기</nav>
+  <h1><img class="h1ic" src="/icons/sales-target.webp" width="32" height="32" alt="">매출 목표 나누기 · 하루 목표와 필요한 손님 수</h1>
+  <p class="sub">이번 달 목표와 쉬는 요일만 넣으면 영업일은 자동으로 세요. 객단가는 손님 한 명이 쓰는 평균 금액이에요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="tg">월 매출 목표 (원)</label><input id="tg" inputmode="numeric" value="30000000"></div>
+      <div class="field"><label for="ym">달</label><input type="month" id="ym"></div>
+      <div class="field"><label for="avg">객단가 (원)</label><input id="avg" inputmode="numeric" value="15000"></div>
+      <div class="field"><label for="hr">하루 영업시간 (선택)</label><input id="hr" inputmode="decimal" value="10"></div>
+    </div>
+    <div style="font-size:13px;color:var(--ink-soft);margin-top:8px">쉬는 요일</div>
+    <div class="dw" id="dw"></div>
+    <div class="row3">
+      <div class="field"><label for="hol">그 밖에 쉬는 날 (일)</label><input id="hol" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="days">영업일 수 (자동, 고칠 수 있음)</label><input id="days" inputmode="numeric"></div>
+    </div>
+    <div class="big" id="res">-</div>
+    <div class="bsub" id="sub2"></div>
+    <div class="kv" id="out"></div>
+  </div>
+  <div class="card">
+    <h2>지금까지 얼마나 했나</h2>
+    <div class="row3">
+      <div class="field"><label for="sold">지금까지 매출 (원)</label><input id="sold" inputmode="numeric" value="12000000"></div>
+      <div class="field"><label for="past">지난 영업일 (일)</label><input id="past" inputmode="numeric" value="10"></div>
+    </div>
+    <div class="pg"><i id="bar" style="width:0"></i></div>
+    <div class="kv" id="prog"></div>
+    <div class="msg" id="pmsg"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/breakeven"><img class="sic" src="/icons/breakeven.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>손익분기점 계산기</span></a><a href="/margin"><img class="sic" src="/icons/margin.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마진율 계산기</span></a><a href="/platform-fee"><img class="sic" src="/icons/platform-fee.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카드·배달앱 수수료</span></a><a href="/roas"><img class="sic" src="/icons/roas.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>ROAS 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>월 매출 목표를 하루 목표로 나누는 법</h2>
+<p>하루 매출 목표는 <b>월 매출 목표 ÷ 그달 영업일 수</b>예요. 한 달 3,000만 원 목표에 일요일만 쉬면 영업일은 보통 25~27일이라 하루 110만~120만 원쯤이 돼요. 이 계산기는 고른 달의 달력에서 쉬는 요일을 빼고 영업일을 세어 줘요. 명절·임시 휴무처럼 따로 쉬는 날은 ‘그 밖에 쉬는 날’에 넣으세요.</p>
+<h2>하루에 손님이 몇 명 와야 할까</h2>
+<p>하루 목표를 <b>객단가</b>(손님 한 명이 평균으로 쓰는 돈)로 나누면 하루에 필요한 손님 수가 나와요. 하루 120만 원, 객단가 1만 5천 원이면 80명이에요. 영업시간을 넣으면 시간당 매출과 손님 수도 볼 수 있어 직원 배치나 바쁜 시간 준비에 참고할 수 있어요. 객단가를 올리는 것과 손님 수를 늘리는 것 중 어느 쪽이 쉬운지도 숫자로 비교해 보세요.</p>
+<h2>달 중간에 다시 잡는 하루 목표</h2>
+<p>지금까지 매출과 지난 영업일을 넣으면 달성률, 남은 날 하루에 팔아야 할 금액, 지금 속도로 갈 때 이번 달 예상 매출을 알려 줘요. 매출 목표를 정하기 전에 본전이 되는 매출이 얼마인지는 손익분기점 계산기, 남는 돈은 마진율 계산기로 확인할 수 있어요. 계산은 참고용이고 요일·날씨·계절에 따라 실제 매출은 달라져요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>영업일 수를 직접 바꾸고 싶어요.</summary><p>영업일 칸에 숫자를 넣으면 그 값으로 계산해요. 달이나 쉬는 요일을 다시 바꾸면 자동으로 세는 값으로 돌아가요.</p></details><details><summary>객단가는 어떻게 구하나요?</summary><p>일정 기간 매출을 그동안의 결제 건수(또는 손님 수)로 나누면 돼요. 예를 들어 한 주 매출 700만 원, 결제 500건이면 객단가는 1만 4천 원이에요.</p></details><details><summary>공휴일도 빼 주나요?</summary><p>공휴일은 해마다 달라 자동으로 빼지 않아요. 그달에 쉬는 공휴일 수를 ‘그 밖에 쉬는 날’에 넣어 주세요.</p></details><details><summary>주말 매출이 더 많은데요?</summary><p>이 계산은 날마다 같은 목표로 나눈 평균이에요. 주말 매출이 많다면 주중 목표는 조금 낮게, 주말은 높게 잡아 쓰세요.</p></details></section>
+  <footer>참고용 계산이에요. 공휴일은 자동으로 빼지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+const DN=['일','월','화','수','목','금','토'];
+let manual=false;
+function workDays(y,m,off,hol){ const last=new Date(y,m,0).getDate(); let c=0; for(let d=1;d<=last;d++){ if(!off.includes(new Date(y,m-1,d).getDay())) c++; } return Math.max(0,c-hol); }
+function offs(){ return [...document.querySelectorAll('#dw input:checked')].map(i=>+i.value); }
+function plan(tg,days,avg,hr,wk){ const d=days?tg/days:0; return {day:d,cust:avg?Math.ceil(d/avg):0,week:d*wk,hour:hr?d/hr:0,custH:avg&&hr?d/avg/hr:0}; }
+function prog(tg,days,sold,past,avg){ const rest=Math.max(0,days-past), need=Math.max(0,tg-sold); return {rate:tg?sold/tg*100:0,rest,need,day:rest?need/rest:0,cust:rest&&avg?Math.ceil(need/rest/avg):0,pace:past?sold/past*days:0}; }
+function run(){ const [y,m]=($('ym').value||'2027-01').split('-').map(Number); const off=offs();
+  if(!manual) $('days').value=workDays(y,m,off,Math.max(0,Math.round(nv('hol'))));
+  const tg=nv('tg'), days=Math.max(0,Math.round(nv('days'))), avg=nv('avg'), hr=nv('hr'); const wk=7-off.length;
+  if(!days){ $('res').textContent='영업일이 0일이에요'; return; }
+  const P=plan(tg,days,avg,hr,wk);
+  $('res').textContent=`하루 ${won(P.day)}원`; $('sub2').textContent=`${y}년 ${m}월 영업일 ${days}일 기준`;
+  $('out').innerHTML=`<div><b>${P.cust.toLocaleString()}명</b><small>하루 필요한 손님</small></div><div><b>${won(P.week)}원</b><small>한 주 목표 (주 ${wk}일)</small></div>`+(hr?`<div><b>${won(P.hour)}원</b><small>시간당 매출</small></div><div><b>${f2(P.custH,1)}명</b><small>시간당 손님</small></div>`:'');
+  const sold=nv('sold'), past=Math.max(0,Math.round(nv('past'))); const G=prog(tg,days,sold,past,avg);
+  $('bar').style.width=Math.min(100,G.rate)+'%';
+  $('prog').innerHTML=`<div><b>${f2(G.rate,1)}%</b><small>달성률</small></div><div><b>${won(G.day)}원</b><small>남은 ${G.rest}일 하루 목표</small></div><div><b>${G.cust.toLocaleString()}명</b><small>남은 날 하루 손님</small></div><div><b>${won(G.pace)}원</b><small>지금 속도면 이번 달</small></div>`;
+  $('pmsg').innerHTML=past>days?'<b style="color:#c0392b">지난 영업일이 이번 달 영업일보다 많아요.</b>':G.need<=0?'<b class="up">목표를 이미 채웠어요! 🎉</b>':G.pace>=tg?'지금 속도면 목표를 넘길 수 있어요.':`지금 속도면 목표보다 <b>${won(tg-G.pace)}원</b> 모자라요. 남은 날은 하루 ${won(G.day-P.day)}원씩 더 팔아야 해요.`;
+  return {P,G}; }
+$('dw').innerHTML=DN.map((d,i)=>`<label><input type="checkbox" value="${i}"${i===0?' checked':''}>${d}</label>`).join('');
+const t=new Date(); $('ym').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');
+$('days').addEventListener('input',()=>{ manual=$('days').value!==''; });
+['ym','hol'].forEach(id=>$(id).addEventListener('input',()=>{ manual=false; }));
+$('dw').addEventListener('change',()=>{ manual=false; run(); });
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));
+run();
+window.__stg={workDays,plan,prog,run};
+</script>
+
+</body>
+</html>

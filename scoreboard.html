@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>점수판 — 두 팀 점수·세트·타이머, 전체화면 온라인 스코어보드</title>
+<meta name="description" content="온라인 점수판으로 두 팀 점수와 세트, 경기 타이머를 큰 화면에 띄워 보세요. 팀 이름과 색을 바꾸고 +1·+2·+3 버튼으로 점수를 올리며, 전체화면으로 체육대회·보드게임·퀴즈 대회 점수판으로 쓸 수 있어요.">
+<meta name="keywords" content="점수판, 온라인 점수판, 스코어보드, 점수판 사이트, 전체화면 점수판, 경기 타이머, 체육대회 점수판, 퀴즈 점수판">
+<link rel="canonical" href="https://dailyfreetoolbox.com/scoreboard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="점수판 — 두 팀 점수·세트·타이머, 전체화면 온라인 스코어보드">
+<meta property="og:description" content="온라인 점수판으로 두 팀 점수와 세트, 경기 타이머를 큰 화면에 띄워 보세요. 팀 이름과 색을 바꾸고 +1·+2·+3 버튼으로 점수를 올리며, 전체화면으로 체육대회·보드게임·퀴즈 대회 점수판으로 쓸 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/scoreboard">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-scoreboard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "점수판", "url": "https://dailyfreetoolbox.com/scoreboard", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "온라인 점수판으로 두 팀 점수와 세트, 경기 타이머를 큰 화면에 띄워 보세요. 팀 이름과 색을 바꾸고 +1·+2·+3 버튼으로 점수를 올리며, 전체화면으로 체육대회·보드게임·퀴즈 대회 점수판으로 쓸 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1d3557; --accent-deep:#12233b; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}
+
+#sb{background:#14213d;color:#fff;border-radius:14px;padding:14px;user-select:none;-webkit-user-select:none}
+#sb.fs{position:fixed;inset:0;z-index:9999;border-radius:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+#sb:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.tms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm{border-radius:12px;padding:10px 6px;text-align:center;background:var(--c)}
+.tm input{width:100%;background:transparent;border:none;color:#fff;font-size:20px;font-weight:800;text-align:center;font-family:inherit;padding:2px}
+.tm input:focus{outline:2px solid rgba(255,255,255,.5)}
+.sc{font-size:clamp(64px,22vw,150px);font-weight:900;line-height:1.05;cursor:pointer;font-variant-numeric:tabular-nums}
+#sb:fullscreen .sc,#sb.fs .sc{font-size:min(34vw,48vh)}
+#sb:fullscreen .tm input,#sb.fs .tm input{font-size:min(5vw,7vh)}
+.bt{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.bt button{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:8px;padding:8px 0;min-width:46px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.bt button:active{background:rgba(255,255,255,.35)}
+.sets{margin-top:6px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.sets b{font-size:22px;min-width:24px}
+.sets button{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:6px;width:30px;height:30px;font-size:16px;cursor:pointer}
+.clock{text-align:center;margin-top:12px}
+.clock .tt{font-size:clamp(40px,13vw,80px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px}
+#sb:fullscreen .clock .tt,#sb.fs .clock .tt{font-size:min(12vw,16vh)}
+.clock .tt.end{color:#ff6b6b}
+.ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.ctl button,.ctl select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:7px 12px;font-size:14px;font-family:inherit;cursor:pointer}
+.ctl select option{color:#000}
+.ctl input{width:64px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px;font-size:14px;text-align:center}
+#hist{font-size:13px;color:#cdd6e4;text-align:center;margin-top:6px;min-height:18px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인터넷이 끊겨도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번 열어 두면 점수와 타이머는 모두 브라우저 안에서 돌아가서 인터넷이 잠깐 끊겨도 그대로 쓸 수 있어요."}}, {"@type": "Question", "name": "3팀 이상도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 두 팀 점수판이에요. 여러 팀 점수를 매길 때는 경기마다 두 팀씩 맞붙는 방식으로 쓰거나, 대진표 만들기를 함께 써 보세요."}}, {"@type": "Question", "name": "화면이 꺼져요.", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰은 한동안 손대지 않으면 화면이 꺼질 수 있어요. 기기 설정에서 화면 자동 꺼짐 시간을 늘려 주세요."}}, {"@type": "Question", "name": "점수가 음수가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. −1을 눌러도 0점 아래로는 내려가지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1d3557"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>점수판</nav>
+  <h1><img class="h1ic" src="/icons/scoreboard.webp" width="32" height="32" alt="">점수판 · 전체화면 스코어보드</h1>
+  <p class="sub">숫자를 누르면 +1, 아래 버튼으로 +2·+3·−1. 「전체화면」으로 TV나 태블릿에 크게 띄워요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div id="sb">
+      <div class="tms">
+        <div class="tm" id="t0"><input id="n0" value="우리 팀" maxlength="14" aria-label="왼쪽 팀 이름"><div class="sc" id="s0">0</div><div class="bt"><button type="button" data-t="0" data-v="-1">−1</button><button type="button" data-t="0" data-v="1">+1</button><button type="button" data-t="0" data-v="2">+2</button><button type="button" data-t="0" data-v="3">+3</button></div><div class="sets">세트 <button type="button" data-st="0" data-v="-1">−</button><b id="g0">0</b><button type="button" data-st="0" data-v="1">+</button></div></div>
+        <div class="tm" id="t1"><input id="n1" value="상대 팀" maxlength="14" aria-label="오른쪽 팀 이름"><div class="sc" id="s1">0</div><div class="bt"><button type="button" data-t="1" data-v="-1">−1</button><button type="button" data-t="1" data-v="1">+1</button><button type="button" data-t="1" data-v="2">+2</button><button type="button" data-t="1" data-v="3">+3</button></div><div class="sets">세트 <button type="button" data-st="1" data-v="-1">−</button><b id="g1">0</b><button type="button" data-st="1" data-v="1">+</button></div></div>
+      </div>
+      <div id="hist"></div>
+      <div class="clock"><div class="tt" id="tt">10:00</div>
+        <div class="ctl"><select id="tmode" aria-label="시계 방식"><option value="down">줄어드는 타이머</option><option value="up">늘어나는 스톱워치</option></select><input type="number" id="mins" value="10" min="0" max="180" aria-label="분"><span style="align-self:center">분</span><button type="button" id="tgo">시작</button><button type="button" id="treset">시계 초기화</button></div>
+        <div class="ctl"><button type="button" id="setend">세트 마감</button><button type="button" id="swap">좌우 바꾸기</button><button type="button" id="zero">점수 0으로</button><button type="button" id="fs">⛶ 전체화면</button></div>
+      </div>
+    </div>
+    <div class="row3" style="margin-top:12px">
+      <div class="field"><label for="c0">왼쪽 팀 색</label><select id="c0"></select></div>
+      <div class="field"><label for="c1">오른쪽 팀 색</label><select id="c1"></select></div>
+      <div class="field"><label class="ck" style="margin-top:28px"><input type="checkbox" id="snd" checked> 시간 끝나면 소리</label></div>
+    </div>
+    <p class="note">키보드: Q/A 왼쪽 팀 +1/−1, P/L 오른쪽 팀 +1/−1, 스페이스 시계 시작·멈춤, F 전체화면. 「세트 마감」은 점수가 높은 팀에 세트 1점을 주고 점수를 0으로 돌려요. 모든 값은 이 기기에 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/dice"><img class="sic" src="/icons/dice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주사위·동전 던지기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a href="/quote-card"><img class="sic" src="/icons/quote-card.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>감성 문구 카드</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>온라인 점수판 사용법</h2>
+<p>팀 이름 칸을 눌러 이름을 바꾸고, 큰 숫자를 누르면 1점씩 올라가요. 농구처럼 2점·3점이 있는 경기는 아래 +2·+3 버튼을, 잘못 올렸다면 −1을 눌러요. 배구·탁구·배드민턴처럼 세트가 있는 경기는 세트가 끝날 때 「세트 마감」을 누르면 이긴 팀에 세트 1점이 올라가고, 그 세트 점수는 「지난 세트」 기록으로 남아요.</p>
+<h2>경기 타이머와 전체화면</h2>
+<p>「줄어드는 타이머」는 정해 둔 분부터 0까지 거꾸로 세고, 0이 되면 소리로 알려 줘요. 「늘어나는 스톱워치」는 0부터 경기 시간을 재요. 「전체화면」을 누르면 점수판만 화면 가득 커져서 노트북을 TV나 빔 프로젝터에 연결해 체육대회, 반 대항 퀴즈, 보드게임 점수판으로 쓰기 좋아요. 전체화면을 지원하지 않는 휴대폰에서는 화면을 가득 채우는 방식으로 대신 보여 줘요.</p>
+<h2>편하게 쓰는 팁</h2>
+<p>전반·후반이 바뀌면 「좌우 바꾸기」로 팀 위치를 바꿀 수 있어요. 키보드가 있으면 Q·A(왼쪽 팀), P·L(오른쪽 팀)로 점수를, 스페이스로 시계를 조작할 수 있어 진행자가 화면을 보지 않고도 빠르게 바꿀 수 있어요. 점수와 팀 이름, 색은 이 기기에 자동 저장돼서 실수로 창을 닫아도 그대로 남아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>인터넷이 끊겨도 쓸 수 있나요?</summary><p>한 번 열어 두면 점수와 타이머는 모두 브라우저 안에서 돌아가서 인터넷이 잠깐 끊겨도 그대로 쓸 수 있어요.</p></details><details><summary>3팀 이상도 되나요?</summary><p>지금은 두 팀 점수판이에요. 여러 팀 점수를 매길 때는 경기마다 두 팀씩 맞붙는 방식으로 쓰거나, 대진표 만들기를 함께 써 보세요.</p></details><details><summary>화면이 꺼져요.</summary><p>휴대폰은 한동안 손대지 않으면 화면이 꺼질 수 있어요. 기기 설정에서 화면 자동 꺼짐 시간을 늘려 주세요.</p></details><details><summary>점수가 음수가 되나요?</summary><p>아니요. −1을 눌러도 0점 아래로는 내려가지 않아요.</p></details></section>
+  <footer>점수와 설정은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=[['#c0392b','빨강'],['#1f5fbf','파랑'],['#1e8449','초록'],['#d68910','주황'],['#7d3c98','보라'],['#2c3e50','검정'],['#d63384','분홍'],['#117a8b','청록']];
+let S={n:['우리 팀','상대 팀'],s:[0,0],g:[0,0],c:[0,1],log:[],mode:'down',mins:10,el:0}, run=false, tStart=0, tmr=null, beeped=false;
+try{ Object.assign(S,JSON.parse(localStorage.getItem('sb-v1')||'{}')); }catch(e){}
+['c0','c1'].forEach((id,k)=>{ $(id).innerHTML=COLORS.map((c,i)=>`<option value="${i}">${c[1]}</option>`).join(''); });
+function save(){ localStorage.setItem('sb-v1',JSON.stringify({...S,el:elapsed()})); }
+function elapsed(){ return S.el+(run?(Date.now()-tStart)/1000:0); }
+const fmt=s=>{ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0'); };
+function clock(){ const e=elapsed(), total=S.mins*60; let v=S.mode==='down'?total-e:e;
+  if(S.mode==='down'&&v<=0&&run){ v=0; S.el=total; run=false; clearInterval(tmr); $('tgo').textContent='시작'; if(!beeped){ beeped=true; beep(); } }
+  $('tt').textContent=fmt(Math.ceil(S.mode==='down'?Math.max(0,v):v-0.49)); $('tt').classList.toggle('end',S.mode==='down'&&v<=0); }
+function beep(){ if(!$('snd').checked) return; try{ const A=new (window.AudioContext||window.webkitAudioContext)(); [0,0.35,0.7].forEach(t=>{ const o=A.createOscillator(), g=A.createGain(); o.frequency.value=880; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(0.3,A.currentTime+t); g.gain.exponentialRampToValueAtTime(0.001,A.currentTime+t+0.3); o.start(A.currentTime+t); o.stop(A.currentTime+t+0.3); }); }catch(e){} }
+function render(){ for(const k of [0,1]){ $('s'+k).textContent=S.s[k]; $('g'+k).textContent=S.g[k]; if(document.activeElement!==$('n'+k)) $('n'+k).value=S.n[k]; $('t'+k).style.setProperty('--c',COLORS[S.c[k]][0]); $('c'+k).value=S.c[k]; }
+  $('tmode').value=S.mode; $('mins').value=S.mins; $('hist').textContent=S.log.length?'지난 세트: '+S.log.join(' · '):''; clock(); }
+function add(k,v){ S.s[k]=Math.max(0,S.s[k]+v); save(); render(); }
+function setG(k,v){ S.g[k]=Math.max(0,S.g[k]+v); save(); render(); }
+function setEnd(){ if(S.s[0]===S.s[1]){ alert('점수가 같아서 세트를 마감할 수 없어요'); return false; } const w=S.s[0]>S.s[1]?0:1; S.g[w]++; S.log.push(S.s[0]+':'+S.s[1]); S.s=[0,0]; save(); render(); return w; }
+function toggle(){ if(run){ S.el=elapsed(); run=false; clearInterval(tmr); $('tgo').textContent='시작'; }
+  else { if(S.mode==='down'&&S.el>=S.mins*60) S.el=0; beeped=false; tStart=Date.now(); run=true; tmr=setInterval(clock,200); $('tgo').textContent='멈춤'; } save(); clock(); }
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.v));
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>setG(+b.dataset.st,+b.dataset.v));
+$('s0').onclick=()=>add(0,1); $('s1').onclick=()=>add(1,1);
+['n0','n1'].forEach((id,k)=>$(id).oninput=()=>{ S.n[k]=$(id).value; save(); });
+['c0','c1'].forEach((id,k)=>$(id).onchange=()=>{ S.c[k]=+$(id).value; save(); render(); });
+$('tgo').onclick=toggle; $('treset').onclick=()=>{ run=false; clearInterval(tmr); S.el=0; beeped=false; $('tgo').textContent='시작'; save(); clock(); };
+$('tmode').onchange=()=>{ S.mode=$('tmode').value; save(); clock(); }; $('mins').onchange=()=>{ S.mins=Math.max(0,Math.min(180,+$('mins').value||0)); save(); clock(); };
+$('setend').onclick=setEnd; $('swap').onclick=()=>{ ['n','s','g','c'].forEach(k=>S[k].reverse()); S.log=S.log.map(x=>x.split(':').reverse().join(':')); save(); render(); };
+$('zero').onclick=()=>{ if(!confirm('점수·세트·기록을 모두 0으로 할까요?')) return; S.s=[0,0]; S.g=[0,0]; S.log=[]; save(); render(); };
+function fsToggle(){ const sb=$('sb'); if(document.fullscreenElement){ document.exitFullscreen(); return; } if(sb.classList.contains('fs')){ sb.classList.remove('fs'); $('fs').textContent='⛶ 전체화면'; return; }
+  if(sb.requestFullscreen) sb.requestFullscreen().catch(()=>{ sb.classList.add('fs'); $('fs').textContent='✕ 작게'; }); else { sb.classList.add('fs'); $('fs').textContent='✕ 작게'; } }
+$('fs').onclick=fsToggle; document.addEventListener('fullscreenchange',()=>{ $('fs').textContent=document.fullscreenElement?'✕ 작게':'⛶ 전체화면'; });
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; const k=e.key.toLowerCase();
+  if(k==='q') add(0,1); else if(k==='a') add(0,-1); else if(k==='p') add(1,1); else if(k==='l') add(1,-1); else if(k==='f') fsToggle(); else if(e.key===' '){ e.preventDefault(); toggle(); } else if(e.key==='Escape') $('sb').classList.remove('fs'); });
+render();
+window.__sb={add,setG,setEnd,toggle,state:()=>({...S,el:elapsed(),run}),fmt};
+</script>
+
+</body>
+</html>

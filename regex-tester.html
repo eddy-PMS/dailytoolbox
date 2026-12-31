@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>정규식 테스트 — 정규표현식 검사기, 일치 표시·그룹·바꾸기, 자주 쓰는 정규식</title>
+<meta name="description" content="정규식 테스트 도구로 정규표현식과 글을 넣으면 일치하는 부분을 색으로 표시하고 그룹·위치까지 보여 줘요. 이메일·휴대폰 번호·한글만 같은 자주 쓰는 정규식 예시와 바꾸기 결과도 바로 확인하세요.">
+<meta name="keywords" content="정규식, 정규식 테스트, 정규표현식, 정규표현식 테스트, regex, regex tester, 정규식 이메일, 정규식 전화번호, 정규식 한글, 자바스크립트 정규식">
+<link rel="canonical" href="https://dailyfreetoolbox.com/regex-tester">
+<meta property="og:type" content="website">
+<meta property="og:title" content="정규식 테스트 — 정규표현식 검사기, 일치 표시·그룹·바꾸기, 자주 쓰는 정규식">
+<meta property="og:description" content="정규식 테스트 도구로 정규표현식과 글을 넣으면 일치하는 부분을 색으로 표시하고 그룹·위치까지 보여 줘요. 이메일·휴대폰 번호·한글만 같은 자주 쓰는 정규식 예시와 바꾸기 결과도 바로 확인하세요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/regex-tester">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-regex-tester.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "정규식 테스트", "url": "https://dailyfreetoolbox.com/regex-tester", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "정규식 테스트 도구로 정규표현식과 글을 넣으면 일치하는 부분을 색으로 표시하고 그룹·위치까지 보여 줘요. 이메일·휴대폰 번호·한글만 같은 자주 쓰는 정규식 예시와 바꾸기 결과도 바로 확인하세요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7b1fa2; --accent-deep:#560e74; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.rx{display:flex;align-items:center;gap:4px}
+.rx span{font-family:ui-monospace,Consolas,monospace;font-size:20px;color:var(--ink-soft)}
+.rx input{flex:1;min-width:0}
+#fl{width:64px;flex:none}
+.hl{border:1px solid #e3e7ee;border-radius:6px;padding:10px 12px;background:#fff;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.7;max-height:320px;overflow:auto}
+.hl mark{background:#ffe066;border-radius:2px;padding:0 1px}
+.hl mark:nth-of-type(even){background:#ffc078}
+.hl mark.z{display:inline-block;width:2px;padding:0;background:#e03131;vertical-align:text-bottom;height:1.2em}
+.cnt{font-size:18px;font-weight:700;color:var(--accent);margin:8px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "한글만 찾는 정규식은?", "acceptedAnswer": {"@type": "Answer", "text": "완성된 한글은 [가-힣] 로 찾아요. 한글로만 된 줄은 ^[가-힣]+$ 에 m 플래그를 켜면 돼요. ㄱ·ㅏ 같은 낱자까지 넣으려면 [ㄱ-ㅎㅏ-ㅣ가-힣] 를 써요."}}, {"@type": "Question", "name": "휴대폰 번호 정규식은 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "01[016789]-?\\d{3,4}-?\\d{4} 처럼 쓰면 010-1234-5678 과 01012345678 을 모두 찾아요. 칸 전체가 번호인지 검사하려면 앞뒤에 ^ 와 $ 를 붙이세요."}}, {"@type": "Question", "name": "정규식 검사를 통과하면 진짜 있는 이메일인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 정규식은 생김새만 검사해요. 실제로 있는 주소인지는 인증 메일 등 다른 방법으로 확인해야 해요."}}, {"@type": "Question", "name": "페이지가 멈췄어요.", "acceptedAnswer": {"@type": "Answer", "text": "(a+)+ 처럼 겹치는 반복이 있는 식은 긴 글에서 계산이 매우 오래 걸릴 수 있어요. 반복을 줄이거나 글을 짧게 해서 다시 시험해 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7b1fa2"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>정규식 테스트</nav>
+  <h1><img class="h1ic" src="/icons/regex-tester.webp" width="32" height="32" alt="">정규식 테스트 · 정규표현식 검사기</h1>
+  <p class="sub">정규식과 검사할 글을 넣으면 일치한 곳이 노랗게 표시돼요. 자바스크립트 정규식 규칙을 따라요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="re">정규식</label>
+      <div class="rx"><span>/</span><input type="text" id="re" class="mono" value="01[016789]-?\d{3,4}-?\d{4}" autocomplete="off" spellcheck="false"><span>/</span><input type="text" id="fl" class="mono" value="g" autocomplete="off" spellcheck="false" aria-label="플래그"></div></div>
+    <div class="opts" id="fls"><label><input type="checkbox" data-f="g" checked> g 모두 찾기</label><label><input type="checkbox" data-f="i"> i 대소문자 무시</label><label><input type="checkbox" data-f="m"> m 줄마다 ^$</label><label><input type="checkbox" data-f="s"> s 점이 줄바꿈 포함</label><label><input type="checkbox" data-f="u"> u 유니코드</label></div>
+    <div class="field"><label for="ex">자주 쓰는 정규식</label><select id="ex"></select></div>
+    <div class="field" style="margin-top:10px"><label for="txt">검사할 글</label><textarea id="txt" class="mono" rows="6" spellcheck="false">연락처: 010-1234-5678, 01098765432
+메일: hello@example.com / test.user@mail.co.kr
+날짜: 2026-12-25, 2027-01-01
+우편번호 06236</textarea></div>
+    <div class="cnt" id="cnt"></div>
+    <div class="msg" id="msg"></div>
+    <div class="hl" id="hl"></div>
+  </div>
+  <div class="card">
+    <h2>일치 목록</h2>
+    <div class="tw"><table><thead><tr><th>#</th><th>위치</th><th>일치한 글</th><th>그룹</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>바꾸기</h2>
+    <div class="field"><label for="rp">바꿀 글 ($1 = 첫째 그룹, $&amp; = 일치한 글 전체)</label><input type="text" id="rp" class="mono" value="[번호]" autocomplete="off" spellcheck="false"></div>
+    <div class="field" style="margin-top:8px"><label for="ro">결과</label><textarea id="ro" class="mono" rows="5" readonly></textarea></div>
+    <div class="btn-row"><button class="btn" id="cpR" type="button">결과 복사</button><button class="btn-ghost" id="cpX" type="button">정규식 복사</button></div>
+  </div>
+  <div class="card">
+    <h2>정규식 기호 한눈에</h2>
+    <div class="tw"><table><tbody>
+      <tr><td class="mono">.</td><td>아무 글자 하나 (줄바꿈 빼고)</td><td class="mono">\d \w \s</td><td>숫자 · 영문·숫자·_ · 공백</td></tr>
+      <tr><td class="mono">*  +  ?</td><td>0번 이상 · 1번 이상 · 있거나 없거나</td><td class="mono">\D \W \S</td><td>위의 반대</td></tr>
+      <tr><td class="mono">{3} {2,4}</td><td>정확히 3번 · 2~4번</td><td class="mono">[abc] [^abc]</td><td>a·b·c 중 하나 · 그 밖의 글자</td></tr>
+      <tr><td class="mono">^  $</td><td>글(줄)의 처음 · 끝</td><td class="mono">[가-힣]</td><td>완성된 한글 한 글자</td></tr>
+      <tr><td class="mono">( )  (?: )</td><td>그룹(기억함) · 그룹(기억 안 함)</td><td class="mono">a|b</td><td>a 또는 b</td></tr>
+      <tr><td class="mono">(?&lt;이름&gt; )</td><td>이름 붙은 그룹</td><td class="mono">\b</td><td>단어 경계</td></tr>
+      <tr><td class="mono">*?  +?</td><td>가능한 한 짧게 찾기</td><td class="mono">\.  \(</td><td>기호를 글자 그대로</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/kor-eng-typo"><img class="sic" src="/icons/kor-eng-typo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>한영타 변환</span></a><a href="/password"><img class="sic" src="/icons/password.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비밀번호 생성기</span></a><a href="/notepad"><img class="sic" src="/icons/notepad.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 메모장</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>정규식(정규표현식)이란</h2>
+<p>정규식은 ‘숫자 3~4개’, ‘@ 앞뒤에 글자가 있는 것’처럼 글자의 생김새(패턴)를 기호로 적은 식이에요. 휴대폰 번호·이메일이 바른 꼴인지 검사하거나, 긴 글에서 날짜만 뽑거나, 여러 군데를 한꺼번에 바꿀 때 써요. 엑셀, 메모장 프로그램, 코드 편집기, 거의 모든 프로그래밍 언어가 정규식을 지원해요.</p>
+<h2>이 검사기 쓰는 법</h2>
+<p>위 칸에 정규식, 아래 칸에 검사할 글을 넣으면 일치한 곳이 색으로 표시되고, 일치 목록에서 몇째 줄 몇 번째 글자인지와 괄호로 묶은 그룹 값을 볼 수 있어요. ‘자주 쓰는 정규식’에서 휴대폰 번호·이메일·날짜·한글 식을 골라 바로 고쳐 쓸 수 있고, 바꾸기 칸에 $1, $2 를 쓰면 그룹을 이용해 순서를 바꿀 수도 있어요(예: 날짜 식에 $3/$2/$1).</p>
+<h2>플래그 뜻</h2>
+<p>g 는 처음 하나가 아니라 전부 찾기, i 는 대소문자 무시, m 은 ^ 와 $ 를 줄마다 적용, s 는 점(.)이 줄바꿈도 포함, u 는 이모지 같은 유니코드 글자를 한 글자로 다뤄요. 이 검사기는 브라우저의 자바스크립트 정규식을 그대로 써서, 자바·파이썬과는 일부 문법(뒤쪽 살피기, 이름 그룹 표기 등)이 다를 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>한글만 찾는 정규식은?</summary><p>완성된 한글은 [가-힣] 로 찾아요. 한글로만 된 줄은 ^[가-힣]+$ 에 m 플래그를 켜면 돼요. ㄱ·ㅏ 같은 낱자까지 넣으려면 [ㄱ-ㅎㅏ-ㅣ가-힣] 를 써요.</p></details><details><summary>휴대폰 번호 정규식은 어떻게 쓰나요?</summary><p>01[016789]-?\d{3,4}-?\d{4} 처럼 쓰면 010-1234-5678 과 01012345678 을 모두 찾아요. 칸 전체가 번호인지 검사하려면 앞뒤에 ^ 와 $ 를 붙이세요.</p></details><details><summary>정규식 검사를 통과하면 진짜 있는 이메일인가요?</summary><p>아니요. 정규식은 생김새만 검사해요. 실제로 있는 주소인지는 인증 메일 등 다른 방법으로 확인해야 해요.</p></details><details><summary>페이지가 멈췄어요.</summary><p>(a+)+ 처럼 겹치는 반복이 있는 식은 긴 글에서 계산이 매우 오래 걸릴 수 있어요. 반복을 줄이거나 글을 짧게 해서 다시 시험해 보세요.</p></details></section>
+  <footer>정규식은 이 브라우저의 자바스크립트 엔진으로 검사하며 글을 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const EX=[['','— 골라 넣기 —',''],
+ ['01[016789]-?\\d{3,4}-?\\d{4}','휴대폰 번호 (010-1234-5678)','g'],
+ ['[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+','이메일 주소','g'],
+ ['(\\d{4})-(\\d{2})-(\\d{2})','날짜 YYYY-MM-DD (그룹 3개)','g'],
+ ['^[가-힣]+$','한글만 (줄마다)','gm'],
+ ['[가-힣]+','한글 낱말 찾기','g'],
+ ['\\d+','숫자 덩어리','g'],
+ ['^[A-Za-z0-9]{8,16}$','영문·숫자 8~16자 (줄마다)','gm'],
+ ['https?:\\/\\/[^\\s]+','웹 주소(URL)','g'],
+ ['\\b\\d{5}\\b','우편번호 5자리','g'],
+ ['\\d{6}-?[1-4]\\d{6}','주민등록번호 꼴 (꼴만 검사)','g'],
+ ['\\s{2,}','공백 2칸 이상','g'],
+ ['<[^>]+>','HTML 태그','g'],
+ ['(?<y>\\d{4})년\\s*(?<m>\\d{1,2})월','이름 붙은 그룹 (년·월)','g']];
+$('ex').innerHTML=EX.map((e,k)=>`<option value="${k}">${esc(e[1])}</option>`).join('');
+function getFlags(){ return [...new Set($('fl').value.replace(/[^gimsuyd]/g,''))].join(''); }
+function syncBoxes(){ const f=getFlags(); document.querySelectorAll('#fls input').forEach(c=>c.checked=f.includes(c.dataset.f)); }
+document.querySelectorAll('#fls input').forEach(c=>c.onchange=()=>{ let f=getFlags().replace(c.dataset.f,''); if(c.checked) f+=c.dataset.f; $('fl').value=[...'gimsuyd'].filter(x=>f.includes(x)).join(''); run(); });
+function find(pat,flags,text,max){ max=max||5000; const re=new RegExp(pat,flags.includes('g')?flags:flags+'g'); const g=flags.includes('g'); const out=[]; let m;
+  while((m=re.exec(text))){ out.push({i:m.index,s:m[0],groups:m.slice(1),named:m.groups?{...m.groups}:null});
+    if(m[0]===''){ const cp=text.codePointAt(re.lastIndex); re.lastIndex+=(flags.includes('u')&&cp>0xffff)?2:1; }
+    if(!g||out.length>=max) break; }
+  return out; }
+function lineCol(t,i){ const pre=t.slice(0,i); const ln=pre.split('\n').length; return ln+'줄 '+(i-pre.lastIndexOf('\n'))+'번째'; }
+function run(){ const pat=$('re').value, fl=getFlags(), t=$('txt').value; syncBoxes(); $('msg').textContent=''; let ms;
+  if(pat===''){ $('cnt').textContent='정규식을 넣어 주세요'; $('hl').textContent=t; $('tb').innerHTML=''; $('ro').value=t; return; }
+  try{ ms=find(pat,fl,t); }catch(e){ $('cnt').textContent='정규식 오류'; $('msg').innerHTML='<span class="err">'+esc(e.message.replace(/^Invalid regular expression: /,''))+'</span>'; $('hl').textContent=t; $('tb').innerHTML=''; $('ro').value=''; return; }
+  $('cnt').textContent=ms.length?`${ms.length.toLocaleString()}개 찾았어요`+(ms.length>=5000?' (5000개까지만 표시)':''):'일치하는 곳이 없어요';
+  if(!fl.includes('g')&&ms.length) $('msg').textContent='g 플래그가 꺼져 있어 첫 번째만 찾아요.';
+  let h='',p=0; for(const m of ms){ h+=esc(t.slice(p,m.i))+(m.s===''?'<mark class="z"></mark>':'<mark>'+esc(m.s)+'</mark>'); p=m.i+m.s.length; } h+=esc(t.slice(p)); $('hl').innerHTML=h||'&nbsp;';
+  $('tb').innerHTML=ms.slice(0,500).map((m,k)=>{ let g=m.groups.map((x,j)=>`<div><b>$${j+1}</b> ${x===undefined?'<i>없음</i>':esc(x)}</div>`).join(''); if(m.named) g+=Object.entries(m.named).map(([n,v])=>`<div><b>${esc(n)}</b> ${v===undefined?'<i>없음</i>':esc(v)}</div>`).join('');
+    return `<tr><td>${k+1}</td><td style="white-space:nowrap">${lineCol(t,m.i)}</td><td class="mono">${m.s===''?'<i>(빈 일치)</i>':esc(m.s)}</td><td class="mono">${g||'-'}</td></tr>`; }).join('');
+  try{ $('ro').value=t.replace(new RegExp(pat,fl),$('rp').value); }catch(e){ $('ro').value=''; } }
+$('ex').onchange=()=>{ const e=EX[+$('ex').value]; if(!e[0]) return; $('re').value=e[0]; $('fl').value=e[2]; run(); };
+let tm=null; ['re','fl','txt','rp'].forEach(id=>$(id).oninput=()=>{ clearTimeout(tm); tm=setTimeout(run,120); });
+$('cpR').onclick=e=>copyText($('ro').value,e.target); $('cpX').onclick=e=>copyText('/'+$('re').value+'/'+getFlags(),e.target);
+run();
+window.__rx={find,run};
+</script>
+
+</body>
+</html>

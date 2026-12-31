@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>단위가격 비교 계산기 — 용량 다른 상품 100g·100ml·1개당 단가 비교</title>
+<meta name="description" content="단위가격 비교: 용량과 가격이 다른 상품 여러 개를 넣으면 100g·100ml·1개당 값을 계산해 가장 싼 상품을 알려 드려요. 묶음 상품도 개수만 넣으면 단가 비교가 돼요.">
+<meta name="keywords" content="단위가격, 단위가격 비교, 단가 비교, 100g당 가격, 100ml당 가격, 용량 가격 비교, 대용량 비교, 가성비 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/unit-price">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단위가격 비교 계산기 — 용량 다른 상품 100g·100ml·1개당 단가 비교">
+<meta property="og:description" content="단위가격 비교: 용량과 가격이 다른 상품 여러 개를 넣으면 100g·100ml·1개당 값을 계산해 가장 싼 상품을 알려 드려요. 묶음 상품도 개수만 넣으면 단가 비교가 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/unit-price">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-unit-price.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "단위가격 비교", "url": "https://dailyfreetoolbox.com/unit-price", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "단위가격 비교: 용량과 가격이 다른 상품 여러 개를 넣으면 100g·100ml·1개당 값을 계산해 가장 싼 상품을 알려 드려요. 묶음 상품도 개수만 넣으면 단가 비교가 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#00897b; --accent-deep:#00695c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}
+
+.ur{display:grid;grid-template-columns:1.4fr 1fr .8fr .8fr .6fr 26px;gap:4px;margin-bottom:6px;align-items:center}
+.ur input,.ur select{min-width:0;padding:7px 5px;font-size:14px}
+.ur .del{border:0;background:none;color:#c0392b;font-size:18px;cursor:pointer}
+.uh{font-size:12px;color:var(--ink-soft)}
+@media(max-width:520px){.ur{grid-template-columns:1.2fr 1fr 1fr .7fr 24px}.ur .nm{grid-column:1/-1}.uh{display:none}.ur{border-bottom:1px solid #eef0f4;padding-bottom:6px}}
+.best{color:#00796b;font-weight:800}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "g과 ml 상품은 서로 비교되나요?", "acceptedAnswer": {"@type": "Answer", "text": "무게와 부피는 상품마다 밀도가 달라 바로 비교할 수 없어요. 그래서 무게 기준, 부피 기준으로 따로 순위를 매겨요."}}, {"@type": "Question", "name": "묶음 칸은 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 상품이 몇 개 들었는지예요. 200ml 6팩이면 용량 200, 단위 ml, 묶음 6을 넣으면 1,200ml로 계산해요."}}, {"@type": "Question", "name": "휴지·물티슈는요?", "acceptedAnswer": {"@type": "Answer", "text": "단위를 ‘매’로 고르고 한 팩 매수 × 팩 수를 넣으면 1장당 값으로 비교해요. 롤 휴지는 길이(m)가 달라 롤 수보다 길이로 보는 편이 정확해요."}}, {"@type": "Question", "name": "적은 상품이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼 다음에 열어도 남아 있어요. ‘모두 비우기’로 지울 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#00897b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>단위가격 비교</nav>
+  <h1><img class="h1ic" src="/icons/unit-price.webp" width="32" height="32" alt="">단위가격 비교 · 100g·100ml·1개당 가격</h1>
+  <p class="sub">상품마다 가격·용량·단위·묶음 개수를 넣으세요. 무게·부피·개수별로 나눠 가장 싼 것을 표시해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="ur uh"><span class="nm">상품 이름</span><span>가격(원)</span><span>용량</span><span>단위</span><span>묶음</span><span></span></div>
+    <div id="rows"></div>
+    <div class="btn-row"><button class="btn-ghost" id="add">+ 상품 추가</button><button class="btn-ghost" id="clr">모두 비우기</button>
+      <select id="bs" aria-label="기준 단위" style="padding:8px;border:1px solid #d8dde6;border-radius:6px;font-family:inherit"><option value="100">100g·100ml 기준</option><option value="1000">1kg·1L 기준</option></select></div>
+    <div class="big" id="res">-</div>
+    <div class="bsub" id="sub2"></div>
+    <div id="out"></div>
+    <p class="note">묶음은 같은 상품이 몇 개 들었는지예요(예: 200ml × 6팩이면 용량 200, 단위 ml, 묶음 6). 적은 내용은 이 기기에만 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/subscription-cost"><img class="sic" src="/icons/subscription-cost.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>구독료 계산기</span></a><a href="/margin"><img class="sic" src="/icons/margin.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마진율 계산기</span></a><a href="/platform-fee"><img class="sic" src="/icons/platform-fee.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카드·배달앱 수수료</span></a><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>단위가격이란?</h2>
+<p>단위가격은 상품 값을 <b>100g·100ml·1개 같은 같은 단위로 바꾼 가격</b>이에요. 900ml 우유 2,980원은 100ml당 약 331원, 2.3L 우유 5,980원은 100ml당 260원이라 큰 쪽이 더 싸요. 용량이 서로 다르면 가격표만 보고는 알기 어려워서, 단위가격으로 바꿔 비교하면 어느 쪽이 가성비가 좋은지 바로 보여요.</p>
+<h2>묶음 상품도 비교돼요</h2>
+<p>200ml × 6팩, 라면 5개입처럼 묶음 상품은 ‘묶음’ 칸에 개수를 넣으면 전체 용량으로 계산해요. g과 kg, ml와 L는 자동으로 맞춰 주고, 무게·부피·개수처럼 종류가 다른 상품은 따로 나눠 순위를 매겨요. 1kg·1L 기준으로 바꾸면 쌀·세제처럼 큰 상품을 보기 편해요.</p>
+<h2>싸다고 다 이득은 아니에요</h2>
+<p>대용량이 단위가격은 싸도 다 쓰기 전에 상하거나 남으면 오히려 손해예요. 유통기한과 내가 쓰는 양도 함께 생각하세요. 1+1·2+1 같은 덤 행사의 실제 할인율은 1+1·2+1 행사 계산기, 할인가는 할인율 계산기로 계산할 수 있어요. 매장 가격표의 단위가격 표시와 함께 보면 더 쉬워요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>g과 ml 상품은 서로 비교되나요?</summary><p>무게와 부피는 상품마다 밀도가 달라 바로 비교할 수 없어요. 그래서 무게 기준, 부피 기준으로 따로 순위를 매겨요.</p></details><details><summary>묶음 칸은 뭔가요?</summary><p>같은 상품이 몇 개 들었는지예요. 200ml 6팩이면 용량 200, 단위 ml, 묶음 6을 넣으면 1,200ml로 계산해요.</p></details><details><summary>휴지·물티슈는요?</summary><p>단위를 ‘매’로 고르고 한 팩 매수 × 팩 수를 넣으면 1장당 값으로 비교해요. 롤 휴지는 길이(m)가 달라 롤 수보다 길이로 보는 편이 정확해요.</p></details><details><summary>적은 상품이 저장되나요?</summary><p>이 기기 브라우저에만 저장돼 다음에 열어도 남아 있어요. ‘모두 비우기’로 지울 수 있어요.</p></details></section>
+  <footer>참고용 계산이에요. 매장 가격과 용량 표시를 확인하세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+const KEY='uprice-v1';
+const U={g:['w',1],kg:['w',1000],ml:['v',1],L:['v',1000],'개':['e',1],'매':['s',1]};
+const KN={w:'무게',v:'부피',e:'개수',s:'장 수'};
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{bs:'100',rows:[{n:'우유 900ml',p:'2980',q:'900',u:'ml',c:'1'},{n:'우유 2.3L',p:'5980',q:'2.3',u:'L',c:'1'},{n:'우유 200ml 6팩',p:'4200',q:'200',u:'ml',c:'6'}]};
+function unit(r,bs){ const p=num(r.p), q=num(r.q), c=Math.max(1,num(r.c)||1), [k,mul]=U[r.u]||U.g; const tot=q*mul*c; if(!p||!tot) return null; const per=(k==='w'||k==='v')?p/tot*bs:p/tot; return {k,tot,per}; }
+function label(k,bs){ return k==='w'?(bs==1000?'1kg':'100g'):k==='v'?(bs==1000?'1L':'100ml'):k==='e'?'1개':'1장'; }
+function compare(rows,bs){ const g={}; rows.forEach((r,i)=>{ const x=unit(r,bs); if(x){ (g[x.k]=g[x.k]||[]).push({i,n:r.n||('상품 '+(i+1)),per:x.per}); } }); Object.values(g).forEach(a=>a.sort((x,y)=>x.per-y.per)); return g; }
+function draw(){ $('rows').innerHTML=S.rows.map((r,i)=>`<div class="ur" data-i="${i}"><input class="nm" data-f="n" placeholder="상품 이름" value="${esc(r.n)}" aria-label="상품 이름"><input data-f="p" inputmode="numeric" placeholder="가격" value="${esc(r.p)}" aria-label="가격"><input data-f="q" inputmode="decimal" placeholder="용량" value="${esc(r.q)}" aria-label="용량"><select data-f="u" aria-label="단위">${Object.keys(U).map(u=>`<option${u===r.u?' selected':''}>${u}</option>`).join('')}</select><input data-f="c" inputmode="numeric" placeholder="1" value="${esc(r.c)}" aria-label="묶음 개수"><button class="del" aria-label="지우기">×</button></div>`).join(''); $('bs').value=S.bs; }
+function run(){ const bs=+S.bs, G=compare(S.rows,bs); localStorage.setItem(KEY,JSON.stringify(S)); const ks=Object.keys(G);
+  if(!ks.length){ $('res').textContent='가격과 용량을 넣어 주세요'; $('sub2').textContent=''; $('out').innerHTML=''; return G; }
+  const main=ks.sort((a,b)=>G[b].length-G[a].length)[0], top=G[main][0];
+  $('res').textContent=`가장 싼 것: ${top.n}`; $('sub2').textContent=`${label(main,bs)}당 ${won(top.per)}원`+(ks.length>1?' · 단위 종류가 달라 따로 비교했어요':'');
+  $('out').innerHTML=ks.map(k=>`<h2 style="margin-top:14px">${KN[k]} 기준 (${label(k,bs)}당)</h2><div class="tw"><table class="tb"><tr><th>순위</th><th>상품</th><th>${label(k,bs)}당</th><th>가장 싼 것보다</th></tr>`+G[k].map((x,j)=>`<tr class="${j===0?'me':''}"><td>${j+1}</td><td>${esc(x.n)}</td><td class="${j===0?'best':''}">${x.per<10?f2(x.per):won(x.per)}원</td><td>${j===0?'가장 쌈':'+'+f2((x.per/G[k][0].per-1)*100,1)+'%'}</td></tr>`).join('')+'</table></div>').join('');
+  return G; }
+$('rows').addEventListener('input',e=>{ const r=e.target.closest('.ur'); if(!r) return; S.rows[+r.dataset.i][e.target.dataset.f]=e.target.value; run(); });
+$('rows').addEventListener('change',e=>{ if(e.target.tagName!=='SELECT') return; const r=e.target.closest('.ur'); S.rows[+r.dataset.i].u=e.target.value; run(); });
+$('rows').addEventListener('click',e=>{ if(!e.target.classList.contains('del')) return; S.rows.splice(+e.target.closest('.ur').dataset.i,1); if(!S.rows.length) S.rows.push({n:'',p:'',q:'',u:'g',c:'1'}); draw(); run(); });
+$('add').onclick=()=>{ const l=S.rows[S.rows.length-1]; S.rows.push({n:'',p:'',q:'',u:l?l.u:'g',c:'1'}); draw(); run(); };
+$('clr').onclick=()=>{ S.rows=[{n:'',p:'',q:'',u:'g',c:'1'},{n:'',p:'',q:'',u:'g',c:'1'}]; draw(); run(); };
+$('bs').onchange=()=>{ S.bs=$('bs').value; run(); };
+draw(); run();
+window.__up={unit,compare,run,S:()=>S,set:o=>{Object.assign(S,o);draw();run();}};
+</script>
+
+</body>
+</html>

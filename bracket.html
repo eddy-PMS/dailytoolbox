@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>대진표 만들기 — 이름만 넣으면 토너먼트 대진표 자동 생성, 부전승·인쇄</title>
+<meta name="description" content="대진표 만들기 도구로 참가자 이름만 넣으면 토너먼트 대진표가 바로 만들어져요. 인원이 맞지 않으면 부전승을 고르게 나눠 주고, 경기 결과를 눌러 승자를 올리며 우승자까지 정하고 인쇄할 수 있어요.">
+<meta name="keywords" content="대진표 만들기, 대진표, 토너먼트 대진표, 대진표 생성기, 토너먼트 만들기, 부전승, 대진 추첨, 경기 대진표">
+<link rel="canonical" href="https://dailyfreetoolbox.com/bracket">
+<meta property="og:type" content="website">
+<meta property="og:title" content="대진표 만들기 — 이름만 넣으면 토너먼트 대진표 자동 생성, 부전승·인쇄">
+<meta property="og:description" content="대진표 만들기 도구로 참가자 이름만 넣으면 토너먼트 대진표가 바로 만들어져요. 인원이 맞지 않으면 부전승을 고르게 나눠 주고, 경기 결과를 눌러 승자를 올리며 우승자까지 정하고 인쇄할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/bracket">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-bracket.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "대진표 만들기", "url": "https://dailyfreetoolbox.com/bracket", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "대진표 만들기 도구로 참가자 이름만 넣으면 토너먼트 대진표가 바로 만들어져요. 인원이 맞지 않으면 부전승을 고르게 나눠 주고, 경기 결과를 눌러 승자를 올리며 우승자까지 정하고 인쇄할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c0392b; --accent-deep:#962d22; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}
+
+.bwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px;padding-bottom:6px}
+.bk{display:flex;gap:18px;min-width:max-content;align-items:stretch}
+.rd{display:flex;flex-direction:column;min-width:128px}
+.rd h3{font-size:13px;text-align:center;margin:0 0 6px;color:var(--ink-soft)}
+.rd .ms{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:10px}
+.mt{border:1px solid #d8dce4;border-radius:8px;background:#fff;overflow:hidden;font-size:14px;position:relative}
+.mt .no{position:absolute;right:4px;top:1px;font-size:10px;color:#aaa}
+.mt button{display:block;width:100%;text-align:left;border:none;background:#fff;padding:7px 10px;font-family:inherit;font-size:14px;cursor:pointer;min-height:34px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt button+button{border-top:1px solid #eee}
+.mt button.w{background:#fde3df;font-weight:800;color:var(--accent-deep)}
+.mt button.l{color:#aaa;text-decoration:line-through}
+.mt button.e{color:#bbb;cursor:default}
+.mt button.by{color:#aaa;font-style:italic;cursor:default}
+.champ{text-align:center;font-size:22px;font-weight:800;margin:12px 0;color:var(--accent-deep)}
+.btitle{display:none;text-align:center;font-size:20px;margin:0 0 10px}
+@media print{body *{visibility:hidden!important}#pa,#pa *{visibility:visible!important}#pa{position:absolute;left:0;top:0;width:100%}.btitle{display:block}.bwrap{overflow:visible}.mt button.l{text-decoration:none}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "몇 명까지 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2명부터 64명까지예요. 64명이면 64강부터 결승까지 6라운드, 경기 63번짜리 대진표가 만들어져요."}}, {"@type": "Question", "name": "추첨 결과를 다시 뽑고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "「대진표 만들기」를 한 번 더 누르면 새로 추첨해요. 이미 입력한 경기 결과가 있으면 지워도 되는지 먼저 물어봐요."}}, {"@type": "Question", "name": "리그전(풀리그)도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 지면 탈락하는 토너먼트 전용이에요. 모두가 한 번씩 맞붙는 리그전 표는 지원하지 않아요."}}, {"@type": "Question", "name": "만든 대진표가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 마지막으로 만든 대진표와 결과가 이 기기 브라우저에 저장돼서 다시 들어와도 이어서 쓸 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c0392b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>대진표 만들기</nav>
+  <h1><img class="h1ic" src="/icons/bracket.webp" width="32" height="32" alt="">대진표 만들기 · 토너먼트 대진표</h1>
+  <p class="sub">참가자를 한 줄에 한 명씩 넣고 「대진표 만들기」를 눌러요. 이긴 사람 이름을 누르면 다음 라운드로 올라가요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="ttl">대회 이름 (선택)</label><input type="text" id="ttl" placeholder="예: 사내 탁구 대회" maxlength="40"></div>
+    <div class="field"><label for="names">참가자 (한 줄에 한 명 · 2~64명)</label><textarea id="names" rows="7">김민수
+이지영
+박현우
+최서연
+정도윤
+강하은
+조시우</textarea></div>
+    <div class="row3">
+      <div class="field"><label for="ord">자리 배치</label><select id="ord"><option value="rand" selected>무작위 추첨</option><option value="seed">적은 순서대로 시드(1번이 1시드)</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="make" type="button">대진표 만들기</button><button class="btn-ghost" id="print" type="button">인쇄</button><button class="btn-ghost" id="copy" type="button">결과 글로 복사</button></div>
+    <div class="msg" id="msg"></div>
+    <div id="pa"><h3 class="btitle" id="bt"></h3><div class="bwrap"><div class="bk" id="bk"></div></div><div class="champ" id="champ"></div></div>
+    <p class="note">경기 칸의 이름을 누르면 그 사람이 이겨서 다음 라운드로 올라가요. 다시 누르면 취소돼요. 인원이 2의 거듭제곱(4·8·16·32·64)이 아니면 위 시드(또는 추첨 순서)부터 부전승이 돌아가요. 대진표는 이 기기에 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/worldcup"><img class="sic" src="/icons/worldcup.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이상형 월드컵</span></a><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a href="/quote-card"><img class="sic" src="/icons/quote-card.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>감성 문구 카드</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>대진표 만들기 사용법</h2>
+<p>참가자 이름을 한 줄에 한 명씩 적고 「대진표 만들기」를 누르면 토너먼트 대진표가 바로 그려져요. 경기가 끝나면 이긴 사람 이름을 누르세요. 그 사람이 다음 라운드 칸으로 올라가고, 결승까지 마치면 우승자가 크게 표시돼요. 잘못 눌렀다면 같은 이름을 한 번 더 누르면 취소되고, 위 라운드에 올라간 결과도 함께 정리돼요.</p>
+<h2>부전승은 어떻게 정하나요?</h2>
+<p>토너먼트는 4·8·16·32·64명처럼 2의 거듭제곱일 때 딱 맞아요. 인원이 모자라면 빈자리가 생기는데, 이 빈자리를 「부전승」으로 채워요. 「무작위 추첨」은 자리를 섞은 뒤 부전승이 한쪽에 몰리지 않게 고르게 나눠요. 「시드」를 고르면 목록 위에 적은 사람이 1시드가 되어 부전승을 먼저 받고, 강한 사람끼리는 결승 가까이에서 만나게 배치돼요. 예를 들어 7명이면 8강 대진에 부전승 1명, 경기 수는 모두 6번이에요(참가자 수 − 1).</p>
+<h2>인쇄와 공유</h2>
+<p>「인쇄」를 누르면 대회 이름과 대진표만 종이에 깔끔하게 나와요. 「결과 글로 복사」는 라운드별 경기와 승자를 글로 정리해 단체 대화방에 바로 붙여 넣을 수 있게 해 줘요. 좋아하는 것 하나를 고르는 놀이라면 <a href="/worldcup">이상형 월드컵</a>이, 팀을 나누는 일이라면 <a href="/team">팀 나누기</a>가 더 잘 맞아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>몇 명까지 만들 수 있나요?</summary><p>2명부터 64명까지예요. 64명이면 64강부터 결승까지 6라운드, 경기 63번짜리 대진표가 만들어져요.</p></details><details><summary>추첨 결과를 다시 뽑고 싶어요.</summary><p>「대진표 만들기」를 한 번 더 누르면 새로 추첨해요. 이미 입력한 경기 결과가 있으면 지워도 되는지 먼저 물어봐요.</p></details><details><summary>리그전(풀리그)도 되나요?</summary><p>이 도구는 지면 탈락하는 토너먼트 전용이에요. 모두가 한 번씩 맞붙는 리그전 표는 지원하지 않아요.</p></details><details><summary>만든 대진표가 저장되나요?</summary><p>네. 마지막으로 만든 대진표와 결과가 이 기기 브라우저에 저장돼서 다시 들어와도 이어서 쓸 수 있어요.</p></details></section>
+  <footer>대진표는 이 기기에만 저장되고 어디에도 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let T=null; // {names, size, slots:[idx|-1], win:[[...]]}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seedOrder(size){ let s=[1]; while(s.length<size){ const L=s.length*2+1; s=s.flatMap(x=>[x,L-x]); } return s; }
+function build(names,ord){ const n=names.length; let size=2; while(size<n) size*=2;
+  const list=ord==='seed'?names.slice():names.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const slots=seedOrder(size).map(s=>s<=n?s-1:-1);
+  const t={names:list,size,slots,win:[]}; const R=Math.log2(size); for(let r=0;r<R;r++) t.win.push(Array(size>>(r+1)).fill(null));
+  autoBye(t); return t; }
+function entrants(t,r,m){ if(r===0) return [t.slots[2*m],t.slots[2*m+1]]; return [t.win[r-1][2*m],t.win[r-1][2*m+1]]; }
+function autoBye(t){ for(let m=0;m<t.win[0].length;m++){ const [a,b]=entrants(t,0,m); if(a>=0&&b<0) t.win[0][m]=a; else if(b>=0&&a<0) t.win[0][m]=b; } }
+function setWin(r,m,who){ const [a,b]=entrants(T,r,m); if(who==null||(who!==a&&who!==b)||a==null||b==null||a<0||b<0) return false;
+  T.win[r][m]=T.win[r][m]===who?null:who;
+  // 위 라운드에서 바뀐 사람이 올라가 있으면 지움
+  let mm=m; for(let rr=r+1;rr<T.win.length;rr++){ mm=mm>>1; const [x,y]=entrants(T,rr,mm); const w=T.win[rr][mm]; if(w!=null&&w!==x&&w!==y) T.win[rr][mm]=null; }
+  save(); render(); return true; }
+const rname=(r,R)=>{ const k=R-r; return k===1?'결승':k===2?'준결승':(1<<k)+'강'; };
+function render(){ if(!T){ $('bk').innerHTML=''; $('champ').textContent=''; return; } const R=T.win.length; let h='', no=0;
+  for(let r=0;r<R;r++){ h+=`<div class="rd"><h3>${rname(r,R)}</h3><div class="ms">`;
+    for(let m=0;m<T.win[r].length;m++){ const [a,b]=entrants(T,r,m), w=T.win[r][m]; const real=a>=0&&b>=0; if(real||r>0) no++;
+      const slot=x=>{ if(x==null) return `<button type="button" class="e" disabled>-</button>`; if(x<0) return `<button type="button" class="by" disabled>부전승</button>`;
+        return `<button type="button" data-r="${r}" data-m="${m}" data-p="${x}" class="${w===x?'w':(w!=null&&real?'l':'')}">${esc(T.names[x])}</button>`; };
+      h+=`<div class="mt">${real?`<span class="no">${no}</span>`:''}${slot(a)}${slot(b)}</div>`; }
+    h+='</div></div>'; }
+  const ch=T.win[R-1][0]; h+=`<div class="rd"><h3>우승</h3><div class="ms"><div class="mt"><button type="button" class="${ch!=null?'w':'e'}" disabled>${ch!=null?'🏆 '+esc(T.names[ch]):'?'}</button></div></div></div>`;
+  $('bk').innerHTML=h; $('champ').textContent=ch!=null?'🏆 우승: '+T.names[ch]:''; $('bt').textContent=$('ttl').value||'토너먼트 대진표'; }
+function save(){ localStorage.setItem('bracket-v1',JSON.stringify({T,ttl:$('ttl').value,names:$('names').value})); }
+$('bk').addEventListener('click',e=>{ const b=e.target.closest('button[data-r]'); if(!b) return; const r=+b.dataset.r, m=+b.dataset.m, p=+b.dataset.p;
+  const [a,c]=entrants(T,r,m); if(a==null||c==null){ $('msg').textContent='상대가 아직 정해지지 않았어요'; return; } $('msg').textContent=''; setWin(r,m,p); });
+$('make').onclick=()=>{ const names=$('names').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(names.length<2){ $('msg').textContent='참가자를 2명 이상 적어 주세요'; return; } if(names.length>64){ $('msg').textContent='64명까지 만들 수 있어요'; return; }
+  if(T&&T.win.some(r=>r.some(x=>x!=null))&&T.win[0].some((x,m)=>{ const [a,b]=entrants(T,0,m); return a>=0&&b>=0&&x!=null; })&&!confirm('지금 대진표의 결과가 지워져요. 새로 만들까요?')) return;
+  T=build(names,$('ord').value); const byes=T.size-names.length; $('msg').textContent=`${names.length}명 · ${rname(0,T.win.length)}부터 시작${byes?` · 부전승 ${byes}명`:''} · 경기 ${names.length-1}번`; save(); render();
+  if(typeof gtag==='function') gtag('event','bracket_make',{n:names.length}); };
+$('print').onclick=()=>{ if(!T){ $('msg').textContent='먼저 대진표를 만들어 주세요'; return; } print(); };
+$('copy').onclick=()=>{ if(!T) return; const R=T.win.length; let out=($('ttl').value||'토너먼트 대진표')+'\n';
+  for(let r=0;r<R;r++){ out+=`\n[${rname(r,R)}]\n`; T.win[r].forEach((w,m)=>{ const [a,b]=entrants(T,r,m); if(a==null||b==null||a<0||b<0) return; out+=`${T.names[a]} vs ${T.names[b]}${w!=null?' → '+T.names[w]+' 승':''}\n`; }); }
+  const ch=T.win[R-1][0]; if(ch!=null) out+=`\n우승: ${T.names[ch]}\n`;
+  navigator.clipboard.writeText(out).then(()=>$('msg').textContent='대진표를 글로 복사했어요',()=>$('msg').textContent='복사하지 못했어요'); };
+$('ttl').oninput=()=>{ $('bt').textContent=$('ttl').value||'토너먼트 대진표'; save(); };
+try{ const s=JSON.parse(localStorage.getItem('bracket-v1')||'null'); if(s&&s.T){ T=s.T; $('ttl').value=s.ttl||''; $('names').value=s.names||$('names').value; } }catch(e){}
+render();
+window.__bk={build,seedOrder,entrants,setWin,make:()=>$('make').click(),state:()=>T};
+</script>
+
+</body>
+</html>

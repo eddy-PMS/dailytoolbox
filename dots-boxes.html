@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>점 잇기 땅따먹기 — 선 긋기 상자 게임, 컴퓨터·2인 대전</title>
+<meta name="description" content="점 잇기 땅따먹기 게임을 컴퓨터나 친구와 해 보세요. 점과 점 사이에 선을 번갈아 그어 네모를 완성하면 내 땅이 되고 한 번 더 그을 수 있어요. 판 크기 3단계와 컴퓨터 난이도를 고를 수 있어요.">
+<meta name="keywords" content="땅따먹기, 점 잇기 게임, 땅따먹기 게임, 선 긋기 게임, 상자 게임, 점선 게임, 2인용 게임, 종이 게임, 컴퓨터 대전">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dots-boxes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="점 잇기 땅따먹기 — 선 긋기 상자 게임, 컴퓨터·2인 대전">
+<meta property="og:description" content="점 잇기 땅따먹기 게임을 컴퓨터나 친구와 해 보세요. 점과 점 사이에 선을 번갈아 그어 네모를 완성하면 내 땅이 되고 한 번 더 그을 수 있어요. 판 크기 3단계와 컴퓨터 난이도를 고를 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dots-boxes">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-dots-boxes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "점 잇기 땅따먹기", "url": "https://dailyfreetoolbox.com/dots-boxes", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "점 잇기 땅따먹기 게임을 컴퓨터나 친구와 해 보세요. 점과 점 사이에 선을 번갈아 그어 네모를 완성하면 내 땅이 되고 한 번 더 그을 수 있어요. 판 크기 3단계와 컴퓨터 난이도를 고를 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#5b4bc4; --accent-deep:#43359b; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "선이 잘 안 눌려요.", "acceptedAnswer": {"@type": "Answer", "text": "두 점 사이 한가운데쯤을 누르면 가장 가까운 빈 선이 그어져요. 판이 작게 보이면 휴대폰을 가로로 돌려 보세요."}}, {"@type": "Question", "name": "칸을 차지했는데 차례가 안 넘어가요.", "acceptedAnswer": {"@type": "Answer", "text": "정상이에요. 칸을 닫으면 한 번 더 그어야 해요. 칸을 못 닫는 선을 그어야 상대 차례가 돼요."}}, {"@type": "Question", "name": "비길 수도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "칸 수가 짝수인 4×4 판에서는 8 : 8로 비길 수 있어요. 3×3, 5×5 판은 칸 수가 홀수라 꼭 승부가 나요."}}, {"@type": "Question", "name": "땅따먹기 다른 놀이와 같은 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "땅따먹기는 지역마다 여러 놀이를 가리켜요. 이 게임은 점과 선으로 네모를 차지하는 종이 놀이 방식이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#5b4bc4"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#퍼즐·게임">퍼즐·게임</a><span>›</span>점 잇기 땅따먹기</nav>
+  <h1><img class="h1ic" src="/icons/dots-boxes.webp" width="32" height="32" alt="">점 잇기 땅따먹기 · 상자 만들기 게임</h1>
+  <p class="sub">점 사이를 눌러 선을 그어요. 네모의 네 번째 선을 그으면 그 칸을 차지하고 한 번 더 그어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="mode">상대</label><select id="mode"><option value="cpu">컴퓨터</option><option value="two">2인(한 화면)</option></select></div>
+      <div class="field" id="lvf"><label for="lv">난이도</label><select id="lv"><option value="1">쉬움</option><option value="2" selected>보통</option><option value="3">어려움</option></select></div>
+      <div class="field"><label for="sz">판 크기</label><select id="sz"><option value="3">3×3 칸(빨리)</option><option value="4" selected>4×4 칸</option><option value="5">5×5 칸</option></select></div>
+    </div>
+    <div class="gst" id="stat"></div>
+    <div class="msg" id="msg"></div>
+    <div class="gwrap"><canvas class="game" id="cv" width="400" height="400" aria-label="점 잇기 판"></canvas></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="new" type="button">새 게임</button></div>
+    <p class="note">두 점 사이의 빈 곳을 누르면 선이 그어져요. 네모의 세 번째 선을 그으면 상대가 그 칸을 가져가기 쉬우니 조심하세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">퍼즐·게임 도구 더 보기</div><div class="chips"><a href="/tic-tac-toe"><img class="sic" src="/icons/tic-tac-toe.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>틱택토</span></a><a href="/four-in-row"><img class="sic" src="/icons/four-in-row.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사목 게임</span></a><a href="/gomoku"><img class="sic" src="/icons/gomoku.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>오목</span></a><a href="/game2048"><img class="sic" src="/icons/game2048.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>2048 게임</span></a><a href="/nonogram"><img class="sic" src="/icons/nonogram.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>네모로직 (노노그램)</span></a><a href="/minesweeper"><img class="sic" src="/icons/minesweeper.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>지뢰찾기</span></a><a class="more" href="/#퍼즐·게임">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>점 잇기 땅따먹기 규칙</h2>
+<p>바둑판처럼 놓인 점 사이에 두 사람이 번갈아 선을 하나씩 그어요. 선을 그어 작은 네모의 네 번째 변을 닫으면 그 칸이 내 땅이 되고, 바로 한 번 더 그어야 해요. 모든 칸이 다 찬 뒤 더 많은 칸을 차지한 사람이 이겨요. 공책에 점을 찍어 하던 종이 놀이를 화면에서 그대로 할 수 있어요.</p>
+<h2>이기는 요령</h2>
+<p>네모에 세 번째 선을 그어 주면 상대가 네 번째 선으로 그 칸을 가져가요. 그래서 처음에는 세 번째 선이 생기지 않게 조심해서 긋는 것이 중요해요. 판이 차서 어쩔 수 없이 내줘야 할 때는 이어진 칸이 가장 적게 넘어가는 곳을 골라요. 칸이 길게 이어진 줄(사슬)을 한꺼번에 넘겨주면 크게 질 수 있어요.</p>
+<h2>컴퓨터 난이도와 판 크기</h2>
+<p>쉬움은 가끔 칸을 놓치고 아무 데나 그어요. 보통은 칸을 꼭 가져가고 세 번째 선을 피하지만 끝판 계산은 하지 않아요. 어려움은 내줘야 할 때 넘어가는 칸이 가장 적은 곳을 계산해요. 판은 3×3(9칸), 4×4(16칸), 5×5(25칸) 가운데 골라요. 친구와 할 때는 「2인(한 화면)」으로 번갈아 누르면 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>선이 잘 안 눌려요.</summary><p>두 점 사이 한가운데쯤을 누르면 가장 가까운 빈 선이 그어져요. 판이 작게 보이면 휴대폰을 가로로 돌려 보세요.</p></details><details><summary>칸을 차지했는데 차례가 안 넘어가요.</summary><p>정상이에요. 칸을 닫으면 한 번 더 그어야 해요. 칸을 못 닫는 선을 그어야 상대 차례가 돼요.</p></details><details><summary>비길 수도 있나요?</summary><p>칸 수가 짝수인 4×4 판에서는 8 : 8로 비길 수 있어요. 3×3, 5×5 판은 칸 수가 홀수라 꼭 승부가 나요.</p></details><details><summary>땅따먹기 다른 놀이와 같은 건가요?</summary><p>땅따먹기는 지역마다 여러 놀이를 가리켜요. 이 게임은 점과 선으로 네모를 차지하는 종이 놀이 방식이에요.</p></details></section>
+  <footer>기록은 저장하지 않아요. 브라우저 안에서만 돌아가요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d'), COL=['','#e0533d','#2b6fd9'], BG=['','rgba(224,83,61,.25)','rgba(43,111,217,.25)'];
+let n, Hl, Vl, Bx, turn, sc, over, last, busy=false;
+const M=36, sp=()=>(400-2*M)/n;
+function newGame(){ n=+$('sz').value; Hl=[...Array(n+1)].map(()=>Array(n).fill(0)); Vl=[...Array(n)].map(()=>Array(n+1).fill(0)); Bx=[...Array(n)].map(()=>Array(n).fill(0)); turn=1; sc=[0,0,0]; over=false; last=null; busy=false;
+  $('lvf').style.display=$('mode').value==='cpu'?'':'none'; $('msg').textContent=$('mode').value==='cpu'?'내가 먼저(빨강) 그어요':'빨강부터 그어요'; draw(); stat(); }
+const isCpu=()=>$('mode').value==='cpu';
+const nm=p=>isCpu()?(p===1?'나':'컴퓨터'):(p===1?'빨강':'파랑');
+function sides(r,c,H,V){ H=H||Hl; V=V||Vl; return (H[r][c]?1:0)+(H[r+1][c]?1:0)+(V[r][c]?1:0)+(V[r][c+1]?1:0); }
+function adj(t,r,c){ return t==='h'?[[r-1,c],[r,c]].filter(([a])=>a>=0&&a<n):[[r,c-1],[r,c]].filter(([,b])=>b>=0&&b<n); }
+function allMoves(H,V){ const m=[]; H=H||Hl; V=V||Vl; for(let r=0;r<=n;r++) for(let c=0;c<n;c++) if(!H[r][c]) m.push(['h',r,c]); for(let r=0;r<n;r++) for(let c=0;c<=n;c++) if(!V[r][c]) m.push(['v',r,c]); return m; }
+function move(t,r,c){ if(over) return -1; const L=t==='h'?Hl:Vl; if(!L[r]||L[r][c]==null||L[r][c]) return -1; L[r][c]=turn; last=[t,r,c]; let got=0;
+  adj(t,r,c).forEach(([a,b])=>{ if(sides(a,b)===4&&!Bx[a][b]){ Bx[a][b]=turn; sc[turn]++; got++; } });
+  if(!got) turn=3-turn;
+  if(sc[1]+sc[2]===n*n){ over=true; const w=sc[1]>sc[2]?1:sc[2]>sc[1]?2:0; $('msg').textContent=w?(isCpu()?(w===1?'🎉 이겼어요! ':'컴퓨터가 이겼어요. '):'🎉 '+nm(w)+' 승리! ')+sc[1]+' : '+sc[2]:'비겼어요! '+sc[1]+' : '+sc[2];
+    if(typeof gtag==='function') gtag('event','dots_over',{mode:$('mode').value}); }
+  else $('msg').textContent=got?nm(turn)+' 칸을 차지했어요! 한 번 더':nm(turn)+' 차례';
+  draw(); stat(); return got; }
+// 컴퓨터
+function cloneL(){ return [Hl.map(a=>a.slice()),Vl.map(a=>a.slice())]; }
+function givesThird(m,H,V){ const [t,r,c]=m; const L=t==='h'?H:V; L[r][c]=9; const bad=adj(t,r,c).some(([a,b])=>sides(a,b,H,V)===3); L[r][c]=0; return bad; }
+function completes(m,H,V){ const [t,r,c]=m; const L=t==='h'?H:V; L[r][c]=9; const k=adj(t,r,c).filter(([a,b])=>sides(a,b,H,V)===4).length; L[r][c]=0; return k; }
+function chainGive(m){ const [H,V]=cloneL(); const [t,r,c]=m; (t==='h'?H:V)[r][c]=9; let total=0, progress=true;
+  while(progress){ progress=false; for(const mv of allMoves(H,V)){ const k=completes(mv,H,V); if(k){ (mv[0]==='h'?H:V)[mv[1]][mv[2]]=9; total+=k; progress=true; break; } } }
+  return total; }
+function aiMove(lv){ const ms=allMoves(); if(!ms.length) return null; const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const take=ms.filter(m=>completes(m,Hl,Vl)); if(take.length&&(lv>1||Math.random()<0.6)) return pick(take);
+  if(lv===1) return pick(ms);
+  const safe=ms.filter(m=>!givesThird(m,Hl,Vl)); if(safe.length) return pick(safe);
+  if(lv===2) return pick(ms);
+  let best=1e9, bm=[]; for(const m of ms){ const g=chainGive(m); if(g<best){ best=g; bm=[m]; } else if(g===best) bm.push(m); } return pick(bm); }
+function cpuTurn(){ if(!isCpu()||over||turn!==2){ busy=false; return; } busy=true; setTimeout(()=>{ const m=aiMove(+$('lv').value); if(m) move(...m); if(turn===2&&!over) cpuTurn(); else busy=false; },380); }
+function stat(){ $('stat').innerHTML=`<span style="color:${COL[1]}">${nm(1)} ${sc[1]}칸</span><span style="color:${COL[2]}">${nm(2)} ${sc[2]}칸</span><span><i class="tn" style="background:${COL[turn]}"></i>${over?'끝':nm(turn)+' 차례'}</span>`; }
+function draw(){ const s=sp(); ctx.fillStyle='#fff'; ctx.fillRect(0,0,400,400);
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(Bx[r][c]){ ctx.fillStyle=BG[Bx[r][c]]; ctx.fillRect(M+c*s,M+r*s,s,s); ctx.fillStyle=COL[Bx[r][c]]; ctx.font=`bold ${s*0.35}px sans-serif`; ctx.textAlign='center'; ctx.fillText(Bx[r][c]===1?(isCpu()?'나':'빨'):(isCpu()?'컴':'파'),M+c*s+s/2,M+r*s+s/2+s*0.12); }
+  ctx.lineCap='round';
+  const line=(x1,y1,x2,y2,p,isLast)=>{ ctx.strokeStyle=p?COL[p]:'#e4e7ee'; ctx.lineWidth=p?(isLast?8:6):4; ctx.setLineDash(p?[]:[3,7]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); };
+  const isL=(t,r,c)=>last&&last[0]===t&&last[1]===r&&last[2]===c;
+  for(let r=0;r<=n;r++) for(let c=0;c<n;c++) line(M+c*s,M+r*s,M+(c+1)*s,M+r*s,Hl[r][c],isL('h',r,c));
+  for(let r=0;r<n;r++) for(let c=0;c<=n;c++) line(M+c*s,M+r*s,M+c*s,M+(r+1)*s,Vl[r][c],isL('v',r,c));
+  ctx.fillStyle='#333'; for(let r=0;r<=n;r++) for(let c=0;c<=n;c++){ ctx.beginPath(); ctx.arc(M+c*s,M+r*s,6,0,7); ctx.fill(); } }
+cv.addEventListener('click',e=>{ if(over||busy||(isCpu()&&turn===2)) return; const R=cv.getBoundingClientRect(), x=(e.clientX-R.left)*400/R.width, y=(e.clientY-R.top)*400/R.height, s=sp();
+  let best=null, bd=(s*0.42)**2; for(const [t,r,c] of allMoves()){ const mx=t==='h'?M+(c+0.5)*s:M+c*s, my=t==='h'?M+r*s:M+(r+0.5)*s, d=(mx-x)**2+(my-y)**2; if(d<bd){ bd=d; best=[t,r,c]; } }
+  if(!best) return; move(...best); cpuTurn(); });
+$('new').onclick=newGame; $('sz').onchange=newGame; $('mode').onchange=newGame;
+newGame();
+window.__db={move,aiMove,state:()=>({n,turn,sc:sc.slice(),over,Bx:Bx.map(a=>a.slice())}),newGame,cpuTurn};
+</script>
+
+</body>
+</html>

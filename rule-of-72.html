@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>72의 법칙 계산기 — 원금 두 배 되는 기간, 필요한 수익률, 정확한 값 비교</title>
+<meta name="description" content="72의 법칙 계산기로 연 수익률(이자율)을 넣으면 원금이 두 배가 되는 기간을, 기간을 넣으면 필요한 연 수익률을 바로 알려 드려요. 72의 법칙 근사값과 복리 정확값, 세 배가 되는 기간(114의 법칙)도 함께 보여 줘요.">
+<meta name="keywords" content="72의 법칙, 72의 법칙 계산기, 원금 두 배, 돈 두배 기간, 복리 두 배, 114의 법칙, 70의 법칙, 복리 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/rule-of-72">
+<meta property="og:type" content="website">
+<meta property="og:title" content="72의 법칙 계산기 — 원금 두 배 되는 기간, 필요한 수익률, 정확한 값 비교">
+<meta property="og:description" content="72의 법칙 계산기로 연 수익률(이자율)을 넣으면 원금이 두 배가 되는 기간을, 기간을 넣으면 필요한 연 수익률을 바로 알려 드려요. 72의 법칙 근사값과 복리 정확값, 세 배가 되는 기간(114의 법칙)도 함께 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/rule-of-72">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-rule-of-72.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "72의 법칙 계산기", "url": "https://dailyfreetoolbox.com/rule-of-72", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "72의 법칙 계산기로 연 수익률(이자율)을 넣으면 원금이 두 배가 되는 기간을, 기간을 넣으면 필요한 연 수익률을 바로 알려 드려요. 72의 법칙 근사값과 복리 정확값, 세 배가 되는 기간(114의 법칙)도 함께 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#8e44ad; --accent-deep:#6c3483; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왜 하필 72인가요?", "acceptedAnswer": {"@type": "Answer", "text": "72는 2, 3, 4, 6, 8, 9, 12로 나누어떨어져 암산하기 쉽고, 흔한 수익률(6~10%)에서 정확한 값과 잘 맞아서 널리 쓰여요."}}, {"@type": "Question", "name": "단리에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 72의 법칙은 복리 기준이에요. 단리는 100 ÷ 이자율로 두 배 기간을 구해요(연 5%면 20년)."}}, {"@type": "Question", "name": "세금을 떼면 기간이 얼마나 늘어나요?", "acceptedAnswer": {"@type": "Answer", "text": "세후 수익률을 넣으면 돼요. 예를 들어 이자 6%에서 이자소득세를 뗀 실제 수익률을 넣으면 그만큼 기간이 늘어나요."}}, {"@type": "Question", "name": "이 수익률이 실제로 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 계산은 수익률이 해마다 똑같이 이어진다고 가정한 것이에요. 투자 수익률은 보장되지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#8e44ad"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>72의 법칙 계산기</nav>
+  <h1><img class="h1ic" src="/icons/rule-of-72.webp" width="32" height="32" alt="">72의 법칙 계산기 · 돈이 두 배 되는 기간</h1>
+  <p class="sub">연 수익률 또는 목표 기간 중 하나를 넣으세요. 연 1번 복리로 계산해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="disc">참고용 계산이에요. 투자 권유나 조언이 아니고, 실제 결과는 세금·수수료·시장 상황에 따라 달라질 수 있어요.</div>
+    <div class="seg" id="md"><button data-m="r" class="on">수익률 → 두 배 기간</button><button data-m="y">기간 → 필요한 수익률</button></div>
+    <div class="row3">
+      <div class="field" id="fr"><label for="r">연 수익률·이자율 (%)</label><input id="r" inputmode="decimal" value="6"></div>
+      <div class="field hide" id="fy"><label for="y">두 배가 될 목표 기간 (년)</label><input id="y" inputmode="decimal" value="10"></div>
+      <div class="field"><label for="a">원금 (원, 선택)</label><input id="a" inputmode="numeric" value="10000000"></div>
+    </div>
+    <div class="big" id="res">-</div>
+    <div class="bsub" id="sub2"></div>
+    <div class="kv" id="out"></div>
+  </div>
+  <div class="card">
+    <h2>수익률별 두 배 기간 (72의 법칙 vs 정확한 값)</h2>
+    <div class="tw"><table class="tb" id="tbl"></table></div>
+    <p class="note">72의 법칙은 연 6~10% 근처에서 가장 잘 맞고, 아주 낮거나 높은 수익률에서는 오차가 커져요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/dividend"><img class="sic" src="/icons/dividend.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배당금 계산기</span></a><a href="/stock-return"><img class="sic" src="/icons/stock-return.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주식 수익률 계산기</span></a><a href="/avgprice"><img class="sic" src="/icons/avgprice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평단가 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>72의 법칙이란?</h2>
+<p>72의 법칙은 <b>72 ÷ 연 수익률(%)</b>로 복리일 때 돈이 두 배가 되는 기간을 어림하는 방법이에요. 연 6%면 72 ÷ 6 = 12년, 연 8%면 9년이에요. 거꾸로 10년 안에 두 배를 만들려면 72 ÷ 10 = 연 7.2%가 필요하다는 것도 알 수 있어요. 정확한 값은 log 2 ÷ log(1 + 수익률)로 구하는데, 이 계산기는 두 값을 나란히 보여 줘요.</p>
+<h2>70의 법칙·114의 법칙</h2>
+<p>수익률이 낮을 때는 70(또는 69.3)으로 나누는 쪽이 더 정확해요. 세 배가 되는 기간은 114, 네 배는 144로 나누면 비슷해요. 모두 연 1번 복리를 가정한 어림셈이라, 세금·수수료·매달 적립은 들어 있지 않아요. 매달 넣는 적금이나 세후 이자는 복리·적금 계산기로 확인하세요.</p>
+<h2>물가에도 쓸 수 있어요</h2>
+<p>물가가 해마다 3% 오르면 72 ÷ 3 = 약 24년 뒤에는 물건값이 두 배가 되고, 지금 돈의 가치는 반으로 줄어요. 그래서 수익률에서 물가 상승률을 뺀 ‘실질 수익률’로 계산해 보는 것도 좋아요. 물가 상승 계산기에서 지난 물가 자료로 돈의 가치를 비교해 볼 수 있어요. 수익률은 보장되지 않으니 투자 판단은 본인 책임이에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>왜 하필 72인가요?</summary><p>72는 2, 3, 4, 6, 8, 9, 12로 나누어떨어져 암산하기 쉽고, 흔한 수익률(6~10%)에서 정확한 값과 잘 맞아서 널리 쓰여요.</p></details><details><summary>단리에도 쓸 수 있나요?</summary><p>아니요. 72의 법칙은 복리 기준이에요. 단리는 100 ÷ 이자율로 두 배 기간을 구해요(연 5%면 20년).</p></details><details><summary>세금을 떼면 기간이 얼마나 늘어나요?</summary><p>세후 수익률을 넣으면 돼요. 예를 들어 이자 6%에서 이자소득세를 뗀 실제 수익률을 넣으면 그만큼 기간이 늘어나요.</p></details><details><summary>이 수익률이 실제로 나오나요?</summary><p>아니요. 계산은 수익률이 해마다 똑같이 이어진다고 가정한 것이에요. 투자 수익률은 보장되지 않아요.</p></details></section>
+  <footer>연 1회 복리 가정의 참고용 계산이며 투자 조언이 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+let M='r';
+const yrs=(r,k)=>Math.log(k||2)/Math.log(1+r/100);
+const rateFor=(y,k)=>(Math.pow(k||2,1/y)-1)*100;
+const ym=y=>{ if(!isFinite(y)) return '-'; const Y=Math.floor(y), mo=Math.round((y-Y)*12); return mo===12?(Y+1)+'년':(Y+'년'+(mo?' '+mo+'개월':'')); };
+function run(){ const a=nv('a'); let R;
+  if(M==='r'){ const r=nv('r'); if(r<=0){ $('res').textContent='수익률을 0보다 크게 넣어 주세요'; $('out').innerHTML=''; return; }
+    const ex=yrs(r), q=72/r; R={q,ex};
+    $('res').textContent=`약 ${f2(q,1)}년 (72 ÷ ${f2(r,r%1?2:0)})`; $('sub2').textContent=`복리 정확값 ${f2(ex,2)}년 = ${ym(ex)}`;
+    $('out').innerHTML=`<div><b>${f2(70/r,1)}년</b><small>70의 법칙</small></div><div><b>${f2(yrs(r,3),1)}년</b><small>세 배 (정확값·114의 법칙 ${f2(114/r,1)}년)</small></div><div><b>${f2(yrs(r,4),1)}년</b><small>네 배 (정확값)</small></div>`+(a?`<div><b>${won(a*2)}원</b><small>두 배 금액</small></div>`:'');
+  } else { const y=nv('y'); if(y<=0){ $('res').textContent='기간을 0보다 크게 넣어 주세요'; $('out').innerHTML=''; return; }
+    const ex=rateFor(y), q=72/y; R={q,ex};
+    $('res').textContent=`연 약 ${f2(q,2)}% (72 ÷ ${f2(y,y%1?1:0)})`; $('sub2').textContent=`복리 정확값 연 ${f2(ex,2)}%`;
+    $('out').innerHTML=`<div><b>${f2(rateFor(y,3),2)}%</b><small>${f2(y,0)}년에 세 배</small></div><div><b>${f2(rateFor(y,1.5),2)}%</b><small>${f2(y,0)}년에 1.5배</small></div>`+(a?`<div><b>${won(a*2)}원</b><small>${f2(y,0)}년 뒤 목표</small></div>`:''); }
+  $('tbl').innerHTML='<tr><th>연 수익률</th><th>72의 법칙</th><th>정확한 값</th><th>차이</th></tr>'+[1,2,3,4,5,6,7,8,10,12,15,20,25].map(r=>{ const q=72/r, e=yrs(r); return `<tr><td>${r}%</td><td>${f2(q,1)}년</td><td>${f2(e,2)}년</td><td>${q>=e?'+':''}${f2(q-e,2)}년</td></tr>`; }).join('');
+  return R; }
+$('md').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; M=b.dataset.m; document.querySelectorAll('#md button').forEach(x=>x.classList.toggle('on',x===b)); $('fr').classList.toggle('hide',M!=='r'); $('fy').classList.toggle('hide',M!=='y'); run(); };
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));
+run();
+window.__r72={yrs,rateFor,run,mode:m=>{M=m;}};
+</script>
+
+</body>
+</html>

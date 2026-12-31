@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>CAGR 계산기 — 연평균 수익률·연평균 성장률 계산, 연도별 값으로도</title>
+<meta name="description" content="CAGR 계산기: 처음 금액과 나중 금액, 기간만 넣으면 연평균 수익률(연평균 성장률, CAGR)을 바로 계산해요. 해마다 금액을 넣으면 연도별 증감률과 산술평균과의 차이도 보여 줘요.">
+<meta name="keywords" content="CAGR 계산기, 연평균 수익률, 연평균 수익률 계산, 연평균 성장률, CAGR 계산, 연복리 수익률, 매출 성장률 계산, 투자 수익률 연환산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/cagr">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAGR 계산기 — 연평균 수익률·연평균 성장률 계산, 연도별 값으로도">
+<meta property="og:description" content="CAGR 계산기: 처음 금액과 나중 금액, 기간만 넣으면 연평균 수익률(연평균 성장률, CAGR)을 바로 계산해요. 해마다 금액을 넣으면 연도별 증감률과 산술평균과의 차이도 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/cagr">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-cagr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "연평균 수익률 계산기", "url": "https://dailyfreetoolbox.com/cagr", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "CAGR 계산기: 처음 금액과 나중 금액, 기간만 넣으면 연평균 수익률(연평균 성장률, CAGR)을 바로 계산해요. 해마다 금액을 넣으면 연도별 증감률과 산술평균과의 차이도 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1e8449; --accent-deep:#145a32; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}
+
+textarea{width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #d8dde6;border-radius:6px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기간이 1년이 안 되면요?", "acceptedAnswer": {"@type": "Answer", "text": "개월 칸에 넣으면 연 단위로 바꿔 계산해요. 다만 1년이 안 되는 짧은 기간을 연환산하면 숫자가 크게 부풀 수 있으니 참고만 하세요."}}, {"@type": "Question", "name": "중간에 돈을 더 넣었으면요?", "acceptedAnswer": {"@type": "Answer", "text": "CAGR은 처음과 끝 금액만 보기 때문에 중간 입금이 있으면 수익률이 실제보다 높게 나와요. 이럴 땐 넣은 돈을 빼고 계산하거나 금액 가중 수익률을 써야 해요."}}, {"@type": "Question", "name": "나중 금액이 처음보다 적으면요?", "acceptedAnswer": {"@type": "Answer", "text": "음수 연평균 수익률이 나와요. 예를 들어 3년 동안 100이 70이 되면 연 약 −11.2%예요."}}, {"@type": "Question", "name": "이 수익률을 믿고 투자해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 지난 숫자를 정리한 참고용 계산이고 투자 조언이 아니에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1e8449"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>연평균 수익률 계산기</nav>
+  <h1><img class="h1ic" src="/icons/cagr.webp" width="32" height="32" alt="">연평균 수익률 계산기 · CAGR</h1>
+  <p class="sub">처음 금액·나중 금액·기간을 넣으세요. 매출, 투자금, 이용자 수 무엇이든 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="disc">참고용 계산이에요. 투자 권유나 조언이 아니고, 실제 결과는 세금·수수료·시장 상황에 따라 달라질 수 있어요.</div>
+    <div class="row3">
+      <div class="field"><label for="s">처음 금액</label><input id="s" inputmode="decimal" value="10000000"></div>
+      <div class="field"><label for="e">나중 금액</label><input id="e" inputmode="decimal" value="18000000"></div>
+      <div class="field"><label for="y">기간 (년)</label><input id="y" inputmode="decimal" value="5"></div>
+      <div class="field"><label for="mo">+ 개월 (선택)</label><input id="mo" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="big" id="res">-</div>
+    <div class="bsub" id="sub2"></div>
+    <div class="kv" id="out"></div>
+  </div>
+  <div class="card">
+    <h2>해마다 값으로 계산하기</h2>
+    <div class="field"><label for="vals">한 줄에 한 해씩 (처음 해부터, ‘연도 금액’ 또는 금액만)</label><textarea id="vals" rows="6">2021 100
+2022 130
+2023 110
+2024 150
+2025 165</textarea></div>
+    <div class="msg" id="vmsg"></div>
+    <div class="tw"><table class="tb" id="vt"></table></div>
+  </div>
+  <div class="card">
+    <h2>이 수익률이 이어진다면</h2>
+    <div class="row3"><div class="field"><label for="fy">앞으로 (년)</label><input id="fy" inputmode="decimal" value="10"></div></div>
+    <div class="msg" id="fmsg"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/stock-return"><img class="sic" src="/icons/stock-return.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주식 수익률 계산기</span></a><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/dividend"><img class="sic" src="/icons/dividend.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배당금 계산기</span></a><a href="/avgprice"><img class="sic" src="/icons/avgprice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>평단가 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>CAGR(연평균 수익률) 계산 공식</h2>
+<p>CAGR은 Compound Annual Growth Rate의 줄임말로, 여러 해에 걸친 변화를 ‘해마다 같은 비율로 늘었다면 몇 %였는지’로 바꾼 값이에요. 공식은 <b>(나중 금액 ÷ 처음 금액)^(1 ÷ 기간) − 1</b>이에요. 1,000만 원이 5년 뒤 1,800만 원이 됐다면 1.8의 5제곱근 − 1 = 약 12.47%예요. 전체 수익률 80%를 5로 나눈 16%와는 달라요. 복리로 불어난 효과를 빼야 하기 때문이에요.</p>
+<h2>산술평균 수익률과 왜 다른가요?</h2>
+<p>100이 첫해 50% 올라 150이 되고 다음 해 50% 떨어지면 75가 돼요. 해마다 수익률의 산술평균은 0%지만 실제로는 돈이 줄었죠. CAGR로 계산하면 연 −13.4%예요. 그래서 펀드·주식·매출 성장률을 비교할 때는 CAGR을 쓰는 것이 정확해요. ‘해마다 값으로 계산하기’에 연도별 값을 넣으면 두 값을 나란히 보여 줘요.</p>
+<h2>어디에 쓰나요?</h2>
+<p>투자금의 연환산 수익률, 회사·가게 매출의 연평균 성장률, 이용자 수·인구 변화 같은 것을 비교할 때 써요. 한 번 사고판 주식의 수수료·세금을 뺀 수익률은 주식 수익률 계산기, 앞으로 매달 넣을 때의 금액은 복리·적금 계산기가 맞아요. 지난 수익률이 앞으로도 이어진다는 보장은 없어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>기간이 1년이 안 되면요?</summary><p>개월 칸에 넣으면 연 단위로 바꿔 계산해요. 다만 1년이 안 되는 짧은 기간을 연환산하면 숫자가 크게 부풀 수 있으니 참고만 하세요.</p></details><details><summary>중간에 돈을 더 넣었으면요?</summary><p>CAGR은 처음과 끝 금액만 보기 때문에 중간 입금이 있으면 수익률이 실제보다 높게 나와요. 이럴 땐 넣은 돈을 빼고 계산하거나 금액 가중 수익률을 써야 해요.</p></details><details><summary>나중 금액이 처음보다 적으면요?</summary><p>음수 연평균 수익률이 나와요. 예를 들어 3년 동안 100이 70이 되면 연 약 −11.2%예요.</p></details><details><summary>이 수익률을 믿고 투자해도 되나요?</summary><p>아니요. 지난 숫자를 정리한 참고용 계산이고 투자 조언이 아니에요.</p></details></section>
+  <footer>참고용 계산이며 투자 조언이 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+function cagr(s,e,n){ if(s<=0||e<0||n<=0) return NaN; return (Math.pow(e/s,1/n)-1)*100; }
+const pc=v=>isFinite(v)?(v>0?'+':'')+f2(v)+'%':'-';
+function parse(t){ const L=t.split(/\n/).map(x=>x.trim()).filter(Boolean); const out=[]; L.forEach((l,i)=>{ const p=l.replace(/,/g,'').split(/[\s\t:]+/).filter(Boolean); if(p.length>=2&&/^\d{4}$/.test(p[0])) out.push({y:p[0],v:parseFloat(p[1])}); else out.push({y:String(i+1)+'번째',v:parseFloat(p[p.length-1])}); }); return out.filter(o=>isFinite(o.v)); }
+function series(a){ if(a.length<2) return null; const g=a.slice(1).map((o,i)=>(o.v/a[i].v-1)*100); const ar=g.reduce((x,y)=>x+y,0)/g.length; return {g,ar,c:cagr(a[0].v,a[a.length-1].v,a.length-1)}; }
+function run(){ const s=nv('s'), e=nv('e'), n=nv('y')+nv('mo')/12; const c=cagr(s,e,n);
+  if(!isFinite(c)){ $('res').textContent='처음 금액과 기간은 0보다 크게 넣어 주세요'; $('out').innerHTML=''; $('sub2').textContent=''; }
+  else { $('res').textContent='연평균 '+pc(c); $('sub2').textContent=`${f2(n,n%1?2:0)}년 동안 ${won(s)} → ${won(e)}`;
+    $('out').innerHTML=`<div><b>${pc((e/s-1)*100)}</b><small>전체 수익률</small></div><div><b>${f2(e/s,2)}배</b><small>몇 배가 됐나</small></div><div><b>${won(e-s)}</b><small>늘어난 금액</small></div><div><b>${pc((e/s-1)*100/n)}</b><small>단순 평균 (전체 ÷ 기간)</small></div>`;
+    const fy=nv('fy'); $('fmsg').innerHTML=`연 ${pc(c)}가 ${f2(fy,0)}년 더 이어지면 ${won(e)} → <b>${won(e*Math.pow(1+c/100,fy))}</b> (가정일 뿐 보장되지 않아요)`; }
+  const a=parse($('vals').value), S=series(a);
+  if(!S){ $('vmsg').textContent='두 해 이상 넣어 주세요.'; $('vt').innerHTML=''; }
+  else { $('vmsg').innerHTML=`연평균 성장률(CAGR) <b>${pc(S.c)}</b> · 해마다 증감률의 산술평균 ${pc(S.ar)}<br><small>오르내림이 클수록 산술평균이 실제 성장보다 커 보여요. 실제 성장은 CAGR로 보세요.</small>`;
+    $('vt').innerHTML='<tr><th>해</th><th>값</th><th>전년 대비</th></tr>'+a.map((o,i)=>`<tr><td>${esc(o.y)}</td><td>${o.v.toLocaleString('ko-KR')}</td><td>${i?pc(S.g[i-1]):'-'}</td></tr>`).join(''); }
+  return {c,S}; }
+document.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',run));
+run();
+window.__cg={cagr,parse,series,run};
+</script>
+
+</body>
+</html>

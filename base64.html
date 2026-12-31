@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>Base64 변환 — Base64 인코딩·디코딩, 한글·파일·이미지 Base64 변환</title>
+<meta name="description" content="Base64 변환기로 글자를 Base64 로 인코딩하거나 Base64 디코딩해 원래 글로 되돌려 보세요. 한글은 UTF-8 로 바르게 바뀌고, 파일·이미지도 Base64 와 data URL 로 바꾸거나 다시 파일로 저장할 수 있어요.">
+<meta name="keywords" content="base64, base64 변환, base64 디코딩, base64 인코딩, base64 decode, base64 encode, 한글 base64, 이미지 base64, data url, base64 파일 변환">
+<link rel="canonical" href="https://dailyfreetoolbox.com/base64">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Base64 변환 — Base64 인코딩·디코딩, 한글·파일·이미지 Base64 변환">
+<meta property="og:description" content="Base64 변환기로 글자를 Base64 로 인코딩하거나 Base64 디코딩해 원래 글로 되돌려 보세요. 한글은 UTF-8 로 바르게 바뀌고, 파일·이미지도 Base64 와 data URL 로 바꾸거나 다시 파일로 저장할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/base64">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-base64.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 변환", "url": "https://dailyfreetoolbox.com/base64", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "Base64 변환기로 글자를 Base64 로 인코딩하거나 Base64 디코딩해 원래 글로 되돌려 보세요. 한글은 UTF-8 로 바르게 바뀌고, 파일·이미지도 Base64 와 data URL 로 바꾸거나 다시 파일로 저장할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#3d5afe; --accent-deep:#2a3eb1; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+#b64info{font-size:13px;color:var(--ink-soft);margin-top:6px}
+.prev{max-width:100%;max-height:220px;display:block;margin:8px auto;border:1px solid #e3e7ee;border-radius:8px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Base64 는 암호화인가요?", "acceptedAnswer": {"@type": "Answer", "text": "Base64 는 암호가 아니라 글자로 바꿔 적는 방법이라 누구나 바로 되돌릴 수 있어요. 비밀번호나 개인 정보를 숨기는 데 쓰면 안 돼요."}}, {"@type": "Question", "name": "올린 파일이 서버로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 인코딩·디코딩은 모두 이 브라우저 안에서만 이루어지고, 파일과 글은 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "디코딩했더니 글자가 깨져 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "원래 데이터가 글이 아니라 그림·압축 파일 같은 이진 파일이거나, UTF-8 이 아닌 다른 문자 코드로 만든 글일 수 있어요. 파일 탭에서 저장해 보거나 만든 곳의 문자 코드를 확인해 보세요."}}, {"@type": "Question", "name": "이미지를 Base64 로 바꿔 웹 페이지에 넣으려면?", "acceptedAnswer": {"@type": "Answer", "text": "파일 탭에서 이미지를 고르고 ‘data URL’ 을 고른 뒤 복사해 img 태그의 src 나 CSS 의 url() 안에 넣으면 돼요. 용량이 1.33배 늘어나니 작은 아이콘에 알맞아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#3d5afe"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>Base64 변환</nav>
+  <h1><img class="h1ic" src="/icons/base64.webp" width="32" height="32" alt="">Base64 변환 · 인코딩·디코딩</h1>
+  <p class="sub">위 칸에 글을 쓰면 아래에 Base64 가, 아래 칸에 Base64 를 붙이면 위에 원래 글이 바로 나와요. 파일은 기기 안에서만 바꿔요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="tabs" id="tabs"><button class="tab active" data-t="t" type="button">글자 ↔ Base64</button><button class="tab" data-t="f" type="button">파일 ↔ Base64</button></div>
+  <div class="card" id="pt">
+    <div class="field"><label for="plain">원래 글 (쓰면 바로 인코딩)</label><textarea id="plain" rows="5" placeholder="여기에 글을 쓰세요">안녕하세요 Hello 123</textarea></div>
+    <div class="opts"><label><input type="checkbox" id="us"> URL 안전 문자(- _ , = 없음)</label><label><input type="checkbox" id="wr"> 76자마다 줄바꿈</label></div>
+    <div class="field"><label for="enc">Base64 (붙여 넣으면 바로 디코딩)</label><textarea id="enc" class="mono" rows="5" placeholder="SGVsbG8= 처럼 Base64 를 붙여 넣으세요"></textarea></div>
+    <div class="msg" id="msg"></div>
+    <div id="b64info"></div>
+    <div class="btn-row"><button class="btn" id="cpE" type="button">Base64 복사</button><button class="btn-ghost" id="cpP" type="button">원래 글 복사</button><button class="btn-ghost" id="clr" type="button">지우기</button></div>
+  </div>
+  <div class="card hide" id="pf">
+    <h2>파일 → Base64</h2>
+    <div class="field"><label for="file">파일 고르기 (이미지·PDF 등, 최대 20MB)</label><input type="file" id="file"></div>
+    <div class="msg" id="fmsg"></div>
+    <img id="fprev" class="prev hide" alt="고른 이미지 미리보기">
+    <div class="field"><label for="fout">결과</label><textarea id="fout" class="mono" rows="5" readonly></textarea></div>
+    <div class="opts"><label><input type="radio" name="fo" value="b" checked> Base64 만</label><label><input type="radio" name="fo" value="d"> data URL (data:...;base64,)</label></div>
+    <div class="btn-row"><button class="btn" id="cpF" type="button">결과 복사</button><button class="btn-ghost" id="dlF" type="button">.txt 로 저장</button></div>
+  </div>
+  <div class="card hide" id="pf2">
+    <h2>Base64 → 파일</h2>
+    <div class="field"><label for="bin">Base64 또는 data URL 붙여 넣기</label><textarea id="bin" class="mono" rows="5" placeholder="data:image/png;base64,iVBOR... 또는 iVBOR..."></textarea></div>
+    <div class="msg" id="bmsg"></div>
+    <img id="bprev" class="prev hide" alt="되돌린 이미지 미리보기">
+    <div class="btn-row"><button class="btn" id="dlB" type="button">파일로 저장</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/qrcode"><img class="sic" src="/icons/qrcode.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 만들기</span></a><a href="/password"><img class="sic" src="/icons/password.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비밀번호 생성기</span></a><a href="/color-code"><img class="sic" src="/icons/color-code.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색상 코드 변환</span></a><a href="/data-size"><img class="sic" src="/icons/data-size.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>데이터 용량 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>Base64 는 무엇인가요</h2>
+<p>Base64 는 파일이나 글 같은 데이터를 A~Z, a~z, 0~9, +, / 64가지 글자만으로 바꿔 적는 방법이에요. 메일 첨부 파일, 웹 페이지에 그림을 바로 넣는 data URL, 프로그램 설정값이나 인증 정보처럼 ‘글자만 오갈 수 있는 곳’에 데이터를 실어 보낼 때 써요. 3바이트를 4글자로 바꾸기 때문에 결과는 원래보다 약 1.33배 길어져요.</p>
+<h2>한글이 깨지지 않게 바꾸려면</h2>
+<p>한글은 먼저 UTF-8 바이트(한 글자에 보통 3바이트)로 바꾼 뒤 Base64 로 만들어야 다른 프로그램에서 똑같이 읽혀요. 이 변환기는 늘 UTF-8 기준으로 인코딩·디코딩해요. 디코딩한 결과가 글자가 아니라 그림·PDF 같은 파일이면 ‘파일 ↔ Base64’ 탭에서 원래 파일로 저장할 수 있어요.</p>
+<h2>URL 안전 Base64 와 줄바꿈</h2>
+<p>주소나 파일 이름에 넣는 Base64 는 + 와 / 가 문제를 일으켜서, 대신 - 와 _ 를 쓰고 끝의 = 를 빼는 ‘URL 안전’ 방식을 써요(토큰 등). 메일(MIME)은 76자마다 줄을 바꾸는 꼴을 써요. 디코딩할 때는 두 방식과 줄바꿈·공백을 모두 알아서 읽어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>Base64 는 암호화인가요?</summary><p>Base64 는 암호가 아니라 글자로 바꿔 적는 방법이라 누구나 바로 되돌릴 수 있어요. 비밀번호나 개인 정보를 숨기는 데 쓰면 안 돼요.</p></details><details><summary>올린 파일이 서버로 전송되나요?</summary><p>아니요. 인코딩·디코딩은 모두 이 브라우저 안에서만 이루어지고, 파일과 글은 어디에도 보내지 않아요.</p></details><details><summary>디코딩했더니 글자가 깨져 보여요.</summary><p>원래 데이터가 글이 아니라 그림·압축 파일 같은 이진 파일이거나, UTF-8 이 아닌 다른 문자 코드로 만든 글일 수 있어요. 파일 탭에서 저장해 보거나 만든 곳의 문자 코드를 확인해 보세요.</p></details><details><summary>이미지를 Base64 로 바꿔 웹 페이지에 넣으려면?</summary><p>파일 탭에서 이미지를 고르고 ‘data URL’ 을 고른 뒤 복사해 img 태그의 src 나 CSS 의 url() 안에 넣으면 돼요. 용량이 1.33배 늘어나니 작은 아이콘에 알맞아요.</p></details></section>
+  <footer>Base64 는 RFC 4648 의 기본 방식과 URL 안전 방식을 따라요. 모든 처리는 브라우저 안에서만 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+function bytesToB64(by,urlsafe){ let bin=''; for(let i=0;i<by.length;i+=0x8000) bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000)); let r=btoa(bin); if(urlsafe) r=r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); return r; }
+function utf8ToB64(s,urlsafe){ return bytesToB64(new TextEncoder().encode(s),urlsafe); }
+function b64ToBytes(s){ s=String(s).trim(); let mime=null; const m=s.match(/^data:([^;,]*)((?:;[^;,]*)*?);base64,/i); if(m){ mime=m[1]||null; s=s.slice(m[0].length); }
+  s=s.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
+  if(!/^[A-Za-z0-9+/]*={0,2}$/.test(s)||s.length%4===1) throw new Error('Base64 에 쓸 수 없는 글자가 있거나 길이가 맞지 않아요.');
+  while(s.length%4) s+='='; const bin=atob(s); const by=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) by[i]=bin.charCodeAt(i); return {by,mime}; }
+function b64ToUtf8(s){ const {by}=b64ToBytes(s); try{ return new TextDecoder('utf-8',{fatal:true}).decode(by); }catch(e){ const er=new Error('글자가 아닌 파일 데이터 같아요. 위 ‘파일 ↔ Base64’ 탭에서 파일로 저장해 보세요.'); er.bin=true; throw er; } }
+function sniff(by){ const h=Array.from(by.slice(0,12)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(h.startsWith('89504e47')) return ['image/png','png']; if(h.startsWith('ffd8ff')) return ['image/jpeg','jpg']; if(h.startsWith('47494638')) return ['image/gif','gif'];
+  if(h.startsWith('52494646')&&h.slice(16,24)==='57454250') return ['image/webp','webp']; if(h.startsWith('25504446')) return ['application/pdf','pdf']; if(h.startsWith('504b0304')) return ['application/zip','zip'];
+  if(h.startsWith('3c737667')||h.startsWith('3c3f786d')) return ['image/svg+xml','svg']; if(h.startsWith('494433')||h.startsWith('fffb')) return ['audio/mpeg','mp3'];
+  try{ new TextDecoder('utf-8',{fatal:true}).decode(by.slice(0,4096)); return ['text/plain','txt']; }catch(e){} return ['application/octet-stream','bin']; }
+const EXT={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','application/pdf':'pdf','image/svg+xml':'svg','text/plain':'txt','application/zip':'zip','audio/mpeg':'mp3'};
+function wrap(s){ return $('wr').checked? (s.match(/.{1,76}/g)||[]).join('\n') : s; }
+function info(p,e){ const n=new TextEncoder().encode(p).length; $('b64info').textContent=p?`원래 글 ${[...p].length}자 · UTF-8 ${n}바이트 → Base64 ${e.replace(/\s/g,'').length}자`:''; }
+function encode(){ const p=$('plain').value; const e=p?wrap(utf8ToB64(p,$('us').checked)):''; $('enc').value=e; $('msg').textContent=''; info(p,e); }
+function decode(){ const e=$('enc').value; if(!e.trim()){ $('plain').value=''; $('msg').textContent=''; info('',''); return; }
+  try{ const p=b64ToUtf8(e); $('plain').value=p; $('msg').innerHTML='<span class="okc">디코딩했어요.</span>'; info(p,e); }catch(er){ $('msg').innerHTML='<span class="err">'+esc(er.message)+'</span>'; } }
+$('plain').oninput=encode; $('enc').oninput=decode; $('us').onchange=encode; $('wr').onchange=encode;
+$('cpE').onclick=e=>copyText($('enc').value,e.target); $('cpP').onclick=e=>copyText($('plain').value,e.target);
+$('clr').onclick=()=>{ $('plain').value=''; $('enc').value=''; $('msg').textContent=''; info('',''); $('plain').focus(); };
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('active',x===t)); const f=t.dataset.t==='f'; $('pt').classList.toggle('hide',f); $('pf').classList.toggle('hide',!f); $('pf2').classList.toggle('hide',!f); });
+let F=null;
+function fshow(){ if(!F) return; $('fout').value=document.querySelector('input[name=fo]:checked').value==='d'?`data:${F.type};base64,${F.b64}`:F.b64; }
+$('file').onchange=async()=>{ const f=$('file').files[0]; if(!f) return; if(f.size>20*1048576){ $('fmsg').innerHTML='<span class="err">20MB 보다 큰 파일은 브라우저가 느려져서 받지 않아요.</span>'; return; }
+  const by=new Uint8Array(await f.arrayBuffer()); const type=f.type||sniff(by)[0]; F={name:f.name,type,b64:bytesToB64(by,false)};
+  $('fmsg').textContent=`${f.name} · ${fmtB(f.size)} → Base64 ${F.b64.length.toLocaleString()}자 (약 ${(F.b64.length/Math.max(1,f.size)).toFixed(2)}배)`;
+  const pv=$('fprev'); if(type.startsWith('image/')){ pv.src=URL.createObjectURL(f); pv.classList.remove('hide'); } else pv.classList.add('hide'); fshow(); };
+document.querySelectorAll('input[name=fo]').forEach(r=>r.onchange=fshow);
+$('cpF').onclick=e=>copyText($('fout').value,e.target);
+$('dlF').onclick=()=>{ if($('fout').value) saveFile((F?F.name:'base64')+'.txt',$('fout').value); };
+function bparse(){ const v=$('bin').value; const pv=$('bprev'); pv.classList.add('hide'); if(!v.trim()){ $('bmsg').textContent=''; return null; }
+  try{ const {by,mime}=b64ToBytes(v); const sn=sniff(by); const type=mime||sn[0]; const ext=EXT[type]||sn[1]; $('bmsg').innerHTML=`<span class="okc">${fmtB(by.length)} · 종류: ${esc(type)} (.${ext})</span>`;
+    if(type.startsWith('image/')){ pv.src=URL.createObjectURL(new Blob([by],{type})); pv.classList.remove('hide'); } return {by,type,ext}; }
+  catch(er){ $('bmsg').innerHTML='<span class="err">'+esc(er.message)+'</span>'; return null; } }
+$('bin').oninput=bparse;
+$('dlB').onclick=()=>{ const r=bparse(); if(r) saveFile('base64-file.'+r.ext,new Blob([r.by],{type:r.type})); };
+encode();
+window.__b64={utf8ToB64,b64ToUtf8,b64ToBytes,bytesToB64,sniff};
+</script>
+
+</body>
+</html>

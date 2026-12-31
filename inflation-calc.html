@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>물가 상승 계산기 — 화폐가치 계산기, 그때 돈 지금 얼마, N년 뒤 돈의 가치</title>
+<meta name="description" content="화폐가치 계산기: 2015~2025년 소비자물가지수(국가데이터처)로 그때 돈이 지금 얼마인지 계산하고, 연 물가상승률을 넣으면 N년 뒤 돈의 실제 가치도 알려 드려요. 물가상승률 계산기로 월급·용돈·물건값을 비교해 보세요.">
+<meta name="keywords" content="화폐가치 계산기, 물가상승률 계산기, 물가 상승 계산기, 돈의 가치 계산, 소비자물가지수, 인플레이션 계산기, 실질 가치 계산, 과거 돈 현재 가치">
+<link rel="canonical" href="https://dailyfreetoolbox.com/inflation-calc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="물가 상승 계산기 — 화폐가치 계산기, 그때 돈 지금 얼마, N년 뒤 돈의 가치">
+<meta property="og:description" content="화폐가치 계산기: 2015~2025년 소비자물가지수(국가데이터처)로 그때 돈이 지금 얼마인지 계산하고, 연 물가상승률을 넣으면 N년 뒤 돈의 실제 가치도 알려 드려요. 물가상승률 계산기로 월급·용돈·물건값을 비교해 보세요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/inflation-calc">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-inflation-calc.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "물가 상승 계산기", "url": "https://dailyfreetoolbox.com/inflation-calc", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "화폐가치 계산기: 2015~2025년 소비자물가지수(국가데이터처)로 그때 돈이 지금 얼마인지 계산하고, 연 물가상승률을 넣으면 N년 뒤 돈의 실제 가치도 알려 드려요. 물가상승률 계산기로 월급·용돈·물건값을 비교해 보세요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c0392b; --accent-deep:#922b21; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왜 2015년부터만 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 통계표에서 이번에 직접 확인한 2015~2025년 연간 지수만 넣었어요. 그 전 해는 ‘N년 뒤 가치’ 쪽에서 상승률을 직접 넣어 어림해 보세요."}}, {"@type": "Question", "name": "월급이 물가만큼 올랐는지 보려면요?", "acceptedAnswer": {"@type": "Answer", "text": "‘그때 돈 → 지금 가치’에 몇 년 전 월급과 그 해를 넣으세요. 나온 금액보다 지금 월급이 적으면 실제 구매력은 줄어든 것이에요."}}, {"@type": "Question", "name": "2026년 물가는 왜 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 연간 지수는 한 해가 끝난 뒤 발표돼요. 발표되면 자료를 확인해 더할게요."}}, {"@type": "Question", "name": "집값이나 짜장면값도 이만큼 올랐나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 소비자물가지수는 여러 품목의 평균이라 품목마다 오른 정도가 달라요. 집값은 물가지수에 들어 있지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c0392b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>물가 상승 계산기</nav>
+  <h1><img class="h1ic" src="/icons/inflation-calc.webp" width="32" height="32" alt="">물가 상승 계산기 · 화폐가치 계산</h1>
+  <p class="sub">지난 돈은 공식 소비자물가지수로, 앞으로의 돈은 내가 넣은 상승률로 계산해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="disc">참고용 계산이에요. 투자 권유나 조언이 아니고, 실제 결과는 세금·수수료·시장 상황에 따라 달라질 수 있어요. 물가지수는 모든 물건값의 평균이라, 집값·등록금처럼 특정 물건의 값 변화와는 다를 수 있어요.</div>
+    <div class="seg" id="md"><button data-m="past" class="on">그때 돈 → 지금 가치</button><button data-m="fut">지금 돈 → N년 뒤 가치</button></div>
+    <div id="pPast">
+      <div class="row3">
+        <div class="field"><label for="pa">금액 (원)</label><input id="pa" inputmode="numeric" value="1000000"></div>
+        <div class="field"><label for="py1">그 해</label><select id="py1"></select></div>
+        <div class="field"><label for="py2">비교할 해</label><select id="py2"></select></div>
+      </div>
+    </div>
+    <div id="pFut" class="hide">
+      <div class="row3">
+        <div class="field"><label for="fa">금액 (원)</label><input id="fa" inputmode="numeric" value="1000000"></div>
+        <div class="field"><label for="fr">연 물가상승률 (%)</label><input id="fr" inputmode="decimal" value="2.1"></div>
+        <div class="field"><label for="fn">기간 (년)</label><input id="fn" inputmode="decimal" value="10"></div>
+      </div>
+      <p class="note">기본값 2.1%는 2025년 한 해 소비자물가 상승률이에요(국가데이터처). 앞으로의 물가는 아무도 몰라서 직접 바꿔 넣어 보세요.</p>
+    </div>
+    <div class="big" id="res">-</div>
+    <div class="bsub" id="sub2"></div>
+    <div class="kv" id="out"></div>
+  </div>
+  <div class="card">
+    <h2 id="th">소비자물가지수 (2025년 = 100)</h2>
+    <div class="tw"><table class="tb" id="tbl"></table></div>
+    <p class="note">출처: 국가데이터처 「소비자물가조사」(e-나라지표 소비자물가지수 통계표), 확인일 2026-12-25. 지수는 소수 첫째 자리까지 공개된 값이라 계산에 작은 반올림 오차가 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/compound"><img class="sic" src="/icons/compound.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>복리·적금 계산기</span></a><a href="/dividend"><img class="sic" src="/icons/dividend.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배당금 계산기</span></a><a href="/stock-return"><img class="sic" src="/icons/stock-return.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주식 수익률 계산기</span></a><a href="/subscription-cost"><img class="sic" src="/icons/subscription-cost.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>구독료 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>화폐가치 계산은 소비자물가지수로 해요</h2>
+<p>소비자물가지수는 가계가 사는 물건과 서비스 값의 평균 변화를 나타내요. 국가데이터처가 매달 발표하고, 지금 공개된 연간 지수는 2025년을 100으로 둔 값이에요. 2015년 지수는 81.4라서, 2015년의 100만 원은 2025년 돈으로 약 100 ÷ 81.4 × 100만 원 = 122만 8천 원쯤이에요. 이 계산기는 2015~2025년 연간 지수를 넣어 두어 해를 고르면 바로 계산해요(국가데이터처 「소비자물가조사」, e-나라지표, 확인일 2026-12-25).</p>
+<h2>연도별 소비자물가 상승률</h2>
+<p>같은 자료에서 연간 상승률은 2015년 0.7%, 2019년 0.4%, 2020년 0.5%로 낮았다가 2021년 2.5%, 2022년 5.1%, 2023년 3.6%로 높아졌고, 2024년 2.3%, 2025년 2.1%였어요. 그래서 같은 10년이라도 어느 해를 고르느냐에 따라 물가 변화가 꽤 달라요. 2014년 이전 자료는 이번에 공식 통계표에서 확인한 값만 넣느라 빠져 있어요.</p>
+<h2>앞으로의 돈 가치는 상승률을 직접 넣어요</h2>
+<p>앞으로의 물가는 정해진 값이 없어서, 상승률을 직접 넣어 계산해요. 물가가 연 2%씩 오르면 10년 뒤 같은 물건은 약 1.22배가 되고, 지금 현금 1,000만 원의 실제 가치는 약 820만 원으로 줄어요. 예금·투자 수익률이 물가 상승률보다 낮으면 실제 가치는 줄어든다는 점을 기억하세요. 이자와 복리는 복리·적금 계산기, 두 배 기간은 72의 법칙 계산기에서 볼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>왜 2015년부터만 있나요?</summary><p>공식 통계표에서 이번에 직접 확인한 2015~2025년 연간 지수만 넣었어요. 그 전 해는 ‘N년 뒤 가치’ 쪽에서 상승률을 직접 넣어 어림해 보세요.</p></details><details><summary>월급이 물가만큼 올랐는지 보려면요?</summary><p>‘그때 돈 → 지금 가치’에 몇 년 전 월급과 그 해를 넣으세요. 나온 금액보다 지금 월급이 적으면 실제 구매력은 줄어든 것이에요.</p></details><details><summary>2026년 물가는 왜 없나요?</summary><p>2026년 연간 지수는 한 해가 끝난 뒤 발표돼요. 발표되면 자료를 확인해 더할게요.</p></details><details><summary>집값이나 짜장면값도 이만큼 올랐나요?</summary><p>아니요. 소비자물가지수는 여러 품목의 평균이라 품목마다 오른 정도가 달라요. 집값은 물가지수에 들어 있지 않아요.</p></details></section>
+  <footer>소비자물가지수(2025=100): 국가데이터처 「소비자물가조사」, e-나라지표, 확인일 2026-12-25. 참고용 계산이며 투자 조언이 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+const CPI={"2015": 81.4, "2016": 82.1, "2017": 83.7, "2018": 85.0, "2019": 85.3, "2020": 85.8, "2021": 87.9, "2022": 92.4, "2023": 95.7, "2024": 97.9, "2025": 100.0}, RATE={"2015": 0.7, "2016": 1.0, "2017": 1.9, "2018": 1.5, "2019": 0.4, "2020": 0.5, "2021": 2.5, "2022": 5.1, "2023": 3.6, "2024": 2.3, "2025": 2.1};
+const YS=Object.keys(CPI).map(Number);
+let M='past';
+function past(a,y1,y2){ const v=a*CPI[y2]/CPI[y1], n=y2-y1; const tot=(CPI[y2]/CPI[y1]-1)*100; const avg=n?(Math.pow(CPI[y2]/CPI[y1],1/n)-1)*100:0; return {v,tot,avg,n}; }
+function fut(a,r,n){ const k=Math.pow(1+r/100,n); return {price:a*k,real:a/k,loss:(1-1/k)*100}; }
+function run(){ let R;
+  if(M==='past'){ const a=nv('pa'), y1=+$('py1').value, y2=+$('py2').value; R=past(a,y1,y2);
+    $('res').textContent=`${y1}년 ${won(a)}원 ≈ ${y2}년 ${won(R.v)}원`;
+    $('sub2').textContent=y2>=y1?`${y1}년에 ${won(a)}원으로 사던 것을 ${y2}년에 사려면 이만큼 필요해요.`:`${y2}년 기준으로 되돌려 본 값이에요.`;
+    $('out').innerHTML=`<div><b>${R.tot>=0?'+':''}${f2(R.tot,1)}%</b><small>물가 누적 변화</small></div><div><b>${f2(R.avg,2)}%</b><small>연평균 상승률</small></div><div><b>${won(a*CPI[y1]/CPI[y2])}원</b><small>${y1}년 돈으로 본 ${y2}년 ${won(a)}원</small></div>`;
+    $('th').textContent='소비자물가지수 (2025년 = 100)';
+    $('tbl').innerHTML='<tr><th>연도</th><th>지수</th><th>전년 대비</th><th>'+won(a)+'원의 '+y2+'년 가치</th></tr>'+YS.map(y=>`<tr class="${y===y1?'me':''}"><td>${y}</td><td>${f2(CPI[y],1)}</td><td>${f2(RATE[y],1)}%</td><td>${won(a*CPI[y2]/CPI[y])}원</td></tr>`).join('');
+  } else { const a=nv('fa'), r=nv('fr'), n=nv('fn'); R=fut(a,r,n);
+    $('res').textContent=`${f2(n,0)}년 뒤 같은 물건 ${won(R.price)}원`;
+    $('sub2').textContent=`지금 ${won(a)}원을 그대로 두면 ${f2(n,0)}년 뒤 실제 가치는 약 ${won(R.real)}원이에요.`;
+    $('out').innerHTML=`<div><b>-${f2(R.loss,1)}%</b><small>돈의 가치 줄어듦</small></div><div><b>${r>0?f2(72/r,1)+'년':'-'}</b><small>가치가 반이 되는 기간 (72의 법칙)</small></div>`;
+    $('th').textContent='해마다 바뀌는 값 (연 '+f2(r,1)+'% 가정)';
+    $('tbl').innerHTML='<tr><th>기간</th><th>같은 물건 값</th><th>지금 돈의 실제 가치</th></tr>'+[1,3,5,10,15,20,30].map(y=>{ const x=fut(a,r,y); return `<tr class="${y===n?'me':''}"><td>${y}년 뒤</td><td>${won(x.price)}원</td><td>${won(x.real)}원</td></tr>`; }).join(''); }
+  return R; }
+$('py1').innerHTML=YS.map(y=>`<option${y===2015?' selected':''}>${y}</option>`).join(''); $('py2').innerHTML=YS.map(y=>`<option${y===2025?' selected':''}>${y}</option>`).join('');
+$('md').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; M=b.dataset.m; document.querySelectorAll('#md button').forEach(x=>x.classList.toggle('on',x===b)); $('pPast').classList.toggle('hide',M!=='past'); $('pFut').classList.toggle('hide',M!=='fut'); run(); };
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',run));
+run();
+window.__inf={past,fut,run,CPI,mode:m=>{M=m;}};
+</script>
+
+</body>
+</html>

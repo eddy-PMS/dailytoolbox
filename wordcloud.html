@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>워드클라우드 만들기 — 글을 붙여 넣으면 자주 나온 낱말로 단어 구름, PNG 저장</title>
+<meta name="description" content="워드클라우드 만들기 도구에 글을 붙여 넣으면 자주 나온 낱말을 크게 그려 단어 구름 이미지를 만들어 줘요. 한글 조사를 덜어 내고 낱말 수·색·모양을 고를 수 있으며 PNG로 저장할 수 있어요.">
+<meta name="keywords" content="워드클라우드, 워드클라우드 만들기, 워드 클라우드, 단어 구름, 워드클라우드 사이트, 단어 빈도, 키워드 시각화, 무료 워드클라우드">
+<link rel="canonical" href="https://dailyfreetoolbox.com/wordcloud">
+<meta property="og:type" content="website">
+<meta property="og:title" content="워드클라우드 만들기 — 글을 붙여 넣으면 자주 나온 낱말로 단어 구름, PNG 저장">
+<meta property="og:description" content="워드클라우드 만들기 도구에 글을 붙여 넣으면 자주 나온 낱말을 크게 그려 단어 구름 이미지를 만들어 줘요. 한글 조사를 덜어 내고 낱말 수·색·모양을 고를 수 있으며 PNG로 저장할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/wordcloud">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-wordcloud.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "워드클라우드 만들기", "url": "https://dailyfreetoolbox.com/wordcloud", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "워드클라우드 만들기 도구에 글을 붙여 넣으면 자주 나온 낱말을 크게 그려 단어 구름 이미지를 만들어 줘요. 한글 조사를 덜어 내고 낱말 수·색·모양을 고를 수 있으며 PNG로 저장할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#3a6ea5; --accent-deep:#2a5280; }
+.hide{display:none!important}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gst{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.gst span{background:#f3f5f9;border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:24px;margin:8px 0;word-break:keep-all}
+.gwrap{position:relative;max-width:440px;margin:0 auto}
+canvas.game{display:block;width:100%;height:auto;touch-action:manipulation;border-radius:10px;user-select:none;-webkit-user-select:none}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
+.tn{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mini th,.mini td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.mini th{background:#f3f5f9}
+
+#cv{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#fff}
+.freq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px}
+.freq span{background:#eef3f9;border-radius:12px;padding:3px 9px;cursor:pointer}
+.freq span:hover{background:#fde3df;text-decoration:line-through}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "내가 넣은 글이 어디로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 낱말 세기와 그림 그리기가 모두 이 브라우저 안에서 이뤄져서 글이 서버로 가지 않아요."}}, {"@type": "Question", "name": "낱말이 잘못 잘려요.", "acceptedAnswer": {"@type": "Answer", "text": "「조사 덜어 내기」를 끄면 글에 쓰인 그대로 세요. 특정 낱말만 빼고 싶다면 아래 목록에서 그 낱말을 눌러요."}}, {"@type": "Question", "name": "작은 낱말이 그림에 안 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "자리가 모자라면 가장 적게 나온 작은 낱말부터 빠져요. 최대 낱말 수를 줄이거나 방향에 세로를 섞으면 더 많이 들어가요."}}, {"@type": "Question", "name": "글꼴을 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기기에 깔린 기본 한글 글꼴(윈도는 맑은 고딕, 맥·아이폰은 애플 SD 고딕 네오)을 굵게 써요. 기기마다 모양이 조금 다를 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#3a6ea5"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>워드클라우드 만들기</nav>
+  <h1><img class="h1ic" src="/icons/wordcloud.webp" width="32" height="32" alt="">워드클라우드 만들기 · 단어 구름</h1>
+  <p class="sub">글을 붙여 넣고 「만들기」를 누르면 많이 나온 낱말일수록 크게 그려져요. 글은 어디에도 보내지 않아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="tx">글 붙여 넣기</label><textarea id="tx" rows="7">봄이 오면 공원에 꽃이 핍니다. 벚꽃과 개나리가 피면 사람들은 공원으로 산책을 나갑니다. 산책을 하면서 꽃 사진을 찍고, 친구와 커피를 마시며 봄 이야기를 나눕니다. 봄 햇살은 따뜻하고 바람은 부드럽습니다. 주말마다 공원에서 자전거를 타고 꽃길을 달리면 기분이 좋아집니다. 봄 소풍, 봄 꽃, 봄 나들이. 따뜻한 봄 햇살 아래에서 친구와 함께 걷는 산책은 행복입니다.</textarea></div>
+    <div class="row3">
+      <div class="field"><label for="mx">최대 낱말 수</label><select id="mx"><option value="30">30개</option><option value="60" selected>60개</option><option value="100">100개</option></select></div>
+      <div class="field"><label for="shape">모양</label><select id="shape"><option value="rect">가로 직사각형</option><option value="circle">원</option><option value="square">정사각형</option></select></div>
+      <div class="field"><label for="pal">색</label><select id="pal"><option value="0">알록달록</option><option value="1">바다(파랑)</option><option value="2">노을(빨강·주황)</option><option value="3">숲(초록)</option><option value="4">흑백</option></select></div>
+      <div class="field"><label for="rot">방향</label><select id="rot"><option value="0">모두 가로</option><option value="0.3" selected>가로 + 조금 세로</option><option value="0.5">가로·세로 반반</option></select></div>
+      <div class="field"><label for="bg">배경</label><select id="bg"><option value="#ffffff">흰색</option><option value="#111827">검은색</option><option value="">투명(PNG)</option></select></div>
+      <div class="field"><label for="minc">최소 나온 횟수</label><select id="minc"><option value="1" selected>1번 이상</option><option value="2">2번 이상</option><option value="3">3번 이상</option></select></div>
+    </div>
+    <div class="field"><label for="stop">빼고 싶은 낱말 (쉼표로 구분)</label><input type="text" id="stop" placeholder="예: 합니다, 있습니다"></div>
+    <label class="ck"><input type="checkbox" id="josa" checked> 조사(은·는·이·가·을·를 등) 덜어 내기</label>
+    <div class="btn-row"><button class="btn" id="go" type="button">만들기</button><button class="btn-ghost" id="again" type="button">배치 다시</button><button class="btn-ghost" id="dl" type="button">PNG 저장</button></div>
+    <div class="msg" id="msg"></div>
+    <canvas id="cv" width="1200" height="700" aria-label="워드클라우드 그림"></canvas>
+    <div class="freq" id="freq" aria-label="많이 나온 낱말"></div>
+    <p class="note">아래 낱말 목록에서 낱말을 누르면 빼고 다시 그려요. 영어는 소문자로 모아 세요. 붙여 넣은 글은 이 브라우저 안에서만 처리돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a href="/quote-card"><img class="sic" src="/icons/quote-card.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>감성 문구 카드</span></a><a href="/ascii-art"><img class="sic" src="/icons/ascii-art.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아스키 아트 생성기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>워드클라우드 만드는 법</h2>
+<p>글, 설문 답변, 회의록, 댓글 같은 글을 위 칸에 붙여 넣고 「만들기」를 누르세요. 글에서 자주 나온 낱말일수록 크게, 적게 나온 낱말일수록 작게 그려서 한눈에 핵심어를 볼 수 있는 단어 구름(워드클라우드)을 만들어 줘요. 다 만들면 「PNG 저장」으로 이미지 파일을 내려받아 발표 자료나 보고서, 블로그에 쓸 수 있어요.</p>
+<h2>한글 글을 깔끔하게 세는 방법</h2>
+<p>한글은 낱말 뒤에 조사가 붙어서 「공원에」, 「공원으로」, 「공원을」이 따로 세어지기 쉬워요. 「조사 덜어 내기」를 켜 두면 은·는·을·를·에서·으로 같은 조사를 떼어 「공원」 하나로 모아 세요. 「고양이」처럼 원래 끝이 조사와 같은 낱말은 글 안에 그 앞부분만 따로 나올 때만 떼어서 잘못 자르는 일을 줄였어요. 그리고·하지만·합니다처럼 뜻이 적은 말은 미리 뺐고, 더 빼고 싶은 말은 아래 목록에서 누르거나 「빼고 싶은 낱말」 칸에 적으면 돼요.</p>
+<h2>모양 · 색 · 방향 고르기</h2>
+<p>가로 직사각형은 발표 화면(16:9 가까운 비율)에, 정사각형과 원은 SNS 이미지에 잘 맞아요. 색은 알록달록·바다·노을·숲·흑백 다섯 가지이고, 배경을 투명으로 고르면 다른 그림 위에 겹쳐 쓸 수 있어요. 낱말 방향을 「모두 가로」로 두면 읽기 쉽고, 세로를 섞으면 빈틈이 줄어 더 꽉 찬 모양이 나와요. 같은 낱말로 자리만 바꾸고 싶다면 「배치 다시」를 눌러 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>내가 넣은 글이 어디로 전송되나요?</summary><p>아니요. 낱말 세기와 그림 그리기가 모두 이 브라우저 안에서 이뤄져서 글이 서버로 가지 않아요.</p></details><details><summary>낱말이 잘못 잘려요.</summary><p>「조사 덜어 내기」를 끄면 글에 쓰인 그대로 세요. 특정 낱말만 빼고 싶다면 아래 목록에서 그 낱말을 눌러요.</p></details><details><summary>작은 낱말이 그림에 안 나와요.</summary><p>자리가 모자라면 가장 적게 나온 작은 낱말부터 빠져요. 최대 낱말 수를 줄이거나 방향에 세로를 섞으면 더 많이 들어가요.</p></details><details><summary>글꼴을 바꿀 수 있나요?</summary><p>기기에 깔린 기본 한글 글꼴(윈도는 맑은 고딕, 맥·아이폰은 애플 SD 고딕 네오)을 굵게 써요. 기기마다 모양이 조금 다를 수 있어요.</p></details></section>
+  <footer>붙여 넣은 글은 이 브라우저 안에서만 처리되고 저장·전송하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PAL=[['#e63946','#f4a261','#2a9d8f','#264653','#e9c46a','#8338ec','#3a86ff','#ff006e'],['#03045e','#0077b6','#0096c7','#00b4d8','#023e8a','#48cae4'],['#9d0208','#d00000','#dc2f02','#e85d04','#f48c06','#faa307'],['#081c15','#1b4332','#2d6a4f','#40916c','#52b788','#74c69d'],['#111111','#333333','#555555','#777777']];
+const STOP=new Set('그리고 그러나 하지만 그래서 그런데 그러면 또는 및 등 것 수 이 그 저 이것 그것 저것 있다 없다 하다 했다 한다 합니다 했습니다 있습니다 없습니다 입니다 이다 되다 된다 됩니다 있는 없는 하는 하고 해서 하면 했고 우리 저는 나는 너무 정말 아주 매우 더 잘 안 못 때 위해 대한 통해 같은 이런 그런 저런 어떤 모든 각 좀 많이 다 또 즉 바로 거 게 걸 건 뭐 왜 어떻게 the a an and or but of to in on at for with by from is are was were be been it this that these those as not no so do does did have has had i you he she we they my your our their me him her them its'.split(' '));
+const SAFE=['에서는','으로는','에게서','이라는','이라고','에서도','으로도','에게는','에서','에게','으로','부터','까지','처럼','보다','에는','에도','라는','라고','이란','하고','은','는','을','를'];
+const AMB=['이','가','도','의','로','과','와','만','에','랑','요'];
+function tokens(text){ return (text.toLowerCase().match(/[가-힣]+|[a-z][a-z'’-]*[a-z]|[a-z]/g)||[]); }
+function count(text,opt){ opt=opt||{}; const raw=tokens(text), extra=new Set((opt.stop||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)); const bare=new Set(raw);
+  const strip=w=>{ if(!opt.josa||!/^[가-힣]+$/.test(w)) return w; for(const j of SAFE) if(w.length-j.length>=(j.length===1?2:1)&&w.endsWith(j)) return w.slice(0,-j.length);
+    for(const j of AMB) if(w.length-j.length>=1&&w.endsWith(j)){ const s=w.slice(0,-j.length); if(bare.has(s)||raw.some(x=>x!==w&&x.startsWith(s)&&x.length>s.length&&SAFE.concat(AMB).includes(x.slice(s.length)))) return s; } return w; };
+  const m=new Map(); raw.forEach(w=>{ const s=strip(w); if(s.length<(opt.minLen||1)||STOP.has(s)||STOP.has(w)||extra.has(s)||extra.has(w)) return; m.set(s,(m.get(s)||0)+1); });
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])); }
+const cv=$('cv'), ctx=cv.getContext('2d'), FONT='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+let last=null, placedN=0;
+function dims(){ const s=$('shape').value; return s==='rect'?[1200,700]:[900,900]; }
+function layout(list){ const [W,H]=dims(); cv.width=W; cv.height=H; const G=4, gw=Math.ceil(W/G), gh=Math.ceil(H/G), grid=new Uint8Array(gw*gh);
+  const shape=$('shape').value, rotP=+$('rot').value, pal=PAL[+$('pal').value];
+  const inside=(x,y)=>{ if(shape==='circle'){ const dx=(x-W/2)/(W/2), dy=(y-H/2)/(H/2); return dx*dx+dy*dy<=1; } return x>=0&&y>=0&&x<W&&y<H; };
+  const off=document.createElement('canvas'), oc=off.getContext('2d');
+  const maxC=list[0][1], minC=list[list.length-1][1], base=Math.min(W,H);
+  const placed=[];
+  list.forEach(([w,c],idx)=>{ const t=maxC===minC?1:(c-minC)/(maxC-minC); let fs=Math.round(base*(0.035+0.13*Math.sqrt(t))*(list.length>60?0.85:1)); if(idx===0) fs=Math.round(base*0.17*(w.length>6?0.7:1));
+    for(let tries=0;tries<4;tries++,fs=Math.round(fs*0.8)){ if(fs<10) break; const rot=idx>0&&Math.random()<rotP;
+      oc.font=`800 ${fs}px ${FONT}`; const tw=Math.ceil(oc.measureText(w).width)+4, th=Math.ceil(fs*1.2)+4; const bw=rot?th:tw, bh=rot?tw:th;
+      off.width=bw; off.height=bh; oc.font=`800 ${fs}px ${FONT}`; oc.textBaseline='middle'; oc.textAlign='center'; oc.fillStyle='#000';
+      oc.save(); oc.translate(bw/2,bh/2); if(rot) oc.rotate(-Math.PI/2); oc.fillText(w,0,0); oc.restore();
+      const img=oc.getImageData(0,0,bw,bh).data, cw=Math.ceil(bw/G), ch=Math.ceil(bh/G), mask=new Uint8Array(cw*ch);
+      for(let y=0;y<bh;y++) for(let x=0;x<bw;x++) if(img[(y*bw+x)*4+3]>40) mask[Math.floor(y/G)*cw+Math.floor(x/G)]=1;
+      const fits=(gx,gy)=>{ if(!inside(gx*G,gy*G)||!inside((gx+cw)*G,gy*G)||!inside(gx*G,(gy+ch)*G)||!inside((gx+cw)*G,(gy+ch)*G)) return false; if(gx<0||gy<0||gx+cw>gw||gy+ch>gh) return false;
+        for(let y=0;y<ch;y++) for(let x=0;x<cw;x++) if(mask[y*cw+x]&&grid[(gy+y)*gw+gx+x]) return false; return true; };
+      const a0=Math.random()*Math.PI*2; let ok=null;
+      for(let s=0;s<6000;s++){ const ang=a0+s*0.1, r=s*0.35; const gx=Math.round(gw/2+r*Math.cos(ang)*(W/H>1.2?1.6:1)-cw/2), gy=Math.round(gh/2+r*Math.sin(ang)-ch/2);
+        if(r>Math.max(gw,gh)) break; if(fits(gx,gy)){ ok=[gx,gy]; break; } }
+      if(!ok) continue;
+      for(let y=0;y<ch;y++) for(let x=0;x<cw;x++) if(mask[y*cw+x]){ for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const yy=ok[1]+y+dy, xx=ok[0]+x+dx; if(yy>=0&&yy<gh&&xx>=0&&xx<gw&&!(dy||dx)) grid[yy*gw+xx]=1; } }
+      placed.push({w,c,fs,rot,x:ok[0]*G+bw/2,y:ok[1]*G+bh/2,col:pal[idx%pal.length]}); break; } });
+  return placed; }
+function draw(placed){ const bg=$('bg').value; ctx.clearRect(0,0,cv.width,cv.height); if(bg){ ctx.fillStyle=bg; ctx.fillRect(0,0,cv.width,cv.height); }
+  const dark=bg==='#111827'; placed.forEach(p=>{ ctx.save(); ctx.translate(p.x,p.y); if(p.rot) ctx.rotate(-Math.PI/2); ctx.font=`800 ${p.fs}px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=dark&&+$('pal').value===4?['#fff','#ddd','#bbb','#999'][PAL[4].indexOf(p.col)]:(dark&&+$('pal').value===1&&p.col==='#03045e'?'#90e0ef':p.col); ctx.fillText(p.w,0,0); ctx.restore(); }); }
+function make(reuse){ const list=reuse&&last?last:count($('tx').value,{josa:$('josa').checked,stop:$('stop').value}).filter(x=>x[1]>=+$('minc').value).slice(0,+$('mx').value);
+  if(!list.length){ $('msg').textContent='그릴 낱말이 없어요. 글을 더 넣거나 「최소 나온 횟수」를 낮춰 보세요'; ctx.clearRect(0,0,cv.width,cv.height); $('freq').innerHTML=''; return 0; }
+  last=list; const placed=layout(list); draw(placed); placedN=placed.length;
+  $('msg').textContent=`낱말 ${list.length}개 가운데 ${placed.length}개를 그렸어요`+(placed.length<list.length?' (자리가 모자란 작은 낱말은 빠졌어요)':'');
+  $('freq').innerHTML=list.slice(0,40).map(([w,c])=>`<span data-w="${w}" title="눌러서 빼기">${w} ${c}</span>`).join('');
+  if(typeof gtag==='function'&&!reuse) gtag('event','wordcloud_make',{n:list.length}); return placed.length; }
+$('go').onclick=()=>make(false); $('again').onclick=()=>make(true);
+['shape','pal','rot','bg'].forEach(id=>$(id).onchange=()=>make(true)); ['mx','minc','josa'].forEach(id=>$(id).onchange=()=>make(false));
+$('freq').addEventListener('click',e=>{ const s=e.target.closest('span'); if(!s) return; const v=$('stop').value.trim(); $('stop').value=(v?v+', ':'')+s.dataset.w; make(false); });
+$('dl').onclick=()=>{ if(!last){ $('msg').textContent='먼저 만들어 주세요'; return; } cv.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='wordcloud.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); };
+make(false);
+window.__wc={tokens,count,make,placed:()=>placedN};
+</script>
+
+</body>
+</html>

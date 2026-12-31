@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>수익 배분 계산기 — 지분율·투자금·기여도로 동업 수익 나누기, 경비 먼저 정산</title>
+<meta name="description" content="수익 배분 계산기: 동업·공동 프로젝트 수익을 지분율, 투자금 비율, 기여도 점수, 또는 투자금과 기여도를 섞은 방식으로 나눠 각자 몫을 계산해요. 먼저 쓴 경비를 돌려준 뒤 나누는 지분 계산도 돼요.">
+<meta name="keywords" content="수익 배분 계산기, 수익배분, 지분 계산, 지분율 계산, 동업 수익 배분, 투자금 비율 배분, 기여도 배분, 수익 나누기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/profit-split">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수익 배분 계산기 — 지분율·투자금·기여도로 동업 수익 나누기, 경비 먼저 정산">
+<meta property="og:description" content="수익 배분 계산기: 동업·공동 프로젝트 수익을 지분율, 투자금 비율, 기여도 점수, 또는 투자금과 기여도를 섞은 방식으로 나눠 각자 몫을 계산해요. 먼저 쓴 경비를 돌려준 뒤 나누는 지분 계산도 돼요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/profit-split">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-profit-split.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "수익 배분 계산기", "url": "https://dailyfreetoolbox.com/profit-split", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "수익 배분 계산기: 동업·공동 프로젝트 수익을 지분율, 투자금 비율, 기여도 점수, 또는 투자금과 기여도를 섞은 방식으로 나눠 각자 몫을 계산해요. 먼저 쓴 경비를 돌려준 뒤 나누는 지분 계산도 돼요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2980b9; --accent-deep:#1f618d; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:15px;margin-top:8px;line-height:1.6}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.bsub{text-align:center;color:var(--ink-soft);font-size:14px}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{border-bottom:1px solid #e6e9ef;padding:6px 4px;text-align:right}
+.tb th{color:var(--ink-soft);font-weight:600}
+.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.me td{background:#fff3d6;font-weight:700}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:#d63031}.dn{color:#1e6fd9}
+
+.pr{border:1px solid #e3e7ee;border-radius:10px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;align-items:end;position:relative}
+.pr .field{margin:0}.pr input{min-width:0}
+.pr .del{position:absolute;top:2px;right:6px;border:0;background:none;color:#c0392b;font-size:18px;cursor:pointer}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "지분율 합이 100%가 안 되면요?", "acceptedAnswer": {"@type": "Answer", "text": "넣은 지분을 비율로 다시 맞춰 계산하고, 합이 100%가 아니라고 알려 드려요. 예를 들어 30·30을 넣으면 50%씩 나눠요."}}, {"@type": "Question", "name": "수익이 아니라 손실이면요?", "acceptedAnswer": {"@type": "Answer", "text": "나눌 수익에 음수(예: -2000000)를 넣으면 같은 비율로 손실을 나눠 보여 줘요. 실제 손실 부담은 계약서를 따르세요."}}, {"@type": "Question", "name": "기여도 점수는 어떻게 매기나요?", "acceptedAnswer": {"@type": "Answer", "text": "일한 시간, 맡은 역할, 성과 등 함께 정한 기준으로 점수를 매기세요. 점수의 크기가 아니라 비율만 쓰여서 10점 만점이든 100점 만점이든 같아요."}}, {"@type": "Question", "name": "세금을 뗀 금액으로 나눠야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "어떤 금액을 나눌지는 계약에 따라 달라요. 세금·수수료를 뺀 순이익을 넣어 나누는 경우가 많아요. 자세한 것은 세무사에게 확인하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2980b9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>수익 배분 계산기</nav>
+  <h1><img class="h1ic" src="/icons/profit-split.webp" width="32" height="32" alt="">수익 배분 계산기 · 지분·투자금·기여도로 나누기</h1>
+  <p class="sub">나눌 수익과 사람마다 투자금·지분·기여 점수를 넣으세요. 먼저 돌려받을 경비가 있으면 함께 넣어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="disc">참고용 계산이에요. 동업 계약서·세금(종합소득세 등)·법률 문제는 계약서 내용과 세무사·변호사 안내를 따르세요.</div>
+    <div class="seg" id="md"><button data-m="sh" class="on">지분율대로</button><button data-m="inv">투자금 비율대로</button><button data-m="sc">기여도 점수대로</button><button data-m="mix">투자금 + 기여도 섞기</button></div>
+    <div class="row3">
+      <div class="field"><label for="P">나눌 수익 (원)</label><input id="P" inputmode="numeric" value="10000000"></div>
+      <div class="field" id="mixf"><label for="mx">투자금 비중 (%) · 나머지는 기여도</label><input id="mx" inputmode="decimal" value="50"></div>
+    </div>
+    <div id="rows" style="margin-top:10px"></div>
+    <div class="btn-row"><button class="btn-ghost" id="add">+ 사람 추가</button><button class="btn-ghost" id="cp">결과 복사</button></div>
+    <div class="msg" id="msg"></div>
+    <div class="tw"><table class="tb" id="tbl"></table></div>
+    <p class="note">원 단위 아래는 버리고, 버려서 남는 몇 원은 따로 표시해요. 적은 내용은 이 기기에만 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/breakeven"><img class="sic" src="/icons/breakeven.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>손익분기점 계산기</span></a><a href="/margin"><img class="sic" src="/icons/margin.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>마진율 계산기</span></a><a href="/freelancer-tax"><img class="sic" src="/icons/freelancer-tax.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>3.3% 프리랜서 세금</span></a><a href="/estimate"><img class="sic" src="/icons/estimate.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>견적서 만들기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>수익 배분 방식 네 가지</h2>
+<p><b>지분율대로</b>는 계약서에 정한 지분 %로 나눠요. <b>투자금 비율대로</b>는 각자 넣은 돈의 비율로, <b>기여도 점수대로</b>는 일한 시간·역할을 점수로 매겨 그 비율로 나눠요. <b>섞기</b>는 예를 들어 수익의 50%는 투자금 비율, 50%는 기여도로 나누는 방식이에요. 돈만 낸 사람과 일만 한 사람이 함께하는 동업에서 자주 쓰여요.</p>
+<h2>경비부터 돌려주고 나눠요</h2>
+<p>한 사람이 재료비·광고비 같은 공동 경비를 먼저 냈다면, 그 돈은 수익을 나누기 전에 먼저 돌려주는 것이 공평해요. ‘먼저 돌려받을 경비’ 칸에 넣으면 경비를 먼저 빼고 남은 금액만 비율대로 나눠, 각자 받을 돈 = 경비 정산 + 배분액으로 보여 줘요. 원 단위 아래는 버리고, 그래서 남는 몇 원도 따로 알려 줘요.</p>
+<h2>미리 정해 두면 다툼이 줄어요</h2>
+<p>배분 방식은 일을 시작하기 전에 글로 정해 두는 것이 좋아요. 손실이 났을 때 어떻게 나눌지, 중간에 빠지는 사람의 몫은 어떻게 할지도 함께 정하세요. 받은 돈은 각자 소득으로 세금 신고 대상이 될 수 있어요. 동업 계약과 세금은 변호사·세무사 상담을 받으세요. 여럿이 쓴 비용을 단순히 나누는 것이라면 더치페이 계산기가 더 편해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>지분율 합이 100%가 안 되면요?</summary><p>넣은 지분을 비율로 다시 맞춰 계산하고, 합이 100%가 아니라고 알려 드려요. 예를 들어 30·30을 넣으면 50%씩 나눠요.</p></details><details><summary>수익이 아니라 손실이면요?</summary><p>나눌 수익에 음수(예: -2000000)를 넣으면 같은 비율로 손실을 나눠 보여 줘요. 실제 손실 부담은 계약서를 따르세요.</p></details><details><summary>기여도 점수는 어떻게 매기나요?</summary><p>일한 시간, 맡은 역할, 성과 등 함께 정한 기준으로 점수를 매기세요. 점수의 크기가 아니라 비율만 쓰여서 10점 만점이든 100점 만점이든 같아요.</p></details><details><summary>세금을 뗀 금액으로 나눠야 하나요?</summary><p>어떤 금액을 나눌지는 계약에 따라 달라요. 세금·수수료를 뺀 순이익을 넣어 나누는 경우가 많아요. 자세한 것은 세무사에게 확인하세요.</p></details></section>
+  <footer>참고용 계산이며 법률·세무 조언이 아니에요. 적은 내용은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const num=v=>parseFloat(String(v==null?'':v).replace(/,/g,''))||0;
+const nv=id=>num($(id).value);
+const f2=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});
+
+const KEY='psplit-v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{m:'sh',P:'10000000',mx:'50',rows:[{n:'김대표',inv:'30000000',sh:'60',sc:'5',ex:'500000'},{n:'이파트너',inv:'20000000',sh:'40',sc:'5',ex:'0'}]};
+function weights(rows,m,mx){ const sum=k=>rows.reduce((a,r)=>a+Math.max(0,num(r[k])),0);
+  if(m==='mix'){ const si=sum('inv'), ss=sum('sc'), a=Math.min(100,Math.max(0,mx))/100; return rows.map(r=>(si?a*Math.max(0,num(r.inv))/si:0)+(ss?(1-a)*Math.max(0,num(r.sc))/ss:0)); }
+  const k=m; const s=sum(k); return rows.map(r=>s?Math.max(0,num(r[k]))/s:0); }
+function split(P,rows,m,mx){ const ex=rows.map(r=>Math.max(0,num(r.ex))), exs=ex.reduce((a,b)=>a+b,0), rem=P-exs; const w=weights(rows,m,mx);
+  const sh=rows.map((r,i)=>{ const v=ex[i]+rem*w[i]; return v>=0?Math.floor(v):Math.ceil(v); }); const left=P-sh.reduce((a,b)=>a+b,0);
+  return {ex,exs,rem,w,sh,left}; }
+function head(){ const m=S.m; return {inv:m==='inv'||m==='mix',sh:m==='sh',sc:m==='sc'||m==='mix'}; }
+function draw(){ const h=head(); $('rows').innerHTML=S.rows.map((r,i)=>`<div class="pr" data-i="${i}"><button class="del" aria-label="지우기">×</button>
+  <div class="field"><label>이름</label><input data-f="n" value="${esc(r.n)}"></div>
+  <div class="field ${h.sh?'':'hide'}"><label>지분율 (%)</label><input data-f="sh" inputmode="decimal" value="${esc(r.sh)}"></div>
+  <div class="field ${h.inv?'':'hide'}"><label>투자금 (원)</label><input data-f="inv" inputmode="numeric" value="${esc(r.inv)}"></div>
+  <div class="field ${h.sc?'':'hide'}"><label>기여 점수</label><input data-f="sc" inputmode="decimal" value="${esc(r.sc)}"></div>
+  <div class="field"><label>먼저 돌려받을 경비</label><input data-f="ex" inputmode="numeric" value="${esc(r.ex)}"></div></div>`).join('');
+  document.querySelectorAll('#md button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.m)); $('mixf').classList.toggle('hide',S.m!=='mix'); }
+let last=null;
+function run(){ const P=num(S.P), R=split(P,S.rows,S.m,num(S.mx)); last=R; localStorage.setItem(KEY,JSON.stringify(S));
+  let msg=`경비 ${won(R.exs)}원을 먼저 돌려주고, 남은 <b>${won(R.rem)}원</b>을 나눠요.`;
+  if(S.m==='sh'){ const t=S.rows.reduce((a,r)=>a+num(r.sh),0); if(Math.abs(t-100)>0.001) msg+=`<br><b style="color:#c0392b">지분율 합이 ${f2(t,1)}%예요.</b> 100%가 아니어서 비율대로 맞춰 계산했어요.`; }
+  if(R.rem<0) msg+='<br><b style="color:#c0392b">경비가 수익보다 많아요.</b> 모자란 돈도 같은 비율로 나눠 표시했어요.';
+  if(R.left) msg+=`<br>원 단위 아래를 버려서 ${won(R.left)}원이 남아요.`;
+  $('msg').innerHTML=msg;
+  $('tbl').innerHTML='<tr><th>이름</th><th>비율</th><th>경비 정산</th><th>배분</th><th>받을 돈</th></tr>'+S.rows.map((r,i)=>`<tr><td>${esc(r.n)||'-'}</td><td>${f2(R.w[i]*100,1)}%</td><td>${won(R.ex[i])}</td><td>${won(R.sh[i]-R.ex[i])}</td><td><b>${won(R.sh[i])}원</b></td></tr>`).join('')+`<tr class="me"><td>합계</td><td>100%</td><td>${won(R.exs)}</td><td>${won(R.rem-R.left)}</td><td>${won(P-R.left)}원</td></tr>`;
+  return R; }
+$('rows').addEventListener('input',e=>{ const p=e.target.closest('.pr'); if(!p) return; S.rows[+p.dataset.i][e.target.dataset.f]=e.target.value; run(); });
+$('rows').addEventListener('click',e=>{ if(!e.target.classList.contains('del')) return; if(S.rows.length<=1) return; S.rows.splice(+e.target.closest('.pr').dataset.i,1); draw(); run(); });
+$('add').onclick=()=>{ S.rows.push({n:'',inv:'0',sh:'0',sc:'0',ex:'0'}); draw(); run(); };
+$('md').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; S.m=b.dataset.m; draw(); run(); };
+$('P').value=S.P; $('mx').value=S.mx; $('P').oninput=()=>{ S.P=$('P').value; run(); }; $('mx').oninput=()=>{ S.mx=$('mx').value; run(); };
+$('cp').onclick=()=>{ const t='수익 '+won(num(S.P))+'원 배분\n'+S.rows.map((r,i)=>`${r.n||'-'}: ${won(last.sh[i])}원 (${f2(last.w[i]*100,1)}%)`).join('\n'); navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{ $('cp').textContent='복사했어요'; setTimeout(()=>$('cp').textContent='결과 복사',1500); }); };
+draw(); run();
+window.__ps={weights,split,run,S:()=>S,set:o=>{Object.assign(S,o);draw();run();}};
+</script>
+
+</body>
+</html>

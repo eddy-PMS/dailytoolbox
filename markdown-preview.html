@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>마크다운 미리보기 — 마크다운 에디터·문법 표, 쓰면서 결과 보기·HTML 복사</title>
+<meta name="description" content="마크다운 미리보기로 마크다운을 쓰는 대로 결과를 바로 확인하고 HTML 로 복사하거나 .md 파일로 저장해 보세요. 제목·목록·표·코드 블록 마크다운 문법 표와 버튼이 있어 처음 쓰는 사람도 쉬워요.">
+<meta name="keywords" content="마크다운, 마크다운 미리보기, 마크다운 에디터, 마크다운 문법, markdown preview, markdown editor, 마크다운 표, 마크다운 html 변환, md 파일">
+<link rel="canonical" href="https://dailyfreetoolbox.com/markdown-preview">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마크다운 미리보기 — 마크다운 에디터·문법 표, 쓰면서 결과 보기·HTML 복사">
+<meta property="og:description" content="마크다운 미리보기로 마크다운을 쓰는 대로 결과를 바로 확인하고 HTML 로 복사하거나 .md 파일로 저장해 보세요. 제목·목록·표·코드 블록 마크다운 문법 표와 버튼이 있어 처음 쓰는 사람도 쉬워요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/markdown-preview">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-markdown-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "마크다운 미리보기", "url": "https://dailyfreetoolbox.com/markdown-preview", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "마크다운 미리보기로 마크다운을 쓰는 대로 결과를 바로 확인하고 HTML 로 복사하거나 .md 파일로 저장해 보세요. 제목·목록·표·코드 블록 마크다운 문법 표와 버튼이 있어 처음 쓰는 사람도 쉬워요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#24292f; --accent-deep:#000000; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.ed textarea{min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6}
+.tb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tb button{min-width:38px;min-height:36px;padding:4px 8px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;font-family:inherit;font-size:14px;cursor:pointer}
+.md{border:1px solid #d0d7de;border-radius:6px;padding:12px 16px;min-height:420px;background:#fff;overflow-wrap:anywhere;line-height:1.7;font-size:15px;min-width:0}
+.md h1,.md h2,.md h3{border-bottom:1px solid #eaecef;padding-bottom:.25em;margin:1em 0 .5em}
+.md h1{font-size:1.7em}.md h2{font-size:1.4em}.md h3{font-size:1.2em;border:0}.md h4,.md h5,.md h6{margin:1em 0 .4em}
+.md p,.md ul,.md ol,.md blockquote,.md pre,.md table{margin:0 0 .9em}
+.md ul,.md ol{padding-left:1.6em}
+.md li.task{list-style:none;margin-left:-1.3em}
+.md blockquote{border-left:4px solid #d0d7de;color:#57606a;padding:0 1em;margin-left:0}
+.md code{background:#f0f2f4;border-radius:4px;padding:.1em .35em;font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.md pre{background:#f6f8fa;border-radius:6px;padding:12px;overflow-x:auto}
+.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid #d0d7de;padding:5px 10px}
+.md th{background:#f6f8fa}
+.md img{max-width:100%}
+.md hr{border:0;border-top:2px solid #eaecef;margin:1.2em 0}
+.md a{color:#0969da}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쓴 글이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기의 브라우저에만 자동 저장돼요. 다른 기기에서는 보이지 않으니, 오래 둘 글은 .md 저장 버튼으로 파일을 받아 두세요."}}, {"@type": "Question", "name": "마크다운 속 HTML 태그는 왜 그대로 보이나요?", "acceptedAnswer": {"@type": "Answer", "text": "붙여 넣은 글에 나쁜 스크립트가 섞여도 실행되지 않도록 HTML 태그는 글자 그대로 보여 줘요. 링크도 javascript: 같은 주소는 막아요."}}, {"@type": "Question", "name": "표는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "첫 줄에 | 제목 | 제목 |, 둘째 줄에 |---|---|, 그 아래 줄마다 | 내용 | 내용 | 을 쓰면 돼요. 위의 ‘표’ 버튼을 누르면 틀이 들어가요. 둘째 줄을 :---: 로 쓰면 가운데 정렬이에요."}}, {"@type": "Question", "name": "깃허브에서 보이는 것과 똑같나요?", "acceptedAnswer": {"@type": "Answer", "text": "자주 쓰는 문법(제목·목록·표·할 일·코드·링크·그림)은 같게 보이도록 만들었어요. 각주·수식·다이어그램처럼 사이트마다 다른 확장 문법은 지원하지 않아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#24292f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>마크다운 미리보기</nav>
+  <h1><img class="h1ic" src="/icons/markdown-preview.webp" width="32" height="32" alt="">마크다운 미리보기 · 쓰면서 바로 보기</h1>
+  <p class="sub">왼쪽(휴대폰은 위)에 마크다운을 쓰면 오른쪽(아래)에 결과가 바로 보여요. 쓴 글은 이 기기에 자동 저장돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tb" id="tb">
+      <button data-a="h" type="button" title="제목">제목</button><button data-a="b" type="button" title="굵게"><b>B</b></button><button data-a="i" type="button" title="기울임"><i>I</i></button><button data-a="s" type="button" title="취소선"><s>S</s></button>
+      <button data-a="ul" type="button" title="목록">• 목록</button><button data-a="ol" type="button" title="번호 목록">1. 목록</button><button data-a="task" type="button" title="할 일">☑ 할 일</button>
+      <button data-a="q" type="button" title="인용">❝ 인용</button><button data-a="c" type="button" title="코드">&lt;/&gt;</button><button data-a="a" type="button" title="링크">🔗 링크</button><button data-a="t" type="button" title="표">표</button><button data-a="hr" type="button" title="구분선">―</button>
+    </div>
+    <div class="ed">
+      <div class="field"><label for="src">마크다운</label><textarea id="src" spellcheck="false"></textarea></div>
+      <div class="field"><label>미리보기</label><div class="md" id="out"></div></div>
+    </div>
+    <div class="opts"><label><input type="checkbox" id="br" checked> 엔터 한 번도 줄바꿈으로 보기</label></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row"><button class="btn" id="cpH" type="button">HTML 복사</button><button class="btn-ghost" id="cpM" type="button">마크다운 복사</button><button class="btn-ghost" id="dlM" type="button">.md 저장</button><button class="btn-ghost" id="dlH" type="button">.html 저장</button><button class="btn-ghost" id="ex" type="button">예시 다시 넣기</button></div>
+    <p class="note">글은 이 기기(브라우저)에만 자동 저장되고 서버로 보내지 않아요. 안전을 위해 마크다운 속 HTML 태그는 글자 그대로 보여 줘요.</p>
+  </div>
+  <div class="card">
+    <h2>마크다운 문법 표</h2>
+    <div class="tw"><table>
+      <thead><tr><th>이렇게 쓰면</th><th>이렇게 보여요</th></tr></thead>
+      <tbody>
+      <tr><td class="mono"># 제목 1 · ## 제목 2 · ### 제목 3</td><td>큰 제목, 중간 제목, 작은 제목</td></tr>
+      <tr><td class="mono">**굵게** · *기울임* · ~~취소선~~</td><td><b>굵게</b> · <i>기울임</i> · <s>취소선</s></td></tr>
+      <tr><td class="mono">- 항목 (또는 * 항목)</td><td>점 목록 (앞에 공백 2칸이면 안쪽 목록)</td></tr>
+      <tr><td class="mono">1. 첫째</td><td>번호 목록</td></tr>
+      <tr><td class="mono">- [ ] 할 일 · - [x] 한 일</td><td>☐ 할 일 · ☑ 한 일</td></tr>
+      <tr><td class="mono">&gt; 인용문</td><td>왼쪽 줄이 있는 인용</td></tr>
+      <tr><td class="mono">`코드`</td><td><code>코드</code> (글 속 코드)</td></tr>
+      <tr><td class="mono">``` 다음 줄에 코드 ```</td><td>여러 줄 코드 상자</td></tr>
+      <tr><td class="mono">[글자](https://주소)</td><td>링크</td></tr>
+      <tr><td class="mono">![설명](그림 주소)</td><td>그림</td></tr>
+      <tr><td class="mono">| 칸 | 칸 |<br>|---|---|</td><td>표 (둘째 줄 :---: 은 가운데 정렬)</td></tr>
+      <tr><td class="mono">---</td><td>가로 구분선</td></tr>
+      <tr><td class="mono">\*별표\*</td><td>기호를 글자 그대로 (앞에 \)</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/notepad"><img class="sic" src="/icons/notepad.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 메모장</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/spell-check"><img class="sic" src="/icons/spell-check.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>맞춤법 검사기</span></a><a href="/special-chars"><img class="sic" src="/icons/special-chars.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>특수문자 모음</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>마크다운이란</h2>
+<p>마크다운(Markdown)은 # 이나 ** 같은 간단한 기호로 제목·굵은 글·목록·표를 표시하는 글쓰기 방법이에요. 깃허브의 README, 노션·옵시디언 같은 메모 앱, 블로그, 개발 문서, 채팅 앱 등 많은 곳에서 써요. 기호만 외우면 마우스로 메뉴를 누르지 않고도 빠르게 정리된 글을 쓸 수 있어요.</p>
+<h2>이 미리보기로 할 수 있는 것</h2>
+<p>쓰는 즉시 결과를 보여 주고, 위 버튼으로 문법을 몰라도 제목·목록·표·링크를 넣을 수 있어요. 완성한 글은 HTML 로 복사해 블로그 HTML 편집 칸에 붙이거나, .md 파일로 저장해 깃허브·메모 앱에 올릴 수 있어요. 깃허브식 표·할 일 목록·취소선·코드 블록도 지원해요.</p>
+<h2>줄바꿈이 안 될 때</h2>
+<p>원래 마크다운 규칙에서는 엔터를 한 번 치면 같은 문단으로 이어지고, 줄을 바꾸려면 줄 끝에 공백 두 칸을 넣거나 빈 줄을 하나 둬야 해요. 깃허브 README 처럼 이 규칙을 따르는 곳에 올릴 글이라면 ‘엔터 한 번도 줄바꿈으로 보기’를 끄고 확인해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>쓴 글이 저장되나요?</summary><p>이 기기의 브라우저에만 자동 저장돼요. 다른 기기에서는 보이지 않으니, 오래 둘 글은 .md 저장 버튼으로 파일을 받아 두세요.</p></details><details><summary>마크다운 속 HTML 태그는 왜 그대로 보이나요?</summary><p>붙여 넣은 글에 나쁜 스크립트가 섞여도 실행되지 않도록 HTML 태그는 글자 그대로 보여 줘요. 링크도 javascript: 같은 주소는 막아요.</p></details><details><summary>표는 어떻게 만드나요?</summary><p>첫 줄에 | 제목 | 제목 |, 둘째 줄에 |---|---|, 그 아래 줄마다 | 내용 | 내용 | 을 쓰면 돼요. 위의 ‘표’ 버튼을 누르면 틀이 들어가요. 둘째 줄을 :---: 로 쓰면 가운데 정렬이에요.</p></details><details><summary>깃허브에서 보이는 것과 똑같나요?</summary><p>자주 쓰는 문법(제목·목록·표·할 일·코드·링크·그림)은 같게 보이도록 만들었어요. 각주·수식·다이어그램처럼 사이트마다 다른 확장 문법은 지원하지 않아요.</p></details></section>
+  <footer>마크다운 변환은 브라우저 안에서만 이루어지며 글을 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const SAMPLE=`# 마크다운 미리보기
+
+**굵게**, *기울임*, ~~취소선~~, \`코드\` 를 써 보세요.
+
+## 할 일 목록
+- [x] 마크다운 배우기
+- [ ] README 쓰기
+  - 설치 방법
+  - 사용법
+
+1. 첫째
+2. 둘째
+
+> 인용문은 이렇게 보여요.
+
+| 이름 | 수량 | 가격 |
+|:---|:---:|---:|
+| 사과 | 3 | 1,500 |
+| 배 | 1 | 2,000 |
+
+\`\`\`js
+console.log('안녕하세요');
+\`\`\`
+
+[데일리 툴박스](https://dailyfreetoolbox.com) 에서 더 많은 도구를 써 보세요.
+`;
+function safeUrl(u,img){ const raw=u.replace(/&amp;/g,'&').replace(/[\s\u0000-\u001f]/g,''); if(/^(javascript|vbscript|file):/i.test(raw)) return '#';
+  if(/^data:/i.test(raw)) return img&&/^data:image\/(png|jpe?g|gif|webp);/i.test(raw)?u:'#'; return u; }
+function inl(s){ const hold=[]; const H=x=>{hold.push(x); return '\u0000'+(hold.length-1)+'\u0000';};
+  s=s.replace(/`([^`]+)`/g,(_,c)=>H('<code>'+esc(c)+'</code>'));
+  s=s.replace(/\\([\\`*_{}\[\]()#+\-.!~|>])/g,(_,c)=>H(esc(c)));
+  s=esc(s);
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;(.*?)&quot;)?\)/g,(_,a,u,t)=>H(`<img src="${safeUrl(u,1)}" alt="${a}"${t?` title="${t}"`:''}>`));
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;(.*?)&quot;)?\)/g,(_,a,u,t)=>`<a href="${safeUrl(u)}"${t?` title="${t}"`:''} target="_blank" rel="noopener noreferrer">${a}</a>`);
+  s=s.replace(/&lt;(https?:\/\/[^\s&]+(?:&amp;[^\s&]+)*)&gt;/g,(_,u)=>H(`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`));
+  s=s.replace(/(^|[\s(])(https?:\/\/[^\s<]*[^\s<.,;:!?)'"])/g,(_,p,u)=>p+H(`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`));
+  s=s.replace(/\*\*(?=\S)(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^\w])__(?=\S)(.+?)__(?!\w)/g,'$1<strong>$2</strong>');
+  s=s.replace(/(^|[^*])\*(?=[^\s*])([^*]*?[^\s*])?\*(?!\*)/g,(m,p,x)=>x===undefined?m:p+'<em>'+x+'</em>');
+  s=s.replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_]|[^\s_])_(?!\w)/g,'$1<em>$2</em>');
+  s=s.replace(/~~(?=\S)(.+?)~~/g,'<del>$1</del>');
+  for(let k=0;k<3&&/\u0000\d+\u0000/.test(s);k++) s=s.replace(/\u0000(\d+)\u0000/g,(_,i)=>hold[+i]);
+  return s; }
+const RE_LI=/^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/, RE_HR=/^ {0,3}([-*_])(\s*\1){2,}\s*$/, RE_TSEP=/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+function cells(l){ l=l.trim().replace(/^\|/,'').replace(/\|$/,''); return l.split(/(?<!\\)\|/).map(c=>c.trim()); }
+function isStart(l,n){ return /^\s*```/.test(l)||/^ {0,3}#{1,6}\s/.test(l)||RE_HR.test(l)||/^\s*>/.test(l)||RE_LI.test(l)||(l.includes('|')&&n!==undefined&&RE_TSEP.test(n)&&n.includes('-')); }
+function dedent(ls){ const ind=Math.min(...ls.filter(x=>x.trim()).map(x=>x.match(/^\s*/)[0].length)); return ls.map(x=>x.slice(isFinite(ind)?ind:0)); }
+let BR=true;
+function blocks(lines){ let o='',i=0;
+  while(i<lines.length){ const l=lines[i];
+    if(!l.trim()){ i++; continue; }
+    let m=l.match(/^\s*```\s*([\w+-]*)/);
+    if(m){ const buf=[]; i++; while(i<lines.length&&!/^\s*```\s*$/.test(lines[i])) buf.push(lines[i++]); i++; o+=`<pre><code${m[1]?` class="language-${esc(m[1])}"`:''}>${esc(buf.join('\n'))}</code></pre>\n`; continue; }
+    m=l.match(/^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if(m){ o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>\n`; i++; continue; }
+    if(RE_HR.test(l)){ o+='<hr>\n'; i++; continue; }
+    if(/^\s*>/.test(l)){ const buf=[]; while(i<lines.length&&lines[i].trim()&&(/^\s*>/.test(lines[i])||!isStart(lines[i]))) buf.push(lines[i++].replace(/^\s*> ?/,'')); o+='<blockquote>\n'+blocks(buf)+'</blockquote>\n'; continue; }
+    if(l.includes('|')&&i+1<lines.length&&RE_TSEP.test(lines[i+1])&&lines[i+1].includes('-')){
+      const hd=cells(l), al=cells(lines[i+1]).map(c=>/^:-+:$/.test(c)?'center':/-+:$/.test(c)?'right':/^:-+/.test(c)?'left':''); i+=2;
+      const A=k=>al[k]?` style="text-align:${al[k]}"`:'';
+      let t='<table>\n<thead><tr>'+hd.map((c,k)=>`<th${A(k)}>${inl(c)}</th>`).join('')+'</tr></thead>\n<tbody>\n';
+      while(i<lines.length&&lines[i].trim()&&lines[i].includes('|')){ const r=cells(lines[i++]); t+='<tr>'+hd.map((_,k)=>`<td${A(k)}>${inl(r[k]||'')}</td>`).join('')+'</tr>\n'; }
+      o+=t+'</tbody></table>\n'; continue; }
+    m=l.match(RE_LI);
+    if(m){ const base=m[1].length, ord=/\d/.test(m[2]); const items=[];
+      while(i<lines.length){ const x=lines[i], mm=x.match(RE_LI);
+        if(mm&&mm[1].length<=base+1&&/\d/.test(mm[2])===ord){ items.push([mm[3]]); i++; continue; }
+        if(mm&&mm[1].length<=base+1) break;
+        if(!x.trim()){ const nx=lines[i+1]; if(nx&&(nx.match(/^\s*/)[0].length>base+1||((nx.match(RE_LI)||[])[1]||'').length===base)&&items.length){ items[items.length-1].push(''); i++; continue; } break; }
+        const ind=x.match(/^\s*/)[0].length; if(items.length&&(ind>base||!isStart(x))){ items[items.length-1].push(x); i++; continue; } break; }
+      const st=ord?parseInt(m[2]):1;
+      o+=(ord?`<ol${st!==1?` start="${st}"`:''}>`:'<ul>')+'\n';
+      for(const it of items){ let first=it[0], cls='', box='';
+        const tk=first.match(/^\[([ xX])\]\s+(.*)$/); if(tk){ cls=' class="task"'; box=`<input type="checkbox" disabled${tk[1]!==' '?' checked':''}> `; first=tk[2]; }
+        const rest=it.slice(1); const cont=rest.filter(r=>r.trim()&&!isStart(r.trim())&&!RE_LI.test(r)).length===rest.filter(r=>r.trim()).length&&!rest.some(r=>!r.trim());
+        if(!rest.length) o+=`<li${cls}>${box}${inl(first)}</li>\n`;
+        else if(cont) o+=`<li${cls}>${box}${inl([first,...rest.map(r=>r.trim())].join(BR?'\n':' ')).replace(/\n/g,'<br>')}</li>\n`;
+        else o+=`<li${cls}>${box}${inl(first)}\n${blocks(dedent(rest))}</li>\n`; }
+      o+=(ord?'</ol>':'</ul>')+'\n'; continue; }
+    const buf=[]; while(i<lines.length&&lines[i].trim()&&!isStart(lines[i],lines[i+1])) buf.push(lines[i++]);
+    if(!buf.length){ buf.push(lines[i++]); }
+    o+='<p>'+buf.map((x,k)=>{ const hard=/( {2,}|\\)$/.test(x); const t=inl(x.replace(/( {2,}|\\)$/,'').trim()); return t+(k<buf.length-1?(hard||BR?'<br>\n':'\n'):''); }).join('')+'</p>\n'; }
+  return o; }
+function md(src,br){ BR=br!==false; return blocks(String(src).replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n')); }
+const K='dtb-markdown';
+function run(){ const v=$('src').value; $('out').innerHTML=md(v,$('br').checked); try{localStorage.setItem(K,v);}catch(e){} $('msg').textContent=`${[...v].length.toLocaleString()}자 · ${v?v.split('\n').length:0}줄`; }
+let tm=null; $('src').oninput=()=>{ clearTimeout(tm); tm=setTimeout(run,80); }; $('br').onchange=run;
+function wrapSel(a,b,ph){ const t=$('src'),s=t.selectionStart,e=t.selectionEnd,sel=t.value.slice(s,e)||ph; t.setRangeText(a+sel+b,s,e,'end'); if(sel===ph){ t.selectionStart=s+a.length; t.selectionEnd=s+a.length+ph.length; } t.focus(); run(); }
+function linePre(p){ const t=$('src'); let s=t.selectionStart,e=t.selectionEnd; s=t.value.lastIndexOf('\n',s-1)+1; const seg=t.value.slice(s,e).split('\n').map((x,k)=>(typeof p==='function'?p(k):p)+x).join('\n'); t.setRangeText(seg,s,e,'end'); t.focus(); run(); }
+$('tb').onclick=ev=>{ const b=ev.target.closest('button'); if(!b) return; const a=b.dataset.a;
+  if(a==='b') wrapSel('**','**','굵은 글'); else if(a==='i') wrapSel('*','*','기울인 글'); else if(a==='s') wrapSel('~~','~~','지울 글'); else if(a==='c') wrapSel('`','`','코드');
+  else if(a==='a') wrapSel('[','](https://)','링크 글자'); else if(a==='h') linePre('## '); else if(a==='ul') linePre('- '); else if(a==='ol') linePre(k=>(k+1)+'. '); else if(a==='task') linePre('- [ ] '); else if(a==='q') linePre('> ');
+  else if(a==='t') wrapSel('\n| 제목1 | 제목2 |\n|---|---|\n| ','  |  |\n','내용'); else if(a==='hr') wrapSel('\n---\n','',''); };
+$('cpH').onclick=e=>copyText($('out').innerHTML,e.target); $('cpM').onclick=e=>copyText($('src').value,e.target);
+$('dlM').onclick=()=>saveFile('document.md',$('src').value,'text/markdown;charset=utf-8');
+$('dlH').onclick=()=>saveFile('document.html','<!DOCTYPE html>\n<html lang="ko"><head><meta charset="UTF-8"><title>document</title></head><body>\n'+$('out').innerHTML+'</body></html>\n','text/html;charset=utf-8');
+$('ex').onclick=()=>{ $('src').value=SAMPLE; run(); };
+let saved=null; try{saved=localStorage.getItem(K);}catch(e){} $('src').value=saved!==null&&saved!==''?saved:SAMPLE; run();
+window.__md={md,safeUrl};
+</script>
+
+</body>
+</html>

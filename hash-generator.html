@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>해시 생성기 — SHA-256·SHA-1·SHA-512·MD5 해시값 계산, 파일 해시 확인</title>
+<meta name="description" content="해시 생성기로 글자나 파일의 SHA-256·SHA-1·SHA-512·MD5 해시값을 한 번에 계산해 보세요. 내려받은 파일의 sha256 체크섬을 붙여 넣으면 일치하는지 바로 비교해 줘요.">
+<meta name="keywords" content="해시 생성기, 해시값, sha256, sha-256, md5, sha1, sha512, 해시 계산, 파일 해시, 체크섬 확인, 해시 함수, hash generator">
+<link rel="canonical" href="https://dailyfreetoolbox.com/hash-generator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해시 생성기 — SHA-256·SHA-1·SHA-512·MD5 해시값 계산, 파일 해시 확인">
+<meta property="og:description" content="해시 생성기로 글자나 파일의 SHA-256·SHA-1·SHA-512·MD5 해시값을 한 번에 계산해 보세요. 내려받은 파일의 sha256 체크섬을 붙여 넣으면 일치하는지 바로 비교해 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/hash-generator">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-hash-generator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "해시 생성기", "url": "https://dailyfreetoolbox.com/hash-generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "해시 생성기로 글자나 파일의 SHA-256·SHA-1·SHA-512·MD5 해시값을 한 번에 계산해 보세요. 내려받은 파일의 sha256 체크섬을 붙여 넣으면 일치하는지 바로 비교해 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#00796b; --accent-deep:#004d40; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.hr{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eef0f4}
+.hr b{font-size:14px}
+.hr code{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all;background:#f6f8fb;padding:6px 8px;border-radius:6px;min-width:0}
+.hr button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.hr.match code{background:#d3f9d8;outline:2px solid #2f9e44}
+@media(max-width:520px){.hr{grid-template-columns:1fr auto}.hr code{grid-column:1/-1;grid-row:2}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "같은 글인데 다른 사이트와 해시값이 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "줄바꿈(엔터) 방식, 끝의 공백, 문자 코드가 다르면 값이 달라져요. 이 도구는 글을 UTF-8 로 바꿔 계산하고, 끝에 엔터가 있으면 그것도 포함해요."}}, {"@type": "Question", "name": "해시값으로 원래 글을 알아낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "계산으로 되돌릴 수는 없어요. 다만 짧고 흔한 글(예: 1234)은 미리 만들어 둔 표로 찾아낼 수 있어서, 비밀번호를 해시만 해서 저장하는 것은 안전하지 않아요."}}, {"@type": "Question", "name": "큰 파일도 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "500MB 까지 받아요. 파일을 통째로 메모리에 읽어서 계산하므로 휴대폰에서는 수백 MB 파일이 느리거나 실패할 수 있어요."}}, {"@type": "Question", "name": "SHA 값이 안 나오고 MD5 만 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "SHA 계산은 브라우저의 보안 기능(Web Crypto)을 써서 https 주소에서만 동작해요. 이 사이트 주소(https)로 열면 모두 나와요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#00796b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>해시 생성기</nav>
+  <h1><img class="h1ic" src="/icons/hash-generator.webp" width="32" height="32" alt="">해시 생성기 · SHA-256·MD5 해시값 계산</h1>
+  <p class="sub">글자를 쓰거나 파일을 고르면 다섯 가지 해시값이 바로 나와요. 파일은 기기 안에서만 계산해요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="tabs" id="tabs"><button class="tab active" data-t="t" type="button">글자 해시</button><button class="tab" data-t="f" type="button">파일 해시</button></div>
+  <div class="card">
+    <div id="pt"><div class="field"><label for="txt">글자 (UTF-8 로 계산)</label><textarea id="txt" rows="4" spellcheck="false">hello</textarea></div></div>
+    <div id="pf" class="hide"><div class="field"><label for="file">파일 고르기 (최대 500MB)</label><input type="file" id="file"></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="opts"><label><input type="checkbox" id="up"> 대문자로 보기</label></div>
+    <div id="out"></div>
+  </div>
+  <div class="card">
+    <h2>해시값 비교 (체크섬 확인)</h2>
+    <div class="field"><label for="cmp">받은 해시값 붙여 넣기</label><input type="text" id="cmp" class="mono" placeholder="예: 2cf24dba5fb0a30e26e83b2ac5b9e29e..." autocomplete="off" spellcheck="false"></div>
+    <div class="msg" id="cres"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/password"><img class="sic" src="/icons/password.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비밀번호 생성기</span></a><a href="/qrcode"><img class="sic" src="/icons/qrcode.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 만들기</span></a><a href="/data-size"><img class="sic" src="/icons/data-size.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>데이터 용량 변환</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>해시값이란</h2>
+<p>해시(hash)는 글이나 파일을 넣으면 늘 같은 길이의 ‘지문’ 같은 값을 만들어 주는 계산이에요. 내용이 한 글자만 달라도 해시값이 완전히 달라지고, 해시값만 보고 원래 내용을 되돌릴 수는 없어요. 그래서 파일이 받는 도중 깨지거나 바뀌지 않았는지 확인하는 체크섬, 데이터 중복 확인, 전자 서명 등에 써요.</p>
+<h2>내려받은 파일 체크섬 확인하는 법</h2>
+<p>프로그램 배포 사이트에 ‘SHA-256: 3a7b…’ 같은 값이 적혀 있으면, 위 ‘파일 해시’ 탭에서 받은 파일을 고르고 그 값을 비교 칸에 붙여 넣어 보세요. 초록색으로 표시되면 배포한 파일과 똑같은 파일이에요. 파일은 서버로 올리지 않고 이 기기 안에서만 계산해요.</p>
+<h2>MD5·SHA-1·SHA-256 차이</h2>
+<p>MD5(32자)와 SHA-1(40자)은 오래된 방식이라 일부러 같은 해시를 만드는 공격이 알려져 있어, 보안용으로는 쓰지 않고 단순한 파일 확인에만 써요. 지금 보안용으로는 SHA-256(64자)이나 SHA-512(128자)를 써요. 비밀번호를 저장할 때는 이런 해시를 그냥 쓰지 말고 bcrypt·Argon2 같은 비밀번호 전용 방식을 써야 해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>같은 글인데 다른 사이트와 해시값이 달라요.</summary><p>줄바꿈(엔터) 방식, 끝의 공백, 문자 코드가 다르면 값이 달라져요. 이 도구는 글을 UTF-8 로 바꿔 계산하고, 끝에 엔터가 있으면 그것도 포함해요.</p></details><details><summary>해시값으로 원래 글을 알아낼 수 있나요?</summary><p>계산으로 되돌릴 수는 없어요. 다만 짧고 흔한 글(예: 1234)은 미리 만들어 둔 표로 찾아낼 수 있어서, 비밀번호를 해시만 해서 저장하는 것은 안전하지 않아요.</p></details><details><summary>큰 파일도 계산되나요?</summary><p>500MB 까지 받아요. 파일을 통째로 메모리에 읽어서 계산하므로 휴대폰에서는 수백 MB 파일이 느리거나 실패할 수 있어요.</p></details><details><summary>SHA 값이 안 나오고 MD5 만 나와요.</summary><p>SHA 계산은 브라우저의 보안 기능(Web Crypto)을 써서 https 주소에서만 동작해요. 이 사이트 주소(https)로 열면 모두 나와요.</p></details></section>
+  <footer>SHA 계열은 브라우저 Web Crypto API, MD5 는 페이지 안 계산으로 구해요. 글과 파일은 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+function md5(bytes){ const K=new Uint32Array(64); for(let i=0;i<64;i++) K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296);
+  const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  const len=bytes.length, nb=Math.ceil((len+9)/64), buf=new Uint8Array(nb*64); buf.set(bytes); buf[len]=0x80; const dv=new DataView(buf.buffer);
+  dv.setUint32(nb*64-8,(len*8)>>>0,true); dv.setUint32(nb*64-4,Math.floor(len/536870912),true);
+  let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476; const M=new Uint32Array(16);
+  for(let o=0;o<buf.length;o+=64){ for(let j=0;j<16;j++) M[j]=dv.getUint32(o+j*4,true); let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){ let F,g; if(i<16){F=(B&C)|(~B&D);g=i;} else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16;} else if(i<48){F=B^C^D;g=(3*i+5)%16;} else {F=C^(B|~D);g=(7*i)%16;}
+      F=(F+A+K[i]+M[g])>>>0; A=D; D=C; C=B; B=(B+((F<<S[i])|(F>>>(32-S[i]))))>>>0; }
+    a0=(a0+A)>>>0; b0=(b0+B)>>>0; c0=(c0+C)>>>0; d0=(d0+D)>>>0; }
+  return [a0,b0,c0,d0].map(x=>[0,8,16,24].map(s=>((x>>>s)&255).toString(16).padStart(2,'0')).join('')).join(''); }
+const hex=buf=>Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+const ALG=[['MD5',null],['SHA-1','SHA-1'],['SHA-256','SHA-256'],['SHA-384','SHA-384'],['SHA-512','SHA-512']];
+async function hashAll(bytes){ const r={MD5:md5(bytes)}; if(!(window.crypto&&crypto.subtle)) return r; for(const [n,a] of ALG) if(a) r[n]=hex(await crypto.subtle.digest(a,bytes)); return r; }
+let CUR={}, mode='t', seq=0;
+function show(){ const up=$('up').checked; $('out').innerHTML=ALG.map(([n])=>{ const v=CUR[n]; if(!v) return ''; const s=up?v.toUpperCase():v; return `<div class="hr" data-n="${n}"><b>${n}</b><code>${s}</code><button type="button" data-c="${s}">복사</button></div>`; }).join(''); cmp(); }
+function cmp(){ const c=$('cmp').value.trim().toLowerCase().replace(/^[a-z0-9-]+[:=]\s*/,'').replace(/\s+/g,''); document.querySelectorAll('.hr').forEach(r=>r.classList.remove('match'));
+  if(!c){ $('cres').textContent=''; return; } const hit=ALG.find(([n])=>CUR[n]===c);
+  if(hit){ document.querySelector(`.hr[data-n="${hit[0]}"]`).classList.add('match'); $('cres').innerHTML=`<span class="okc">✔ ${hit[0]} 값과 똑같아요. 파일이 바뀌지 않았어요.</span>`; }
+  else $('cres').innerHTML='<span class="err">✘ 어느 해시값과도 같지 않아요.</span> '+(/^[0-9a-f]+$/.test(c)?`(넣은 값 ${c.length}자 — MD5 32자, SHA-1 40자, SHA-256 64자, SHA-512 128자)`:'(16진수 0~9, a~f 만 들어가야 해요)'); }
+async function runText(){ const my=++seq; const by=new TextEncoder().encode($('txt').value); const r=await hashAll(by); if(my!==seq) return; CUR=r; $('msg').textContent=`${by.length.toLocaleString()}바이트`+(!(window.crypto&&crypto.subtle)?' · 이 브라우저(https 가 아닌 주소)에서는 SHA 계산을 쓸 수 없어 MD5 만 보여요.':''); show(); }
+async function runFile(){ const f=$('file').files[0]; if(!f) return; if(f.size>500*1048576){ $('msg').innerHTML='<span class="err">500MB 보다 큰 파일은 브라우저 메모리가 모자랄 수 있어 받지 않아요.</span>'; return; }
+  const my=++seq; $('msg').textContent='계산 중…'; const t0=performance.now(); const by=new Uint8Array(await f.arrayBuffer()); const r=await hashAll(by); if(my!==seq) return; CUR=r;
+  $('msg').textContent=`${f.name} · ${fmtB(f.size)} · ${((performance.now()-t0)/1000).toFixed(1)}초`; show(); }
+$('txt').oninput=runText; $('file').onchange=runFile; $('up').onchange=show; $('cmp').oninput=cmp;
+$('out').onclick=e=>{ const b=e.target.closest('button[data-c]'); if(b) copyText(b.dataset.c,b); };
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('active',x===t)); mode=t.dataset.t; $('pt').classList.toggle('hide',mode==='f'); $('pf').classList.toggle('hide',mode!=='f'); CUR={}; $('out').innerHTML=''; $('msg').textContent=''; if(mode==='t') runText(); else runFile(); });
+runText();
+window.__hash={md5,hashAll};
+</script>
+
+</body>
+</html>

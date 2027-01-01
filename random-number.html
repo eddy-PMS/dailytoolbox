@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>난수 생성기 — 범위·개수·중복 정해 랜덤 숫자 뽑기</title>
+<meta name="description" content="난수 생성기로 최솟값·최댓값·개수와 중복 여부를 정해 랜덤 숫자를 뽑아 보세요. 브라우저의 암호용 난수로 고르게 뽑고, 정렬·소수점·제외할 숫자까지 정할 수 있는 랜덤 숫자 생성기예요.">
+<meta name="keywords" content="난수 생성기, 랜덤 숫자, 랜덤 숫자 생성기, 무작위 숫자, 숫자 뽑기, 번호 뽑기, 랜덤 번호, 난수 뽑기, 1부터 100 랜덤, 중복 없는 난수">
+<link rel="canonical" href="https://dailyfreetoolbox.com/random-number">
+<meta property="og:type" content="website">
+<meta property="og:title" content="난수 생성기 — 범위·개수·중복 정해 랜덤 숫자 뽑기">
+<meta property="og:description" content="난수 생성기로 최솟값·최댓값·개수와 중복 여부를 정해 랜덤 숫자를 뽑아 보세요. 브라우저의 암호용 난수로 고르게 뽑고, 정렬·소수점·제외할 숫자까지 정할 수 있는 랜덤 숫자 생성기예요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/random-number">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-random-number.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "난수 생성기", "url": "https://dailyfreetoolbox.com/random-number", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "난수 생성기로 최솟값·최댓값·개수와 중복 여부를 정해 랜덤 숫자를 뽑아 보세요. 브라우저의 암호용 난수로 고르게 뽑고, 정렬·소수점·제외할 숫자까지 정할 수 있는 랜덤 숫자 생성기예요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#6a1b9a; --accent-deep:#4a148c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;min-height:60px}
+.nums span{min-width:56px;padding:10px 12px;border-radius:12px;background:#f3e9fa;color:var(--accent-deep);font-size:26px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;word-break:break-all}
+.nums.many span{min-width:44px;font-size:17px;padding:6px 8px}
+.nums.pop span{animation:pp .25s ease}
+@keyframes pp{from{transform:scale(.6);opacity:.2}to{transform:none;opacity:1}}
+.hist{font-size:13px;color:#556;line-height:1.7;word-break:break-all}
+.hist div{border-bottom:1px dashed #e6e8ee;padding:3px 0}
+.go{width:100%;font-size:18px;padding:14px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중복 없이 뽑을 수 있는 개수는 몇 개인가요?", "acceptedAnswer": {"@type": "Answer", "text": "범위 안 숫자 수만큼이에요. 1~10에서는 중복 없이 10개까지 뽑을 수 있고, 10개를 모두 뽑으면 1~10을 섞은 순서가 돼요. 한 번에 1000개까지 뽑을 수 있어요."}}, {"@type": "Question", "name": "음수나 소수도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 최솟값에 −50처럼 음수를 넣어도 되고, 소수점 자릿수를 고르면 0.01 단위 같은 소수도 뽑아요. 뺄 숫자는 정수일 때만 적용돼요."}}, {"@type": "Question", "name": "결과를 조작할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 뽑는 순간 브라우저가 만든 난수로 정해지고, 사이트가 결과를 고르거나 저장하지 않아요."}}, {"@type": "Question", "name": "로또 번호도 뽑을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "1~45, 6개, 중복 없이, 작은 순 정렬로 하면 같은 꼴이 나와요. 고정·제외 번호와 여러 게임은 로또 번호 생성기가 더 편해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#6a1b9a"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>난수 생성기</nav>
+  <h1><img class="h1ic" src="/icons/random-number.webp" width="32" height="32" alt="">난수 생성기 · 랜덤 숫자 뽑기</h1>
+  <p class="sub">범위와 개수만 정하고 뽑기를 누르세요. 중복 없이 뽑기가 기본이에요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="mn">최솟값</label><input type="number" id="mn" value="1" inputmode="numeric"></div>
+      <div class="field"><label for="mx">최댓값</label><input type="number" id="mx" value="100" inputmode="numeric"></div>
+      <div class="field"><label for="ct">개수</label><input type="number" id="ct" value="1" min="1" max="1000" inputmode="numeric"></div>
+    </div>
+    <div class="qb" id="qb"><button data-r="1,10,1">1~10</button><button data-r="1,100,1">1~100</button><button data-r="1,1000,1">1~1000</button><button data-r="1,6,1">주사위 1~6</button><button data-r="0,9,4">0~9 네 개</button><button data-r="1,30,5">1~30 다섯 개</button></div>
+    <div class="chk" style="margin-top:10px"><label><input type="checkbox" id="uq" checked> 중복 없이</label><label><input type="checkbox" id="so"> 작은 순 정렬</label><label>소수점 <select id="dp"><option value="0">없음(정수)</option><option value="1">1자리</option><option value="2">2자리</option><option value="3">3자리</option></select></label></div>
+    <div class="field" style="margin-top:8px"><label for="exc">뺄 숫자 (쉼표로, 정수만)</label><input id="exc" placeholder="예: 4, 13" autocomplete="off"></div>
+    <button class="btn go" id="go" type="button" style="margin-top:12px">🎲 뽑기</button>
+    <div class="nums" id="out"></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row"><button class="btn-ghost" id="cp" type="button">결과 복사</button></div>
+  </div>
+  <div class="card">
+    <h2>지난 결과</h2>
+    <div class="hist" id="hist"></div>
+    <p class="note">뽑은 결과는 이 화면에만 남고, 새로 고치면 사라져요. 이름·항목을 뽑으려면 <a href="/random-pick">랜덤 뽑기</a>, 로또 번호는 <a href="/lotto">로또 번호 생성기</a>가 편해요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/lotto"><img class="sic" src="/icons/lotto.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>로또 번호 생성기</span></a><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/percent"><img class="sic" src="/icons/percent.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퍼센트 계산기</span></a><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>범위·개수·중복을 정해 뽑아요</h2>
+<p>난수 생성기는 정해 둔 범위 안에서 아무 숫자나 고르게 뽑아 주는 도구예요. 최솟값과 최댓값, 몇 개를 뽑을지 넣고 뽑기를 누르면 돼요. ‘중복 없이’를 켜면 같은 숫자가 두 번 나오지 않아 번호표 추첨, 발표 순서 정하기, 자리 배정에 쓰기 좋고, 끄면 주사위를 여러 번 굴린 것처럼 같은 숫자가 다시 나올 수 있어요.</p>
+<h2>얼마나 고르게 뽑나요</h2>
+<p>브라우저가 암호에 쓰는 난수 기능(crypto.getRandomValues)으로 숫자를 만들어요. 범위에 딱 나누어떨어지지 않는 값은 버리고 다시 뽑는 방식이라, 특정 숫자가 조금 더 잘 나오는 치우침이 없어요. 뽑기는 내 기기 안에서만 이뤄지고 결과를 어디에도 보내지 않아요.</p>
+<h2>이럴 때 써요</h2>
+<p>1~100 사이 숫자 맞히기 게임, 0~9 네 개로 임시 비밀번호 숫자 정하기(중복 허용), 1~30번 학생 중 다섯 명 고르기, 소수점 둘째 자리까지의 시험용 데이터 만들기 등에 쓸 수 있어요. 싫은 숫자(4, 13 등)는 ‘뺄 숫자’에 넣으면 나오지 않아요. 중요한 추첨이라면 뽑는 화면을 함께 보거나 화면을 찍어 두면 공정하게 보일 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>중복 없이 뽑을 수 있는 개수는 몇 개인가요?</summary><p>범위 안 숫자 수만큼이에요. 1~10에서는 중복 없이 10개까지 뽑을 수 있고, 10개를 모두 뽑으면 1~10을 섞은 순서가 돼요. 한 번에 1000개까지 뽑을 수 있어요.</p></details><details><summary>음수나 소수도 되나요?</summary><p>네. 최솟값에 −50처럼 음수를 넣어도 되고, 소수점 자릿수를 고르면 0.01 단위 같은 소수도 뽑아요. 뺄 숫자는 정수일 때만 적용돼요.</p></details><details><summary>결과를 조작할 수 있나요?</summary><p>아니요. 뽑는 순간 브라우저가 만든 난수로 정해지고, 사이트가 결과를 고르거나 저장하지 않아요.</p></details><details><summary>로또 번호도 뽑을 수 있나요?</summary><p>1~45, 6개, 중복 없이, 작은 순 정렬로 하면 같은 꼴이 나와요. 고정·제외 번호와 여러 게임은 <a href="/lotto">로또 번호 생성기</a>가 더 편해요.</p></details></section>
+  <footer>난수는 브라우저의 crypto.getRandomValues 로 만들어요. 뽑은 결과는 저장하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function rnd32(){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]; }
+// 0..n-1 고르게 (거부 표본으로 치우침 없이)
+function randInt(n){ if(n<=0) return 0; if(n>4294967296) return Math.floor((rnd32()*4294967296+rnd32())/18446744073709551616*n);
+  const lim=Math.floor(4294967296/n)*n; let x; do{ x=rnd32(); }while(x>=lim); return x%n; }
+function draw(o){ // o:{min,max,count,unique,sort,dp,exclude:[]}
+  const sc=10**o.dp, lo=Math.ceil(o.min*sc-1e-9), hi=Math.floor(o.max*sc+1e-9);
+  if(!(isFinite(lo)&&isFinite(hi))) return {err:'숫자를 넣어 주세요.'};
+  if(hi<lo) return {err:'최댓값이 최솟값보다 작아요.'};
+  if(!(o.count>=1&&o.count<=1000&&Number.isInteger(o.count))) return {err:'개수는 1~1000개로 넣어 주세요.'};
+  const ex=new Set(o.dp===0?o.exclude:[]); const span=hi-lo+1;
+  if(span>9e15) return {err:'범위가 너무 커요. 9천조 안쪽으로 넣어 주세요.'};
+  let avail=span; if(ex.size){ ex.forEach(v=>{ if(v>=lo&&v<=hi) avail--; }); }
+  if(avail<=0) return {err:'뺄 숫자를 빼고 나면 남는 숫자가 없어요.'};
+  if(o.unique&&o.count>avail) return {err:`중복 없이 뽑으려면 개수가 ${avail.toLocaleString()}개 이하여야 해요.`};
+  const out=[]; const seen=new Set(); let guard=0;
+  if(o.unique&&o.count>avail/2&&avail<=200000){ const pool=[]; for(let v=lo;v<=hi;v++) if(!ex.has(v)) pool.push(v);
+    for(let i=0;i<o.count;i++){ const j=i+randInt(pool.length-i); [pool[i],pool[j]]=[pool[j],pool[i]]; out.push(pool[i]); } }
+  else while(out.length<o.count){ if(++guard>5e6) return {err:'뽑기에 실패했어요. 범위를 넓혀 주세요.'}; const v=lo+randInt(span); if(ex.has(v)) continue; if(o.unique){ if(seen.has(v)) continue; seen.add(v); } out.push(v); }
+  if(o.sort) out.sort((a,b)=>a-b);
+  return {nums:out.map(v=>o.dp?(v/sc).toFixed(o.dp):String(v))};
+}
+function opts(){ return {min:parseFloat($('mn').value),max:parseFloat($('mx').value),count:parseInt($('ct').value,10),unique:$('uq').checked,sort:$('so').checked,dp:+$('dp').value,exclude:$('exc').value.split(/[,\s]+/).filter(Boolean).map(Number).filter(Number.isInteger)}; }
+const H=[];
+function go(){ const r=draw(opts()); if(r.err){ $('msg').innerHTML='<span class="err">'+r.err+'</span>'; return; } $('msg').textContent='';
+  const el=$('out'); el.classList.remove('pop'); void el.offsetWidth; el.classList.toggle('many',r.nums.length>12); el.innerHTML=r.nums.map(n=>`<span>${Number(n).toLocaleString('ko-KR',{minimumFractionDigits:+$('dp').value,maximumFractionDigits:3})}</span>`).join(''); el.classList.add('pop');
+  if(r.nums.length>1) $('msg').textContent=`${r.nums.length}개를 뽑았어요.`;
+  const o=opts(); H.unshift(`${new Date().toTimeString().slice(0,8)} · ${o.min}~${o.max} · ${r.nums.join(', ')}`); H.length=Math.min(H.length,20);
+  $('hist').innerHTML=H.map(h=>`<div>${h}</div>`).join(''); }
+$('go').onclick=go;
+$('qb').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const [a,c,n]=b.dataset.r.split(','); $('mn').value=a; $('mx').value=c; $('ct').value=n; $('uq').checked=!(a==='0'&&c==='9'); $('dp').value='0'; go(); };
+$('cp').onclick=()=>{ const t=[...$('out').children].map(s=>s.textContent).join(', '); if(t&&navigator.clipboard) navigator.clipboard.writeText(t); $('cp').textContent='복사했어요'; setTimeout(()=>$('cp').textContent='결과 복사',1200); };
+window.__rnum={draw,randInt};
+</script>
+
+</body>
+</html>

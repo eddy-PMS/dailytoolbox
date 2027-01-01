@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>영업일 계산기 — 두 날짜 사이 영업일 수, 영업일 기준 N일 뒤 날짜</title>
+<meta name="description" content="영업일 계산기로 두 날짜 사이의 영업일 수와 영업일 기준 N일 뒤 날짜를 주말·공휴일을 빼고 계산해 보세요. 2027년 공휴일·대체공휴일은 정부 발표대로 들어 있고, 회사 휴무일 같은 쉬는 날은 직접 넣어 영업일 계산을 할 수 있어요.">
+<meta name="keywords" content="영업일 계산기, 영업일 계산, 영업일 기준, 영업일 수, 근무일 계산, 평일 계산, 주말 제외 날짜 계산, 공휴일 제외 계산, 2027 공휴일, 영업일 며칠">
+<link rel="canonical" href="https://dailyfreetoolbox.com/business-days">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영업일 계산기 — 두 날짜 사이 영업일 수, 영업일 기준 N일 뒤 날짜">
+<meta property="og:description" content="영업일 계산기로 두 날짜 사이의 영업일 수와 영업일 기준 N일 뒤 날짜를 주말·공휴일을 빼고 계산해 보세요. 2027년 공휴일·대체공휴일은 정부 발표대로 들어 있고, 회사 휴무일 같은 쉬는 날은 직접 넣어 영업일 계산을 할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/business-days">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-business-days.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "영업일 계산기", "url": "https://dailyfreetoolbox.com/business-days", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "영업일 계산기로 두 날짜 사이의 영업일 수와 영업일 기준 N일 뒤 날짜를 주말·공휴일을 빼고 계산해 보세요. 2027년 공휴일·대체공휴일은 정부 발표대로 들어 있고, 회사 휴무일 같은 쉬는 날은 직접 넣어 영업일 계산을 할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1565c0; --accent-deep:#0d47a1; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+textarea{width:100%;min-height:70px;font-family:inherit;font-size:15px;padding:8px;border:1px solid #d7dbe3;border-radius:8px}
+.hl{font-size:13px;line-height:1.7;color:#556;margin-top:6px;word-break:keep-all}
+.hl span{display:inline-block;background:#eef3ff;border-radius:6px;padding:1px 6px;margin:2px 3px 2px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 공휴일도 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 공휴일은 2027년 것만 정부 발표로 확인해 넣었어요. 2026년이나 2028년 이후 날짜가 걸리면 ‘직접 넣는 쉬는 날’ 칸에 그 공휴일을 적어 주세요."}}, {"@type": "Question", "name": "노동절에 쉬는 것도 들어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 2027년 월력요항에 노동절(5월 1일, 토요일)과 대체공휴일(5월 3일 월요일)이 들어 있어 함께 빼요. 실제로 쉬는지는 회사 사정에 따라 다를 수 있으니, 출근한다면 2027년 공휴일 빼기를 끄고 필요한 날만 직접 넣으세요."}}, {"@type": "Question", "name": "기준일이 주말이면 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "기준일은 세지 않고 다음 영업일부터 1일로 세요. 토요일에 주문했다면 월요일이 1영업일째예요."}}, {"@type": "Question", "name": "여러 날 휴가를 한 번에 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 2027-08-02~2027-08-06 처럼 물결표(~)로 기간을 적으면 그 사이 날을 모두 쉬는 날로 쳐요. 날짜 뒤에 메모를 붙여도 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1565c0"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>영업일 계산기</nav>
+  <h1><img class="h1ic" src="/icons/business-days.webp" width="32" height="32" alt="">영업일 계산기 · 주말·공휴일 빼고 세기</h1>
+  <p class="sub">주말과 공휴일을 빼고 셀게요. 달력으로 하나씩 세지 않아도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="tabs" role="tablist"><button class="tab active" data-t="a" type="button">두 날짜 사이 영업일</button><button class="tab" data-t="b" type="button">영업일 N일 뒤 날짜</button></div>
+    <div id="pa">
+      <div class="row3">
+        <div class="field"><label for="d1">시작일</label><input type="date" id="d1"></div>
+        <div class="field"><label for="d2">종료일</label><input type="date" id="d2"></div>
+      </div>
+      <div class="chk"><label><input type="checkbox" id="inc1" checked> 시작일도 세기</label><label><input type="checkbox" id="inc2" checked> 종료일도 세기</label></div>
+      <div class="kv" id="ra"></div>
+    </div>
+    <div id="pb" class="hide">
+      <div class="row3">
+        <div class="field"><label for="d0">기준일</label><input type="date" id="d0"></div>
+        <div class="field"><label for="nn">영업일 수 (빼려면 −)</label><input type="number" id="nn" value="10" inputmode="numeric"></div>
+      </div>
+      <div class="qb" id="qn"><button data-v="3">3일</button><button data-v="5">5일</button><button data-v="7">7일</button><button data-v="10">10일</button><button data-v="14">14일</button><button data-v="30">30일</button><button data-v="-5">5일 전</button></div>
+      <div class="kv" id="rb"></div>
+      <p class="note">기준일은 세지 않고 다음 영업일부터 1일로 세요(“영업일 기준 3일 이내”의 흔한 셈법). 계약서에 따로 적힌 셈법이 있으면 그것을 따르세요.</p>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="hl" id="hl"></div>
+  </div>
+  <div class="card">
+    <h2>쉬는 날 설정</h2>
+    <div class="field"><label>쉬는 요일</label><div class="chk" id="wd"></div></div>
+    <div class="chk"><label><input type="checkbox" id="h27" checked> 2027년 공휴일·대체공휴일 빼기</label></div>
+    <div class="field" style="margin-top:8px"><label for="extra">직접 넣는 쉬는 날 (한 줄에 하나, 예: 2026-12-31 또는 2027-03-02~2027-03-04)</label><textarea id="extra" placeholder="2026-12-31&#10;2027-04-15 창립기념일"></textarea></div>
+    <p class="note">2027년 공휴일은 우주항공청 「2027년 월력요항」(2026-06-29 발표)과 한국천문연구원 달력 자료로 확인했어요(확인일 2026-12-25). 노동절·제헌절과 그 대체공휴일까지 들어 있어요. 2027년이 아닌 해의 공휴일, 선거일·임시공휴일, 회사 휴무일은 들어 있지 않으니 위 칸에 직접 넣어 주세요. 넣은 설정은 이 기기에 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/dday"><img class="sic" src="/icons/dday.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>D-day·날짜 계산기</span></a><a href="/age"><img class="sic" src="/icons/age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>만 나이 계산기</span></a><a href="/calendar-print"><img class="sic" src="/icons/calendar-print.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>달력 만들기·인쇄</span></a><a href="/timer"><img class="sic" src="/icons/timer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 타이머</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>영업일이란</h2>
+<p>영업일은 보통 토요일·일요일과 공휴일을 뺀 날, 곧 회사나 은행이 문을 여는 평일을 말해요. 택배 도착, 환불 처리, 서류 제출, 계약 기한에 “영업일 기준 3일”처럼 자주 쓰여요. 이 계산기는 두 날짜 사이의 영업일이 며칠인지, 그리고 어떤 날부터 영업일로 N일 뒤가 언제인지를 바로 알려 줘요. 단순히 남은 날수를 세려면 <a href="/dday">D-day 계산기</a>가 편해요.</p>
+<h2>2027년 공휴일이 들어 있어요</h2>
+<p>2027년 공휴일은 우주항공청이 2026년 6월 29일 발표한 「2027년 월력요항」과 한국천문연구원 달력 자료로 확인해 넣었어요(확인일 2026-12-25). 설날 연휴 다음 날인 2월 9일, 노동절(5월 1일)·제헌절(7월 17일)·광복절·개천절·한글날·기독탄신일이 주말과 겹쳐 생긴 대체공휴일까지 들어 있어요. 현충일(6월 6일, 일요일)은 대체공휴일 대상이 아니라서 다음 날을 빼지 않아요.</p>
+<p>다른 해의 공휴일, 선거일과 임시공휴일은 해마다 따로 정해져서 넣지 않았어요. 필요한 날은 ‘직접 넣는 쉬는 날’ 칸에 날짜를 적으면 함께 빠져요. 창립기념일, 여름휴가처럼 회사만 쉬는 날도 같은 칸에 넣으면 돼요.</p>
+<h2>셈법을 확인하세요</h2>
+<p>‘영업일 기준 N일’은 보통 기준일 다음 날부터 세요. 금요일에 신청하고 “3영업일 이내”라면 월·화·수를 세어 수요일이 기한이에요. 다만 계약서·약관마다 셈법이 다를 수 있으니, 기한이 중요한 일은 그 문서의 규정을 따라 주세요. 토요일에도 일하는 곳이라면 쉬는 요일에서 토요일 표시를 풀면 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>2026년 공휴일도 빠지나요?</summary><p>아니요. 공휴일은 2027년 것만 정부 발표로 확인해 넣었어요. 2026년이나 2028년 이후 날짜가 걸리면 ‘직접 넣는 쉬는 날’ 칸에 그 공휴일을 적어 주세요.</p></details><details><summary>노동절에 쉬는 것도 들어 있나요?</summary><p>네. 2027년 월력요항에 노동절(5월 1일, 토요일)과 대체공휴일(5월 3일 월요일)이 들어 있어 함께 빼요. 실제로 쉬는지는 회사 사정에 따라 다를 수 있으니, 출근한다면 2027년 공휴일 빼기를 끄고 필요한 날만 직접 넣으세요.</p></details><details><summary>기준일이 주말이면 어떻게 세나요?</summary><p>기준일은 세지 않고 다음 영업일부터 1일로 세요. 토요일에 주문했다면 월요일이 1영업일째예요.</p></details><details><summary>여러 날 휴가를 한 번에 넣을 수 있나요?</summary><p>네. 2027-08-02~2027-08-06 처럼 물결표(~)로 기간을 적으면 그 사이 날을 모두 쉬는 날로 쳐요. 날짜 뒤에 메모를 붙여도 돼요.</p></details></section>
+  <footer>공휴일 출처: 우주항공청 「2027년 월력요항」(2026-06-29), 한국천문연구원 천문우주지식정보 · 확인일 2026-12-25.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dtb-business-days';
+const H27={'2027-01-01':'1월 1일','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일(설날)','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일(노동절)','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일(제헌절)','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)','2027-12-25':'기독탄신일','2027-12-27':'대체공휴일(기독탄신일)'};
+const WN='일월화수목금토';
+const DAY=86400000;
+function pd(s){ const m=String(s).trim().match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/); if(!m) return null; const t=Date.UTC(+m[1],m[2]-1,+m[3]); const d=new Date(t); if(d.getUTCMonth()!==m[2]-1) return null; return t; }
+function ks(t){ return new Date(t).toISOString().slice(0,10); }
+function kr(t){ const d=new Date(t); return `${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 (${WN[d.getUTCDay()]})`; }
+function cfg(){
+  const off=[...document.querySelectorAll('#wd input')].filter(i=>i.checked).map(i=>+i.value);
+  const hol={}; if($('h27').checked) Object.assign(hol,H27);
+  let bad=0;
+  $('extra').value.split(/\n/).forEach(line=>{ line=line.trim(); if(!line) return;
+    const m=line.match(/^(\d{4}[-./]\d{1,2}[-./]\d{1,2})\s*(?:~\s*(\d{4}[-./]\d{1,2}[-./]\d{1,2}))?\s*(.*)$/);
+    if(!m){ bad++; return; } const a=pd(m[1]), b=m[2]?pd(m[2]):a; if(a==null||b==null||b<a||b-a>366*DAY){ bad++; return; }
+    for(let t=a;t<=b;t+=DAY) hol[ks(t)]=m[3]||'직접 넣은 날'; });
+  return {off,hol,bad};
+}
+function isOff(t,c){ const w=new Date(t).getUTCDay(); if(c.off.includes(w)) return 'w'; if(c.hol[ks(t)]) return 'h'; return ''; }
+function between(a,b,c,i1=true,i2=true){
+  if(b<a) { const r=between(b,a,c,i2,i1); r.rev=true; return r; }
+  let s=i1?a:a+DAY, e=i2?b:b-DAY; const r={days:0,work:0,wk:0,hol:[],rev:false};
+  if((e-s)/DAY>366*30) return null;
+  for(let t=s;t<=e;t+=DAY){ r.days++; const o=isOff(t,c); if(o==='w') r.wk++; else if(o==='h') r.hol.push(t); else r.work++; }
+  return r;
+}
+function addBiz(a,n,c){
+  const step=n<0?-1:1; let left=Math.abs(n), t=a, skipped=[], guard=0;
+  while(left>0){ t+=step*DAY; if(++guard>366*30) return null; const o=isOff(t,c); if(o==='h') skipped.push(t); if(!o) left--; }
+  return {t,skipped,cal:Math.round((t-a)/DAY)};
+}
+function warn(a,b){ const y1=new Date(Math.min(a,b)).getUTCFullYear(), y2=new Date(Math.max(a,b)).getUTCFullYear(); const ys=[]; for(let y=y1;y<=y2;y++) if(y!==2027) ys.push(y);
+  return ys.length?`⚠ ${ys.join('·')}년 공휴일은 들어 있지 않아요. 그해 공휴일이 걸리면 아래 ‘직접 넣는 쉬는 날’에 넣어 주세요.`:''; }
+function hlist(arr,c){ return arr.length?'뺀 공휴일·쉬는 날: '+arr.map(t=>`<span>${ks(t).slice(5).replace('-','/')} ${c.hol[ks(t)]}</span>`).join(''):''; }
+let tab='a';
+function run(){
+  const c=cfg(); let m=c.bad?`<span class="err">알아보지 못한 줄이 ${c.bad}개 있어요. 2027-03-02 처럼 넣어 주세요.</span><br>`:'';
+  if(tab==='a'){ const a=pd($('d1').value), b=pd($('d2').value); if(a==null||b==null){ $('ra').innerHTML=''; $('hl').innerHTML=''; $('msg').innerHTML=m; return; }
+    const r=between(a,b,c,$('inc1').checked,$('inc2').checked); if(!r){ $('msg').innerHTML='<span class="err">30년이 넘는 기간은 계산하지 않아요.</span>'; return; }
+    $('ra').innerHTML=`<div class="main"><small>영업일</small><b>${r.work}일</b></div><div><small>전체 날수</small><b>${r.days}일</b></div><div><small>쉬는 요일</small><b>${r.wk}일</b></div><div><small>공휴일·쉬는 날</small><b>${r.hol.length}일</b></div>`;
+    $('hl').innerHTML=hlist(r.hol,c); m+=(r.rev?'종료일이 시작일보다 앞이라 순서를 바꿔 셌어요.<br>':'')+warn(a,b); }
+  else { const a=pd($('d0').value), n=parseInt($('nn').value,10); if(a==null||!isFinite(n)){ $('rb').innerHTML=''; $('hl').innerHTML=''; $('msg').innerHTML=m; return; }
+    if(c.off.length===7){ $('msg').innerHTML='<span class="err">모든 요일을 쉬는 날로 고르면 영업일이 없어요.</span>'; $('rb').innerHTML=''; return; }
+    const r=n===0?{t:a,skipped:[],cal:0}:addBiz(a,n,c); if(!r){ $('msg').innerHTML='<span class="err">너무 먼 날짜예요.</span>'; return; }
+    $('rb').innerHTML=`<div class="main" style="grid-column:1/-1"><small>영업일 ${Math.abs(n)}일 ${n<0?'전':'뒤'}</small><b>${kr(r.t)}</b></div><div><small>달력으로는</small><b>${Math.abs(r.cal)}일 ${n<0?'전':'뒤'}</b></div><div><small>건너뛴 공휴일·쉬는 날</small><b>${r.skipped.length}일</b></div>`;
+    $('hl').innerHTML=hlist(r.skipped,c); m+=warn(a,r.t); if(isOff(a,c)) m+='<br>기준일이 쉬는 날이에요. 다음 영업일부터 셌어요.'; }
+  $('msg').innerHTML=m;
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({off:[...document.querySelectorAll('#wd input')].filter(i=>i.checked).map(i=>+i.value),h27:$('h27').checked,extra:$('extra').value})); }catch(e){} }
+let st=null; try{ st=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+const off0=st&&Array.isArray(st.off)?st.off:[0,6];
+$('wd').innerHTML=[1,2,3,4,5,6,0].map(w=>`<label><input type="checkbox" value="${w}"${off0.includes(w)?' checked':''}> ${WN[w]}</label>`).join('');
+if(st){ $('h27').checked=st.h27!==false; $('extra').value=st.extra||''; }
+const today=new Date(); const T=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+$('d1').value=ks(T); $('d2').value=ks(T+30*DAY); $('d0').value=ks(T);
+$('tabs').onclick=e=>{ const b=e.target.closest('.tab'); if(!b) return; tab=b.dataset.t; document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('active',x===b)); $('pa').classList.toggle('hide',tab!=='a'); $('pb').classList.toggle('hide',tab!=='b'); run(); };
+$('qn').onclick=e=>{ const b=e.target.closest('button'); if(b){ $('nn').value=b.dataset.v; run(); } };
+document.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>{ save(); run(); }));
+document.querySelectorAll('input[type=checkbox]').forEach(i=>i.addEventListener('change',()=>{ save(); run(); }));
+run();
+window.__bd={pd,ks,between:(a,b,i1,i2)=>between(pd(a),pd(b),cfg(),i1!==false,i2!==false),addBiz:(a,n)=>{const r=addBiz(pd(a),n,cfg());return r&&{d:ks(r.t),skipped:r.skipped.map(ks),cal:r.cal};},H27};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>업무 시간 기록기 — 일 이름별 근무시간 기록, 합계와 CSV 저장</title>
+<meta name="description" content="업무 시간 기록기로 일 이름별로 시작·정지를 눌러 근무시간을 기록하고 합계를 쌓아 보세요. 기록은 이 기기에만 저장되고, 업무시간 기록을 CSV 파일로 내려받아 엑셀에서 열 수 있어요.">
+<meta name="keywords" content="업무 시간 기록, 근무시간 기록, 업무시간 기록기, 작업 시간 기록, 타임 트래커, 시간 기록 앱, 프리랜서 시간 기록, 근무시간 엑셀, 공부 시간 기록">
+<link rel="canonical" href="https://dailyfreetoolbox.com/time-tracker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="업무 시간 기록기 — 일 이름별 근무시간 기록, 합계와 CSV 저장">
+<meta property="og:description" content="업무 시간 기록기로 일 이름별로 시작·정지를 눌러 근무시간을 기록하고 합계를 쌓아 보세요. 기록은 이 기기에만 저장되고, 업무시간 기록을 CSV 파일로 내려받아 엑셀에서 열 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/time-tracker">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-time-tracker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "업무 시간 기록기", "url": "https://dailyfreetoolbox.com/time-tracker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "업무 시간 기록기로 일 이름별로 시작·정지를 눌러 근무시간을 기록하고 합계를 쌓아 보세요. 기록은 이 기기에만 저장되고, 업무시간 기록을 CSV 파일로 내려받아 엑셀에서 열 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#3949ab; --accent-deep:#283593; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.add{display:flex;gap:8px}
+.add input{flex:1;min-width:0}
+.tk{border:1px solid #e3e7ee;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.tk.on{border-color:var(--accent);background:#f3f5ff;box-shadow:0 0 0 2px rgba(57,73,171,.15)}
+.tk .top{display:flex;align-items:center;gap:8px}
+.tk .nm{flex:1;font-weight:700;word-break:break-all;min-width:0}
+.tk .tm{font-size:22px;font-variant-numeric:tabular-nums;font-weight:700}
+.tk .go{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.tk.on .go{background:#e53935}
+.tk .sub2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px;color:#667}
+.tk .sub2 button{padding:4px 8px;border:1px solid #dfe3ea;border-radius:12px;background:#fff;font-family:inherit;font-size:12px;cursor:pointer}
+.sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:15px;margin-top:10px;padding:10px 12px;background:#f6f8fb;border-radius:10px}
+.sum b{font-variant-numeric:tabular-nums}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금 쓰는 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. 브라우저 기록·사이트 데이터를 지우면 함께 지워지니 CSV로 받아 두세요."}}, {"@type": "Question", "name": "탭을 닫으면 시간이 멈추나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 시작 시각을 저장해 두기 때문에 탭을 닫았다가 다시 열면 그동안 지난 시간까지 더해 보여 줘요. 다만 정지를 눌러야 기록 한 줄이 남아요."}}, {"@type": "Question", "name": "두 가지 일을 동시에 잴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번에 하나만 재요. 다른 일의 시작을 누르면 앞의 일은 저절로 정지되고 기록이 남아요. 시간이 겹쳐 두 번 세는 실수를 막으려는 거예요."}}, {"@type": "Question", "name": "잘못 더한 시간은 어떻게 빼나요?", "acceptedAnswer": {"@type": "Answer", "text": "CSV로 받아 엑셀에서 그 줄을 고치는 방법이 가장 쉬워요. 화면의 전체 기록을 처음부터 다시 하려면 ‘기록 모두 지우기’를 눌러요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#3949ab"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>업무 시간 기록기</nav>
+  <h1><img class="h1ic" src="/icons/time-tracker.webp" width="32" height="32" alt="">업무 시간 기록기 · 일별 근무시간 기록</h1>
+  <p class="sub">일 이름을 만들고 ▶ 를 누르면 시간이 쌓여요. 다른 일을 누르면 앞의 일은 저절로 멈춰요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="add"><input id="nm" placeholder="일 이름 (예: A사 디자인, 회의, 공부)" maxlength="40" autocomplete="off"><button class="btn" id="addb" type="button">추가</button></div>
+    <div id="list"></div>
+    <p class="empty" id="empty">아직 일이 없어요. 위에 일 이름을 넣고 추가를 눌러 주세요.</p>
+    <div class="sum"><span>오늘 합계 <b id="today">0:00:00</b></span><span>전체 합계 <b id="all">0:00:00</b></span><span id="amt"></span></div>
+    <div class="row3" style="margin-top:10px">
+      <div class="field"><label for="rate">시간당 단가(원, 넣으면 금액도 보여요)</label><input type="number" id="rate" min="0" step="1000" placeholder="예: 30000" inputmode="numeric"></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="csv" type="button">CSV 내려받기</button><button class="btn-ghost" id="clr" type="button">기록 모두 지우기</button></div>
+    <p class="note">기록은 이 기기 브라우저에만 저장돼요(서버로 보내지 않아요). 탭을 닫아도 켜 둔 시간은 계속 쌓이고, 다시 열면 이어서 보여요. 브라우저 기록을 지우면 함께 지워지니 중요한 기록은 CSV로 받아 두세요.</p>
+  </div>
+  <div class="card">
+    <h2>최근 기록</h2>
+    <div class="tw"><table><thead><tr><th>날짜</th><th>일</th><th>시작</th><th>끝</th><th>시간</th></tr></thead><tbody id="log"></tbody></table></div>
+    <p class="empty" id="lempty">정지를 누르면 한 번 한 일이 여기에 한 줄씩 쌓여요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/worktime"><img class="sic" src="/icons/worktime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>근무시간·야근 계산기</span></a><a href="/shift-schedule"><img class="sic" src="/icons/shift-schedule.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>근무표 만들기</span></a><a href="/freelancer-tax"><img class="sic" src="/icons/freelancer-tax.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>3.3% 프리랜서 세금</span></a><a href="/wage-convert"><img class="sic" src="/icons/wage-convert.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>시급·월급·연봉 변환</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>일 이름별로 근무시간을 기록해요</h2>
+<p>업무 시간 기록기는 ‘무슨 일에 몇 시간 썼는지’를 쌓아 가는 도구예요. 일 이름(거래처, 프로젝트, 회의, 공부 등)을 만들고 ▶ 를 누르면 시간이 흐르고, ■ 를 누르면 그 구간이 기록 한 줄로 남아요. 다른 일의 ▶ 를 누르면 앞의 일은 저절로 멈추니 두 일이 겹쳐 재지는 일이 없어요.</p>
+<h2>스톱워치와 무엇이 다른가요</h2>
+<p><a href="/stopwatch">스톱워치</a>는 한 번 재고 끝나지만, 이 기록기는 여러 날에 걸쳐 일별 합계를 이어서 쌓아요. 브라우저를 닫았다 열어도 기록이 남아 있고, 켜 둔 일은 닫혀 있던 동안의 시간까지 계산해요. 깜빡하고 못 켠 시간은 +15분·+1시간 버튼으로 채우면 ‘직접 추가’ 표시와 함께 기록돼요.</p>
+<h2>CSV로 받아 엑셀에서 정리</h2>
+<p>CSV 내려받기를 누르면 날짜·일·시작·끝·분이 한 줄씩 든 파일이 저장돼요. 엑셀이나 구글 시트에서 열면 한글이 깨지지 않게 만들었어요. 거래처에 작업 시간을 알리거나, 한 달 근무시간을 합치거나, <a href="/freelance-rate">프리랜서 단가 계산기</a>에 넣을 실제 작업 비율을 알아볼 때 쓰면 좋아요. 시간당 단가를 넣으면 쌓인 시간만큼의 금액도 바로 보여요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>기록은 어디에 저장되나요?</summary><p>지금 쓰는 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. 브라우저 기록·사이트 데이터를 지우면 함께 지워지니 CSV로 받아 두세요.</p></details><details><summary>탭을 닫으면 시간이 멈추나요?</summary><p>아니요. 시작 시각을 저장해 두기 때문에 탭을 닫았다가 다시 열면 그동안 지난 시간까지 더해 보여 줘요. 다만 정지를 눌러야 기록 한 줄이 남아요.</p></details><details><summary>두 가지 일을 동시에 잴 수 있나요?</summary><p>한 번에 하나만 재요. 다른 일의 시작을 누르면 앞의 일은 저절로 정지되고 기록이 남아요. 시간이 겹쳐 두 번 세는 실수를 막으려는 거예요.</p></details><details><summary>잘못 더한 시간은 어떻게 빼나요?</summary><p>CSV로 받아 엑셀에서 그 줄을 고치는 방법이 가장 쉬워요. 화면의 전체 기록을 처음부터 다시 하려면 ‘기록 모두 지우기’를 눌러요.</p></details></section>
+  <footer>기록은 이 기기 브라우저에만 저장돼요. 근무시간 증빙이 필요하면 회사·거래처가 정한 방식을 따르세요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dtb-time-tracker';
+let NOW=()=>Date.now();
+let S={tasks:[],log:[],rate:''};
+try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&Array.isArray(s.tasks)) S=s; }catch(e){}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+function fmt(ms){ ms=Math.max(0,Math.floor(ms/1000)); const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60; return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+function pad(n){return String(n).padStart(2,'0');}
+function dstr(t){ const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function hm(t){ const d=new Date(t); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function total(t){ return t.ms+(t.run?NOW()-t.run:0); }
+function add(name){ name=String(name).trim(); if(!name) return null; const t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,ms:0,run:null}; S.tasks.push(t); save(); render(); return t.id; }
+function stop(id){ const t=S.tasks.find(x=>x.id===id); if(!t||!t.run) return; const e=NOW(); S.log.push({t:t.name,s:t.run,e}); t.ms+=e-t.run; t.run=null; save(); }
+function start(id){ S.tasks.forEach(x=>{ if(x.run&&x.id!==id) stop(x.id); }); const t=S.tasks.find(x=>x.id===id); if(t&&!t.run){ t.run=NOW(); save(); } render(); }
+function toggle(id){ const t=S.tasks.find(x=>x.id===id); if(!t) return; if(t.run){ stop(id); render(); } else start(id); }
+function plus(id,min){ const t=S.tasks.find(x=>x.id===id); if(!t) return; const e=NOW(); S.log.push({t:t.name,s:e-min*60000,e,m:1}); t.ms+=min*60000; save(); render(); }
+function del(id){ const t=S.tasks.find(x=>x.id===id); if(!t) return; if(!confirm('“'+t.name+'” 일을 목록에서 지울까요? (지난 기록 줄은 남아요)')) return; if(t.run) stop(id); S.tasks=S.tasks.filter(x=>x.id!==id); save(); render(); }
+function todayMs(){ const td=dstr(NOW()); let s=0; S.log.forEach(l=>{ if(dstr(l.s)===td) s+=l.e-l.s; }); S.tasks.forEach(t=>{ if(t.run&&dstr(t.run)===td) s+=NOW()-t.run; }); return s; }
+function csv(){ const rows=[['날짜','일','시작','끝','분','비고']]; S.log.forEach(l=>rows.push([dstr(l.s),l.t,hm(l.s),hm(l.e),((l.e-l.s)/60000).toFixed(1),l.m?'직접 추가':''])); return '\ufeff'+rows.map(r=>r.map(c=>/[",\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\r\n'); }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function money(ms){ const r=parseFloat(S.rate); return r>0? Math.round(ms/3600000*r).toLocaleString('ko-KR')+'원' : ''; }
+function render(){
+  $('list').innerHTML=S.tasks.map(t=>`<div class="tk${t.run?' on':''}" data-id="${t.id}"><div class="top"><span class="nm">${esc(t.name)}</span><span class="tm" data-tm="${t.id}">${fmt(total(t))}</span><button class="go" data-a="go" type="button" aria-label="${t.run?'정지':'시작'}">${t.run?'■':'▶'}</button></div><div class="sub2"><span data-mo="${t.id}">${money(total(t))}</span><button data-a="p15" type="button">+15분</button><button data-a="p60" type="button">+1시간</button><button data-a="del" type="button">지우기</button></div></div>`).join('');
+  $('empty').classList.toggle('hide',S.tasks.length>0);
+  const L=S.log.slice(-30).reverse();
+  $('log').innerHTML=L.map(l=>`<tr><td>${dstr(l.s).slice(5)}</td><td>${esc(l.t)}</td><td>${hm(l.s)}</td><td>${hm(l.e)}</td><td>${fmt(l.e-l.s)}${l.m?' ✎':''}</td></tr>`).join('');
+  $('lempty').classList.toggle('hide',S.log.length>0);
+  tick();
+}
+function tick(){
+  S.tasks.forEach(t=>{ const e=document.querySelector(`[data-tm="${t.id}"]`); if(e) e.textContent=fmt(total(t)); const m=document.querySelector(`[data-mo="${t.id}"]`); if(m) m.textContent=money(total(t)); });
+  const all=S.tasks.reduce((a,t)=>a+total(t),0);
+  $('today').textContent=fmt(todayMs()); $('all').textContent=fmt(all); $('amt').textContent=money(all)?'금액 '+money(all):'';
+  const run=S.tasks.find(t=>t.run); document.title=(run?'⏱ '+fmt(total(run))+' · ':'')+TITLE;
+}
+const TITLE=document.title;
+$('addb').onclick=()=>{ if(add($('nm').value)) $('nm').value=''; $('nm').focus(); };
+$('nm').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('addb').click(); } });
+$('list').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const id=b.closest('.tk').dataset.id; const a=b.dataset.a;
+  if(a==='go') toggle(id); else if(a==='p15') plus(id,15); else if(a==='p60') plus(id,60); else if(a==='del') del(id); };
+$('rate').value=S.rate||''; $('rate').oninput=()=>{ S.rate=$('rate').value; save(); tick(); };
+$('csv').onclick=()=>{ if(!S.log.length){ alert('아직 저장된 기록이 없어요. 정지를 한 번 이상 눌러 주세요.'); return; } S.tasks.forEach(t=>{ if(t.run){ const id=t.id; stop(id); t.run=NOW(); } }); save(); render();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'})); a.download='work-time-'+dstr(NOW()).replace(/-/g,'')+'.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+$('clr').onclick=()=>{ if(!confirm('모든 일과 기록을 지울까요? 되돌릴 수 없어요.')) return; S={tasks:[],log:[],rate:S.rate}; save(); render(); };
+if(!S.tasks.length&&!S.log.length){ S.tasks=[{id:'t1',name:'업무',ms:0,run:null}]; }
+render(); setInterval(tick,1000);
+window.__tt={S:()=>S,add,start,stop,toggle,plus,csv,fmt,todayMs,setNow:f=>{NOW=f;}};
+</script>
+
+</body>
+</html>

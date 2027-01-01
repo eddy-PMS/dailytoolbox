@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>PDF 쪽번호 넣기 — PDF 페이지 번호 매기기, 위치·시작 번호·표지 제외</title>
+<meta name="description" content="PDF 쪽번호 넣기로 PDF 아래나 위에 페이지 번호를 넣어 저장하세요. pdf페이지번호 위치와 모양, 시작 번호를 고르고 표지는 빼고 매길 수 있으며 파일은 업로드하지 않아요.">
+<meta name="keywords" content="pdf페이지번호, pdf쪽번호, PDF 쪽번호 넣기, PDF 페이지 번호 매기기, PDF 번호 넣기, pdf page number">
+<link rel="canonical" href="https://dailyfreetoolbox.com/pdf-page-number">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 쪽번호 넣기 — PDF 페이지 번호 매기기, 위치·시작 번호·표지 제외">
+<meta property="og:description" content="PDF 쪽번호 넣기로 PDF 아래나 위에 페이지 번호를 넣어 저장하세요. pdf페이지번호 위치와 모양, 시작 번호를 고르고 표지는 빼고 매길 수 있으며 파일은 업로드하지 않아요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/pdf-page-number">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-pdf-page-number.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF 쪽번호 넣기", "url": "https://dailyfreetoolbox.com/pdf-page-number", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "PDF 쪽번호 넣기로 PDF 아래나 위에 페이지 번호를 넣어 저장하세요. pdf페이지번호 위치와 모양, 시작 번호를 고르고 표지는 빼고 매길 수 있으며 파일은 업로드하지 않아요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#b91c1c; --accent-deep:#7f1d1d; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px}
+.pos button{padding:9px 4px;border:1px solid #d8dde6;border-radius:8px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.pos button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mock{width:120px;height:170px;border:1px solid #c9cfdb;border-radius:4px;background:#fff;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.1);flex:none}
+.mock i{position:absolute;left:16px;right:16px;height:5px;background:#e5e7eb;border-radius:2px}
+.mock b{position:absolute;font-size:10px;font-weight:600;color:#111}
+.optw{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PDF는 이 브라우저 안에서만 고치고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "번호에 한글(예: 1쪽)도 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지금은 숫자와 영문 모양(1, - 1 -, 1 / 10, Page 1, p. 1)만 넣을 수 있어요. 한글 글꼴을 PDF에 넣으면 파일이 크게 늘어나서 빼 두었어요."}}, {"@type": "Question", "name": "이미 번호가 있는 PDF는요?", "acceptedAnswer": {"@type": "Answer", "text": "기존 번호를 지우지는 못해요. 위치를 다른 곳으로 고르거나 원본 문서에서 번호를 빼고 다시 PDF로 만들어 주세요."}}, {"@type": "Question", "name": "큰 PDF도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "수백 쪽도 되지만 휴대폰에서는 시간이 걸리거나 메모리가 모자랄 수 있어요. 100MB가 넘으면 컴퓨터에서 해 보세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#b91c1c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>PDF 쪽번호 넣기</nav>
+  <h1><img class="h1ic" src="/icons/pdf-page-number.webp" width="32" height="32" alt="">PDF 쪽번호 넣기 · 페이지 번호 매기기</h1>
+  <p class="sub">PDF를 넣고 위치를 고른 뒤 저장을 누르세요. 파일은 서버로 보내지 않고 이 기기 안에서만 고쳐요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <div class="card">
+    <div class="drop" id="drop" tabindex="0" role="button"><b>PDF 파일을 끌어 놓거나 눌러서 고르세요</b>.pdf 한 개</div>
+    <input type="file" id="f" accept="application/pdf,.pdf" class="hide">
+    <div class="msg" id="msg"></div>
+    <div class="optw">
+      <div>
+        <div class="field"><label>번호 위치</label></div>
+        <div class="pos" id="pos"><button data-p="tl">위 왼쪽</button><button data-p="tc">위 가운데</button><button data-p="tr">위 오른쪽</button><button data-p="bl">아래 왼쪽</button><button data-p="bc" class="on">아래 가운데</button><button data-p="br">아래 오른쪽</button></div>
+      </div>
+      <div class="mock" id="mock" aria-hidden="true"><i style="top:24px"></i><i style="top:38px"></i><i style="top:52px"></i><i style="top:66px;right:40px"></i><i style="top:86px"></i><i style="top:100px"></i><b id="mk">1</b></div>
+    </div>
+    <div class="row3" style="margin-top:12px">
+      <div class="field"><label for="fm">번호 모양</label><select id="fm"><option value="n">1</option><option value="d">- 1 -</option><option value="of" selected>1 / 10</option><option value="pg">Page 1</option><option value="p">p. 1</option></select></div>
+      <div class="field"><label for="st">시작 번호</label><input type="number" id="st" value="1" min="0" max="9999"></div>
+      <div class="field"><label for="fs">글자 크기(pt)</label><input type="number" id="fs" value="11" min="6" max="30"></div>
+      <div class="field"><label for="mg">가장자리 여백(mm)</label><input type="number" id="mg" value="10" min="3" max="40"></div>
+      <div class="field"><label for="co">글자색</label><select id="co"><option value="0,0,0">검정</option><option value="0.4,0.4,0.4">회색</option><option value="0.1,0.25,0.6">파랑</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="sk"> 첫 쪽(표지)에는 번호를 넣지 않기</label>
+    <div class="btn-row"><button class="btn" id="go" disabled>쪽번호 넣어 저장</button></div>
+    <p class="note">번호는 영문 숫자 글꼴(Helvetica)로 넣어요. 원본 PDF는 바뀌지 않고 '_쪽번호'가 붙은 새 파일로 저장돼요. 암호가 걸린 PDF는 먼저 암호를 풀어 주세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/pdf-merge"><img class="sic" src="/icons/pdf-merge.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 합치기</span></a><a href="/pdf-split"><img class="sic" src="/icons/pdf-split.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 분할하기</span></a><a href="/pdf-rotate"><img class="sic" src="/icons/pdf-rotate.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 회전·페이지 정리</span></a><a href="/pdf-compress"><img class="sic" src="/icons/pdf-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PDF 압축</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>PDF 쪽번호 넣기 쓰는 법</h2>
+<p>PDF를 넣고 번호 위치(위·아래, 왼쪽·가운데·오른쪽)와 모양을 고른 뒤 저장을 누르면 모든 쪽에 번호가 들어간 새 PDF가 저장돼요. 오른쪽 작은 그림에서 번호가 들어갈 자리를 미리 볼 수 있어요. 원본 파일은 그대로 남아요.</p>
+<h2>표지 빼고 번호 매기기</h2>
+<p>보고서·논문처럼 표지가 있는 문서는 첫 쪽(표지)에는 번호를 넣지 않기를 켜세요. 그러면 둘째 쪽부터 시작 번호로 매겨져요. 앞쪽 문서에 이어 붙일 파일이면 시작 번호를 바꿔 이어서 매길 수 있어요. '1 / 10' 모양의 전체 쪽수도 번호를 넣은 쪽 수에 맞게 계산돼요.</p>
+<h2>여러 파일을 하나로 만든 뒤 번호를</h2>
+<p>여러 PDF에 이어지는 번호를 넣으려면 먼저 PDF 합치기로 한 파일로 만든 뒤 여기서 번호를 넣으세요. 가로로 돌아간 쪽은 PDF 회전으로 바로 세운 뒤 넣으면 번호 위치가 고르게 맞아요(회전이 걸린 쪽도 보이는 방향에 맞춰 넣어 줘요).</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>파일이 서버로 올라가나요?</summary><p>아니요. PDF는 이 브라우저 안에서만 고치고 어디에도 보내지 않아요.</p></details><details><summary>번호에 한글(예: 1쪽)도 넣을 수 있나요?</summary><p>지금은 숫자와 영문 모양(1, - 1 -, 1 / 10, Page 1, p. 1)만 넣을 수 있어요. 한글 글꼴을 PDF에 넣으면 파일이 크게 늘어나서 빼 두었어요.</p></details><details><summary>이미 번호가 있는 PDF는요?</summary><p>기존 번호를 지우지는 못해요. 위치를 다른 곳으로 고르거나 원본 문서에서 번호를 빼고 다시 PDF로 만들어 주세요.</p></details><details><summary>큰 PDF도 되나요?</summary><p>수백 쪽도 되지만 휴대폰에서는 시간이 걸리거나 메모리가 모자랄 수 있어요. 100MB가 넘으면 컴퓨터에서 해 보세요.</p></details></section>
+  <footer>PDF는 서버로 보내지 않아요. PDF 처리는 pdf-lib 라이브러리를 써요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+let bytes=null, fname='document', pos='bc', nPages=0;
+function label(fm,n,tot){ return {n:''+n,d:'- '+n+' -',of:n+' / '+tot,pg:'Page '+n,p:'p. '+n}[fm]; }
+// 보이는 화면 기준 좌표(vx,vy) → 회전된 페이지의 실제 좌표
+function place(rot,W,H,vx,vy){ switch(rot){ case 90: return {x:W-vy,y:vx,r:90}; case 180: return {x:W-vx,y:H-vy,r:180}; case 270: return {x:vy,y:H-vx,r:270}; default: return {x:vx,y:vy,r:0}; } }
+async function addNumbers(src,o){ const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib; const doc=await PDFDocument.load(src,{ignoreEncryption:true});
+  const font=await doc.embedFont(StandardFonts.Helvetica), pages=doc.getPages(), skip=o.skip?1:0, tot=o.start+pages.length-skip-1, mg=o.mg*72/25.4, col=rgb(...o.color);
+  pages.forEach((pg,i)=>{ if(i<skip) return; const t=label(o.fm,o.start+i-skip,tot), rot=((pg.getRotation().angle%360)+360)%360, box=pg.getCropBox?pg.getCropBox():{x:0,y:0,...pg.getSize()};
+    const VW=rot%180?box.height:box.width, VH=rot%180?box.width:box.height, tw=font.widthOfTextAtSize(t,o.size), th=font.heightAtSize(o.size,{descender:false});
+    const vx=o.pos[1]==='l'?mg:o.pos[1]==='r'?VW-mg-tw:(VW-tw)/2, vy=o.pos[0]==='t'?VH-mg-th:mg;
+    const p=place(rot,box.width,box.height,vx,vy); pg.drawText(t,{x:box.x+p.x,y:box.y+p.y,size:o.size,font,color:col,rotate:degrees(p.r)}); });
+  return await doc.save(); }
+function opts(){ return {pos,fm:$('fm').value,start:Math.max(0,parseInt($('st').value)||0),size:Math.max(6,Math.min(30,+$('fs').value||11)),mg:Math.max(3,Math.min(40,+$('mg').value||10)),color:$('co').value.split(',').map(Number),skip:$('sk').checked}; }
+function mock(){ const o=opts(), b=$('mk'); b.textContent=label(o.fm,o.start,o.start+Math.max(1,nPages||10)-1-(o.skip?1:0)); b.style.cssText='';
+  b.style[pos[0]==='t'?'top':'bottom']='8px'; if(pos[1]==='l') b.style.left='10px'; else if(pos[1]==='r') b.style.right='10px'; else { b.style.left='0'; b.style.right='0'; b.style.textAlign='center'; } }
+dropZone($('drop'),$('f'),async f=>{ if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){ $('msg').textContent='PDF 파일만 넣을 수 있어요.'; return; }
+  if(!window.PDFLib){ $('msg').textContent='PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; return; }
+  const b=new Uint8Array(await f.arrayBuffer()); try{ const d=await PDFLib.PDFDocument.load(b,{ignoreEncryption:true}); nPages=d.getPageCount(); }
+  catch(e){ $('msg').textContent='PDF를 열지 못했어요. 손상된 파일이거나 암호가 걸려 있을 수 있어요.'; return; }
+  bytes=b; fname=f.name.replace(/\.pdf$/i,''); $('msg').textContent=`${f.name} · ${nPages}쪽`; $('go').disabled=false; mock(); });
+document.querySelectorAll('#pos button').forEach(b=>b.onclick=()=>{ pos=b.dataset.p; document.querySelectorAll('#pos button').forEach(x=>x.classList.toggle('on',x===b)); mock(); });
+['fm','st','sk'].forEach(id=>$(id).addEventListener('input',mock));
+$('go').onclick=async()=>{ if(!bytes) return; $('go').disabled=true; $('msg').textContent='번호를 넣는 중…';
+  try{ const out=await addNumbers(bytes,opts()); dlBlob(new Blob([out],{type:'application/pdf'}),fname+'_쪽번호.pdf'); $('msg').textContent=`${nPages}쪽에 번호를 넣었어요. 저장된 파일을 확인하세요.`; if(typeof gtag==='function') gtag('event','pdf_page_number',{pages:nPages}); }
+  catch(e){ $('msg').textContent='번호를 넣지 못했어요. 암호가 걸린 PDF이거나 지원하지 않는 형식일 수 있어요.'; }
+  $('go').disabled=false; };
+mock();
+window.__pn={addNumbers,label,place,opts};
+</script>
+
+</body>
+</html>

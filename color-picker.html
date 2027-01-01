@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>사진에서 색 뽑기 — 이미지 색상 추출, 누른 곳 HEX·RGB와 대표 색 5개</title>
+<meta name="description" content="사진에서 색 뽑기로 이미지를 눌러 그 자리 색의 HEX·RGB 코드를 복사하세요. 색추출 버튼 없이도 사진의 대표 색 3~8개를 자동으로 뽑아 비율과 함께 보여 줘요.">
+<meta name="keywords" content="색추출, 색상추출, 사진 색 추출, 이미지 색상 코드, 스포이드, 컬러 피커, 대표 색 추출, HEX 코드 찾기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/color-picker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사진에서 색 뽑기 — 이미지 색상 추출, 누른 곳 HEX·RGB와 대표 색 5개">
+<meta property="og:description" content="사진에서 색 뽑기로 이미지를 눌러 그 자리 색의 HEX·RGB 코드를 복사하세요. 색추출 버튼 없이도 사진의 대표 색 3~8개를 자동으로 뽑아 비율과 함께 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/color-picker">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-color-picker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진에서 색 뽑기", "url": "https://dailyfreetoolbox.com/color-picker", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "사진에서 색 뽑기로 이미지를 눌러 그 자리 색의 HEX·RGB 코드를 복사하세요. 색추출 버튼 없이도 사진의 대표 색 3~8개를 자동으로 뽑아 비율과 함께 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0d9488; --accent-deep:#0f766e; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+.stage{position:relative;text-align:center;margin-top:6px}
+.stage canvas{max-width:100%;max-height:60vh;border-radius:8px;cursor:crosshair;touch-action:none}
+.cur{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px;border:1px solid #e3e7ee;border-radius:10px;background:#fff}
+.cur .sw{width:64px;height:64px;border-radius:10px;border:1px solid rgba(0,0,0,.12);flex:none}
+.cur .vals{flex:1;min-width:180px;font-size:15px;line-height:1.9;font-variant-numeric:tabular-nums}
+.cur .vals button,.pal button.cp{margin-left:6px;padding:3px 8px;border:1px solid #d8dde6;border-radius:6px;background:#fff;font-family:inherit;font-size:12px;cursor:pointer}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.pal div{border:1px solid #e3e7ee;border-radius:10px;overflow:hidden;background:#fff;font-size:13px;text-align:center}
+.pal i{display:block;height:58px;cursor:pointer}
+.pal span{display:block;padding:5px 2px 6px;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:8px}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hist button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.15);cursor:pointer}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 색은 이 브라우저 안에서만 읽고 사진은 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "웹사이트 화면의 색도 뽑을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면을 캡처한 이미지를 넣으면 돼요. 윈도는 Win+Shift+S, 맥은 Cmd+Shift+4로 캡처할 수 있어요."}}, {"@type": "Question", "name": "인쇄할 때 같은 색이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면 색(RGB)과 인쇄 색(CMYK)은 표현 범위가 달라 똑같지 않을 수 있어요. 인쇄물은 인쇄소 색 견본으로 한 번 확인하세요."}}, {"@type": "Question", "name": "투명한 부분은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "대표 색을 뽑을 때 반 이상 투명한 픽셀은 빼고 계산해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0d9488"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>사진에서 색 뽑기</nav>
+  <h1><img class="h1ic" src="/icons/color-picker.webp" width="32" height="32" alt="">사진에서 색 뽑기 · 이미지 색상 추출</h1>
+  <p class="sub">사진을 넣으면 대표 색이 바로 나와요. 사진의 원하는 곳을 누르면 그 색 코드가 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="drop" id="drop" tabindex="0" role="button"><b>색을 뽑을 사진을 끌어 놓거나 눌러서 고르세요</b>JPG · PNG · WEBP · 화면 캡처</div>
+    <input type="file" id="f" accept="image/*" class="hide">
+    <div class="msg" id="msg"></div>
+    <div id="ed" class="hide">
+      <div class="row3"><div class="field"><label for="k">대표 색 개수</label><select id="k"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>
+        <div class="field"><label>&nbsp;</label><label class="chk" style="margin:0"><input type="checkbox" id="avg"> 누른 곳 주변 평균(사진 잡티 무시)</label></div></div>
+      <h2 style="font-size:15px;margin:12px 0 0">사진의 대표 색</h2>
+      <div class="bar" id="bar"></div>
+      <div class="pal" id="pal"></div>
+      <div class="btn-row"><button class="btn-ghost" id="cpall">대표 색 코드 모두 복사</button></div>
+      <h2 style="font-size:15px;margin:16px 0 4px">사진을 눌러 색 고르기</h2>
+      <div class="stage"><canvas id="cv"></canvas></div>
+      <div class="cur"><div class="sw" id="sw"></div><div class="vals" id="vals">사진을 누르면 그 자리 색이 여기에 나와요.</div></div>
+      <div class="hist" id="hist"></div>
+      <div class="btn-row"><button class="btn-ghost" id="other">다른 사진</button></div>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/color-code"><img class="sic" src="/icons/color-code.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색상 코드 변환</span></a><a href="/palette"><img class="sic" src="/icons/palette.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색 조합 팔레트</span></a><a href="/image-crop"><img class="sic" src="/icons/image-crop.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 자르기</span></a><a href="/bg-remove"><img class="sic" src="/icons/bg-remove.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배경 제거</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>사진에서 색 뽑기 쓰는 법</h2>
+<p>사진을 넣으면 그 사진에 가장 많이 쓰인 색 3~8개를 자동으로 뽑아 비율 막대와 함께 보여 줘요. 원하는 한 곳의 색이 필요하면 사진을 누르세요(컴퓨터는 마우스를 올리기만 해도 바뀌어요). HEX·RGB·HSL 코드 옆 복사 버튼으로 바로 붙여 넣을 수 있어요.</p>
+<h2>대표 색은 어떻게 고르나요</h2>
+<p>사진을 작게 줄인 뒤 비슷한 색끼리 무리를 묶는 방식(k-평균)으로 고르고, 많이 차지한 순서로 보여 줘요. 같은 사진이면 언제나 같은 결과가 나와요. 사진의 잡티 때문에 누른 색이 들쭉날쭉하면 주변 평균을 켜세요. 누른 곳 둘레 5×5칸의 평균 색을 보여 줘요.</p>
+<h2>뽑은 색은 어디에 쓰나요</h2>
+<p>로고·브랜드 색 맞추기, 블로그·PPT 꾸미기, 인테리어 색 고르기에 써요. 뽑은 HEX 코드를 다른 형식(CMYK 등)으로 바꾸려면 색상 코드 변환, 그 색과 어울리는 조합을 만들려면 색 조합 팔레트를 쓰세요. 화면에 보이는 색은 모니터 설정에 따라 조금 달라 보일 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 색은 이 브라우저 안에서만 읽고 사진은 어디에도 보내지 않아요.</p></details><details><summary>웹사이트 화면의 색도 뽑을 수 있나요?</summary><p>화면을 캡처한 이미지를 넣으면 돼요. 윈도는 Win+Shift+S, 맥은 Cmd+Shift+4로 캡처할 수 있어요.</p></details><details><summary>인쇄할 때 같은 색이 나오나요?</summary><p>화면 색(RGB)과 인쇄 색(CMYK)은 표현 범위가 달라 똑같지 않을 수 있어요. 인쇄물은 인쇄소 색 견본으로 한 번 확인하세요.</p></details><details><summary>투명한 부분은 어떻게 되나요?</summary><p>대표 색을 뽑을 때 반 이상 투명한 픽셀은 빼고 계산해요.</p></details></section>
+  <footer>사진은 서버로 보내지 않고 이 기기 안에서만 처리해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+let img=null, hist=[];
+const hex2=n=>n.toString(16).padStart(2,'0');
+const toHex=(r,g,b)=>('#'+hex2(r)+hex2(g)+hex2(b)).toUpperCase();
+function toHsl(r,g,b){ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0,s=0;
+  if(mx!==mn){ const d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; }
+  return [Math.round(h),Math.round(s*100),Math.round(l*100)]; }
+// 대표 색: 작게 줄인 픽셀로 k-평균 군집 (시작점은 고정 난수로 늘 같은 결과)
+function kmeans(px,k){ const n=px.length/3; if(!n) return []; let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  const C=[]; C.push([px[0],px[1],px[2]]); const dist=new Float64Array(n).fill(Infinity);
+  while(C.length<k){ const c=C[C.length-1]; let sum=0; for(let i=0;i<n;i++){ const dr=px[i*3]-c[0],dg=px[i*3+1]-c[1],db=px[i*3+2]-c[2], d=dr*dr+dg*dg+db*db; if(d<dist[i]) dist[i]=d; sum+=dist[i]; }
+    if(sum===0) break; let t=rnd()*sum, j=0; for(;j<n-1;j++){ t-=dist[j]; if(t<=0) break; } C.push([px[j*3],px[j*3+1],px[j*3+2]]); }
+  const asg=new Int32Array(n);
+  for(let it=0;it<15;it++){ const S=C.map(()=>[0,0,0,0]);
+    for(let i=0;i<n;i++){ let bi=0,bd=Infinity; for(let c=0;c<C.length;c++){ const dr=px[i*3]-C[c][0],dg=px[i*3+1]-C[c][1],db=px[i*3+2]-C[c][2], d=dr*dr+dg*dg+db*db; if(d<bd){bd=d;bi=c;} } asg[i]=bi; const s=S[bi]; s[0]+=px[i*3]; s[1]+=px[i*3+1]; s[2]+=px[i*3+2]; s[3]++; }
+    S.forEach((s,c)=>{ if(s[3]) C[c]=[s[0]/s[3],s[1]/s[3],s[2]/s[3]]; }); if(it===14) return C.map((c,i)=>({rgb:c.map(Math.round),n:S[i][3]})).filter(o=>o.n).map(o=>({hex:toHex(...o.rgb),rgb:o.rgb,p:o.n/n})).sort((a,b)=>b.p-a.p); } }
+function samplePixels(){ const s=Math.min(1,120/Math.max(img.naturalWidth,img.naturalHeight)), w=Math.max(1,Math.round(img.naturalWidth*s)), h=Math.max(1,Math.round(img.naturalHeight*s));
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(img,0,0,w,h); const d=x.getImageData(0,0,w,h).data, out=[];
+  for(let i=0;i<d.length;i+=4) if(d[i+3]>=128) out.push(d[i],d[i+1],d[i+2]); return out; }
+function palette(){ const P=kmeans(samplePixels(),+$('k').value);
+  $('bar').innerHTML=P.map(o=>`<i style="background:${o.hex};width:${(o.p*100).toFixed(2)}%"></i>`).join('');
+  $('pal').innerHTML=P.map(o=>`<div><i style="background:${o.hex}" data-h="${o.hex}" title="눌러서 복사"></i><span><b>${o.hex}</b> · ${Math.round(o.p*100)}%<br>rgb(${o.rgb.join(', ')})</span></div>`).join('');
+  window.__lastPal=P; return P; }
+function show(r,g,b){ const h=toHex(r,g,b), hs=toHsl(r,g,b); $('sw').style.background=h;
+  $('vals').innerHTML=`<b>${h}</b><button data-c="${h}">복사</button><br>rgb(${r}, ${g}, ${b})<button data-c="rgb(${r}, ${g}, ${b})">복사</button><br>hsl(${hs[0]}, ${hs[1]}%, ${hs[2]}%)<button data-c="hsl(${hs[0]}, ${hs[1]}%, ${hs[2]}%)">복사</button>`; return h; }
+function pickAt(cx,cy){ const cv=$('cv'), x=cv.getContext('2d'), R=$('avg').checked?2:0; const x0=Math.max(0,cx-R), y0=Math.max(0,cy-R), w=Math.min(cv.width,cx+R+1)-x0, h=Math.min(cv.height,cy+R+1)-y0;
+  const d=x.getImageData(x0,y0,w,h).data; let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; } return [Math.round(r/n),Math.round(g/n),Math.round(b/n)]; }
+function pos(e){ const cv=$('cv'), rc=cv.getBoundingClientRect(); return [Math.min(cv.width-1,Math.max(0,Math.floor((e.clientX-rc.left)*cv.width/rc.width))),Math.min(cv.height-1,Math.max(0,Math.floor((e.clientY-rc.top)*cv.height/rc.height)))]; }
+function addHist(h){ hist=[h,...hist.filter(x=>x!==h)].slice(0,12); $('hist').innerHTML=hist.map(x=>`<button style="background:${x}" data-c="${x}" title="${x} 복사"></button>`).join(''); }
+let down=false;
+$('cv').addEventListener('pointerdown',e=>{ down=true; $('cv').setPointerCapture(e.pointerId); show(...pickAt(...pos(e))); });
+$('cv').addEventListener('pointermove',e=>{ if(down||e.pointerType==='mouse') show(...pickAt(...pos(e))); });
+$('cv').addEventListener('pointerup',e=>{ if(!down) return; down=false; const c=pickAt(...pos(e)); addHist(show(...c)); });
+document.addEventListener('click',e=>{ const t=e.target; if(t.dataset&&t.dataset.c) copyText(t.dataset.c,t.tagName==='BUTTON'&&t.textContent?t:null); if(t.dataset&&t.dataset.h){ copyText(t.dataset.h); const s=t.nextElementSibling; s&&s.animate([{opacity:.3},{opacity:1}],{duration:500}); } });
+async function openFile(f){ try{ img=await loadImg(f); }catch(e){ $('msg').textContent=BADIMG; return; }
+  const s=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)), cv=$('cv'); cv.width=Math.max(1,Math.round(img.naturalWidth*s)); cv.height=Math.max(1,Math.round(img.naturalHeight*s));
+  cv.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,cv.width,cv.height); $('msg').textContent=''; $('drop').classList.add('hide'); $('ed').classList.remove('hide'); palette();
+  if(typeof gtag==='function') gtag('event','color_picker_open'); }
+dropZone($('drop'),$('f'),openFile);
+$('k').onchange=()=>img&&palette();
+$('cpall').onclick=()=>copyText((window.__lastPal||[]).map(o=>o.hex).join(', '),$('cpall'));
+$('other').onclick=()=>{ $('ed').classList.add('hide'); $('drop').classList.remove('hide'); $('f').click(); };
+window.__cp={kmeans,toHex,toHsl,pickAt,palette,show};
+</script>
+
+</body>
+</html>

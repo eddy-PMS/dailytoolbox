@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>진법 변환기 — 2진수 변환, 10진수 16진수 8진수 변환, 계산 과정 풀이</title>
+<meta name="description" content="진법 변환기로 2진수·8진수·10진수·16진수를 서로 바꾸고, 2진수 변환 계산 과정(나눗셈·자리값 풀이)까지 확인해 보세요. 아주 큰 수와 음수, 2~36진법도 바꿀 수 있어요.">
+<meta name="keywords" content="진법 변환, 진법 변환기, 2진수 변환, 2진수 계산기, 10진수 2진수 변환, 16진수 변환, 8진수 변환, 진수 변환, 2진수 16진수, 진법 변환 과정">
+<link rel="canonical" href="https://dailyfreetoolbox.com/number-base">
+<meta property="og:type" content="website">
+<meta property="og:title" content="진법 변환기 — 2진수 변환, 10진수 16진수 8진수 변환, 계산 과정 풀이">
+<meta property="og:description" content="진법 변환기로 2진수·8진수·10진수·16진수를 서로 바꾸고, 2진수 변환 계산 과정(나눗셈·자리값 풀이)까지 확인해 보세요. 아주 큰 수와 음수, 2~36진법도 바꿀 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/number-base">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-number-base.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "진법 변환기", "url": "https://dailyfreetoolbox.com/number-base", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "진법 변환기로 2진수·8진수·10진수·16진수를 서로 바꾸고, 2진수 변환 계산 과정(나눗셈·자리값 풀이)까지 확인해 보세요. 아주 큰 수와 음수, 2~36진법도 바꿀 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e7d32; --accent-deep:#1b5e20; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.bs{display:grid;gap:8px;margin-top:12px}
+.bs div{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;background:#fff}
+.bs small{color:var(--ink-soft);font-size:13px}
+.bs code{font-family:ui-monospace,Consolas,monospace;font-size:17px;word-break:break-all;min-width:0}
+.bs button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:6px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+@media(max-width:480px){.bs div{grid-template-columns:1fr auto}.bs code{grid-column:1/-1;grid-row:2}}
+.st{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "소수(0.5 같은 수)도 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 변환기는 정수만 바꿔요. 소수 부분은 2를 곱해 정수 부분을 차례로 적는 방법으로 바꾸는데, 0.1 처럼 2진수로 끝나지 않는 수가 많아요."}}, {"@type": "Question", "name": "16진수 앞의 0x 는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "프로그래밍에서 16진수임을 표시하는 머리말이에요. 0x1F 는 16진수 1F 라는 뜻이에요. 2진수는 0b, 8진수는 0o 를 붙여요. 넣을 때 붙여도 알아서 읽어요."}}, {"@type": "Question", "name": "2의 보수는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "컴퓨터가 음수를 저장하는 방법이에요. 양수의 2진수를 모두 뒤집고 1을 더하면 돼요. 8비트에서 −1 은 1111 1111, −42 는 1101 0110 이에요."}}, {"@type": "Question", "name": "36진법까지 되는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "숫자 10개와 영어 알파벳 26개를 합치면 36개라서, 글자로 나타낼 수 있는 가장 큰 진법이 36진법이에요. 짧은 주소·코드를 만들 때 쓰기도 해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e7d32"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>진법 변환기</nav>
+  <h1><img class="h1ic" src="/icons/number-base.webp" width="32" height="32" alt="">진법 변환기 · 2진수·8진수·10진수·16진수</h1>
+  <p class="sub">수를 넣고 무슨 진법인지 고르면 나머지 진법이 한꺼번에 나와요. 아래에 손으로 푸는 과정도 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field" style="grid-column:1/-1"><label for="v">수</label><input type="text" id="v" class="mono" value="2026" autocomplete="off" spellcheck="false" inputmode="text"></div>
+      <div class="field"><label for="fb">이 수의 진법</label><select id="fb"><option value="2">2진수</option><option value="8">8진수</option><option value="10" selected>10진수</option><option value="16">16진수</option><option value="x">직접 (2~36)</option></select></div>
+      <div class="field" id="fbx" style="display:none"><label for="fbn">진법 숫자</label><input type="number" id="fbn" value="36" min="2" max="36"></div>
+      <div class="field"><label for="tb">더 볼 진법</label><input type="number" id="tb" value="36" min="2" max="36"></div>
+    </div>
+    <div class="qb" id="qb"><button data-v="255" data-b="10" type="button">255</button><button data-v="1010" data-b="2" type="button">2진수 1010</button><button data-v="FF" data-b="16" type="button">FF</button><button data-v="777" data-b="8" type="button">8진수 777</button><button data-v="-42" data-b="10" type="button">-42</button><button data-v="0x1F4" data-b="16" type="button">0x1F4</button></div>
+    <div class="msg" id="msg"></div>
+    <div class="bs" id="bs"></div>
+  </div>
+  <div class="card">
+    <h2>계산 과정</h2>
+    <div class="ex st" id="s1"></div>
+    <div class="ex st" id="s2"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/calculator"><img class="sic" src="/icons/calculator.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>온라인 계산기</span></a><a href="/sci-calc"><img class="sic" src="/icons/sci-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공학용 계산기</span></a><a href="/prime-factor"><img class="sic" src="/icons/prime-factor.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>소인수분해·소수 판별</span></a><a href="/roman-numeral"><img class="sic" src="/icons/roman-numeral.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>로마 숫자 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>진법이란</h2>
+<p>진법은 몇 개의 숫자로 수를 나타내는지를 뜻해요. 우리가 쓰는 10진수는 0~9 열 개, 컴퓨터가 쓰는 2진수는 0과 1 두 개, 8진수는 0~7, 16진수는 0~9 와 A~F(10~15)를 써요. 2진수 4자리가 16진수 1자리와 딱 맞아서, 프로그래머는 긴 2진수를 16진수로 줄여 적어요(1111 1111 = FF = 255).</p>
+<h2>10진수를 2진수로 바꾸는 법</h2>
+<p>10진수를 2로 계속 나누면서 나머지를 적고, 몫이 0이 되면 나머지를 아래에서 위로 읽어요. 예를 들어 13 ÷ 2 = 6 … 1, 6 ÷ 2 = 3 … 0, 3 ÷ 2 = 1 … 1, 1 ÷ 2 = 0 … 1 이므로 13 = 1101(2) 이에요. 8진수·16진수도 8, 16 으로 나누면 똑같이 구할 수 있어요. 위 ‘계산 과정’에 이 표를 그대로 보여 줘요.</p>
+<h2>2진수를 10진수로 바꾸는 법</h2>
+<p>각 자리 숫자에 자리값을 곱해 더해요. 2진수 1101 은 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = 13 이에요. 16진수 1F 는 1×16 + 15×1 = 31 이에요. 이 변환기는 자릿수 제한 없이 아주 큰 수도 정확히 바꾸고, 음수는 컴퓨터가 쓰는 2의 보수 꼴도 함께 보여 줘요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>소수(0.5 같은 수)도 바꿀 수 있나요?</summary><p>이 변환기는 정수만 바꿔요. 소수 부분은 2를 곱해 정수 부분을 차례로 적는 방법으로 바꾸는데, 0.1 처럼 2진수로 끝나지 않는 수가 많아요.</p></details><details><summary>16진수 앞의 0x 는 무엇인가요?</summary><p>프로그래밍에서 16진수임을 표시하는 머리말이에요. 0x1F 는 16진수 1F 라는 뜻이에요. 2진수는 0b, 8진수는 0o 를 붙여요. 넣을 때 붙여도 알아서 읽어요.</p></details><details><summary>2의 보수는 무엇인가요?</summary><p>컴퓨터가 음수를 저장하는 방법이에요. 양수의 2진수를 모두 뒤집고 1을 더하면 돼요. 8비트에서 −1 은 1111 1111, −42 는 1101 0110 이에요.</p></details><details><summary>36진법까지 되는 이유는?</summary><p>숫자 10개와 영어 알파벳 26개를 합치면 36개라서, 글자로 나타낼 수 있는 가장 큰 진법이 36진법이에요. 짧은 주소·코드를 만들 때 쓰기도 해요.</p></details></section>
+  <footer>큰 수도 정확하게 계산하도록 BigInt 정수 연산을 써요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const DIG='0123456789abcdefghijklmnopqrstuvwxyz';
+function parse(s,b){ s=String(s).trim().toLowerCase().replace(/[\s_,]/g,''); let neg=false; if(s.startsWith('-')){neg=true;s=s.slice(1);} else if(s.startsWith('+')) s=s.slice(1);
+  if(b===16&&s.startsWith('0x')) s=s.slice(2); if(b===2&&s.startsWith('0b')) s=s.slice(2); if(b===8&&s.startsWith('0o')) s=s.slice(2);
+  if(!s) throw new Error('수를 넣어 주세요.'); const B=BigInt(b); let n=0n;
+  for(const c of s){ const d=DIG.indexOf(c); if(d<0||d>=b) throw new Error(`‘${c}’ 는 ${b}진수에 쓸 수 없는 글자예요. ${b}진수는 ${b<=10?'0~'+(b-1):'0~9, a~'+DIG[b-1]} 만 써요.`); n=n*B+BigInt(d); }
+  return neg?-n:n; }
+function fmt(n,b){ const neg=n<0n; let x=neg?-n:n; if(x===0n) return '0'; const B=BigInt(b); let s=''; while(x>0n){ s=DIG[Number(x%B)]+s; x/=B; } s=b>10?s.toUpperCase():s; return (neg?'-':'')+s; }
+function grp(s,k){ const neg=s.startsWith('-'); if(neg) s=s.slice(1); const pad=(k-s.length%k)%k; const p='0'.repeat(s.length>k?pad:0)+s; return (neg?'-':'')+(p.match(new RegExp('.{1,'+k+'}','g'))||[]).join(' '); }
+function twos(n){ for(const bits of [8,16,32,64]){ const lim=1n<<BigInt(bits-1); if(n>=-lim&&n<lim){ const v=(n+(1n<<BigInt(bits)))%(1n<<BigInt(bits)); return [bits,grp(v.toString(2).padStart(bits,'0'),4)]; } } return null; }
+function stepsTo(n,b){ let x=n<0n?-n:n; if(x===0n) return '0 은 어느 진법에서도 0 이에요.'; const B=BigInt(b); const rows=[]; while(x>0n&&rows.length<64){ rows.push([x,x/B,x%B]); x/=B; }
+  const w=String(rows[0][0]).length; let t=`10진수 ${n<0n?-n:n} 를 ${b}로 계속 나누고, 나머지를 아래에서 위로 읽어요.\n`; t+=rows.map(([a,q,r])=>`${String(a).padStart(w)} ÷ ${b} = ${String(q).padStart(w)} … 나머지 ${DIG[Number(r)].toUpperCase()}`).join('\n');
+  if(x>0n) t+='\n… (64단계까지만 보여요)'; else t+=`\n\n→ 나머지를 거꾸로 읽으면 ${fmt(n<0n?-n:n,b)}${n<0n?' (앞에 - 를 붙여 '+fmt(n,b)+')':''}`; return t; }
+function stepsFrom(s,b){ s=fmt(parse(s,b),b).replace('-',''); if(s.length>24) return `${b}진수의 각 자리 숫자 × ${b}의 거듭제곱을 모두 더하면 10진수가 돼요. (자리가 많아 풀이는 24자리까지만 보여요)`;
+  const terms=[...s].map((c,i)=>{ const p=s.length-1-i; const d=DIG.indexOf(c.toLowerCase()); return [c,d,p]; });
+  return `${b}진수 ${s} 의 각 자리에 자리값(${b}의 거듭제곱)을 곱해서 더해요.\n`+terms.map(([c,d,p])=>`${c.toUpperCase()}${d>9?'('+d+')':''} × ${b}^${p}`).join(' + ')+'\n= '+terms.map(([c,d,p])=>String(BigInt(d)*BigInt(b)**BigInt(p))).join(' + ')+`\n= ${parse(s,b)}`; }
+function base(){ return $('fb').value==='x'?Math.min(36,Math.max(2,+$('fbn').value||10)):+$('fb').value; }
+function run(){ const b=base(); $('fbx').style.display=$('fb').value==='x'?'':'none'; let n; $('msg').textContent='';
+  try{ n=parse($('v').value,b); }catch(e){ $('msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'; $('bs').innerHTML=''; $('s1').textContent=''; $('s2').textContent=''; return; }
+  const tb=Math.min(36,Math.max(2,+$('tb').value||36));
+  const rows=[[2,'2진수 (BIN)',grp(fmt(n,2),4)],[8,'8진수 (OCT)',fmt(n,8)],[10,'10진수 (DEC)',n.toLocaleString('en-US')],[16,'16진수 (HEX)',grp(fmt(n,16),2)]];
+  if(![2,8,10,16].includes(tb)) rows.push([tb,tb+'진수',fmt(n,tb)]);
+  $('bs').innerHTML=rows.map(([k,l,v])=>`<div><small>${l}</small><code>${v}</code><button type="button" data-c="${fmt(n,k)}">복사</button></div>`).join('');
+  const bl=(n<0n?-n:n).toString(2).length; let info=`2진수 ${n===0n?1:bl}자리(비트)`; if(n<0n){ const t=twos(n); if(t) info+=` · 컴퓨터식 음수(2의 보수, ${t[0]}비트): ${t[1]}`; } $('msg').textContent=info;
+  $('s1').textContent=b===10?stepsTo(n,2):stepsFrom($('v').value,b);
+  $('s2').textContent=b===10?stepsTo(n,16):stepsTo(n,b===2?16:2).replace(/^10진수/,'10진수로 바꾼 값');
+}
+$('v').oninput=run; ['fb','fbn','tb'].forEach(id=>$(id).oninput=run); $('fb').onchange=run;
+$('qb').onclick=e=>{ const t=e.target.closest('button'); if(!t) return; $('v').value=t.dataset.v; $('fb').value=t.dataset.b; run(); };
+$('bs').onclick=e=>{ const t=e.target.closest('button[data-c]'); if(t) copyText(t.dataset.c,t); };
+run();
+window.__nb={parse,fmt,twos,stepsTo};
+</script>
+
+</body>
+</html>

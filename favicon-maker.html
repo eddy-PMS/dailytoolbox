@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>파비콘 만들기 — 글자·이미지로 favicon.ico 와 PNG 세트 무료 생성</title>
+<meta name="description" content="파비콘 만들기로 글자나 로고 이미지를 넣어 favicon.ico(16·32·48)와 180·192·512px PNG를 한 번에 만드세요. 홈페이지 head 에 넣을 코드도 함께 복사할 수 있어요.">
+<meta name="keywords" content="파비콘, 파비콘 만들기, favicon 만들기, favicon.ico 생성, 파비콘 사이즈, 아이콘 만들기, apple-touch-icon">
+<link rel="canonical" href="https://dailyfreetoolbox.com/favicon-maker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="파비콘 만들기 — 글자·이미지로 favicon.ico 와 PNG 세트 무료 생성">
+<meta property="og:description" content="파비콘 만들기로 글자나 로고 이미지를 넣어 favicon.ico(16·32·48)와 180·192·512px PNG를 한 번에 만드세요. 홈페이지 head 에 넣을 코드도 함께 복사할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/favicon-maker">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-favicon-maker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "파비콘 만들기", "url": "https://dailyfreetoolbox.com/favicon-maker", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "파비콘 만들기로 글자나 로고 이미지를 넣어 favicon.ico(16·32·48)와 180·192·512px PNG를 한 번에 만드세요. 홈페이지 head 에 넣을 코드도 함께 복사할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#4f46e5; --accent-deep:#3730a3; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+.pv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:12px 0}
+.pv figure{margin:0;text-align:center;font-size:12px;color:var(--ink-soft)}
+.pv canvas{display:block;margin:0 auto 4px;image-rendering:auto}
+.tab{display:flex;align-items:center;gap:8px;background:#dfe3ea;border-radius:10px 10px 0 0;padding:8px 12px;max-width:260px;font-size:13px;color:#333}
+.tab canvas{width:16px;height:16px;flex:none}
+.tabbar{background:#c9ced8;padding:6px 6px 0;border-radius:8px 8px 0 0;max-width:320px}
+.dls{display:flex;flex-wrap:wrap;gap:6px}
+.dls button{padding:8px 10px;border:1px solid #d8dde6;border-radius:8px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+pre.code{background:#f4f6f9;border-radius:8px;padding:10px;font-size:12.5px;overflow-x:auto;white-space:pre;margin:8px 0 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ico 파일이 윈도에서 열리나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. PNG를 담은 ICO 형식이라 윈도 비스타 이후와 모든 최신 브라우저에서 열려요."}}, {"@type": "Question", "name": "로고가 작게 뭉개져요.", "acceptedAnswer": {"@type": "Answer", "text": "16px에서는 세밀한 글자·선이 사라져요. 로고의 핵심 모양만 남긴 정사각형 이미지를 넣거나, 글자로 만들기를 써 보세요."}}, {"@type": "Question", "name": "이미지가 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이미지는 이 브라우저 안에서만 처리하고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "SVG 파비콘도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "SVG 로고를 넣으면 크기별 PNG와 ICO로 바꿔 줘요. SVG 파일 자체를 파비콘으로 쓰려면 원래 SVG를 그대로 올리면 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#4f46e5"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>파비콘 만들기</nav>
+  <h1><img class="h1ic" src="/icons/favicon-maker.webp" width="32" height="32" alt="">파비콘 만들기 · favicon.ico와 PNG 세트</h1>
+  <p class="sub">글자 한두 개로 바로 만들거나 로고 이미지를 넣으세요. 브라우저 탭에 어떻게 보이는지 미리 볼 수 있어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="seg" id="md"><button data-m="text" class="on">글자로 만들기</button><button data-m="img">이미지로 만들기</button></div>
+    <div id="pt">
+      <div class="row3">
+        <div class="field"><label for="tx">글자 (1~2자)</label><input id="tx" maxlength="3" value="데"></div>
+        <div class="field"><label for="bg">바탕색</label><input type="color" id="bg" value="#4f46e5"></div>
+        <div class="field"><label for="fg">글자색</label><input type="color" id="fg" value="#ffffff"></div>
+        <div class="field"><label for="sh">모양</label><select id="sh"><option value="round">둥근 네모</option><option value="square">네모</option><option value="circle">원</option></select></div>
+        <div class="field"><label for="ff">글꼴</label><select id="ff"><option value="g">고딕(굵게)</option><option value="m">명조</option></select></div>
+      </div>
+    </div>
+    <div id="pi" class="hide">
+      <div class="drop" id="drop" tabindex="0" role="button"><b>로고 이미지를 끌어 놓거나 눌러서 고르세요</b>정사각형 PNG·SVG면 가장 깔끔해요</div>
+      <input type="file" id="f" accept="image/*,.svg" class="hide">
+      <div class="row3" style="margin-top:10px">
+        <div class="field"><label for="fit">맞추기</label><select id="fit"><option value="contain">전체 보이기(여백)</option><option value="cover">꽉 채우기(가운데 자르기)</option></select></div>
+        <div class="field"><label for="ib">여백 바탕</label><select id="ib"><option value="">투명</option><option value="#ffffff">흰색</option><option value="#000000">검정</option></select></div>
+      </div>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="tabbar"><div class="tab"><canvas id="tab16" width="16" height="16"></canvas><span>내 홈페이지</span></div></div>
+    <div class="pv" id="pv"></div>
+    <div class="btn-row"><button class="btn" id="ico">favicon.ico 저장</button><button class="btn-ghost" id="all">PNG 모두 저장</button></div>
+    <div class="dls" id="dls" style="margin-top:8px"></div>
+    <p class="note">favicon.ico 한 파일 안에 16·32·48px 세 크기가 들어 있어요. 180px는 아이폰 홈 화면(apple-touch-icon), 192·512px는 안드로이드·웹앱용이에요.</p>
+    <div class="field" style="margin-top:10px"><label>head 안에 넣을 코드</label></div>
+    <pre class="code" id="code"></pre>
+    <div class="btn-row"><button class="btn-ghost" id="cp">코드 복사</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/image-resize"><img class="sic" src="/icons/image-resize.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 크기 조절</span></a><a href="/image-crop"><img class="sic" src="/icons/image-crop.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 자르기</span></a><a href="/stamp"><img class="sic" src="/icons/stamp.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>도장 만들기</span></a><a href="/color-code"><img class="sic" src="/icons/color-code.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색상 코드 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>파비콘이 뭔가요</h2>
+<p>파비콘(favicon)은 브라우저 탭·즐겨찾기·검색 결과에서 사이트 이름 옆에 붙는 작은 아이콘이에요. 없으면 회색 지구본이나 빈 종이 모양이 나와서 사이트가 덜 믿음직해 보여요. 네이버·구글 검색 결과에도 파비콘이 함께 보여요.</p>
+<h2>파비콘 사이즈는 무엇이 필요할까</h2>
+<p>요즘은 favicon.ico(16·32·48px를 한 파일에), 아이폰 홈 화면용 180px, 안드로이드·웹앱용 192·512px 정도면 충분해요. 이 도구는 이 크기를 한 번에 만들어요. 16px는 아주 작아서 글자는 한두 자, 로고는 단순한 모양이 잘 보여요.</p>
+<h2>홈페이지에 넣는 법</h2>
+<p>만든 파일을 사이트 맨 위 폴더(루트)에 올리고, 위 코드를 각 페이지 head 안에 붙여 넣으세요. 블로그·쇼핑몰 빌더는 설정의 파비콘 칸에 favicon.ico나 32px PNG를 올리면 돼요. 바꾼 뒤에도 옛 아이콘이 보이면 브라우저 캐시 때문이니 강력 새로고침(Ctrl+F5)을 해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>ico 파일이 윈도에서 열리나요?</summary><p>네. PNG를 담은 ICO 형식이라 윈도 비스타 이후와 모든 최신 브라우저에서 열려요.</p></details><details><summary>로고가 작게 뭉개져요.</summary><p>16px에서는 세밀한 글자·선이 사라져요. 로고의 핵심 모양만 남긴 정사각형 이미지를 넣거나, 글자로 만들기를 써 보세요.</p></details><details><summary>이미지가 서버로 올라가나요?</summary><p>아니요. 이미지는 이 브라우저 안에서만 처리하고 어디에도 보내지 않아요.</p></details><details><summary>SVG 파비콘도 되나요?</summary><p>SVG 로고를 넣으면 크기별 PNG와 ICO로 바꿔 줘요. SVG 파일 자체를 파비콘으로 쓰려면 원래 SVG를 그대로 올리면 돼요.</p></details></section>
+  <footer>이미지는 서버로 보내지 않고 이 기기 안에서만 처리해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+const SIZES=[16,32,48,180,192,512], NAMES={16:'favicon-16x16.png',32:'favicon-32x32.png',48:'favicon-48x48.png',180:'apple-touch-icon.png',192:'android-chrome-192x192.png',512:'android-chrome-512x512.png'};
+let mode='text', img=null;
+function shapePath(x,s,sh){ x.beginPath(); if(sh==='circle') x.arc(s/2,s/2,s/2,0,Math.PI*2); else if(sh==='round'){ const r=s*0.22; x.moveTo(r,0); x.arcTo(s,0,s,s,r); x.arcTo(s,s,0,s,r); x.arcTo(0,s,0,0,r); x.arcTo(0,0,s,0,r); x.closePath(); } else x.rect(0,0,s,s); }
+function render(s){ const c=document.createElement('canvas'); c.width=c.height=s; const x=c.getContext('2d'); x.imageSmoothingQuality='high';
+  if(mode==='text'){ const t=($('tx').value||' ').trim().slice(0,2)||' '; shapePath(x,s,$('sh').value); x.fillStyle=$('bg').value; x.fill();
+    const fam=$('ff').value==='m'?"'Batang','AppleMyungjo','Noto Serif KR',serif":"'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif", wt=$('ff').value==='m'?'700':'800';
+    const inner=$('sh').value==='circle'?0.72:0.84; let fs=s*(t.length>1?0.56:0.78); x.font=`${wt} ${fs}px ${fam}`;
+    let m=x.measureText(t); if(m.width>s*inner){ fs*=s*inner/m.width; x.font=`${wt} ${fs}px ${fam}`; m=x.measureText(t); }
+    const asc=m.actualBoundingBoxAscent||fs*0.8, des=m.actualBoundingBoxDescent||0; x.fillStyle=$('fg').value; x.textAlign='center'; x.textBaseline='alphabetic';
+    x.fillText(t,s/2,s/2+(asc-des)/2);
+  } else if(img){ const bg=$('ib').value; if(bg){ x.fillStyle=bg; x.fillRect(0,0,s,s); }
+    const iw=img.naturalWidth||img.width||s, ih=img.naturalHeight||img.height||s, k=$('fit').value==='cover'?Math.max(s/iw,s/ih):Math.min(s/iw,s/ih), w=iw*k, h=ih*k;
+    x.drawImage(img,(s-w)/2,(s-h)/2,w,h); }
+  return c; }
+function toBuf(c){ return new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(r),'image/png')); }
+// ICO: PNG 를 그대로 담는 방식 (윈도 비스타 이후·모든 최신 브라우저)
+async function makeIco(sizes){ const pngs=await Promise.all(sizes.map(s=>toBuf(render(s)))); const n=pngs.length; let off=6+16*n;
+  const buf=new ArrayBuffer(off+pngs.reduce((a,b)=>a+b.byteLength,0)), dv=new DataView(buf), u8=new Uint8Array(buf);
+  dv.setUint16(0,0,true); dv.setUint16(2,1,true); dv.setUint16(4,n,true);
+  pngs.forEach((p,i)=>{ const s=sizes[i], e=6+16*i; dv.setUint8(e,s>=256?0:s); dv.setUint8(e+1,s>=256?0:s); dv.setUint16(e+4,1,true); dv.setUint16(e+6,32,true); dv.setUint32(e+8,p.byteLength,true); dv.setUint32(e+12,off,true); u8.set(new Uint8Array(p),off); off+=p.byteLength; });
+  return new Blob([buf],{type:'image/x-icon'}); }
+const CODE='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">';
+function refresh(){ const pv=$('pv'); pv.innerHTML='';
+  [16,32,48,180].forEach(s=>{ const f=document.createElement('figure'), c=render(s); const show=s===180?96:s; c.style.width=c.style.height=show+'px'; f.appendChild(c); f.appendChild(document.createTextNode(s+'px')); pv.appendChild(f); });
+  const t=$('tab16').getContext('2d'); t.clearRect(0,0,16,16); t.drawImage(render(16),0,0); }
+$('dls').innerHTML=SIZES.map(s=>`<button data-s="${s}">${s}px PNG</button>`).join('');
+$('dls').onclick=e=>{ const s=e.target.dataset&&e.target.dataset.s; if(s) dlCanvas(render(+s),NAMES[s]); };
+$('code').textContent=CODE; $('cp').onclick=()=>copyText(CODE,$('cp'));
+document.querySelectorAll('#md button').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; document.querySelectorAll('#md button').forEach(x=>x.classList.toggle('on',x===b)); $('pt').classList.toggle('hide',mode!=='text'); $('pi').classList.toggle('hide',mode!=='img'); refresh(); });
+['tx','bg','fg','sh','ff','fit','ib'].forEach(id=>$(id).addEventListener('input',refresh));
+dropZone($('drop'),$('f'),async f=>{ try{ img=await loadImg(f); $('msg').textContent=''; refresh(); }catch(e){ $('msg').textContent=BADIMG; } });
+function ready(){ if(mode==='img'&&!img){ $('msg').textContent='먼저 이미지를 골라 주세요.'; return false; } return true; }
+$('ico').onclick=async()=>{ if(!ready()) return; dlBlob(await makeIco([16,32,48]),'favicon.ico'); if(typeof gtag==='function') gtag('event','favicon_ico'); };
+$('all').onclick=async()=>{ if(!ready()) return; for(const s of SIZES){ dlCanvas(render(s),NAMES[s]); await new Promise(r=>setTimeout(r,350)); } };
+refresh();
+window.__fav={render,makeIco,refresh,setMode:m=>document.querySelector(`#md button[data-m="${m}"]`).click()};
+</script>
+
+</body>
+</html>

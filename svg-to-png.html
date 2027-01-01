@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>SVG PNG 변환 — SVG 파일·코드를 원하는 크기 PNG·JPG로, 투명 배경</title>
+<meta name="description" content="SVG PNG 변환으로 SVG 파일이나 코드를 1배·2배·4배 또는 원하는 픽셀 크기의 PNG로 바꾸세요. svg변환은 투명 배경을 그대로 두고, 흰 바탕 JPG로도 저장할 수 있어요.">
+<meta name="keywords" content="svg변환, svg png 변환, svg to png, svg jpg 변환, svg 이미지 저장, 아이콘 png 변환, svg 코드 이미지">
+<link rel="canonical" href="https://dailyfreetoolbox.com/svg-to-png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SVG PNG 변환 — SVG 파일·코드를 원하는 크기 PNG·JPG로, 투명 배경">
+<meta property="og:description" content="SVG PNG 변환으로 SVG 파일이나 코드를 1배·2배·4배 또는 원하는 픽셀 크기의 PNG로 바꾸세요. svg변환은 투명 배경을 그대로 두고, 흰 바탕 JPG로도 저장할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/svg-to-png">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-svg-to-png.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "SVG PNG 변환", "url": "https://dailyfreetoolbox.com/svg-to-png", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "SVG PNG 변환으로 SVG 파일이나 코드를 1배·2배·4배 또는 원하는 픽셀 크기의 PNG로 바꾸세요. svg변환은 투명 배경을 그대로 두고, 흰 바탕 JPG로도 저장할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0369a1; --accent-deep:#075985; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+.out{margin-top:12px;text-align:center;border-radius:8px;padding:10px;border:1px solid #e3e7ee}
+.out img{max-width:100%;max-height:50vh}
+textarea.code{font-family:ui-monospace,Consolas,monospace;font-size:13px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. SVG는 이 브라우저 안에서만 그려서 이미지로 바꿔요."}}, {"@type": "Question", "name": "글자 모양이 달라졌어요.", "acceptedAnswer": {"@type": "Answer", "text": "SVG가 이 기기에 없는 글꼴을 쓰면 다른 글꼴로 바뀌어 그려져요. 디자인 프로그램에서 글자를 윤곽선(패스)으로 바꿔 저장하면 똑같이 나와요."}}, {"@type": "Question", "name": "크기를 얼마나 크게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "가로 최대 8000px, 전체 약 4천만 픽셀까지예요. 휴대폰에서는 너무 크면 저장이 안 될 수 있으니 4000px 안쪽을 권해요."}}, {"@type": "Question", "name": "PNG를 SVG로도 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 SVG를 이미지로 바꾸는 쪽만 해요. 사진 같은 PNG를 벡터로 바꾸는 일은 따로 윤곽선 따기 프로그램이 필요해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0369a1"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>SVG PNG 변환</nav>
+  <h1><img class="h1ic" src="/icons/svg-to-png.webp" width="32" height="32" alt="">SVG PNG 변환 · 원하는 크기로 선명하게</h1>
+  <p class="sub">벡터라서 크게 키워도 깨지지 않아요. 파일은 서버로 보내지 않고 이 기기 안에서 바꿔요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="seg" id="md"><button data-m="file" class="on">SVG 파일</button><button data-m="code">코드 붙여 넣기</button></div>
+    <div id="pfile"><div class="drop" id="drop" tabindex="0" role="button"><b>SVG 파일을 끌어 놓거나 눌러서 고르세요</b>.svg</div>
+      <input type="file" id="f" accept=".svg,image/svg+xml" class="hide"></div>
+    <div id="pcode" class="hide"><textarea class="ta code" id="code" rows="6" placeholder="<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; ...>...</svg>"></textarea>
+      <div class="btn-row" style="margin-top:6px"><button class="btn-ghost" id="ex">예시 넣기</button></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="row3">
+      <div class="field"><label for="sc">크기</label><select id="sc"><option value="1">원래 크기 ×1</option><option value="2" selected>×2 (선명하게)</option><option value="3">×3</option><option value="4">×4</option><option value="w">가로 픽셀 직접</option></select></div>
+      <div class="field hide" id="wf"><label for="ww">가로(px)</label><input type="number" id="ww" min="1" max="8000" value="1024"></div>
+      <div class="field"><label for="bg">바탕</label><select id="bg"><option value="">투명</option><option value="#ffffff">흰색</option><option value="#000000">검정</option></select></div>
+      <div class="field"><label for="fmt">형식</label><select id="fmt"><option value="png">PNG</option><option value="jpg">JPG (투명 → 흰색)</option><option value="webp">WEBP</option></select></div>
+    </div>
+    <p class="note" id="info"></p>
+    <div class="out chkb hide" id="out"><img id="oi" alt="변환 미리보기"></div>
+    <div class="btn-row"><button class="btn" id="save" disabled>이미지 저장</button></div>
+    <p class="note">SVG 안에서 바깥 그림·웹 글꼴을 불러오는 경우 보안 때문에 그 부분은 빠질 수 있어요. 글자가 다르게 보이면 SVG를 만들 때 글자를 윤곽선(패스)으로 바꿔 저장해 보세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/image-resize"><img class="sic" src="/icons/image-resize.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 크기 조절</span></a><a href="/image-compress"><img class="sic" src="/icons/image-compress.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 용량 줄이기</span></a><a href="/heic-to-jpg"><img class="sic" src="/icons/heic-to-jpg.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>HEIC JPG 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>SVG와 PNG는 무엇이 다른가요</h2>
+<p>SVG는 선과 도형을 수식으로 저장한 벡터 그림이라 아무리 키워도 깨지지 않아요. 하지만 카카오톡·한글 문서·일부 쇼핑몰·SNS에는 SVG를 올릴 수 없어서 PNG나 JPG로 바꿔야 할 때가 많아요. PNG는 투명 배경을 지원하고, JPG는 용량이 작지만 투명한 곳이 흰색으로 채워져요.</p>
+<h2>크기는 어떻게 고르나요</h2>
+<p>SVG에 적힌 크기(width·height 또는 viewBox)를 원래 크기로 보고, 그 배수나 원하는 가로 픽셀로 그려요. 세로는 비율에 맞춰 자동으로 정해져요. 휴대폰 화면이나 인쇄용이면 ×2~×4로 크게 뽑아야 선명해요. 아이콘 여러 크기가 필요하면 파비콘 만들기도 쓸 수 있어요.</p>
+<h2>코드로 바꾸기</h2>
+<p>피그마·일러스트레이터에서 복사한 SVG 코드나 아이콘 사이트의 SVG 코드를 코드 붙여 넣기 칸에 넣으면 바로 이미지가 돼요. 이미 PNG인 이미지의 크기만 바꾸려면 이미지 크기 조절을 쓰세요. PNG를 크게 키우면 흐려지지만 SVG는 그렇지 않아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>파일이 서버로 올라가나요?</summary><p>아니요. SVG는 이 브라우저 안에서만 그려서 이미지로 바꿔요.</p></details><details><summary>글자 모양이 달라졌어요.</summary><p>SVG가 이 기기에 없는 글꼴을 쓰면 다른 글꼴로 바뀌어 그려져요. 디자인 프로그램에서 글자를 윤곽선(패스)으로 바꿔 저장하면 똑같이 나와요.</p></details><details><summary>크기를 얼마나 크게 할 수 있나요?</summary><p>가로 최대 8000px, 전체 약 4천만 픽셀까지예요. 휴대폰에서는 너무 크면 저장이 안 될 수 있으니 4000px 안쪽을 권해요.</p></details><details><summary>PNG를 SVG로도 바꿀 수 있나요?</summary><p>이 도구는 SVG를 이미지로 바꾸는 쪽만 해요. 사진 같은 PNG를 벡터로 바꾸는 일은 따로 윤곽선 따기 프로그램이 필요해요.</p></details></section>
+  <footer>파일은 서버로 보내지 않고 이 기기 안에서만 변환해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+let svgText='', fname='image', outCanvas=null, seq=0;
+const EX='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><rect width="120" height="60" rx="12" fill="#0369a1"/><circle cx="30" cy="30" r="16" fill="#fde047"/><text x="54" y="38" font-size="20" font-family="sans-serif" fill="#fff">SVG</text></svg>';
+function unit(v){ if(v==null) return null; const m=String(v).trim().match(/^([\d.]+)\s*(px|pt|pc|mm|cm|in)?$/i); if(!m) return null; const n=parseFloat(m[1]), u=(m[2]||'px').toLowerCase();
+  return n*({px:1,pt:96/72,pc:16,mm:96/25.4,cm:96/2.54,in:96}[u]); }
+function info(text){ const doc=new DOMParser().parseFromString(text,'image/svg+xml'); const root=doc.documentElement;
+  if(!root||root.nodeName.toLowerCase()!=='svg'||doc.getElementsByTagName('parsererror').length) return null;
+  let w=unit(root.getAttribute('width')), h=unit(root.getAttribute('height')); const vb=(root.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+  const hasVb=vb.length===4&&vb.every(n=>!isNaN(n))&&vb[2]>0&&vb[3]>0;
+  if(hasVb){ if(w&&!h) h=w*vb[3]/vb[2]; else if(h&&!w) w=h*vb[2]/vb[3]; else if(!w&&!h){ w=vb[2]; h=vb[3]; } }
+  if(!w||!h){ w=w||300; h=h||150; }
+  return {doc,root,w,h,hasVb}; }
+function render(text,W,bg){ return new Promise((ok,no)=>{ const I=info(text); if(!I) return no(new Error('svg')); const H=Math.max(1,Math.round(W*I.h/I.w));
+  if(W*H>40e6) return no(new Error('big'));
+  const r=I.root; if(!I.hasVb) r.setAttribute('viewBox',`0 0 ${I.w} ${I.h}`); r.setAttribute('width',W); r.setAttribute('height',H);
+  if(!r.getAttribute('xmlns')) r.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const s=new XMLSerializer().serializeToString(I.doc); const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'})); const im=new Image();
+  im.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); if(bg){ x.fillStyle=bg; x.fillRect(0,0,W,H); } x.drawImage(im,0,0,W,H); URL.revokeObjectURL(u); ok(c); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('load')); }; im.src=u; }); }
+function targetW(I){ const v=$('sc').value; return v==='w'?Math.max(1,Math.min(8000,+$('ww').value||1)):Math.round(I.w*+v); }
+async function update(){ const my=++seq; outCanvas=null; $('save').disabled=true; if(!svgText.trim()){ $('out').classList.add('hide'); $('info').textContent=''; return; }
+  const I=info(svgText); if(!I){ $('msg').textContent='SVG를 읽지 못했어요. <svg 로 시작하는 올바른 SVG인지 확인해 주세요.'; $('out').classList.add('hide'); $('info').textContent=''; return; }
+  const W=targetW(I), H=Math.round(W*I.h/I.w), fmt=$('fmt').value, bg=$('bg').value||(fmt==='jpg'?'#ffffff':'');
+  $('info').textContent=`원래 크기 ${Math.round(I.w)}×${Math.round(I.h)} → 저장 크기 ${W}×${H}px`;
+  try{ const c=await render(svgText,W,bg); if(my!==seq) return; outCanvas=c; $('oi').src=c.toDataURL(); $('out').classList.remove('hide'); $('msg').textContent=''; $('save').disabled=false; }
+  catch(e){ if(my!==seq) return; $('msg').textContent=e.message==='big'?'너무 커요. 크기를 줄여 주세요(최대 약 4천만 픽셀).':'SVG를 그리지 못했어요. 파일이 손상되었거나 지원하지 않는 요소가 있을 수 있어요.'; } }
+dropZone($('drop'),$('f'),f=>{ const rd=new FileReader(); rd.onload=()=>{ svgText=String(rd.result); fname=(f.name||'image').replace(/\.svg$/i,''); update(); }; rd.readAsText(f); });
+document.querySelectorAll('#md button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#md button').forEach(x=>x.classList.toggle('on',x===b)); const c=b.dataset.m==='code'; $('pfile').classList.toggle('hide',c); $('pcode').classList.toggle('hide',!c); if(c){ svgText=$('code').value; fname='image'; update(); } });
+$('code').addEventListener('input',()=>{ svgText=$('code').value; fname='image'; update(); });
+$('ex').onclick=()=>{ $('code').value=EX; svgText=EX; update(); };
+$('sc').onchange=()=>{ $('wf').classList.toggle('hide',$('sc').value!=='w'); update(); };
+['ww','bg','fmt'].forEach(id=>$(id).addEventListener('input',update));
+$('save').onclick=()=>{ if(!outCanvas) return; const f=$('fmt').value; dlCanvas(outCanvas,fname+'.'+f,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[f],0.92); if(typeof gtag==='function') gtag('event','svg_to_png'); };
+window.__sv={info,render,unit,update,set:t=>{svgText=t;return update();},out:()=>outCanvas};
+</script>
+
+</body>
+</html>

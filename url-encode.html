@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>URL 인코딩·디코딩 — 한글 주소 %EC% 풀기, URL 디코딩, EUC-KR 변환</title>
+<meta name="description" content="URL 인코딩·디코딩 도구로 주소 속 한글·특수문자를 %XX 꼴로 바꾸거나, %EC%95%88 처럼 깨져 보이는 URL 을 디코딩해 한글로 되돌려 보세요. UTF-8 과 옛 EUC-KR 방식, 주소의 매개변수 분해까지 지원해요.">
+<meta name="keywords" content="url 인코딩, url 디코딩, url encode, url decode, 한글 url 변환, 퍼센트 인코딩, 주소 한글 깨짐, encodeURIComponent, euc-kr url 디코딩, url 파라미터">
+<link rel="canonical" href="https://dailyfreetoolbox.com/url-encode">
+<meta property="og:type" content="website">
+<meta property="og:title" content="URL 인코딩·디코딩 — 한글 주소 %EC% 풀기, URL 디코딩, EUC-KR 변환">
+<meta property="og:description" content="URL 인코딩·디코딩 도구로 주소 속 한글·특수문자를 %XX 꼴로 바꾸거나, %EC%95%88 처럼 깨져 보이는 URL 을 디코딩해 한글로 되돌려 보세요. UTF-8 과 옛 EUC-KR 방식, 주소의 매개변수 분해까지 지원해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/url-encode">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-url-encode.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL 인코딩·디코딩", "url": "https://dailyfreetoolbox.com/url-encode", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "URL 인코딩·디코딩 도구로 주소 속 한글·특수문자를 %XX 꼴로 바꾸거나, %EC%95%88 처럼 깨져 보이는 URL 을 디코딩해 한글로 되돌려 보세요. UTF-8 과 옛 EUC-KR 방식, 주소의 매개변수 분해까지 지원해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#ef6c00; --accent-deep:#b53d00; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.tw td:first-child{white-space:nowrap;font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공백은 %20 인가요, + 인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주소의 경로에서는 %20 이 표준이에요. 검색창 같은 폼으로 보낸 값(? 뒤)에서는 + 로 쓰는 경우가 많아요. 디코딩할 때 + 를 공백으로 읽으려면 ‘공백을 + 로’를 켜세요."}}, {"@type": "Question", "name": "한글 주소를 그대로 공유해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "요즘 브라우저와 메신저는 대부분 한글 주소를 알아서 처리해요. 다만 일부 프로그램·문자 메시지에서는 주소가 중간에 끊길 수 있어 인코딩한 주소가 더 안전해요."}}, {"@type": "Question", "name": "디코딩했는데 글자가 깨져요.", "acceptedAnswer": {"@type": "Answer", "text": "두 번 인코딩된 주소일 수 있어요(%25EC… 처럼 %25 가 보이면). 결과를 다시 아래 칸에 붙여 한 번 더 디코딩해 보세요. 그래도 깨지면 문자 코드를 EUC-KR 로 바꿔 보세요."}}, {"@type": "Question", "name": "UTM 붙은 광고 주소를 만들려면?", "acceptedAnswer": {"@type": "Answer", "text": "캠페인 이름 등을 넣어 utm_source·utm_medium 주소를 만드는 일은 UTM 생성기에서 할 수 있어요. 이 도구는 이미 있는 주소를 인코딩·디코딩하고 나눠 보는 데 알맞아요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#ef6c00"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>URL 인코딩·디코딩</nav>
+  <h1><img class="h1ic" src="/icons/url-encode.webp" width="32" height="32" alt="">URL 인코딩·디코딩 · 한글 주소 변환</h1>
+  <p class="sub">위 칸에 글이나 주소를 쓰면 인코딩 결과가, 아래 칸에 %가 섞인 주소를 붙이면 한글로 풀린 글이 바로 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="plain">원래 글·주소 (쓰면 바로 인코딩)</label><textarea id="plain" rows="4" spellcheck="false">https://example.com/검색?q=오늘 날씨&amp;page=1</textarea></div>
+    <div class="row3" style="margin-top:8px">
+      <div class="field"><label for="md">인코딩 범위</label><select id="md"><option value="uri">주소 전체 (encodeURI)</option><option value="comp">값 하나 (encodeURIComponent)</option><option value="all">영문·숫자 빼고 모두</option></select></div>
+      <div class="field"><label for="cs">문자 코드</label><select id="cs"><option value="utf-8">UTF-8 (요즘 표준)</option><option value="euc-kr">EUC-KR (옛 한국 사이트)</option></select></div>
+    </div>
+    <div class="opts"><label><input type="checkbox" id="pl"> 공백을 + 로 (폼 전송 방식)</label></div>
+    <div class="field"><label for="enc">인코딩된 주소 (붙여 넣으면 바로 디코딩)</label><textarea id="enc" class="mono" rows="4" spellcheck="false"></textarea></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row"><button class="btn" id="cpE" type="button">인코딩 결과 복사</button><button class="btn-ghost" id="cpP" type="button">디코딩 글 복사</button><button class="btn-ghost" id="clr" type="button">지우기</button></div>
+  </div>
+  <div class="card">
+    <h2>주소 나눠 보기</h2>
+    <p class="note" style="margin-top:0">위 칸의 주소를 부분별로 나누고, ? 뒤의 매개변수를 한글로 풀어 보여 줘요.</p>
+    <div class="tw"><table><tbody id="parts"></tbody></table></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/qrcode"><img class="sic" src="/icons/qrcode.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>QR코드 만들기</span></a><a href="/myip"><img class="sic" src="/icons/myip.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내 IP 주소 확인</span></a><a href="/kor-eng-typo"><img class="sic" src="/icons/kor-eng-typo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>한영타 변환</span></a><a href="/password"><img class="sic" src="/icons/password.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>비밀번호 생성기</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>URL 인코딩이란</h2>
+<p>인터넷 주소(URL)에는 영어·숫자와 몇 가지 기호만 쓸 수 있어요. 그래서 한글이나 공백, &amp;·? 같은 특별한 기호를 주소에 넣을 때는 글자를 바이트로 바꾼 뒤 %EC%95%88 처럼 % 와 16진수 두 자리로 적어요. 이를 URL 인코딩(퍼센트 인코딩)이라고 하고, 반대로 되돌리는 것을 URL 디코딩이라고 해요. 한글 주소를 복사해 붙였더니 %가 잔뜩 섞여 보이는 것도 이 때문이에요.</p>
+<h2>주소 전체와 값 하나는 어떻게 다른가요</h2>
+<p>‘주소 전체(encodeURI)’는 : / ? &amp; = # 처럼 주소의 뼈대를 이루는 기호는 그대로 두고 한글·공백만 바꿔요. ‘값 하나(encodeURIComponent)’는 검색어처럼 주소 안에 넣을 값 하나를 바꿀 때 써서, &amp; 와 = 까지 모두 바꿔요. 검색어에 &amp; 가 들어 있는데 주소 전체 방식으로 바꾸면 매개변수가 잘려 버리니 주의하세요.</p>
+<h2>EUC-KR 로 인코딩된 옛 주소</h2>
+<p>오래된 한국 사이트나 게시판은 한글을 UTF-8 이 아닌 EUC-KR(완성형) 방식으로 바꿔서, ‘한’ 이 %ED%95%9C 이 아니라 %C7%D1 로 적혀요. 디코딩했는데 글자가 깨지면 문자 코드를 EUC-KR 로 바꿔 보세요. 유입 경로나 검색어 기록을 분석할 때 자주 만나요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>공백은 %20 인가요, + 인가요?</summary><p>주소의 경로에서는 %20 이 표준이에요. 검색창 같은 폼으로 보낸 값(? 뒤)에서는 + 로 쓰는 경우가 많아요. 디코딩할 때 + 를 공백으로 읽으려면 ‘공백을 + 로’를 켜세요.</p></details><details><summary>한글 주소를 그대로 공유해도 되나요?</summary><p>요즘 브라우저와 메신저는 대부분 한글 주소를 알아서 처리해요. 다만 일부 프로그램·문자 메시지에서는 주소가 중간에 끊길 수 있어 인코딩한 주소가 더 안전해요.</p></details><details><summary>디코딩했는데 글자가 깨져요.</summary><p>두 번 인코딩된 주소일 수 있어요(%25EC… 처럼 %25 가 보이면). 결과를 다시 아래 칸에 붙여 한 번 더 디코딩해 보세요. 그래도 깨지면 문자 코드를 EUC-KR 로 바꿔 보세요.</p></details><details><summary>UTM 붙은 광고 주소를 만들려면?</summary><p>캠페인 이름 등을 넣어 utm_source·utm_medium 주소를 만드는 일은 UTM 생성기에서 할 수 있어요. 이 도구는 이미 있는 주소를 인코딩·디코딩하고 나눠 보는 데 알맞아요.</p></details></section>
+  <footer>인코딩은 RFC 3986 퍼센트 인코딩 규칙을 따르며, EUC-KR 은 브라우저에 내장된 문자표로 바꿔요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+let EK=null;
+function ekTable(){ if(EK) return EK; EK=new Map(); const d=new TextDecoder('euc-kr'); const b=new Uint8Array(2);
+  for(let l=0x81;l<=0xfe;l++) for(let t=0x41;t<=0xfe;t++){ if((t>0x5a&&t<0x61)||(t>0x7a&&t<0x81)) continue; b[0]=l; b[1]=t; const c=d.decode(b); if(c.length===1&&c!=='\ufffd'&&!EK.has(c)) EK.set(c,[l,t]); }
+  return EK; }
+const KEEP={comp:/[A-Za-z0-9\-_.!~*'()]/, uri:/[A-Za-z0-9\-_.!~*'();/?:@&=+$,#\[\]]/, all:/[A-Za-z0-9]/};
+const H=b=>'%'+b.toString(16).toUpperCase().padStart(2,'0');
+function encode(t,mode,cs,plus){ const keep=KEEP[mode]||KEEP.comp; let out='', miss=0; const te=new TextEncoder();
+  for(const ch of t){ if(ch===' '&&plus){ out+='+'; continue; } if(ch.length===1&&keep.test(ch)&&!(plus&&ch==='+')){ out+=ch; continue; }
+    if(mode==='uri'&&ch==='%'){ out+='%25'; continue; }
+    let by; if(cs==='euc-kr'&&ch.charCodeAt(0)>127){ const e=ekTable().get(ch); if(!e){ miss++; out+='%3F'; continue; } by=e; } else by=te.encode(ch);
+    out+=[...by].map(H).join(''); }
+  return {out,miss}; }
+function decode(s,cs,plus){ if(plus) s=s.replace(/\+/g,' '); const by=[]; let bad=0; const te=new TextEncoder();
+  for(let i=0;i<s.length;){ if(s[i]==='%'&&/^[0-9a-f]{2}$/i.test(s.substr(i+1,2))){ by.push(parseInt(s.substr(i+1,2),16)); i+=3; }
+    else { if(s[i]==='%') bad++; const cp=s.codePointAt(i); const ch=String.fromCodePoint(cp); by.push(...te.encode(ch)); i+=ch.length; } }
+  const arr=new Uint8Array(by); let out, broken=false;
+  if(cs==='euc-kr') out=new TextDecoder('euc-kr').decode(arr);
+  else { try{ out=new TextDecoder('utf-8',{fatal:true}).decode(arr); }catch(e){ broken=true; out=new TextDecoder('utf-8').decode(arr); } }
+  return {out,bad,broken}; }
+function looksEuc(s){ const m=s.match(/%[89A-F][0-9A-F]%[0-9A-F]{2}/gi); if(!m) return false; try{ decodeURIComponent(s.replace(/\+/g,' ')); return false; }catch(e){ return true; } }
+function parts(){ const v=$('plain').value.trim(); let u; try{ u=new URL(v); }catch(e){ $('parts').innerHTML='<tr><td colspan="2">http:// 나 https:// 로 시작하는 주소를 넣으면 나눠 보여 줘요.</td></tr>'; return; }
+  const rows=[['프로토콜',u.protocol],['도메인',u.hostname+(u.port?':'+u.port:'')],['경로',safeDec(u.pathname)]];
+  for(const [k,val] of u.searchParams) rows.push(['? '+k,val]);
+  if(u.hash) rows.push(['# 조각',safeDec(u.hash.slice(1))]);
+  $('parts').innerHTML=rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="mono">${esc(b)||'<i>(비어 있음)</i>'}</td></tr>`).join(''); }
+function safeDec(s){ try{ return decodeURIComponent(s); }catch(e){ return s; } }
+function fwd(){ const r=encode($('plain').value,$('md').value,$('cs').value,$('pl').checked); $('enc').value=r.out; $('msg').innerHTML=r.miss?`<span class="err">EUC-KR 에 없는 글자 ${r.miss}개는 ? 로 바꿨어요(이모지·일부 한자 등).</span>`:''; parts(); }
+function back(){ const s=$('enc').value; const r=decode(s,$('cs').value,$('pl').checked); $('plain').value=r.out; parts();
+  let m=[]; if(r.bad) m.push(`% 뒤에 16진수 두 자리가 없는 곳 ${r.bad}군데는 그대로 뒀어요.`);
+  if(r.broken) m.push(looksEuc(s)?'UTF-8 로 읽을 수 없어요. 옛 사이트 주소라면 문자 코드를 EUC-KR 로 바꿔 보세요.':'UTF-8 로 읽을 수 없는 바이트가 있어 �로 보여요.');
+  $('msg').innerHTML=m.length?'<span class="err">'+m.join(' ')+'</span>':(s?'<span class="okc">디코딩했어요.</span>':''); }
+$('plain').oninput=fwd; $('enc').oninput=back; $('md').onchange=fwd; ['cs','pl'].forEach(id=>$(id).onchange=()=>$('enc').dataset.last==='back'?back():fwd());
+$('enc').addEventListener('input',()=>$('enc').dataset.last='back'); $('plain').addEventListener('input',()=>$('enc').dataset.last='fwd');
+$('cpE').onclick=e=>copyText($('enc').value,e.target); $('cpP').onclick=e=>copyText($('plain').value,e.target);
+$('clr').onclick=()=>{ $('plain').value=''; $('enc').value=''; $('msg').textContent=''; parts(); };
+fwd();
+window.__url={encode,decode};
+</script>
+
+</body>
+</html>

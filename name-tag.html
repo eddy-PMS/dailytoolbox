@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>이름표 만들기 — 명찰·책상 이름표·이름 스티커 양식, A4 여러 명 한 번에 인쇄</title>
+<meta name="description" content="이름표 만들기로 이름을 한 줄에 하나씩 적으면 명찰·접는 책상 이름표·이름 스티커를 A4에 여러 개 배치해 바로 인쇄해요. 이름표양식 크기와 색 띠, 소속 줄을 고를 수 있어요.">
+<meta name="keywords" content="이름표만들기, 이름표양식, 명찰 만들기, 책상 이름표, 이름 스티커 인쇄, 명찰 양식, 네임택 만들기, 이름표 인쇄">
+<link rel="canonical" href="https://dailyfreetoolbox.com/name-tag">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이름표 만들기 — 명찰·책상 이름표·이름 스티커 양식, A4 여러 명 한 번에 인쇄">
+<meta property="og:description" content="이름표 만들기로 이름을 한 줄에 하나씩 적으면 명찰·접는 책상 이름표·이름 스티커를 A4에 여러 개 배치해 바로 인쇄해요. 이름표양식 크기와 색 띠, 소속 줄을 고를 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/name-tag">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-name-tag.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "이름표 만들기", "url": "https://dailyfreetoolbox.com/name-tag", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "이름표 만들기로 이름을 한 줄에 하나씩 적으면 명찰·접는 책상 이름표·이름 스티커를 A4에 여러 개 배치해 바로 인쇄해요. 이름표양식 크기와 색 띠, 소속 줄을 고를 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0e7490; --accent-deep:#155e75; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+#pa{width:100%;overflow:hidden;margin-top:14px}
+#sheets{transform-origin:0 0;width:210mm}
+.sheet{width:210mm;height:297mm;box-sizing:border-box;padding:10mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18);margin-bottom:8mm;display:grid;justify-content:center;align-content:start}
+.tag{box-sizing:border-box;border:0.3mm dashed #9aa3ae;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#111}
+.tag .bd{height:22%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;padding:0 3mm}
+.tag .nm{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;white-space:nowrap;padding:0 3mm;letter-spacing:.04em}
+.tag .sb{text-align:center;padding:0 3mm 2.5mm;white-space:nowrap;overflow:hidden;color:#444}
+.desk{padding:0!important;display:block!important}
+.desk .half{height:148.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:0 12mm}
+.desk .half.up{transform:rotate(180deg)}
+.desk .fold{position:absolute;left:0;right:0;top:148.5mm;border-top:0.4mm dashed #9aa3ae}
+.desk .nm{font-weight:800;white-space:nowrap}
+.desk .sb{color:#444;margin-top:6mm;white-space:nowrap}
+@media print{.sheet{box-shadow:none;margin:0;height:296mm;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}#sheets{transform:none!important}}
+
+@media print{body>*:not(main){display:none!important}main>*:not(#pa){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}#pa{display:block!important;margin:0!important;padding:0!important;border:0!important;height:auto!important;overflow:visible!important}@page{size:A4;margin:0}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "명찰 케이스 크기가 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "종류에서 크기 직접 정하기를 고르고 케이스 안쪽 가로·세로를 mm로 적으세요. A4에 들어가는 칸 수는 자동으로 계산돼요."}}, {"@type": "Question", "name": "같은 이름을 여러 장 뽑고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "한 사람당 장수를 늘리면 이름마다 그 수만큼 만들어요. 스티커처럼 한 이름으로 한 장을 채우려면 한 장 가득 채우기를 켜세요."}}, {"@type": "Question", "name": "PDF로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "인쇄·PDF 저장을 누른 뒤 인쇄 창의 대상(프린터)을 PDF로 저장으로 바꾸면 돼요."}}, {"@type": "Question", "name": "적은 이름이 서버로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이름은 이 브라우저 안에서만 쓰이고 저장되지 않아요. 새로고침하면 처음 예시로 돌아가요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0e7490"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>이름표 만들기</nav>
+  <h1><img class="h1ic" src="/icons/name-tag.webp" width="32" height="32" alt="">이름표 만들기 · 명찰·책상 이름표 양식 인쇄</h1>
+  <p class="sub">이름을 줄마다 적고 크기를 고르세요. 미리보기 그대로 A4에 인쇄되고, 적은 이름은 서버로 보내지 않아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="btn-row" style="margin-top:0"><button class="btn" id="pr">인쇄·PDF 저장</button></div>
+    <div class="field" style="margin-top:12px"><label for="names">이름 (한 줄에 한 명 · 쉼표 뒤는 소속·직함)</label><textarea class="ta" id="names" rows="5">김하늘, 1모둠
+이바다, 2모둠
+박나무, 3모둠
+최별, 4모둠</textarea></div>
+    <div class="row3" style="margin-top:8px">
+      <div class="field"><label for="kd">종류·크기</label><select id="kd">
+        <option value="card">목걸이 명찰 90×55mm (10칸)</option>
+        <option value="badge">행사 이름표 90×65mm (8칸)</option>
+        <option value="sticker">이름 스티커 60×20mm (39칸)</option>
+        <option value="desk">접는 책상 이름표 (1장에 1명)</option>
+        <option value="custom">크기 직접 정하기</option></select></div>
+      <div class="field hide" id="cw"><label for="w">가로(mm)</label><input type="number" id="w" value="80" min="20" max="190"></div>
+      <div class="field hide" id="chh"><label for="h">세로(mm)</label><input type="number" id="h" value="40" min="10" max="277"></div>
+      <div class="field"><label for="cp">한 사람당 장수</label><input type="number" id="cp" value="1" min="1" max="60"></div>
+      <div class="field"><label for="ff">글꼴</label><select id="ff"><option value="g">고딕(굵게)</option><option value="m">명조</option></select></div>
+    </div>
+    <div class="field" style="margin-top:8px"><label for="ht">위 띠 글자(선택, 모두 같음)</label><input id="ht" placeholder="예: 2026 신입생 오리엔테이션"></div>
+    <div class="field" style="margin-top:8px"><label>색</label></div>
+    <div class="seg" id="cl"><button data-c="#0e7490" class="on">청록</button><button data-c="#1d4ed8">파랑</button><button data-c="#15803d">초록</button><button data-c="#db2777">분홍</button><button data-c="#ea580c">주황</button><button data-c="">띠 없음</button></div>
+    <label class="chk"><input type="checkbox" id="fill"> 이름이 하나면 한 장 가득 채우기 (스티커용)</label>
+    <div class="msg" id="msg"></div>
+    <p class="note">인쇄 창에서 용지 A4, 배율 '기본(100%)'을 골라야 실제 크기대로 나와요. 점선을 따라 자르세요. 명찰 케이스는 보통 90×55mm·100×70mm 안팎이니 갖고 있는 케이스를 재어 크기 직접 정하기로 맞추세요.</p>
+  </div>
+  <div id="pa"><div id="sheets"></div></div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/stamp"><img class="sic" src="/icons/stamp.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>도장 만들기</span></a><a href="/checklist"><img class="sic" src="/icons/checklist.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체크리스트 만들기</span></a><a href="/calendar-print"><img class="sic" src="/icons/calendar-print.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>달력 만들기·인쇄</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a href="/loan"><img class="sic" src="/icons/loan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>대출 이자 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>이름표 만들기 쓰는 법</h2>
+<p>이름을 한 줄에 한 명씩 적으세요. '김하늘, 1모둠'처럼 쉼표 뒤에 소속이나 직함을 적으면 이름 아래 작은 글씨로 들어가요. 종류를 고르면 A4 한 장에 들어가는 만큼 자동으로 배치되고, 사람이 많으면 장이 늘어나요. 긴 이름은 칸에 맞게 글자가 저절로 작아져요.</p>
+<h2>종류별 이름표양식</h2>
+<p><b>목걸이 명찰(90×55mm)</b>은 일반 명찰 케이스에 맞는 크기로 A4에 10개, <b>행사 이름표(90×65mm)</b>는 8개가 들어가요. <b>이름 스티커(60×20mm)</b>는 39칸이라 학용품·물병에 붙이기 좋고, 이름이 하나면 한 장 가득 채우기를 켜세요. <b>접는 책상 이름표</b>는 A4 한 장을 반으로 접어 세우는 모양으로, 양쪽에서 이름이 보이게 윗면이 거꾸로 인쇄돼요.</p>
+<h2>인쇄할 때 주의할 점</h2>
+<p>인쇄 창의 배율을 '기본(100%)'으로 두어야 칸 크기가 맞아요. '페이지에 맞춤'을 고르면 조금 작게 나와요. 스티커 용지에 인쇄할 때는 먼저 일반 종이에 한 장 뽑아 겹쳐 보고 위치를 확인하세요. 회의·워크숍 책상 이름표는 120g 이상 두꺼운 종이가 잘 서요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>명찰 케이스 크기가 달라요.</summary><p>종류에서 크기 직접 정하기를 고르고 케이스 안쪽 가로·세로를 mm로 적으세요. A4에 들어가는 칸 수는 자동으로 계산돼요.</p></details><details><summary>같은 이름을 여러 장 뽑고 싶어요.</summary><p>한 사람당 장수를 늘리면 이름마다 그 수만큼 만들어요. 스티커처럼 한 이름으로 한 장을 채우려면 한 장 가득 채우기를 켜세요.</p></details><details><summary>PDF로 저장할 수 있나요?</summary><p>인쇄·PDF 저장을 누른 뒤 인쇄 창의 대상(프린터)을 PDF로 저장으로 바꾸면 돼요.</p></details><details><summary>적은 이름이 서버로 가나요?</summary><p>아니요. 이름은 이 브라우저 안에서만 쓰이고 저장되지 않아요. 새로고침하면 처음 예시로 돌아가요.</p></details></section>
+  <footer>이름은 서버로 보내지 않고 이 기기 안에서만 이름표로 만들어요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+const KD={card:[90,55],badge:[90,65],sticker:[60,20]};
+let color='#0e7490';
+function people(){ return $('names').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const i=l.search(/[,，]/); return i<0?{n:l,s:''}:{n:l.slice(0,i).trim(),s:l.slice(i+1).trim()}; }).filter(p=>p.n); }
+function grid(w,h){ return {cols:Math.max(1,Math.floor(190/w)),rows:Math.max(1,Math.floor(277/h))}; }
+function size(){ const k=$('kd').value; if(k==='custom') return [Math.max(20,Math.min(190,+$('w').value||80)),Math.max(10,Math.min(277,+$('h').value||40))]; return KD[k]; }
+function fitText(el,maxPx){ let fs=parseFloat(el.style.fontSize); while(el.scrollWidth>el.clientWidth+1&&fs>4){ fs*=0.92; el.style.fontSize=fs+'px'; } }
+function build(){ const P=people(), k=$('kd').value, cp=Math.max(1,Math.min(60,parseInt($('cp').value)||1)), fam=$('ff').value==='m'?"'Batang','AppleMyungjo','Noto Serif KR',serif":"'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+  const S=$('sheets'); S.innerHTML=''; S.style.fontFamily=fam; const ht=$('ht').value.trim(); let list=[]; P.forEach(p=>{ for(let i=0;i<cp;i++) list.push(p); });
+  if(!list.length){ $('msg').textContent='이름을 한 줄에 하나씩 적어 주세요.'; scale(); return {pages:0,per:0}; }
+  if(k==='desk'){ list.forEach(p=>{ const sh=document.createElement('div'); sh.className='sheet desk';
+      const half=up=>`<div class="half${up?' up':''}">${ht?`<div class="sb" style="font-size:7mm;margin:0 0 6mm;color:${color||'#444'}">${esc(ht)}</div>`:''}<div class="nm" style="font-size:42mm">${esc(p.n)}</div>${p.s?`<div class="sb" style="font-size:9mm">${esc(p.s)}</div>`:''}</div>`;
+      sh.innerHTML=half(true)+'<div class="fold"></div>'+half(false); S.appendChild(sh); });
+    S.querySelectorAll('.desk .nm,.desk .sb').forEach(e=>{ e.style.maxWidth='186mm'; e.style.overflow='hidden'; e.style.fontSize=(parseFloat(e.style.fontSize)*96/25.4)+'px'; fitText(e); });
+    $('msg').textContent=`${list.length}장 · 가운데 점선을 따라 접어 세우세요.`; scale(); return {pages:list.length,per:1}; }
+  const [w,h]=size(), g=grid(w,h), per=g.cols*g.rows;
+  if($('fill').checked&&P.length===1) list=Array(per).fill(P[0]);
+  for(let s=0;s<list.length;s+=per){ const sh=document.createElement('div'); sh.className='sheet'; sh.style.gridTemplateColumns=`repeat(${g.cols},${w}mm)`; sh.style.gridAutoRows=h+'mm';
+    list.slice(s,s+per).forEach(p=>{ const t=document.createElement('div'); t.className='tag'; const small=h<30;
+      const band=color&&!small?`<div class="bd" style="background:${color};font-size:${Math.min(h*0.11,6)}mm">${esc(ht)}</div>`:'';
+      t.innerHTML=band+`<div class="nm" style="font-size:${(small?h*0.5:h*(p.s?0.3:0.36))}mm${small&&color?';color:'+color:''}">${esc(p.n)}</div>`+(p.s&&!small?`<div class="sb" style="font-size:${Math.min(h*0.11,7)}mm">${esc(p.s)}</div>`:'');
+      if(small&&color) t.style.borderLeft=`2.5mm solid ${color}`; sh.appendChild(t); });
+    S.appendChild(sh); }
+  S.querySelectorAll('.tag .nm,.tag .sb,.tag .bd').forEach(e=>{ e.style.fontSize=(parseFloat(e.style.fontSize)*96/25.4)+'px'; fitText(e); });
+  const pages=Math.ceil(list.length/per); $('msg').textContent=`이름표 ${list.length}개 · A4 ${pages}장 (한 장에 ${per}칸)`; scale(); return {pages,per}; }
+function scale(){ const pa=$('pa'), S=$('sheets'), sw=S.offsetWidth||794, k=Math.min(1,pa.clientWidth/sw); S.style.transform=`scale(${k})`; pa.style.height=(S.offsetHeight*k)+'px'; }
+document.querySelectorAll('#cl button').forEach(b=>b.onclick=()=>{ color=b.dataset.c; document.querySelectorAll('#cl button').forEach(x=>x.classList.toggle('on',x===b)); build(); });
+$('kd').onchange=()=>{ const c=$('kd').value==='custom'; $('cw').classList.toggle('hide',!c); $('chh').classList.toggle('hide',!c); build(); };
+['names','w','h','cp','ff','ht','fill'].forEach(id=>$(id).addEventListener('input',build));
+window.addEventListener('resize',scale);
+$('pr').onclick=()=>{ build(); window.print(); if(typeof gtag==='function') gtag('event','name_tag_print',{kind:$('kd').value}); };
+build();
+window.__nt={build,people,grid,size};
+</script>
+
+</body>
+</html>

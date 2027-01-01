@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>원형 프로필 사진 만들기 — 사진 동그랗게 자르기, 투명 PNG·테두리</title>
+<meta name="description" content="원형 프로필 사진 만들기로 사진을 동그랗게 잘라 투명 배경 PNG로 저장하세요. 프로필사진 만들기에 맞게 위치·확대를 손가락으로 맞추고 테두리 색도 넣을 수 있어요.">
+<meta name="keywords" content="프로필사진 만들기, 원형 이미지, 사진 동그랗게 자르기, 원형 사진 만들기, 동그라미 프로필, 투명 배경 원형, 프사 만들기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/round-image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="원형 프로필 사진 만들기 — 사진 동그랗게 자르기, 투명 PNG·테두리">
+<meta property="og:description" content="원형 프로필 사진 만들기로 사진을 동그랗게 잘라 투명 배경 PNG로 저장하세요. 프로필사진 만들기에 맞게 위치·확대를 손가락으로 맞추고 테두리 색도 넣을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/round-image">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-round-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "원형 프로필 사진 만들기", "url": "https://dailyfreetoolbox.com/round-image", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "원형 프로필 사진 만들기로 사진을 동그랗게 잘라 투명 배경 PNG로 저장하세요. 프로필사진 만들기에 맞게 위치·확대를 손가락으로 맞추고 테두리 색도 넣을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7c3aed; --accent-deep:#5b21b6; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{padding:8px 12px;border:1px solid #d8dde6;border-radius:18px;background:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drop{border:2px dashed #c9cfdb;border-radius:12px;padding:26px 14px;text-align:center;color:var(--ink-soft);font-size:15px;cursor:pointer;background:#fafbfd}
+.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.sl label{display:flex;justify-content:space-between;color:var(--ink-soft)}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.sl input[type=range]{width:100%}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin:6px 12px 0 0}
+.chkb{background-color:#fff;background-image:linear-gradient(45deg,#e6e8ec 25%,transparent 25%),linear-gradient(-45deg,#e6e8ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e8ec 75%),linear-gradient(-45deg,transparent 75%,#e6e8ec 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.field input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #d8dde6;border-radius:6px;background:#fff}
+textarea.ta{width:100%;box-sizing:border-box;border:1px solid #d8dde6;border-radius:8px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+
+.stg{display:flex;justify-content:center;margin:6px 0 10px}
+.stg canvas{width:min(100%,360px);aspect-ratio:1/1;border-radius:8px;touch-action:none;cursor:grab;background:#ddd}
+.stg canvas:active{cursor:grabbing}
+.res{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:10px}
+.res canvas{width:120px;height:120px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "저장하면 정말 동그란가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. PNG는 원 바깥이 투명이라 어떤 배경 위에 얹어도 동그랗게 보여요. JPG는 투명을 지원하지 않아 PNG로만 저장해요."}}, {"@type": "Question", "name": "카카오톡 프로필에 쓰면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "카카오톡은 사진을 알아서 동그랗게 잘라 보여 줘요. 투명 부분이 검게 보일 수 있으니 바깥 바탕을 흰색으로 저장하는 쪽을 권해요."}}, {"@type": "Question", "name": "사진이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 브라우저 안에서만 자르고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "저장 크기는 얼마가 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "SNS·메신저 프로필은 400~800px이면 충분해요. 인쇄물에 쓸 거면 1000px을 고르세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7c3aed"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>원형 프로필 사진 만들기</nav>
+  <h1><img class="h1ic" src="/icons/round-image.webp" width="32" height="32" alt="">원형 프로필 사진 만들기 · 동그랗게 자르기</h1>
+  <p class="sub">사진을 넣고 끌어서 위치를, 슬라이더로 크기를 맞추세요. 사진은 서버로 보내지 않아요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="drop" id="drop" tabindex="0" role="button"><b>프로필로 쓸 사진을 끌어 놓거나 눌러서 고르세요</b>JPG · PNG · WEBP</div>
+    <input type="file" id="f" accept="image/*" class="hide">
+    <div class="msg" id="msg"></div>
+    <div id="ed" class="hide">
+      <div class="stg"><canvas id="cv" width="720" height="720" aria-label="끌어서 위치 맞추기"></canvas></div>
+      <div class="row3">
+        <div class="sl"><label for="z">확대 <output id="oz">100%</output></label><input type="range" id="z" min="100" max="400" value="100"></div>
+        <div class="field"><label for="shp">모양</label><select id="shp"><option value="circle">원</option><option value="round">둥근 네모</option></select></div>
+        <div class="field"><label for="sz">저장 크기</label><select id="sz"><option>400</option><option selected>800</option><option>1000</option></select></div>
+        <div class="sl"><label for="bw">테두리 두께 <output id="obw">0</output></label><input type="range" id="bw" min="0" max="12" value="0"></div>
+        <div class="field"><label for="bc">테두리 색</label><input type="color" id="bc" value="#ffffff"></div>
+        <div class="field"><label for="bg">바깥 바탕</label><select id="bg"><option value="">투명 (PNG)</option><option value="#ffffff">흰색</option></select></div>
+      </div>
+      <div class="res chkb" style="border-radius:10px;padding:10px"><canvas id="rv" width="240" height="240"></canvas><span class="note" style="margin:0">저장될 모양</span></div>
+      <div class="btn-row"><button class="btn" id="save">PNG로 저장</button><button class="btn-ghost" id="ctr">가운데로</button><button class="btn-ghost" id="other">다른 사진</button></div>
+      <p class="note">컴퓨터에서는 마우스 휠로도 확대할 수 있어요. 카카오톡·인스타그램은 정사각형 사진을 동그랗게 보여 주니, 투명 PNG보다 흰 바탕으로 저장하는 쪽이 깔끔할 때도 있어요.</p>
+    </div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/image-crop"><img class="sic" src="/icons/image-crop.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 자르기</span></a><a href="/id-photo"><img class="sic" src="/icons/id-photo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>증명사진 규격 맞추기</span></a><a href="/bg-remove"><img class="sic" src="/icons/bg-remove.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배경 제거</span></a><a href="/image-resize"><img class="sic" src="/icons/image-resize.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이미지 크기 조절</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>원형 프로필 사진 만드는 법</h2>
+<p>사진을 넣으면 가운데에 동그란 틀이 생겨요. 사진을 손가락(마우스)으로 끌어 얼굴을 틀 안에 맞추고, 확대 슬라이더나 두 손가락 벌리기로 크기를 맞추세요. 틀 밖은 투명하게 비워진 PNG로 저장돼서 발표 자료·홈페이지·명함 디자인에 바로 얹을 수 있어요.</p>
+<h2>테두리와 바탕</h2>
+<p>테두리 두께와 색을 고르면 동그란 선이 안쪽에 그려져요. 어두운 배경 위에 얹을 사진은 흰 테두리, 밝은 배경 위에는 색 테두리가 잘 보여요. 투명 배경을 지원하지 않는 곳에 올릴 때는 바깥 바탕을 흰색으로 고르세요.</p>
+<h2>네모로 자르기와 다른 점</h2>
+<p>사각형으로 자르거나 돌리기만 하려면 이미지 자르기가 더 편해요. 증명사진 규격(3×4cm 등)이 필요하면 증명사진 규격 맞추기를, 배경을 지우고 싶으면 배경 제거를 먼저 한 뒤 여기서 동그랗게 자르면 돼요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>저장하면 정말 동그란가요?</summary><p>네. PNG는 원 바깥이 투명이라 어떤 배경 위에 얹어도 동그랗게 보여요. JPG는 투명을 지원하지 않아 PNG로만 저장해요.</p></details><details><summary>카카오톡 프로필에 쓰면 어떻게 되나요?</summary><p>카카오톡은 사진을 알아서 동그랗게 잘라 보여 줘요. 투명 부분이 검게 보일 수 있으니 바깥 바탕을 흰색으로 저장하는 쪽을 권해요.</p></details><details><summary>사진이 서버로 올라가나요?</summary><p>아니요. 이 브라우저 안에서만 자르고 어디에도 보내지 않아요.</p></details><details><summary>저장 크기는 얼마가 좋나요?</summary><p>SNS·메신저 프로필은 400~800px이면 충분해요. 인쇄물에 쓸 거면 1000px을 고르세요.</p></details></section>
+  <footer>사진은 서버로 보내지 않고 이 기기 안에서만 처리해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dlBlob(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); }
+function dlCanvas(cv,name,type,q){ cv.toBlob(b=>dlBlob(b,name),type||'image/png',q); }
+function loadImg(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file); const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+function dropZone(el,input,cb){ el.onclick=()=>input.click(); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } };
+  input.onchange=()=>{ if(input.files[0]) cb(input.files[0]); input.value=''; };
+  ['dragenter','dragover'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{ e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) cb(f); }); }
+async function copyText(t,btn){ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  if(btn){ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1200); } }
+const BADIMG='사진을 열지 못했어요. JPG·PNG·WEBP 사진인지 확인해 주세요. 아이폰 HEIC 사진은 HEIC JPG 변환에서 먼저 바꿔 주세요.';
+
+let img=null, ox=0, oy=0, fname='profile';
+const Z=()=>+$('z').value/100;
+function geo(S){ const iw=img.naturalWidth, ih=img.naturalHeight, k=Math.max(S/iw,S/ih)*Z(); return {w:iw*k,h:ih*k}; }
+function clamp(){ const g=geo(1); const mx=Math.max(0,(g.w-1)/2), my=Math.max(0,(g.h-1)/2); ox=Math.max(-mx,Math.min(mx,ox)); oy=Math.max(-my,Math.min(my,oy)); }
+function path(x,S,inset){ x.beginPath(); const s=S-inset*2; if($('shp').value==='circle') x.arc(S/2,S/2,s/2,0,Math.PI*2); else { const r=s*0.18, a=inset, b=inset+s; x.moveTo(a+r,a); x.arcTo(b,a,b,b,r); x.arcTo(b,b,a,b,r); x.arcTo(a,b,a,a,r); x.arcTo(a,a,b,a,r); x.closePath(); } }
+function drawImg(x,S){ const g=geo(S); x.drawImage(img,S/2-g.w/2+ox*S,S/2-g.h/2+oy*S,g.w,g.h); }
+// 결과 그리기: 모양 밖은 투명(또는 바탕색), 테두리는 안쪽에
+function out(S){ const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'); x.imageSmoothingQuality='high';
+  const bg=$('bg').value; if(bg){ x.fillStyle=bg; x.fillRect(0,0,S,S); }
+  x.save(); path(x,S,0); x.clip(); drawImg(x,S); x.restore();
+  const bw=+$('bw').value/100*S; if(bw>0){ path(x,S,bw/2); x.lineWidth=bw; x.strokeStyle=$('bc').value; x.stroke(); }
+  return c; }
+function preview(){ if(!img) return; const cv=$('cv'), S=cv.width, x=cv.getContext('2d'); x.clearRect(0,0,S,S); drawImg(x,S);
+  x.save(); x.fillStyle='rgba(0,0,0,.55)'; x.beginPath(); x.rect(0,0,S,S); path(x,S,0); x.fill('evenodd'); x.restore();
+  const bw=+$('bw').value/100*S; if(bw>0){ path(x,S,bw/2); x.lineWidth=bw; x.strokeStyle=$('bc').value; x.stroke(); }
+  const rv=$('rv'), rx=rv.getContext('2d'); rx.clearRect(0,0,rv.width,rv.height); rx.drawImage(out(rv.width),0,0);
+  $('oz').textContent=$('z').value+'%'; $('obw').textContent=$('bw').value; }
+async function openFile(f){ try{ img=await loadImg(f); }catch(e){ $('msg').textContent=BADIMG; return; } fname=(f.name||'profile').replace(/\.[^.]+$/,'')+'_원형';
+  ox=oy=0; $('z').value=100; $('msg').textContent=''; $('drop').classList.add('hide'); $('ed').classList.remove('hide'); preview(); }
+dropZone($('drop'),$('f'),openFile);
+const cv=$('cv'); const pts=new Map(); let last=null, pinch=0;
+cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]); last=[e.clientX,e.clientY]; if(pts.size===2){ const [a,b]=[...pts.values()]; pinch=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
+cv.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)||!img) return; pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){ const [a,b]=[...pts.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(pinch){ $('z').value=Math.max(100,Math.min(400,+$('z').value*d/pinch)); pinch=d; clamp(); preview(); } return; }
+  const w=cv.getBoundingClientRect().width; ox+=(e.clientX-last[0])/w; oy+=(e.clientY-last[1])/w; last=[e.clientX,e.clientY]; clamp(); preview(); });
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{ pts.delete(e.pointerId); pinch=0; const r=[...pts.values()][0]; if(r) last=r; }));
+cv.addEventListener('wheel',e=>{ if(!img) return; e.preventDefault(); $('z').value=Math.max(100,Math.min(400,+$('z').value-Math.sign(e.deltaY)*10)); clamp(); preview(); },{passive:false});
+['z','shp','bw','bc','bg'].forEach(id=>$(id).addEventListener('input',()=>{ clamp(); preview(); }));
+$('ctr').onclick=()=>{ ox=oy=0; preview(); };
+$('save').onclick=()=>{ if(!img) return; dlCanvas(out(+$('sz').value),fname+'.png'); if(typeof gtag==='function') gtag('event','round_image_save'); };
+$('other').onclick=()=>{ $('ed').classList.add('hide'); $('drop').classList.remove('hide'); $('f').click(); };
+window.__ri={out,preview,move:(a,b)=>{ox=a;oy=b;clamp();preview();return [ox,oy];}};
+</script>
+
+</body>
+</html>

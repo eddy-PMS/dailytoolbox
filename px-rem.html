@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>px rem 변환기 — px to rem, rem px 계산, em·pt 변환표와 CSS 일괄 변환</title>
+<meta name="description" content="px rem 변환기로 기준 글자 크기(기본 16px)에 맞춰 px 를 rem 으로, rem 을 px 로 바로 바꿔 보세요. em·pt·%·vw 값과 자주 쓰는 크기 변환표, CSS 코드 속 px 를 rem 으로 한꺼번에 바꾸는 기능도 있어요.">
+<meta name="keywords" content="px rem, px rem 변환, px to rem, rem px 변환, rem 계산기, px em 변환, px pt 변환, css 단위 변환, rem 단위, 16px rem">
+<link rel="canonical" href="https://dailyfreetoolbox.com/px-rem">
+<meta property="og:type" content="website">
+<meta property="og:title" content="px rem 변환기 — px to rem, rem px 계산, em·pt 변환표와 CSS 일괄 변환">
+<meta property="og:description" content="px rem 변환기로 기준 글자 크기(기본 16px)에 맞춰 px 를 rem 으로, rem 을 px 로 바로 바꿔 보세요. em·pt·%·vw 값과 자주 쓰는 크기 변환표, CSS 코드 속 px 를 rem 으로 한꺼번에 바꾸는 기능도 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/px-rem">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-px-rem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "px rem 변환기", "url": "https://dailyfreetoolbox.com/px-rem", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "px rem 변환기로 기준 글자 크기(기본 16px)에 맞춰 px 를 rem 으로, rem 을 px 로 바로 바꿔 보세요. em·pt·%·vw 값과 자주 쓰는 크기 변환표, CSS 코드 속 px 를 rem 으로 한꺼번에 바꾸는 기능도 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1565c0; --accent-deep:#0d47a1; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.cvrow{display:grid;grid-template-columns:1fr 120px;gap:8px}
+.tw td,.tw th{text-align:center}
+.tw tr.hl td{background:#fff4c2;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "16px 는 몇 rem 인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기준 글자 크기가 16px 이면 1rem 이에요. 14px = 0.875rem, 18px = 1.125rem, 20px = 1.25rem, 32px = 2rem 이에요."}}, {"@type": "Question", "name": "html 글자 크기를 62.5% 로 하는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "16px 의 62.5% 는 10px 라서 1rem = 10px 가 되어 계산이 쉬워져요(24px = 2.4rem). 이 방식을 쓰면 기준 글자 크기를 10 으로 바꿔 계산하세요."}}, {"@type": "Question", "name": "rem 과 em 중 무엇을 쓸까요?", "acceptedAnswer": {"@type": "Answer", "text": "글자 크기와 여백은 대부분 rem 을 써요. 버튼 안 여백처럼 그 요소의 글자 크기에 맞춰 커져야 하는 곳에만 em 을 쓰면 관리가 쉬워요."}}, {"@type": "Question", "name": "pt 와 px 는 어떻게 바꾸나요?", "acceptedAnswer": {"@type": "Answer", "text": "화면(CSS)에서는 1px = 0.75pt, 1pt = 1.333px 로 바꿔요. 워드의 12pt 글자는 화면에서 16px 와 같은 크기예요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1565c0"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>px rem 변환기</nav>
+  <h1><img class="h1ic" src="/icons/px-rem.webp" width="32" height="32" alt="">px rem 변환기 · CSS 단위 계산</h1>
+  <p class="sub">웹 CSS 용 단위 계산기예요. 기준 글자 크기를 정하고 값을 넣으면 나머지 단위가 바로 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="bs">기준 글자 크기 (html, px)</label><input type="number" id="bs" value="16" min="1" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="ps">부모 글자 크기 (em 기준, px)</label><input type="number" id="ps" value="16" min="1" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="vw">화면 너비 (vw 기준, px)</label><input type="number" id="vw" value="1440" min="1" step="any" inputmode="decimal"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="v">값</label><div class="cvrow"><input type="number" id="v" value="24" step="any" inputmode="decimal"><select id="u" aria-label="단위"><option value="px">px</option><option value="rem">rem</option><option value="em">em</option><option value="pt">pt</option><option value="pct">%</option><option value="vw">vw</option></select></div></div>
+    <div class="qb" id="qb"><button data-v="12" type="button">12px</button><button data-v="14" type="button">14px</button><button data-v="16" type="button">16px</button><button data-v="18" type="button">18px</button><button data-v="24" type="button">24px</button><button data-v="32" type="button">32px</button><button data-v="48" type="button">48px</button></div>
+    <div class="kv" id="kv"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="card">
+    <h2>px ↔ rem 변환표 (기준 <span id="tbb">16</span>px)</h2>
+    <div class="tw"><table><thead><tr><th>px</th><th>rem</th><th>pt</th><th>px</th><th>rem</th><th>pt</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>CSS 한꺼번에 바꾸기</h2>
+    <div class="opts"><label><input type="radio" name="dir" value="p2r" checked> px → rem</label><label><input type="radio" name="dir" value="r2p"> rem → px</label><label><input type="checkbox" id="k1" checked> 1px 은 그대로 (테두리선)</label></div>
+    <div class="field"><label for="css">CSS 코드</label><textarea id="css" class="mono" rows="6" spellcheck="false">.title { font-size: 32px; margin: 24px 0 12px; }
+.card { padding: 20px; border: 1px solid #ddd; border-radius: 8px; }</textarea></div>
+    <div class="field" style="margin-top:8px"><label for="cout">결과</label><textarea id="cout" class="mono" rows="6" readonly></textarea></div>
+    <div class="msg" id="cmsg"></div>
+    <div class="btn-row"><button class="btn" id="cp" type="button">결과 복사</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/color-code"><img class="sic" src="/icons/color-code.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>색상 코드 변환</span></a><a href="/aspect-ratio"><img class="sic" src="/icons/aspect-ratio.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>화면 비율 계산기</span></a><a href="/unit"><img class="sic" src="/icons/unit.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>단위 변환기</span></a><a href="/screen-ruler"><img class="sic" src="/icons/screen-ruler.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>화면 자</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>px 와 rem 은 무엇이 다른가요</h2>
+<p>px 는 화면의 고정된 크기 단위이고, rem 은 웹 페이지 맨 바깥(html)의 글자 크기를 1로 보는 상대 단위예요. 브라우저 기본 글자 크기는 대부분 16px 라서 1rem = 16px, 24px = 1.5rem, 12px = 0.75rem 이에요. 계산식은 <b>rem = px ÷ 기준 크기</b>, <b>px = rem × 기준 크기</b> 예요.</p>
+<h2>왜 rem 을 쓰나요</h2>
+<p>눈이 불편한 사용자가 브라우저 설정에서 기본 글자 크기를 키우면, rem 으로 만든 글자와 여백은 함께 커지지만 px 로 고정한 크기는 그대로예요. 그래서 접근성을 위해 글자 크기와 여백은 rem 으로 쓰는 것을 권해요. 테두리선(1px)처럼 늘 가늘어야 하는 것은 px 로 두는 경우가 많아, 일괄 변환에서도 1px 은 그대로 두는 옵션을 넣었어요.</p>
+<h2>em·pt·vw 는</h2>
+<p>em 은 html 이 아니라 바로 위(부모) 요소의 글자 크기를 기준으로 해서, 안쪽으로 겹칠수록 크기가 곱해져요. pt 는 인쇄 단위로 1pt = 1/72인치, 화면에서는 1px = 0.75pt(1pt ≈ 1.333px)로 계산해요. vw 는 화면 너비의 1% 예요. 디자인 시안이 px 로 와도 위 계산기로 CSS 에 넣을 값을 바로 얻을 수 있어요. 길이·무게 같은 생활 단위는 단위 변환기를 써 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>16px 는 몇 rem 인가요?</summary><p>기준 글자 크기가 16px 이면 1rem 이에요. 14px = 0.875rem, 18px = 1.125rem, 20px = 1.25rem, 32px = 2rem 이에요.</p></details><details><summary>html 글자 크기를 62.5% 로 하는 이유는?</summary><p>16px 의 62.5% 는 10px 라서 1rem = 10px 가 되어 계산이 쉬워져요(24px = 2.4rem). 이 방식을 쓰면 기준 글자 크기를 10 으로 바꿔 계산하세요.</p></details><details><summary>rem 과 em 중 무엇을 쓸까요?</summary><p>글자 크기와 여백은 대부분 rem 을 써요. 버튼 안 여백처럼 그 요소의 글자 크기에 맞춰 커져야 하는 곳에만 em 을 쓰면 관리가 쉬워요.</p></details><details><summary>pt 와 px 는 어떻게 바꾸나요?</summary><p>화면(CSS)에서는 1px = 0.75pt, 1pt = 1.333px 로 바꿔요. 워드의 12pt 글자는 화면에서 16px 와 같은 크기예요.</p></details></section>
+  <footer>CSS 표준의 1in = 96px = 72pt 관계로 계산해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const r4=x=>{ const v=Math.round(x*10000)/10000; return Object.is(v,-0)?0:v; };
+function toPx(v,u,o){ return u==='px'?v:u==='rem'?v*o.base:u==='em'?v*o.parent:u==='pt'?v*4/3:u==='pct'?v/100*o.parent:v/100*o.vw; }
+function fromPx(px,o){ return {px:r4(px),rem:r4(px/o.base),em:r4(px/o.parent),pt:r4(px*0.75),pct:r4(px/o.parent*100),vw:r4(px/o.vw*100)}; }
+const num=(id,d)=>{ const v=parseFloat($(id).value); return v>0?v:d; };
+const opt=()=>({base:num('bs',16),parent:num('ps',16),vw:num('vw',1440)});
+function run(){ const o=opt(), v=parseFloat($('v').value), u=$('u').value; if(isNaN(v)){ $('kv').innerHTML=''; return; }
+  const r=fromPx(toPx(v,u,o),o); const L=[['px','px'],['rem','rem'],['em','em'],['pt','pt'],['pct','%'],['vw','vw']];
+  $('kv').innerHTML=L.map(([k,l])=>`<div${k===u?' style="border-color:var(--accent)"':''}><b>${r[k]}${l}</b><small>${k==='em'?'부모 '+o.parent+'px 기준':k==='pct'?'부모 대비':k==='vw'?'너비 '+o.vw+'px 기준':k==='rem'?'기준 '+o.base+'px':k==='pt'?'1pt = 1.333px':'화면 픽셀'}</small></div>`).join('');
+  $('msg').textContent=`${v}${u==='pct'?'%':u} = ${r.px}px = ${r.rem}rem (계산: ${r.px} ÷ ${o.base})`; table(); }
+function table(){ const o=opt(); $('tbb').textContent=o.base; const L=[1,2,4,6,8,10,11,12,13,14,15,16,18,20,22,24,28,30,32,36,40,44,48,56,64,72,80,96]; const h=Math.ceil(L.length/2); const cur=toPx(parseFloat($('v').value),$('u').value,o);
+  let s=''; for(let i=0;i<h;i++){ s+='<tr>'+[L[i],L[i+h]].map(p=>p===undefined?'<td></td><td></td><td></td>':`<td${p===cur?' style="background:#fff4c2;font-weight:700"':''}>${p}px</td><td>${r4(p/o.base)}rem</td><td>${r4(p*0.75)}pt</td>`).join('')+'</tr>'; } $('tb').innerHTML=s; }
+function cssConv(src,dir,base,keep1){ let n=0; const out=dir==='p2r'?src.replace(/(-?\d*\.?\d+)px\b/g,(m,x)=>{ const v=parseFloat(x); if(keep1&&Math.abs(v)===1) return m; if(v===0) return m; n++; return r4(v/base)+'rem'; })
+  : src.replace(/(-?\d*\.?\d+)rem\b/g,(m,x)=>{ n++; return r4(parseFloat(x)*base)+'px'; }); return {out,n}; }
+function runCss(){ const dir=document.querySelector('input[name=dir]:checked').value; const r=cssConv($('css').value,dir,opt().base,$('k1').checked); $('cout').value=r.out; $('cmsg').textContent=`${r.n}군데 바꿨어요 (기준 ${opt().base}px).`; }
+['bs','ps','vw'].forEach(id=>$(id).oninput=()=>{ run(); runCss(); }); $('v').oninput=run; $('u').onchange=run;
+$('qb').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; $('v').value=b.dataset.v; $('u').value='px'; run(); };
+$('css').oninput=runCss; $('k1').onchange=runCss; document.querySelectorAll('input[name=dir]').forEach(r=>r.onchange=runCss);
+$('cp').onclick=e=>copyText($('cout').value,e.target);
+run(); runCss();
+window.__pr={toPx,fromPx,cssConv};
+</script>
+
+</body>
+</html>

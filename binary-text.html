@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>문자 이진수 변환 — 글자를 2진수·16진수·유니코드로, 이진수 글자로 되돌리기</title>
+<meta name="description" content="문자 이진수 변환기로 한글·영어 글자를 2진수·16진수·10진수 바이트와 유니코드 코드(U+AC00)로 바꾸고, 이진수를 다시 글자로 되돌려 보세요. 글자마다 UTF-8 바이트와 유니코드 값을 표로 함께 보여 줘요.">
+<meta name="keywords" content="이진수 변환, 문자 이진수 변환, 텍스트 이진수, 이진수 글자 변환, 16진수 변환, 유니코드 변환, 유니코드 코드표, utf-8 변환, 아스키코드 변환, 한글 유니코드">
+<link rel="canonical" href="https://dailyfreetoolbox.com/binary-text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="문자 이진수 변환 — 글자를 2진수·16진수·유니코드로, 이진수 글자로 되돌리기">
+<meta property="og:description" content="문자 이진수 변환기로 한글·영어 글자를 2진수·16진수·10진수 바이트와 유니코드 코드(U+AC00)로 바꾸고, 이진수를 다시 글자로 되돌려 보세요. 글자마다 UTF-8 바이트와 유니코드 값을 표로 함께 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/binary-text">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-binary-text.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "문자 이진수 변환", "url": "https://dailyfreetoolbox.com/binary-text", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "문자 이진수 변환기로 한글·영어 글자를 2진수·16진수·10진수 바이트와 유니코드 코드(U+AC00)로 바꾸고, 이진수를 다시 글자로 되돌려 보세요. 글자마다 UTF-8 바이트와 유니코드 값을 표로 함께 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#0277bd; --accent-deep:#01579b; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.tw td.ch{font-size:20px;text-align:center}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "아스키코드와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "아스키코드는 영어·숫자·기호 128개(0~127)만 담은 옛 표예요. UTF-8 에서 이 128개는 아스키코드와 값이 똑같고, 한글·한자·이모지는 여러 바이트로 이어서 저장해요."}}, {"@type": "Question", "name": "한글 한 글자는 몇 비트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8 로는 3바이트, 곧 24비트예요. 옛 방식인 EUC-KR(완성형)에서는 2바이트였어요."}}, {"@type": "Question", "name": "이진수를 넣었더니 이상한 글자가 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "8자리씩 끊는 위치가 어긋났거나, 고른 꼴(2진수·16진수 등)이 넣은 값과 다를 수 있어요. 띄어쓰기를 8자리마다 넣고 다시 해 보세요."}}, {"@type": "Question", "name": "\\u 이스케이프는 어디에 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "자바스크립트·자바·JSON 같은 코드 안에 한글을 ‘\\uAC00’ 처럼 적을 때 써요. 이모지처럼 큰 글자는 \\uD83D\\uDE00 처럼 두 덩어리로 적혀요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#0277bd"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>문자 이진수 변환</nav>
+  <h1><img class="h1ic" src="/icons/binary-text.webp" width="32" height="32" alt="">문자 이진수·16진수·유니코드 변환</h1>
+  <p class="sub">글자를 넣으면 이진수가, 이진수·16진수·U+코드를 넣으면 글자가 나와요. 바이트는 UTF-8 기준이에요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="txt">글자</label><textarea id="txt" rows="3">Hi 한글</textarea></div>
+    <div class="row3" style="margin-top:8px">
+      <div class="field"><label for="fmt">바꿀 꼴</label><select id="fmt"><option value="bin">2진수 (UTF-8 바이트)</option><option value="hex">16진수 (UTF-8 바이트)</option><option value="dec">10진수 (UTF-8 바이트)</option><option value="cp">유니코드 U+코드</option><option value="js">\u 이스케이프</option><option value="html">HTML 엔티티 &amp;#..;</option><option value="cpbin">유니코드 값을 2진수로</option></select></div>
+      <div class="field"><label for="sep">사이 띄우기</label><select id="sep"><option value=" ">공백</option><option value="">붙이기</option><option value=", ">쉼표</option><option value="nl">줄바꿈</option></select></div>
+    </div>
+    <div class="field" style="margin-top:8px"><label for="out">결과 (여기에 코드를 붙여 넣으면 위 글자로 되돌려요)</label><textarea id="out" class="mono" rows="4" spellcheck="false"></textarea></div>
+    <div class="msg" id="msg"></div>
+    <div class="btn-row"><button class="btn" id="cpO" type="button">결과 복사</button><button class="btn-ghost" id="cpT" type="button">글자 복사</button></div>
+  </div>
+  <div class="card">
+    <h2>글자별 값</h2>
+    <div class="tw"><table><thead><tr><th>글자</th><th>유니코드</th><th>10진</th><th>UTF-8 16진</th><th>UTF-8 2진</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="note">영어·숫자는 1바이트(아스키코드와 같음), 한글은 3바이트, 이모지는 4바이트예요. 앞 200글자까지 보여 줘요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/morse"><img class="sic" src="/icons/morse.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>모스 부호 변환</span></a><a href="/kor-eng-typo"><img class="sic" src="/icons/kor-eng-typo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>한영타 변환</span></a><a href="/special-chars"><img class="sic" src="/icons/special-chars.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>특수문자 모음</span></a><a href="/data-size"><img class="sic" src="/icons/data-size.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>데이터 용량 변환</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>글자를 이진수로 바꾸는 원리</h2>
+<p>컴퓨터는 모든 글자를 숫자로 저장해요. 먼저 글자마다 유니코드 번호가 정해져 있고(예: A = U+0041, 가 = U+AC00), 이 번호를 저장할 때 UTF-8 이라는 규칙으로 1~4개의 바이트로 나눠요. 한 바이트는 8자리 2진수(00000000~11111111)라서, 영어 A 는 01000001, 한글 ‘가’는 11101010 10110000 10000000 세 바이트가 돼요.</p>
+<h2>2진수·16진수·유니코드 중 무엇을 고를까</h2>
+<p>수업이나 퀴즈에서 ‘글자를 이진수로’ 바꿀 때는 보통 UTF-8 바이트를 2진수로 쓴 것을 말해요. 프로그램 코드나 네트워크 자료를 볼 때는 16진수 바이트(EA B0 80), 문자표·폰트·HTML 에서는 유니코드 번호(U+AC00, &amp;#44032;)를 많이 써요. ‘유니코드 값을 2진수로’는 바이트가 아니라 번호 자체를 2진수로 바꾼 값이에요.</p>
+<h2>되돌리기도 돼요</h2>
+<p>결과 칸에 2진수·16진수·10진수 바이트나 U+코드를 붙여 넣으면 위에서 고른 꼴로 읽어 글자로 되돌려요. 2진수는 8자리씩 띄어 써도, 붙여 써도 읽어요. 모스 부호처럼 점·선으로 바꾸고 싶다면 모스 부호 변환 도구를 써 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>아스키코드와 무엇이 다른가요?</summary><p>아스키코드는 영어·숫자·기호 128개(0~127)만 담은 옛 표예요. UTF-8 에서 이 128개는 아스키코드와 값이 똑같고, 한글·한자·이모지는 여러 바이트로 이어서 저장해요.</p></details><details><summary>한글 한 글자는 몇 비트인가요?</summary><p>UTF-8 로는 3바이트, 곧 24비트예요. 옛 방식인 EUC-KR(완성형)에서는 2바이트였어요.</p></details><details><summary>이진수를 넣었더니 이상한 글자가 나와요.</summary><p>8자리씩 끊는 위치가 어긋났거나, 고른 꼴(2진수·16진수 등)이 넣은 값과 다를 수 있어요. 띄어쓰기를 8자리마다 넣고 다시 해 보세요.</p></details><details><summary>\u 이스케이프는 어디에 쓰나요?</summary><p>자바스크립트·자바·JSON 같은 코드 안에 한글을 ‘\uAC00’ 처럼 적을 때 써요. 이모지처럼 큰 글자는 \uD83D\uDE00 처럼 두 덩어리로 적혀요.</p></details></section>
+  <footer>바이트 값은 UTF-8, 글자 번호는 유니코드 기준이에요. 모든 변환은 브라우저 안에서만 해요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const enc=new TextEncoder();
+const H2=n=>n.toString(16).toUpperCase().padStart(2,'0');
+function encode(t,fmt,sep){ if(['bin','hex','dec'].includes(fmt)){ const by=[...enc.encode(t)]; return by.map(b=>fmt==='bin'?b.toString(2).padStart(8,'0'):fmt==='hex'?H2(b):String(b)).join(sep); }
+  const cps=[...t].map(c=>c.codePointAt(0));
+  if(fmt==='cp') return cps.map(c=>'U+'+c.toString(16).toUpperCase().padStart(4,'0')).join(sep);
+  if(fmt==='html') return cps.map(c=>'&#'+c+';').join(sep);
+  if(fmt==='cpbin') return cps.map(c=>c.toString(2).padStart(c>0xffff?21:c>0xff?16:8,'0')).join(sep);
+  return [...t].map(c=>{ const u=c.split('').map(x=>'\\u'+x.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')).join(''); return u; }).join(sep); }
+function decode(s,fmt){ s=s.trim(); if(!s) return '';
+  if(fmt==='cp'||fmt==='html'||fmt==='js'){ const cps=[]; const re=/U\+([0-9a-f]{1,6})|&#x([0-9a-f]+);|&#(\d+);|\\u\{([0-9a-f]+)\}|\\u([0-9a-f]{4})/gi; let m, units=[];
+    const out=[]; while((m=re.exec(s))){ if(m[5]) out.push({u:parseInt(m[5],16)}); else out.push({c:parseInt(m[1]||m[2]||m[4],16)||(m[3]?+m[3]:0)}); }
+    if(!out.length) throw new Error('U+AC00, \\uAC00, &#44032; 꼴을 찾지 못했어요.');
+    let r=''; for(const o of out){ if(o.u!==undefined) units.push(o.u); else { if(units.length){ r+=String.fromCharCode(...units); units=[]; } if(o.c>0x10ffff) throw new Error('유니코드 범위를 넘는 값이 있어요.'); r+=String.fromCodePoint(o.c); } }
+    if(units.length) r+=String.fromCharCode(...units); return r; }
+  if(fmt==='cpbin'){ const parts=s.split(/[\s,]+/).filter(Boolean); if(!parts.every(p=>/^[01]+$/.test(p))) throw new Error('0과 1만 넣어 주세요.'); return parts.map(p=>String.fromCodePoint(parseInt(p,2))).join(''); }
+  let by=[];
+  if(fmt==='bin'){ const c=s.replace(/[\s,]+/g,' ').trim(); if(!/^[01 ]+$/.test(c)) throw new Error('2진수는 0과 1만 쓸 수 있어요.'); const parts=c.split(' ');
+    if(parts.every(p=>p.length<=8)&&parts.length>1) by=parts.map(p=>parseInt(p,2)); else { const j=c.replace(/ /g,''); if(j.length%8) throw new Error('2진수 자릿수가 8의 배수가 아니에요(한 바이트 = 8자리).'); for(let i=0;i<j.length;i+=8) by.push(parseInt(j.slice(i,i+8),2)); } }
+  else if(fmt==='hex'){ const c=s.replace(/0x/gi,'').replace(/%/g,' ').replace(/[\s,:]+/g,' ').trim(); if(!/^[0-9a-f ]+$/i.test(c)) throw new Error('16진수는 0~9, A~F 만 쓸 수 있어요.'); const parts=c.split(' ');
+    if(parts.length>1&&parts.every(p=>p.length<=2)) by=parts.map(p=>parseInt(p,16)); else { const j=c.replace(/ /g,''); if(j.length%2) throw new Error('16진수 자릿수가 짝수가 아니에요(한 바이트 = 2자리).'); for(let i=0;i<j.length;i+=2) by.push(parseInt(j.slice(i,i+2),16)); } }
+  else { const parts=s.split(/[\s,]+/).filter(Boolean); if(!parts.every(p=>/^\d+$/.test(p)&&+p<256)) throw new Error('10진수 바이트는 0~255 사이 숫자만 넣어 주세요.'); by=parts.map(Number); }
+  try{ return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(by)); }catch(e){ const er=new Error('UTF-8 글자로 읽을 수 없는 바이트가 섞여 있어요. 깨진 곳은 �로 보여요.'); er.partial=new TextDecoder('utf-8').decode(new Uint8Array(by)); throw er; } }
+function table(t){ $('tb').innerHTML=[...t].slice(0,200).map(c=>{ const cp=c.codePointAt(0), by=[...enc.encode(c)]; const show=c===' '?'␠':c==='\n'?'↵':c;
+  return `<tr><td class="ch">${esc(show)}</td><td class="mono">U+${cp.toString(16).toUpperCase().padStart(4,'0')}</td><td class="mono">${cp}</td><td class="mono">${by.map(H2).join(' ')}</td><td class="mono">${by.map(b=>b.toString(2).padStart(8,'0')).join(' ')}</td></tr>`; }).join(''); }
+const sepv=()=>$('sep').value==='nl'?'\n':$('sep').value;
+function fwd(){ const t=$('txt').value; $('out').value=encode(t,$('fmt').value,sepv()); const n=enc.encode(t).length; $('msg').textContent=t?`${[...t].length}글자 · ${n}바이트 · ${n*8}비트`:''; table(t); }
+function back(){ try{ const t=decode($('out').value,$('fmt').value); $('txt').value=t; $('msg').innerHTML=t?'<span class="okc">글자로 되돌렸어요.</span>':''; table(t); }catch(e){ $('msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'; if(e.partial!==undefined){ $('txt').value=e.partial; table(e.partial); } } }
+$('txt').oninput=fwd; $('fmt').onchange=fwd; $('sep').onchange=fwd; $('out').oninput=back;
+$('cpO').onclick=e=>copyText($('out').value,e.target); $('cpT').onclick=e=>copyText($('txt').value,e.target);
+fwd();
+window.__bt={encode,decode};
+</script>
+
+</body>
+</html>

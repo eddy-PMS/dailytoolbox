@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>대소문자 변환 — 영어 대문자 소문자 바꾸기, 첫 글자 대문자, camelCase·snake_case</title>
+<meta name="description" content="대소문자 변환기로 영어 문장을 대문자·소문자·첫 글자 대문자로 한 번에 바꿔 보세요. 제목 규칙에 맞춘 Title Case 와 camelCase·snake_case·kebab-case 같은 코드용 이름 바꾸기도 동시에 보여 줘요.">
+<meta name="keywords" content="대소문자 변환, 대문자 소문자 변환, 영어 대문자 변환, 소문자 변환, 첫 글자 대문자, title case, camelcase 변환, snake_case 변환, 대소문자 바꾸기, case converter">
+<link rel="canonical" href="https://dailyfreetoolbox.com/case-convert">
+<meta property="og:type" content="website">
+<meta property="og:title" content="대소문자 변환 — 영어 대문자 소문자 바꾸기, 첫 글자 대문자, camelCase·snake_case">
+<meta property="og:description" content="대소문자 변환기로 영어 문장을 대문자·소문자·첫 글자 대문자로 한 번에 바꿔 보세요. 제목 규칙에 맞춘 Title Case 와 camelCase·snake_case·kebab-case 같은 코드용 이름 바꾸기도 동시에 보여 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/case-convert">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-case-convert.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "영문 대소문자 변환", "url": "https://dailyfreetoolbox.com/case-convert", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "대소문자 변환기로 영어 문장을 대문자·소문자·첫 글자 대문자로 한 번에 바꿔 보세요. 제목 규칙에 맞춘 Title Case 와 camelCase·snake_case·kebab-case 같은 코드용 이름 바꾸기도 동시에 보여 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#c62828; --accent-deep:#8e0000; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.msg{min-height:22px;font-size:14px;margin-top:6px;color:var(--ink-soft)}
+.err{color:#c0392b}
+.okc{color:#1e8e3e}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,'D2Coding',monospace;font-size:14px}
+textarea.mono{word-break:break-all}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;border-collapse:collapse}
+.tw th,.tw td{padding:6px 8px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top}
+.tw td.mono{word-break:break-all}
+.tabs{flex-wrap:wrap}
+.btn-row{flex-wrap:wrap}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.7;overflow-x:auto}
+
+.cv{display:grid;gap:8px;margin-top:10px}
+.cv div{border:1px solid #e3e7ee;border-radius:10px;padding:8px 10px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:start}
+.cv small{color:var(--ink-soft);font-size:13px}
+.cv pre{grid-column:1/-1;margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;font-size:15px;max-height:160px;overflow:auto}
+.cv button{padding:5px 10px;border:1px solid #dfe3ea;border-radius:6px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer;grid-row:1;grid-column:2}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "한글도 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "한글에는 대소문자가 없어서 그대로 남아요. 코드용 꼴(snake_case 등)에서는 한글 낱말도 밑줄·하이픈으로 이어 줘요."}}, {"@type": "Question", "name": "문장 첫 글자만 대문자로 하면 이름도 소문자가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Sentence case 는 모든 글자를 소문자로 만든 뒤 문장 첫 글자와 I 만 대문자로 바꿔서, 사람 이름·나라 이름 같은 고유 명사는 직접 고쳐야 해요."}}, {"@type": "Question", "name": "여러 줄도 한 번에 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 줄바꿈은 그대로 두고 줄마다 바꿔요. 변수 이름 목록을 한 줄에 하나씩 넣으면 한꺼번에 camelCase·snake_case 로 바꿀 수 있어요."}}, {"@type": "Question", "name": "엑셀에서도 대소문자를 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "엑셀은 =UPPER(A1), =LOWER(A1), =PROPER(A1) 함수로 바꿀 수 있어요. 제목 규칙이나 camelCase 처럼 함수로 어려운 꼴은 이 도구가 편해요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#c62828"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#계산·생활">계산·생활</a><span>›</span>영문 대소문자 변환</nav>
+  <h1><img class="h1ic" src="/icons/case-convert.webp" width="32" height="32" alt="">영문 대소문자 변환 · 대문자·소문자·camelCase</h1>
+  <p class="sub">글을 붙여 넣으면 열한 가지 꼴이 한꺼번에 나와요. 필요한 것 옆 복사 버튼만 누르세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="txt">영어 글</label><textarea id="txt" rows="4" spellcheck="false">the quick brown fox jumps over the lazy dog. hello world!</textarea></div>
+    <div class="opts"><label><input type="checkbox" id="sw" checked> 제목 꼴에서 a·the·of 같은 짧은 낱말은 소문자로</label></div>
+    <div class="cv" id="cv"></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">계산·생활 도구 더 보기</div><div class="chips"><a href="/kor-eng-typo"><img class="sic" src="/icons/kor-eng-typo.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>한영타 변환</span></a><a href="/charcount"><img class="sic" src="/icons/charcount.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>글자수 세기</span></a><a href="/spell-check"><img class="sic" src="/icons/spell-check.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>맞춤법 검사기</span></a><a href="/special-chars"><img class="sic" src="/icons/special-chars.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>특수문자 모음</span></a><a href="/salary"><img class="sic" src="/icons/salary.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 실수령액</span></a><a href="/severance"><img class="sic" src="/icons/severance.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>퇴직금 계산기</span></a><a class="more" href="/#계산·생활">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>대문자·소문자를 한 번에 바꾸기</h2>
+<p>Caps Lock 을 켠 채 쓴 글, 전부 대문자로 된 제목, 엑셀에서 복사한 영어 이름처럼 대소문자를 고쳐야 할 때가 있어요. 위 칸에 붙여 넣기만 하면 대문자·소문자·낱말 첫 글자 대문자·문장 첫 글자 대문자가 한꺼번에 나와요. 한글과 숫자, 기호는 그대로 두고 영어 알파벳만 바꿔요.</p>
+<h2>제목 꼴(Title Case) 규칙</h2>
+<p>영어 제목은 보통 낱말마다 첫 글자를 대문자로 쓰지만, a·an·the(관사), and·but·or(접속사), in·of·on·to(짧은 전치사)는 제목 중간에 오면 소문자로 써요. 첫 낱말과 마지막 낱말은 늘 대문자로 시작해요. 예: The Lord of the Rings. 이 규칙이 필요 없으면 위 체크를 끄세요.</p>
+<h2>camelCase·snake_case 는 어디에 쓰나요</h2>
+<p>프로그래밍에서 변수·함수·파일 이름은 띄어쓰기를 쓸 수 없어서 낱말을 붙이는 규칙을 써요. 자바스크립트·자바 변수는 camelCase(userName), 클래스는 PascalCase(UserName), 파이썬·데이터베이스는 snake_case(user_name), 상수는 CONSTANT_CASE(MAX_SIZE), 웹 주소와 CSS 는 kebab-case(user-name)를 많이 써요. 이미 붙어 있는 이름(userName)을 넣어도 낱말을 알아서 나눠 바꿔요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>한글도 바뀌나요?</summary><p>한글에는 대소문자가 없어서 그대로 남아요. 코드용 꼴(snake_case 등)에서는 한글 낱말도 밑줄·하이픈으로 이어 줘요.</p></details><details><summary>문장 첫 글자만 대문자로 하면 이름도 소문자가 되나요?</summary><p>네. Sentence case 는 모든 글자를 소문자로 만든 뒤 문장 첫 글자와 I 만 대문자로 바꿔서, 사람 이름·나라 이름 같은 고유 명사는 직접 고쳐야 해요.</p></details><details><summary>여러 줄도 한 번에 되나요?</summary><p>네. 줄바꿈은 그대로 두고 줄마다 바꿔요. 변수 이름 목록을 한 줄에 하나씩 넣으면 한꺼번에 camelCase·snake_case 로 바꿀 수 있어요.</p></details><details><summary>엑셀에서도 대소문자를 바꿀 수 있나요?</summary><p>엑셀은 =UPPER(A1), =LOWER(A1), =PROPER(A1) 함수로 바꿀 수 있어요. 제목 규칙이나 camelCase 처럼 함수로 어려운 꼴은 이 도구가 편해요.</p></details></section>
+  <footer>영어 알파벳만 바꾸고 글은 서버로 보내지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(t,btn){ const done=()=>{ if(btn){const o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent='복사했어요'; setTimeout(()=>btn.textContent=o,1200);} };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{fb();done();}); else {fb();done();}
+  function fb(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); } }
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function fmtB(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
+
+const SMALL=new Set('a an the and but or nor for so yet as at by in of off on per to up via vs from into with over'.split(' '));
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function title(t,small){ return t.split('\n').map(line=>{ const parts=line.split(/(\s+)/); const idx=parts.map((p,i)=>/\S/.test(p)?i:-1).filter(i=>i>=0); const first=idx[0], last=idx[idx.length-1];
+  return parts.map((p,i)=>{ if(!/\S/.test(p)) return p; const lw=p.toLowerCase(); const core=lw.replace(/^[^a-z]+|[^a-z]+$/g,'');
+    if(small&&i!==first&&i!==last&&SMALL.has(core)&&!/[:.!?]$/.test(parts[i-2]||'')) return lw;
+    return lw.replace(/[a-z]/,c=>c.toUpperCase()).replace(/-([a-z])/g,(_,c)=>'-'+c.toUpperCase()); }).join(''); }).join('\n'); }
+function sentence(t){ let s=t.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)([a-z])/g,(_,p,c)=>p+c.toUpperCase()); return s.replace(/\bi\b/g,'I').replace(/\bi'(m|ve|ll|d)\b/g,"I'$1"); }
+function words(line){ return line.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').split(/[^A-Za-z0-9가-힣]+/).filter(Boolean); }
+const perLine=(t,f)=>t.split('\n').map(l=>{ const w=words(l); return w.length?f(w):''; }).join('\n');
+const C=[
+ ['UPPER','대문자 (UPPER CASE)',t=>t.toUpperCase()],
+ ['lower','소문자 (lower case)',t=>t.toLowerCase()],
+ ['title','낱말 첫 글자 대문자 (Title Case)',t=>title(t,$('sw').checked)],
+ ['sentence','문장 첫 글자만 대문자 (Sentence case)',sentence],
+ ['swap','대소문자 뒤집기 (sWAP cASE)',t=>[...t].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('')],
+ ['camel','camelCase',t=>perLine(t,w=>w.map((x,i)=>i?cap(x.toLowerCase()):x.toLowerCase()).join(''))],
+ ['pascal','PascalCase',t=>perLine(t,w=>w.map(x=>cap(x.toLowerCase())).join(''))],
+ ['snake','snake_case',t=>perLine(t,w=>w.map(x=>x.toLowerCase()).join('_'))],
+ ['const','CONSTANT_CASE',t=>perLine(t,w=>w.map(x=>x.toUpperCase()).join('_'))],
+ ['kebab','kebab-case',t=>perLine(t,w=>w.map(x=>x.toLowerCase()).join('-'))],
+ ['dot','dot.case',t=>perLine(t,w=>w.map(x=>x.toLowerCase()).join('.'))]];
+function conv(t){ const o={}; for(const [k,,f] of C) o[k]=f(t); return o; }
+function run(){ const t=$('txt').value, o=conv(t); $('cv').innerHTML=C.map(([k,l])=>`<div><small>${l}</small><button type="button" data-k="${k}">복사</button><pre id="o_${k}">${esc(o[k])}</pre></div>`).join(''); }
+$('txt').oninput=run; $('sw').onchange=run;
+$('cv').onclick=e=>{ const b=e.target.closest('button[data-k]'); if(b) copyText($('o_'+b.dataset.k).textContent,b); };
+run();
+window.__case={conv,title,sentence,setSmall:v=>{$('sw').checked=v;}};
+</script>
+
+</body>
+</html>

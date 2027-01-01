@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>프리랜서 단가 계산기 — 원하는 월 수입으로 시간당·일당 단가와 견적 정하기</title>
+<meta name="description" content="프리랜서 단가 계산기로 원하는 월 수입, 경비, 일하는 날을 넣고 받아야 할 시간당·일당 단가를 정해 보세요. 영업·관리처럼 돈을 못 받는 시간과 비수기 여유분까지 넣어 프리랜서 단가와 작업 견적을 한 번에 계산해요.">
+<meta name="keywords" content="프리랜서 단가, 프리랜서 단가 계산기, 프리랜서 시급, 프리랜서 일당, 외주 단가, 외주 견적, 프리랜서 견적, 1인 사업자 단가, 시간당 단가 계산">
+<link rel="canonical" href="https://dailyfreetoolbox.com/freelance-rate">
+<meta property="og:type" content="website">
+<meta property="og:title" content="프리랜서 단가 계산기 — 원하는 월 수입으로 시간당·일당 단가와 견적 정하기">
+<meta property="og:description" content="프리랜서 단가 계산기로 원하는 월 수입, 경비, 일하는 날을 넣고 받아야 할 시간당·일당 단가를 정해 보세요. 영업·관리처럼 돈을 못 받는 시간과 비수기 여유분까지 넣어 프리랜서 단가와 작업 견적을 한 번에 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/freelance-rate">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-freelance-rate.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "프리랜서 단가 계산기", "url": "https://dailyfreetoolbox.com/freelance-rate", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "프리랜서 단가 계산기로 원하는 월 수입, 경비, 일하는 날을 넣고 받아야 할 시간당·일당 단가를 정해 보세요. 영업·관리처럼 돈을 못 받는 시간과 비수기 여유분까지 넣어 프리랜서 단가와 작업 견적을 한 번에 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#00897b; --accent-deep:#00695c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.split{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:10px;font-size:12px;color:#fff}
+.split span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "세금은 몇 %를 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약 방식과 소득 종류, 지급 시기에 따라 달라서 이 계산기는 직접 넣게 했어요. 원천징수 금액은 3.3% 프리랜서 세금 계산기에서 따로 확인하고, 정확한 세액은 국세청 홈택스나 세무 전문가에게 확인하세요."}}, {"@type": "Question", "name": "경비에는 무엇을 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "일 때문에 매달 드는 돈이에요. 장비·프로그램 구독료, 통신비, 작업실·공유 오피스 비용, 교통비, 스스로 내는 보험료 등을 더해 넣으면 돼요."}}, {"@type": "Question", "name": "여유분은 왜 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "프리랜서는 일이 없는 달, 아픈 날, 휴가가 생겨도 수입이 끊겨요. 여유분은 그 공백을 미리 단가에 나눠 담는 몫이에요. 일이 고르지 않다면 20% 이상도 생각해 보세요."}}, {"@type": "Question", "name": "하루 단가와 시간당 단가가 맞지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "하루 단가는 하루를 통째로 맡을 때 받는 값이라 한 달 목표 매출을 일하는 날로 나눴어요. 시간당 단가 × 하루 시간보다 작아 보이는 건, 하루 중 청구 못 하는 시간이 이미 빠져 있기 때문이에요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#00897b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#돈·일">돈·일</a><span>›</span>프리랜서 단가 계산기</nav>
+  <h1><img class="h1ic" src="/icons/freelance-rate.webp" width="32" height="32" alt="">프리랜서 단가 계산기 · 시급·일당 정하기</h1>
+  <p class="sub">손에 쥐고 싶은 월 수입에서 거꾸로 따져, 얼마를 받아야 하는지 알려 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <h2>얼마를 받아야 할까</h2>
+    <div class="row3">
+      <div class="field"><label for="inc">손에 쥘 월 수입(만 원)</label><input type="number" id="inc" value="300" min="0" inputmode="decimal"></div>
+      <div class="field"><label for="exp">한 달 경비(만 원)</label><input type="number" id="exp" value="50" min="0" inputmode="decimal"></div>
+      <div class="field"><label for="days">한 달 일하는 날</label><input type="number" id="days" value="20" min="1" max="31" inputmode="numeric"></div>
+      <div class="field"><label for="hrs">하루 일하는 시간</label><input type="number" id="hrs" value="8" min="1" max="24" step="0.5" inputmode="decimal"></div>
+      <div class="field"><label for="util">돈 받는 작업 비율(%)</label><input type="number" id="util" value="75" min="5" max="100" inputmode="numeric"></div>
+      <div class="field"><label for="buf">비수기·쉬는 달 여유분(%)</label><input type="number" id="buf" value="10" min="0" max="200" inputmode="numeric"></div>
+      <div class="field"><label for="tax">떼일 세금·보험 몫(%)</label><input type="number" id="tax" value="0" min="0" max="80" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="kv" id="res"></div>
+    <div class="split" id="split"></div>
+    <div class="lg" id="lg"></div>
+    <div class="msg" id="msg"></div>
+    <p class="note">‘돈 받는 작업 비율’은 하루 일하는 시간 가운데 실제로 청구할 수 있는 시간이에요. 견적 쓰기·연락·공부·세금 정리 같은 시간은 돈을 못 받으니 빼고 생각해요. 세금 몫은 계약마다 달라서 직접 넣어요. 원천징수 금액은 <a href="/freelancer-tax">3.3% 프리랜서 세금 계산기</a>에서 따로 볼 수 있어요.</p>
+  </div>
+  <div class="card">
+    <h2>작업 견적 내기</h2>
+    <div class="row3">
+      <div class="field"><label for="jh">예상 작업 시간(시간)</label><input type="number" id="jh" value="40" min="0" step="0.5" inputmode="decimal"></div>
+      <div class="field"><label for="jr">수정·연락 여유(%)</label><input type="number" id="jr" value="20" min="0" max="200" inputmode="numeric"></div>
+    </div>
+    <div class="kv" id="job"></div>
+  </div>
+  <div class="card">
+    <h2>거꾸로: 이 단가면 한 달에 얼마?</h2>
+    <div class="row3">
+      <div class="field"><label for="rr">시간당 단가(원)</label><input type="number" id="rr" value="30000" min="0" step="1000" inputmode="numeric"></div>
+    </div>
+    <div class="kv" id="rev"></div>
+    <p class="note">위 칸의 일하는 날·시간·작업 비율·경비·세금 몫을 그대로 써서 계산해요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">돈·일 도구 더 보기</div><div class="chips"><a href="/freelancer-tax"><img class="sic" src="/icons/freelancer-tax.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>3.3% 프리랜서 세금</span></a><a href="/wage-convert"><img class="sic" src="/icons/wage-convert.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>시급·월급·연봉 변환</span></a><a href="/estimate"><img class="sic" src="/icons/estimate.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>견적서 만들기</span></a><a href="/worktime"><img class="sic" src="/icons/worktime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>근무시간·야근 계산기</span></a><a href="/parttime"><img class="sic" src="/icons/parttime.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>알바 급여·주휴수당 계산기</span></a><a href="/raise"><img class="sic" src="/icons/raise.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연봉 인상률 계산기</span></a><a class="more" href="/#돈·일">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>프리랜서 단가, 거꾸로 계산해요</h2>
+<p>프리랜서 단가는 ‘남들이 얼마 받나’보다 ‘내가 한 달에 얼마가 필요한가’에서 출발하는 편이 안전해요. 이 계산기는 손에 쥘 월 수입에 경비를 더하고, 떼일 세금 몫만큼 키운 뒤, 비수기 여유분을 얹어 한 달 목표 매출을 만들어요. 그 매출을 실제로 청구할 수 있는 시간으로 나누면 시간당 단가가 나와요.</p>
+<p>예를 들어 월 300만 원을 손에 쥐고 싶고 경비가 50만 원, 여유분이 10%라면 목표 매출은 385만 원이에요. 하루 8시간 중 75%(6시간)만 청구할 수 있고 한 달 20일 일한다면 청구 시간은 120시간이라, 시간당 약 32,100원을 받아야 해요.</p>
+<h2>돈 못 받는 시간을 꼭 빼세요</h2>
+<p>회사원과 달리 프리랜서는 견적 쓰기, 연락, 수정 협의, 공부, 장부 정리 같은 일에 돈을 받지 못해요. 하루 8시간을 모두 청구 시간으로 잡으면 단가가 너무 낮게 나와요. 처음에는 60~80% 사이로 넣어 보고, 실제로 한 달을 기록해 고쳐 가면 좋아요. <a href="/time-tracker">업무 시간 기록기</a>로 일 이름별 시간을 재 보면 내 실제 비율을 알 수 있어요.</p>
+<h2>견적은 여유를 붙여서</h2>
+<p>아래 ‘작업 견적 내기’는 예상 작업 시간에 수정·연락 여유를 더해 금액을 내요. 처음 해 보는 일은 시간이 더 들기 쉬우니 여유를 넉넉히 잡는 편이 좋아요. 계산 결과는 내 기준선이고, 실제 단가는 경력·시장·거래처 사정에 따라 정해요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>세금은 몇 %를 넣어야 하나요?</summary><p>계약 방식과 소득 종류, 지급 시기에 따라 달라서 이 계산기는 직접 넣게 했어요. 원천징수 금액은 <a href="/freelancer-tax">3.3% 프리랜서 세금 계산기</a>에서 따로 확인하고, 정확한 세액은 국세청 홈택스나 세무 전문가에게 확인하세요.</p></details><details><summary>경비에는 무엇을 넣나요?</summary><p>일 때문에 매달 드는 돈이에요. 장비·프로그램 구독료, 통신비, 작업실·공유 오피스 비용, 교통비, 스스로 내는 보험료 등을 더해 넣으면 돼요.</p></details><details><summary>여유분은 왜 넣나요?</summary><p>프리랜서는 일이 없는 달, 아픈 날, 휴가가 생겨도 수입이 끊겨요. 여유분은 그 공백을 미리 단가에 나눠 담는 몫이에요. 일이 고르지 않다면 20% 이상도 생각해 보세요.</p></details><details><summary>하루 단가와 시간당 단가가 맞지 않아요.</summary><p>하루 단가는 하루를 통째로 맡을 때 받는 값이라 한 달 목표 매출을 일하는 날로 나눴어요. 시간당 단가 × 하루 시간보다 작아 보이는 건, 하루 중 청구 못 하는 시간이 이미 빠져 있기 때문이에요.</p></details></section>
+  <footer>계산 결과는 단가를 정할 때 쓰는 참고값이에요. 세금·보험 금액은 계약과 개인 상황에 따라 달라요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만 원';
+const up100=n=>Math.ceil(n/100-1e-9)*100;
+function num(id){ const v=parseFloat($(id).value); return isFinite(v)?v:0; }
+function calc(o){ // o: inc,exp(원), days, hrs, util%, buf%, tax%
+  const t=o.tax/100; if(t>=1) return null;
+  const need=(o.inc+o.exp)/(1-t);            // 세금 떼기 전 벌어야 할 돈
+  const gross=need*(1+o.buf/100);             // 여유분 더한 목표 매출
+  const bill=o.days*o.hrs*o.util/100;         // 한 달 청구 시간
+  if(bill<=0) return null;
+  const hourly=up100(gross/bill);
+  return {need,gross,bill,hourly,daily:up100(hourly*o.hrs*o.util/100),dayFull:up100(gross/o.days),taxAmt:gross*t,bufAmt:gross-need};
+}
+function reverse(rate,o){ const gross=rate*o.days*o.hrs*o.util/100; const net=gross*(1-o.tax/100)-o.exp; return {gross,net}; }
+function inputs(){ return {inc:num('inc')*10000,exp:num('exp')*10000,days:num('days'),hrs:num('hrs'),util:num('util'),buf:num('buf'),tax:num('tax')}; }
+function run(){
+  const o=inputs(), r=calc(o);
+  if(!r){ $('res').innerHTML=''; $('split').innerHTML=''; $('lg').innerHTML=''; $('msg').innerHTML='<span class="err">일하는 날·시간·작업 비율을 0보다 크게, 세금 몫은 100% 미만으로 넣어 주세요.</span>'; $('job').innerHTML=''; $('rev').innerHTML=''; return; }
+  $('msg').textContent='';
+  $('res').innerHTML=`<div class="main"><small>시간당 단가</small><b>${won(r.hourly)}</b></div>`+
+    `<div class="main"><small>하루 단가</small><b>${won(r.dayFull)}</b><small>하루 통째로 맡을 때</small></div>`+
+    `<div><small>한 달 목표 매출</small><b>${man(r.gross)}</b></div>`+
+    `<div><small>한 달 청구 시간</small><b>${+r.bill.toFixed(1)}시간</b></div>`;
+  const parts=[['손에 쥘 돈',o.inc,'#00897b'],['경비',o.exp,'#5c6bc0'],['세금·보험',r.taxAmt,'#ef6c00'],['여유분',r.bufAmt,'#8d6e63']].filter(p=>p[1]>0);
+  $('split').innerHTML=parts.map(p=>`<span style="flex:${p[1]};background:${p[2]}">${Math.round(p[1]/r.gross*100)}%</span>`).join('');
+  $('lg').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} ${man(p[1])}</span>`).join('');
+  const jh=num('jh')*(1+num('jr')/100);
+  $('job').innerHTML=`<div class="main"><small>견적 금액</small><b>${won(Math.ceil(r.hourly*jh/1000)*1000)}</b></div><div><small>청구 시간</small><b>${+jh.toFixed(1)}시간</b></div><div><small>작업 일수(어림)</small><b>${+(jh/(o.hrs*o.util/100)).toFixed(1)}일</b></div>`;
+  const v=reverse(num('rr'),o);
+  $('rev').innerHTML=`<div><small>한 달 매출</small><b>${man(v.gross)}</b></div><div class="main"><small>세금·경비 뺀 수입</small><b>${man(v.net)}</b></div><div><small>목표와 차이</small><b>${(v.net-o.inc>=0?'+':'')+man(v.net-o.inc)}</b></div>`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));
+run();
+window.__fr={calc,reverse};
+</script>
+
+</body>
+</html>

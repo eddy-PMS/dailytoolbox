@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>분수를 소수로, 소수를 분수로 — 순환소수·퍼센트 변환기</title>
+<meta name="description" content="분수 소수 변환기로 분수를 소수로, 소수를 분수로 바로 바꿔 보세요. 1/7 같은 분수를 순환소수와 순환마디로 보여 주고, 0.1(6) 같은 순환소수를 분수로 고치는 풀이와 퍼센트 변환, 유한소수 판정까지 해 줘요.">
+<meta name="keywords" content="분수를 소수로, 분수 소수 변환, 소수를 분수로, 순환소수, 순환소수 분수로, 순환마디, 유한소수 판별, 분수 퍼센트, 소수 분수 변환기">
+<link rel="canonical" href="https://dailyfreetoolbox.com/fraction-decimal">
+<meta property="og:type" content="website">
+<meta property="og:title" content="분수를 소수로, 소수를 분수로 — 순환소수·퍼센트 변환기">
+<meta property="og:description" content="분수 소수 변환기로 분수를 소수로, 소수를 분수로 바로 바꿔 보세요. 1/7 같은 분수를 순환소수와 순환마디로 보여 주고, 0.1(6) 같은 순환소수를 분수로 고치는 풀이와 퍼센트 변환, 유한소수 판정까지 해 줘요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/fraction-decimal">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-fraction-decimal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "분수 소수 변환기", "url": "https://dailyfreetoolbox.com/fraction-decimal", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "분수 소수 변환기로 분수를 소수로, 소수를 분수로 바로 바꿔 보세요. 1/7 같은 분수를 순환소수와 순환마디로 보여 주고, 0.1(6) 같은 순환소수를 분수로 고치는 풀이와 퍼센트 변환, 유한소수 판정까지 해 줘요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#2e7d32; --accent-deep:#1b5e20; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.big{font-size:28px;font-weight:700;text-align:center;margin:10px 0;word-break:break-all;line-height:1.4}
+.ov{text-decoration:overline;text-decoration-thickness:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "순환소수는 어떻게 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "되풀이되는 부분을 괄호로 묶어요. 0.333… 은 0.(3), 0.1666… 은 0.1(6), 2.0454545… 는 2.0(45) 예요."}}, {"@type": "Question", "name": "대분수도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1 2/3 처럼 자연수와 분수 사이를 한 칸 띄우면 대분수로 읽어요. 결과에는 가분수와 대분수가 함께 나와요."}}, {"@type": "Question", "name": "22/7 은 원주율인가요?", "acceptedAnswer": {"@type": "Answer", "text": "22/7 = 3.(142857) 로 원주율 π(3.14159…)와 가까운 값이라 어림값으로 쓰지만, π 는 순환하지 않는 무리수라 분수로 정확히 나타낼 수 없어요."}}, {"@type": "Question", "name": "순환마디가 아주 긴 분수도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 분모가 큰 분수는 순환마디가 수백 자리가 될 수 있어서 화면에는 앞부분만 보여 주고 자리 수를 알려 줘요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#2e7d32"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>분수 소수 변환기</nav>
+  <h1><img class="h1ic" src="/icons/fraction-decimal.webp" width="32" height="32" alt="">분수 소수 변환기 · 순환소수까지</h1>
+  <p class="sub">분수(3/8, 1 2/3), 소수(0.375), 순환소수(0.1(6)), 퍼센트(37.5%) 어느 꼴로 넣어도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="field"><label for="in">분수 · 소수 · 순환소수 · 퍼센트</label><input id="in" value="1/7" autocomplete="off" placeholder="예: 3/8, 1 2/3, 0.375, 0.1(6), 37.5%"></div>
+    <div class="qb" id="qb"><button>1/3</button><button>3/8</button><button>1/6</button><button>5/12</button><button>22/7</button><button>1 3/4</button><button>0.625</button><button>0.(3)</button><button>1.2(45)</button><button>12.5%</button></div>
+    <div class="big" id="out"></div>
+    <div class="kv" id="res"></div>
+    <div class="msg" id="msg"></div>
+    <div class="ex" id="how"></div>
+    <p class="note">순환소수는 되풀이되는 부분을 괄호로 묶어 넣어요. 0.1666… 은 0.1(6), 0.121212… 는 0.(12) 예요. 분수끼리 더하고 빼려면 <a href="/fraction">분수 계산기</a>를 쓰세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/times-table"><img class="sic" src="/icons/times-table.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>구구단 연습</span></a><a href="/math-worksheet"><img class="sic" src="/icons/math-worksheet.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연산 문제지</span></a><a href="/study-plan"><img class="sic" src="/icons/study-plan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공부 계획표</span></a><a href="/periodic-table"><img class="sic" src="/icons/periodic-table.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주기율표</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>분수를 소수로 바꾸는 법</h2>
+<p>분수는 분자를 분모로 나눈 값이에요. 3/8 = 3 ÷ 8 = 0.375 처럼 나누어떨어지면 유한소수, 1/3 = 0.333… 처럼 끝없이 같은 숫자가 되풀이되면 순환소수예요. 나눗셈을 하다가 전에 나온 나머지가 다시 나오면 그 뒤로는 같은 숫자가 반복되는데, 이 반복되는 부분을 순환마디라고 해요. 1/7 = 0.142857142857… 의 순환마디는 142857(6자리)이에요.</p>
+<h2>유한소수인지 한눈에 보는 법</h2>
+<p>기약분수로 만든 뒤 분모를 소인수분해해서 2와 5만 있으면 유한소수, 다른 소인수(3, 7, 11 …)가 하나라도 있으면 순환소수예요. 3/8 은 분모 8 = 2³ 이라 유한소수, 5/12 는 12 = 2² × 3 이라 순환소수예요. 중학교 2학년 수학에서 자주 나오는 내용이라 변환할 때마다 판정 이유도 함께 보여 줘요.</p>
+<h2>순환소수를 분수로 바꾸는 공식</h2>
+<p>분자에는 ‘전체 숫자 − 순환하지 않는 부분’, 분모에는 순환마디 자리 수만큼 9를 쓰고 그 뒤에 소수점 아래 순환하지 않는 자리 수만큼 0을 붙여요. 예를 들어 1.2(45) = 1.24545… 는 (1245 − 12) / 990 = 1233/990 = 137/110 이에요. 0.(9) 를 넣어 보면 9/9 = 1 이 되는데, 0.999… 와 1 은 같은 수라서 그래요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>순환소수는 어떻게 입력하나요?</summary><p>되풀이되는 부분을 괄호로 묶어요. 0.333… 은 0.(3), 0.1666… 은 0.1(6), 2.0454545… 는 2.0(45) 예요.</p></details><details><summary>대분수도 되나요?</summary><p>네. 1 2/3 처럼 자연수와 분수 사이를 한 칸 띄우면 대분수로 읽어요. 결과에는 가분수와 대분수가 함께 나와요.</p></details><details><summary>22/7 은 원주율인가요?</summary><p>22/7 = 3.(142857) 로 원주율 π(3.14159…)와 가까운 값이라 어림값으로 쓰지만, π 는 순환하지 않는 무리수라 분수로 정확히 나타낼 수 없어요.</p></details><details><summary>순환마디가 아주 긴 분수도 되나요?</summary><p>네. 분모가 큰 분수는 순환마디가 수백 자리가 될 수 있어서 화면에는 앞부분만 보여 주고 자리 수를 알려 줘요.</p></details></section>
+  <footer>큰 수도 정확히 계산하도록 정수 연산(BigInt)으로 바꿔요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function g(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;}
+function red(n,d){ if(d<0n){n=-n;d=-d;} const k=g(n,d)||1n; return [n/k,d/k]; }
+function parse(s){ s=String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,' ').replace(/,/g,'');
+  if(!s) return null; let m;
+  if((m=s.match(/^([+-]?)(\d+) (\d+)\/(\d+)$/))){ const d=BigInt(m[4]); if(d===0n) return {err:'분모가 0이에요.'}; let n=BigInt(m[2])*d+BigInt(m[3]); if(m[1]==='-') n=-n; return {f:red(n,d),kind:'mixed'}; }
+  if((m=s.match(/^([+-]?\d+)\/([+-]?\d+)$/))){ const d=BigInt(m[2]); if(d===0n) return {err:'분모가 0이에요.'}; return {f:red(BigInt(m[1]),d),kind:'frac'}; }
+  if((m=s.match(/^([+-]?)(\d*)\.?(\d*)%$/))&&(m[2]||m[3])){ const den=10n**BigInt(m[3].length)*100n; let n=BigInt((m[2]||'0')+m[3]); if(m[1]==='-') n=-n; return {f:red(n,den),kind:'pct'}; }
+  if((m=s.match(/^([+-]?)(\d*)\.(\d*)\((\d+)\)$/))){ // 순환소수 a.b(c)
+    const a=m[2]||'0', b=m[3], c=m[4]; const all=BigInt(a+b+c), pre=BigInt(a+b);
+    const den=BigInt('9'.repeat(c.length)+'0'.repeat(b.length)); let n=all-pre; if(m[1]==='-') n=-n;
+    return {f:red(n,den),kind:'rep',parts:{a,b,c,all:a+b+c,pre:a+b,den:den.toString()}}; }
+  if((m=s.match(/^([+-]?)(\d*)\.?(\d*)$/))&&(m[2]||m[3])){ const den=10n**BigInt(m[3].length); let n=BigInt((m[2]||'0')+m[3]); if(m[1]==='-') n=-n; return {f:red(n,den),kind:'dec',parts:{digits:m[3].length}}; }
+  return {err:'알아볼 수 없는 꼴이에요. 3/8, 0.375, 0.1(6), 37.5% 처럼 넣어 주세요.'}; }
+function decimal(n,d,maxLen=3000){ // 순환 찾기
+  const neg=n<0n; if(neg) n=-n; const ip=n/d; let r=n%d; const seen=new Map(); let ds='';
+  while(r!==0n&&!seen.has(r)&&ds.length<maxLen){ seen.set(r,ds.length); r*=10n; ds+=(r/d).toString(); r%=d; }
+  let pre=ds, rep=''; let cut=false;
+  if(r!==0n){ if(seen.has(r)){ const i=seen.get(r); pre=ds.slice(0,i); rep=ds.slice(i); } else cut=true; }
+  return {neg,ip:ip.toString(),pre,rep,cut}; }
+function factors25(d){ let x=d; const o=[]; for(const p of [2n,5n]) while(x%p===0n){x/=p;} return x; }
+function decStr(D,html){ let s=(D.neg?'−':'')+D.ip; if(D.pre||D.rep) s+='.'+D.pre; if(D.rep){ const r=D.rep.length>60?D.rep.slice(0,60)+'…':D.rep; s+=html?`<span class="ov">${r}</span>`:'('+D.rep+')'; } if(D.cut) s+='…'; return s; }
+function fracHtml(n,d){ const sg=n<0n?'−':''; if(n<0n) n=-n; if(d===1n) return sg+n; return `${sg}<span class="fr"><span>${n}</span><span>${d}</span></span>`; }
+function mixed(n,d){ if(d===1n) return null; const a=(n<0n?-n:n); if(a<d) return null; const w=a/d, r=a%d; return (n<0n?'−':'')+w+(r?` ${r}/${d}`:''); }
+function run(){ const p=parse($('in').value);
+  if(!p){ $('out').innerHTML=''; $('res').innerHTML=''; $('how').innerHTML=''; $('msg').textContent=''; return; }
+  if(p.err){ $('out').textContent='—'; $('res').innerHTML=''; $('how').innerHTML=''; $('msg').innerHTML='<span class="err">'+p.err+'</span>'; return; }
+  const [n,d]=p.f; const D=decimal(n,d); const fin=factors25(d)===1n; $('msg').textContent='';
+  const pct=decimal(n*100n,d); const ns=n.toString().replace('-','−');
+  $('out').innerHTML=p.kind==='frac'||p.kind==='mixed'?decStr(D,true):fracHtml(n,d);
+  $('res').innerHTML=`<div class="main"><small>분수(기약분수)</small><b>${d===1n?ns:ns+'/'+d}</b></div>`+(mixed(n,d)?`<div><small>대분수</small><b>${mixed(n,d)}</b></div>`:'')+
+    `<div class="main"><small>소수</small><b>${decStr(D,true)}</b></div><div><small>퍼센트</small><b>${decStr(pct,true)}%</b></div>`+
+    `<div><small>종류</small><b style="font-size:17px">${d===1n?'정수':fin?'유한소수':'순환소수'}</b></div>`+(D.rep?`<div><small>순환마디</small><b style="font-size:17px">${D.rep.length>12?D.rep.length+'자리':D.rep} <small>(${D.rep.length}자리)</small></b></div>`:'');
+  let h='';
+  if(p.kind==='rep'){ const q=p.parts; h=`<b>순환소수 → 분수</b><br>분자 = 전체 숫자 ${q.all} − 순환하지 않는 부분 ${q.pre} = ${BigInt(q.all)-BigInt(q.pre)}<br>분모 = 순환마디 자리 수만큼 9(${q.c.length}개) + 소수점 아래 순환 안 하는 자리 수만큼 0(${q.b.length}개) = ${q.den}<br>→ ${BigInt(q.all)-BigInt(q.pre)}/${q.den} = <b>${ns}/${d}</b> (약분)`; }
+  else if(p.kind==='dec'){ const k=p.parts.digits; h=`<b>소수 → 분수</b><br>소수점 아래 ${k}자리라서 분모를 1${'0'.repeat(k)}로 놓고 약분해요 → <b>${d===1n?ns:ns+'/'+d}</b>`; }
+  else if(p.kind==='pct'){ h=`<b>퍼센트 → 분수</b><br>100으로 나눠요 → <b>${d===1n?ns:ns+'/'+d}</b> = ${decStr(D,true)}`; }
+  else { h=`<b>분수 → 소수</b><br>${ns} ÷ ${d} = ${decStr(D,true)}`+(D.rep?` (같은 나머지가 다시 나와서 ${D.rep.length}자리씩 되풀이돼요)`:'');
+    if(d!==1n) h+=`<br><b>유한소수 판정</b>: 기약분수의 분모 ${d}를 소인수분해했을 때 ${fin?'2와 5만 있어서 <b>유한소수</b>예요.':'2와 5 말고 다른 소인수가 있어서 <b>순환소수</b>예요.'}`; }
+  if(D.cut) h+='<br>순환마디가 아주 길어서 앞부분만 보여 줘요.';
+  $('how').innerHTML=h; }
+$('in').oninput=run;
+$('qb').onclick=e=>{ const b=e.target.closest('button'); if(b){ $('in').value=b.textContent; run(); } };
+run();
+window.__fd={parse:s=>{const p=parse(s);return p&&p.f?p.f.map(String):p;},decimal:(n,d)=>{const D=decimal(BigInt(n),BigInt(d));return decStr(D,false);}};
+</script>
+
+</body>
+</html>

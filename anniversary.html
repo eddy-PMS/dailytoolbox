@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>기념일 계산기 — 사귄 날로 100일·200일·1주년 날짜, 커플 100일 계산기</title>
+<meta name="description" content="기념일 계산기에 사귄 날이나 결혼일을 넣으면 100일·200일·300일·1000일과 1주년·2주년 날짜가 목록으로 바로 나와요. 오늘이 며칠째인지, 다음 기념일까지 며칠 남았는지 보고 이미지로 저장할 수 있는 커플 100일 계산기예요.">
+<meta name="keywords" content="기념일 계산기, 100일 계산기, 커플 기념일, 사귄 날 계산, 200일 계산, 1000일 계산, 1주년, 결혼기념일 계산기, 만난 지 며칠">
+<link rel="canonical" href="https://dailyfreetoolbox.com/anniversary">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기념일 계산기 — 사귄 날로 100일·200일·1주년 날짜, 커플 100일 계산기">
+<meta property="og:description" content="기념일 계산기에 사귄 날이나 결혼일을 넣으면 100일·200일·300일·1000일과 1주년·2주년 날짜가 목록으로 바로 나와요. 오늘이 며칠째인지, 다음 기념일까지 며칠 남았는지 보고 이미지로 저장할 수 있는 커플 100일 계산기예요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/anniversary">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-anniversary.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "기념일 계산기", "url": "https://dailyfreetoolbox.com/anniversary", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "기념일 계산기에 사귄 날이나 결혼일을 넣으면 100일·200일·300일·1000일과 1주년·2주년 날짜가 목록으로 바로 나와요. 오늘이 며칠째인지, 다음 기념일까지 며칠 남았는지 보고 이미지로 저장할 수 있는 커플 100일 계산기예요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d6336c; --accent-deep:#a61e4d; }
+.hide{display:none!important}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);margin:10px 0}
+.ck input{width:18px;height:18px}
+.cg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink-soft);min-height:40px}
+.cg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:12px;word-break:keep-all}
+.center{justify-content:center}
+.copied{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;z-index:99;pointer-events:none}
+
+.now{background:linear-gradient(135deg,#fff0f6,#ffe3ec);border-radius:12px;padding:16px;text-align:center;margin:12px 0}
+.now b{display:block;font-size:26px;color:var(--accent-deep);word-break:keep-all}
+.now span{font-size:14px;color:var(--ink-soft)}
+.nextbox{font-size:15px;text-align:center;margin:4px 0 12px;word-break:keep-all}
+.nextbox b{color:var(--accent)} .nextbox em{font-style:normal;color:#fff;background:var(--accent);border-radius:6px;padding:1px 6px}
+.alist{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ar{display:grid;grid-template-columns:1fr auto 74px;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:14px}
+.ar:first-child{border-top:none}
+.ar .l{font-weight:700;word-break:keep-all}
+.ar .d{color:var(--ink-soft);font-variant-numeric:tabular-nums;font-size:13px}
+.ar .r{text-align:right;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.ar.big .l{color:var(--accent-deep)}
+.ar.past{opacity:.5} .ar.past .r{color:var(--ink-soft);font-weight:400;font-size:12px}
+.ar.nx{background:#fff0f6}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사귄 날을 1일로 세는 게 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "우리나라 연인들은 대부분 사귄 첫날을 1일로 세요. 그렇게 세면 100일은 시작한 날에서 99일 뒤예요. 상대와 세는 방식이 다르다면 체크를 끄고 켜 보며 맞춰 보세요."}}, {"@type": "Question", "name": "결혼기념일 이름은 정해져 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "은혼식(25주년)·금혼식(50주년)처럼 널리 쓰이는 이름은 있지만, 나머지 해의 이름은 나라와 자료마다 조금씩 달라요. 여기서는 많이 쓰이는 이름만 적었어요."}}, {"@type": "Question", "name": "입력한 날짜가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "사귄 날과 이름은 이 기기 브라우저에만 저장돼서 다음에 열어도 그대로 나와요. 서버로 보내지 않아요."}}, {"@type": "Question", "name": "이미지는 어떻게 저장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "「이미지로 저장」을 누르면 anniversary.png 파일이 내려받아져요. 휴대폰에서는 다운로드 폴더나 파일 앱에서 찾을 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d6336c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>기념일 계산기</nav>
+  <h1><img class="h1ic" src="/icons/anniversary.webp" width="32" height="32" alt="">기념일 계산기 · 사귄 날·결혼일로 100일·1주년</h1>
+  <p class="sub">사귄 날(또는 결혼일)만 넣으면 100일 단위 기념일과 1주년·2주년 날짜가 한눈에 나와요. 사귄 첫날을 1일로 세는 방식이 기본이에요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="kind"><button type="button" class="tab active" data-k="couple">💕 사귄 날</button><button type="button" class="tab" data-k="wed">💍 결혼일</button></div>
+    <div class="grid2">
+      <div class="field"><label for="start" id="startLb">사귄 날</label><input type="date" id="start"></div>
+      <div class="field"><label for="nm">두 사람 이름 (선택)</label><input type="text" id="nm" maxlength="20" placeholder="예: 민수 ♥ 지은"></div>
+    </div>
+    <label class="ck"><input type="checkbox" id="first1" checked> 시작한 날을 1일로 세기 (보통 이렇게 세요)</label>
+    <div class="now" id="now"></div>
+    <div class="nextbox" id="next"></div>
+    <div class="alist" id="list"></div>
+    <div class="btn-row center"><button type="button" class="btn" id="save">🖼 이미지로 저장</button><button type="button" class="btn-ghost" id="more">지난 기념일·전체 보기</button></div>
+  </div>
+  <div class="card">
+    <h2>몇 번째 날 찾기</h2>
+    <div class="grid2">
+      <div class="field"><label for="nth">N일째 되는 날은?</label><div class="unit"><input type="number" id="nth" value="777" min="1" max="36500"><span>일째</span></div></div>
+      <div class="field"><label for="pick">이 날은 며칠째?</label><input type="date" id="pick"></div>
+    </div>
+    <p class="status" id="calc"></p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/chinese-zodiac"><img class="sic" src="/icons/chinese-zodiac.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>띠 계산기</span></a><a href="/name-match"><img class="sic" src="/icons/name-match.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>이름 궁합</span></a><a href="/question-pick"><img class="sic" src="/icons/question-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>질문 카드 뽑기</span></a><a href="/balance-game"><img class="sic" src="/icons/balance-game.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>밸런스 게임 생성기</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>기념일 계산기로 100일·1주년 날짜 보기</h2>
+<p>사귄 날을 넣으면 22일, 100일, 200일 … 3000일과 1주년부터 30주년까지의 날짜가 차례로 나와요. 지난 기념일은 흐리게, 다가오는 기념일은 남은 날수(D-n)와 함께 보여 주고, 가장 가까운 기념일은 따로 표시해요. 결혼일을 고르면 1주년 지혼식, 25주년 은혼식, 50주년 금혼식처럼 전해 오는 결혼기념일 이름도 함께 적어 줘요(이름은 나라·자료마다 조금씩 달라요).</p>
+<h2>100일은 어떻게 세나요?</h2>
+<p>우리나라에서는 보통 <b>사귄 첫날을 1일</b>로 세요. 그래서 1월 1일에 사귀었다면 100일은 4월 10일이에요. 첫날을 0일로 세면 하루 늦은 4월 11일이 되지요. 「시작한 날을 1일로 세기」를 끄면 두 번째 방식으로 바뀌어요. 1주년·2주년처럼 해가 바뀌는 기념일은 세는 방식과 상관없이 같은 날짜예요. 2월 29일에 시작했다면 윤년이 아닌 해에는 2월 28일로 보여 줘요.</p>
+<h2>일반 날짜 계산과 다른 점</h2>
+<p>시험·마감일처럼 아무 날짜까지 남은 날을 세거나 날짜를 더하고 빼려면 <a href="/dday">디데이 계산기</a>가 편해요. 이 페이지는 두 사람의 시작한 날 하나로 기념일 목록을 한 번에 만드는 데 맞춰져 있어요. 「몇 번째 날 찾기」로 777일째가 언제인지, 특정 날이 며칠째인지도 알 수 있고, 「이미지로 저장」을 누르면 다가오는 기념일 8개를 예쁜 그림 한 장으로 받아 메신저로 보낼 수 있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>사귄 날을 1일로 세는 게 맞나요?</summary><p>우리나라 연인들은 대부분 사귄 첫날을 1일로 세요. 그렇게 세면 100일은 시작한 날에서 99일 뒤예요. 상대와 세는 방식이 다르다면 체크를 끄고 켜 보며 맞춰 보세요.</p></details><details><summary>결혼기념일 이름은 정해져 있나요?</summary><p>은혼식(25주년)·금혼식(50주년)처럼 널리 쓰이는 이름은 있지만, 나머지 해의 이름은 나라와 자료마다 조금씩 달라요. 여기서는 많이 쓰이는 이름만 적었어요.</p></details><details><summary>입력한 날짜가 저장되나요?</summary><p>사귄 날과 이름은 이 기기 브라우저에만 저장돼서 다음에 열어도 그대로 나와요. 서버로 보내지 않아요.</p></details><details><summary>이미지는 어떻게 저장하나요?</summary><p>「이미지로 저장」을 누르면 anniversary.png 파일이 내려받아져요. 휴대폰에서는 다운로드 폴더나 파일 앱에서 찾을 수 있어요.</p></details></section>
+  <footer>날짜 계산은 이 기기 시계를 기준으로 해요. 입력값은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; };
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){ const d=document.createElement('div'); d.className='copied'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1400); }
+function copyText(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('「'+t+'」 복사했어요')).catch(()=>prompt('아래 글을 복사하세요',t)); }
+
+const W='일월화수목금토';
+const P=s=>{ const a=s.split('-').map(Number); return new Date(a[0],a[1]-1,a[2]); };
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fd=d=>d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'. ('+W[d.getDay()]+')';
+const U=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+const diff=(a,b)=>Math.round((U(b)-U(a))/864e5);
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function addY(d,n){ const y=d.getFullYear()+n, m=d.getMonth(), last=new Date(y,m+1,0).getDate(); return new Date(y,m,Math.min(d.getDate(),last)); }
+const WED={1:'지혼식(종이)',5:'목혼식(나무)',10:'석혼식(주석)',25:'은혼식',30:'진주혼식',50:'금혼식',60:'회혼식'};
+function today(){ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+function list(start,kind,first1,now){ now=now||today(); const off=first1?1:0, out=[];
+  if(kind==='couple') out.push({label:'22일 (투투)',date:addD(start,22-off)});
+  const maxD=kind==='couple'?10000:20000;
+  for(let n=100;n<=maxD;n+=100){ if(n<=3000||n%1000===0) out.push({label:n.toLocaleString()+'일',date:addD(start,n-off),big:n%1000===0||n===100||n===500}); }
+  const maxY=kind==='couple'?30:60;
+  for(let y=1;y<=maxY;y++){ if(y<=10||y%5===0) out.push({label:y+'주년'+(kind==='wed'&&WED[y]?' · '+WED[y]:''),date:addY(start,y),big:true,yr:true}); }
+  out.forEach(o=>o.left=diff(now,o.date)); out.sort((a,b)=>(a.date-b.date)||((a.yr?1:0)-(b.yr?1:0))); return out; }
+const dayNo=(start,d,first1)=>diff(start,d)+(first1?1:0);
+const nthDate=(start,n,first1)=>addD(start,n-(first1?1:0));
+let S={kind:'couple',start:'',nm:'',first1:true}, all=false;
+try{ Object.assign(S,JSON.parse(localStorage.getItem('ann-v1')||'{}')); }catch(e){}
+if(!S.start) S.start=ymd(addD(today(),-80));
+function save(){ localStorage.setItem('ann-v1',JSON.stringify(S)); }
+function render(){
+  const st=P(S.start), now=today(), n=dayNo(st,now,S.first1), who=S.nm?esc(S.nm)+' · ':'';
+  document.querySelectorAll('#kind .tab').forEach(b=>b.classList.toggle('active',b.dataset.k===S.kind));
+  $('startLb').textContent=S.kind==='couple'?'사귄 날':'결혼한 날'; $('start').value=S.start; $('first1').checked=S.first1;
+  if(document.activeElement!==$('nm')) $('nm').value=S.nm;
+  if(diff(now,st)>0) $('now').innerHTML=`<b>${who}시작까지 D-${diff(now,st)}</b><span>${fd(st)}에 시작해요</span>`;
+  else $('now').innerHTML=`<b>${who}오늘은 ${n.toLocaleString()}일째</b><span>${fd(st)}부터 · ${S.first1?'첫날을 1일로':'첫날을 0일로'} 셌어요</span>`;
+  const L=list(st,S.kind,S.first1,now), up=L.filter(o=>o.left>=0), nx=up[0];
+  $('next').innerHTML=nx?`다음 기념일 <b>${nx.label}</b> · ${fd(nx.date)} · ${nx.left===0?'<em>바로 오늘!</em>':'<b>D-'+nx.left.toLocaleString()+'</b>'}`:'';
+  const show=all?L:L.filter(o=>o.left<0).slice(-2).concat(up.slice(0,14));
+  $('list').innerHTML=show.map(o=>`<div class="ar${o.left<0?' past':''}${o===nx?' nx':''}${o.big?' big':''}"><span class="l">${o.label}</span><span class="d">${fd(o.date)}</span><span class="r">${o.left<0?(-o.left).toLocaleString()+'일 지남':o.left===0?'오늘':'D-'+o.left.toLocaleString()}</span></div>`).join('');
+  $('more').textContent=all?'다가오는 것만 보기':'지난 기념일·전체 보기';
+  calc(); }
+function calc(){ const st=P(S.start), out=[]; const n=Math.max(1,Math.min(36500,parseInt($('nth').value)||1));
+  out.push(`${n.toLocaleString()}일째 → <b>${fd(nthDate(st,n,S.first1))}</b>`);
+  if($('pick').value){ const k=dayNo(st,P($('pick').value),S.first1); out.push(`${fd(P($('pick').value))} → <b>${k>=(S.first1?1:0)?k.toLocaleString()+'일째':'시작 '+(-(k-(S.first1?1:0))).toLocaleString()+'일 전'}</b>`); }
+  $('calc').innerHTML=out.join('<br>'); }
+document.querySelectorAll('#kind .tab').forEach(b=>b.onclick=()=>{ S.kind=b.dataset.k; save(); render(); });
+$('start').onchange=()=>{ if($('start').value){ S.start=$('start').value; save(); render(); } };
+$('nm').oninput=()=>{ S.nm=$('nm').value; save(); render(); };
+$('first1').onchange=()=>{ S.first1=$('first1').checked; save(); render(); };
+$('more').onclick=()=>{ all=!all; render(); };
+$('nth').oninput=calc; $('pick').onchange=calc;
+function drawImage(){ const st=P(S.start), now=today(), L=list(st,S.kind,S.first1,now).filter(o=>o.left>=0).slice(0,8);
+  const c=document.createElement('canvas'), Wd=720, H=300+L.length*60; c.width=Wd; c.height=H; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#fff0f6'); gr.addColorStop(1,'#ffd6e4'); g.fillStyle=gr; g.fillRect(0,0,Wd,H);
+  const F='"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif'; g.textAlign='center'; g.fillStyle='#a61e4d';
+  g.font='bold 40px '+F; g.fillText(S.nm||(S.kind==='couple'?'우리의 기념일':'우리 결혼 기념일'),Wd/2,80);
+  g.font='24px '+F; g.fillStyle='#5b6472'; g.fillText(fd(st)+'부터',Wd/2,124);
+  const n=dayNo(st,now,S.first1); g.font='bold 52px '+F; g.fillStyle='#d6336c'; g.fillText(diff(now,st)>0?'D-'+diff(now,st):'오늘 '+n.toLocaleString()+'일째',Wd/2,200);
+  g.textAlign='left'; L.forEach((o,i)=>{ const y=280+i*60; g.fillStyle='rgba(255,255,255,.75)'; g.fillRect(40,y-38,Wd-80,50);
+    g.fillStyle='#a61e4d'; g.font='bold 24px '+F; g.fillText(o.label,60,y-4); g.fillStyle='#151a23'; g.font='22px '+F; g.textAlign='right';
+    g.fillText(fd(o.date)+'   '+(o.left===0?'오늘':'D-'+o.left.toLocaleString()),Wd-60,y-4); g.textAlign='left'; });
+  g.textAlign='center'; g.font='16px '+F; g.fillStyle='#868e96'; g.fillText('dailyfreetoolbox.com/anniversary',Wd/2,H-18);
+  return c; }
+$('save').onclick=()=>{ drawImage().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='anniversary.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); },'image/png'); };
+render();
+window.__ann={list,dayNo,nthDate,P,ymd,set:o=>{ Object.assign(S,o); render(); },state:()=>S};
+</script>
+
+</body>
+</html>

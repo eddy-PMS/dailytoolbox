@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>허리 엉덩이 비율 계산기 — WHR 계산과 복부비만 기준 비교</title>
+<meta name="description" content="허리 엉덩이 비율 계산기에 허리둘레와 엉덩이둘레를 넣으면 WHR을 계산해 세계보건기구 기준과 비교해 줘요. 대한비만학회 허리둘레 기준도 함께 확인하고, 줄자로 재는 자리도 그림으로 알려 드려요.">
+<meta name="keywords" content="허리엉덩이비율, 허리 엉덩이 비율, WHR 계산, 허리 엉덩이 둘레비, 복부비만 기준, 허리둘레 기준, 복부비만 계산, 허리둘레 엉덩이둘레">
+<link rel="canonical" href="https://dailyfreetoolbox.com/waist-hip">
+<meta property="og:type" content="website">
+<meta property="og:title" content="허리 엉덩이 비율 계산기 — WHR 계산과 복부비만 기준 비교">
+<meta property="og:description" content="허리 엉덩이 비율 계산기에 허리둘레와 엉덩이둘레를 넣으면 WHR을 계산해 세계보건기구 기준과 비교해 줘요. 대한비만학회 허리둘레 기준도 함께 확인하고, 줄자로 재는 자리도 그림으로 알려 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/waist-hip">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-waist-hip.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "허리·엉덩이 비율 계산기", "url": "https://dailyfreetoolbox.com/waist-hip", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "허리 엉덩이 비율 계산기에 허리둘레와 엉덩이둘레를 넣으면 WHR을 계산해 세계보건기구 기준과 비교해 줘요. 대한비만학회 허리둘레 기준도 함께 확인하고, 줄자로 재는 자리도 그림으로 알려 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#7b52c9; --accent-deep:#5a379f; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.on td{background:#f1f6ff;font-weight:700}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{font-size:34px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}
+.res small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+
+.wbar{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#4caf7a 0%,#4caf7a 50%,#f0b429 50%,#f0b429 70%,#e5533d 70%);margin:18px 0 6px}
+.wbar i{position:absolute;top:-6px;width:4px;height:30px;background:#222;border-radius:2px;transform:translateX(-2px);transition:left .3s}
+.wlab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft)}
+.msr{display:block;margin:6px auto 0;max-width:260px;width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "허리 엉덩이 비율 정상 범위는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "세계보건기구 기준으로 남자는 0.90, 여자는 0.85보다 낮으면 복부비만 기준 아래예요. 다만 진단 기준이 아니라 참고 지표예요."}}, {"@type": "Question", "name": "허리는 배꼽 높이에서 재나요?", "acceptedAnswer": {"@type": "Answer", "text": "복부비만 판정용 허리둘레는 갈비뼈 가장 아래와 골반 가장 높은 곳의 중간에서 재요. 숨을 편하게 내쉰 상태에서 재세요."}}, {"@type": "Question", "name": "인치로 쟀으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1인치는 2.54cm예요. 비율은 두 값을 같은 단위로 나누기만 하면 되니 인치 그대로 넣어도 비율은 같아요. 다만 허리둘레 기준 비교는 cm로 넣어야 맞아요."}}, {"@type": "Question", "name": "비율을 낮추려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "꾸준한 유산소 운동과 근력 운동, 식사 조절로 뱃살을 줄이는 것이 도움이 될 수 있어요. 건강 문제가 있다면 의사와 상의하세요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#7b52c9"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>허리·엉덩이 비율 계산기</nav>
+  <h1><img class="h1ic" src="/icons/waist-hip.webp" width="32" height="32" alt="">허리 엉덩이 비율 계산기 · WHR 복부비만 확인</h1>
+  <p class="sub">줄자로 잰 허리둘레와 엉덩이둘레만 있으면 돼요. 숫자를 넣는 바로 비율이 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">이 결과는 <b>참고용</b>이며 진단이 아니에요. 걱정되면 보건소나 병원에서 허리둘레와 혈압·혈당 검사를 받아 보세요.</div>
+  <div class="card"><h2>허리·엉덩이 둘레 넣기</h2>
+    <div class="chipset" id="whsx"><button data-v="m" class="on">남자</button><button data-v="f">여자</button></div>
+    <div class="grid2">
+      <div class="field"><label for="whw">허리둘레</label><div class="unit"><input type="number" id="whw" value="84" min="30" max="250" step="0.1"><span>cm</span></div></div>
+      <div class="field"><label for="whh">엉덩이둘레</label><div class="unit"><input type="number" id="whh" value="96" min="30" max="250" step="0.1"><span>cm</span></div></div>
+    </div>
+    <div class="res" id="whres">-</div>
+    <div class="wbar"><i id="whpin"></i></div><div class="wlab"><span>0.70</span><span id="whcut">기준 0.90</span><span>1.10</span></div>
+    <div class="big2" id="whmsg"></div>
+    <div class="kv"><div><b id="whwc">-</b><small>허리둘레 (기준 <span id="whwcut">90</span>cm)</small></div><div><b id="whgap">-</b><small>WHR 기준까지</small></div></div>
+  </div>
+  <div class="card"><h2>재는 자리</h2>
+    <svg class="msr" viewBox="0 0 200 240" role="img" aria-label="허리는 갈비뼈 아래와 골반 위 중간, 엉덩이는 가장 튀어나온 곳을 잰다">
+      <path d="M70 20 Q100 6 130 20 L140 70 Q132 100 136 120 Q150 150 146 180 L132 236 L108 236 L100 190 L92 236 L68 236 L54 180 Q50 150 64 120 Q68 100 60 70 Z" fill="#efe9f9" stroke="#7b52c9" stroke-width="2"/>
+      <line x1="40" y1="104" x2="160" y2="104" stroke="#e0663a" stroke-width="3" stroke-dasharray="6 4"/>
+      <line x1="34" y1="160" x2="166" y2="160" stroke="#1f7bd6" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="100" y="98" text-anchor="middle" font-size="13" fill="#b54a22" font-weight="700">허리</text>
+      <text x="100" y="154" text-anchor="middle" font-size="13" fill="#1557a0" font-weight="700">엉덩이</text>
+    </svg>
+    <p class="note">허리: 숨을 편하게 내쉰 상태에서 갈비뼈 가장 아래와 골반 가장 높은 곳의 중간을 바닥과 평행하게 재요. 엉덩이: 옆에서 봤을 때 가장 튀어나온 곳을 재요. 옷은 얇게 입고, 줄자가 살을 조이지 않게 하세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/body-fat"><img class="sic" src="/icons/body-fat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체지방률 계산기</span></a><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>허리 엉덩이 비율(WHR) 계산과 기준</h2>
+<p>허리 엉덩이 비율은 <b>허리둘레 ÷ 엉덩이둘레</b>로 구해요. 허리 84cm, 엉덩이 96cm라면 0.875예요. 세계보건기구(WHO)는 2008년 전문가 회의 보고서에서 허리 엉덩이 비율이 <b>남자 0.90 이상, 여자 0.85 이상</b>이면 대사 질환 위험이 크게 높아지는 복부비만으로 보았어요. 이 비율은 배에 지방이 몰린 ‘사과형’ 체형인지 보는 데 도움이 돼요. (확인일 2026-12-25 · 출처: WHO 「Waist circumference and waist-hip ratio: report of a WHO expert consultation」, 2008년 회의·2011년 발간)</p>
+<h2>우리나라 허리둘레 기준</h2>
+<p>국내에서는 비율보다 허리둘레를 더 많이 써요. 대한비만학회는 한국인의 허리둘레가 <b>남자 90cm(36인치), 여자 85cm(34인치) 이상</b>이면 복부비만으로 봐요. 이 계산기는 두 기준을 함께 보여 줘요. 엉덩이가 큰 체형은 비율이 낮게 나올 수 있으니 허리둘레도 꼭 같이 보세요. (확인일 2026-12-25 · 출처: 대한비만학회, 보건복지부 정책브리핑)</p>
+<h2>BMI·체지방률 계산기와 무엇이 다른가요</h2>
+<p><a href="/bmi">BMI 계산기</a>는 키와 몸무게로 전체 비만도를, <a href="/body-fat">체지방률 계산기</a>는 둘레로 몸 전체의 지방 비율을 어림해요. 허리 엉덩이 비율은 지방이 <b>어디에</b> 쌓였는지를 봐요. BMI가 정상이어도 배 둘레가 크면 비율이 높게 나올 수 있어요. 결과가 기준 이상이라면 국가건강검진에서 허리둘레·혈압·혈당·콜레스테롤을 함께 확인해 보세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>허리 엉덩이 비율 정상 범위는 얼마인가요?</summary><p>세계보건기구 기준으로 남자는 0.90, 여자는 0.85보다 낮으면 복부비만 기준 아래예요. 다만 진단 기준이 아니라 참고 지표예요.</p></details><details><summary>허리는 배꼽 높이에서 재나요?</summary><p>복부비만 판정용 허리둘레는 갈비뼈 가장 아래와 골반 가장 높은 곳의 중간에서 재요. 숨을 편하게 내쉰 상태에서 재세요.</p></details><details><summary>인치로 쟀으면 어떻게 하나요?</summary><p>1인치는 2.54cm예요. 비율은 두 값을 같은 단위로 나누기만 하면 되니 인치 그대로 넣어도 비율은 같아요. 다만 허리둘레 기준 비교는 cm로 넣어야 맞아요.</p></details><details><summary>비율을 낮추려면 어떻게 하나요?</summary><p>꾸준한 유산소 운동과 근력 운동, 식사 조절로 뱃살을 줄이는 것이 도움이 될 수 있어요. 건강 문제가 있다면 의사와 상의하세요.</p></details></section>
+  <footer>기준 출처: WHO 전문가 회의 보고서(2008·2011), 대한비만학회 · 확인일 2026-12-25 · 참고용이며 진단이 아니에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+function chips(id,cb){ const w=$(id); w.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cb&&cb(b.dataset.v); }); return ()=>w.querySelector('button.on').dataset.v; }
+
+const CUT={m:{whr:0.90,wc:90},f:{whr:0.85,wc:85}};
+function ratio(w,h){ return w/h; }
+function judge(sex,w,h){ const r=ratio(w,h), c=CUT[sex]; return {r, over:r>=c.whr, wcOver:w>=c.wc}; }
+const sex=chips('whsx',run);
+function run(){ const s=sex(), w=+$('whw').value, h=+$('whh').value; if(!(w>0&&h>0)){ $('whres').textContent='-'; return; }
+  const j=judge(s,w,h), c=CUT[s]; $('whres').innerHTML=j.r.toFixed(2)+'<small>WHR</small>';
+  const pos=Math.min(100,Math.max(0,(j.r-0.7)/0.4*100)); $('whpin').style.left=pos+'%';
+  const cp=(c.whr-0.7)/0.4*100; document.querySelector('.wbar').style.background=`linear-gradient(90deg,#4caf7a 0%,#4caf7a ${cp-10}%,#f0b429 ${cp-10}%,#f0b429 ${cp}%,#e5533d ${cp}%)`;
+  $('whcut').textContent='기준 '+c.whr.toFixed(2); $('whwcut').textContent=c.wc;
+  let m; if(j.over&&j.wcOver) m='허리·엉덩이 비율과 허리둘레가 모두 기준 이상이에요. 복부비만일 수 있으니 검진을 받아 보세요.';
+  else if(j.over) m='허리·엉덩이 비율이 세계보건기구 기준('+c.whr.toFixed(2)+') 이상이에요. 배 둘레에 신경 써 보세요.';
+  else if(j.wcOver) m='비율은 기준 아래지만 허리둘레가 대한비만학회 기준('+c.wc+'cm) 이상이에요.';
+  else m='허리·엉덩이 비율과 허리둘레 모두 기준보다 낮아요.';
+  $('whmsg').textContent=m; $('whwc').textContent=w+' cm'+(j.wcOver?' ⚠':' ✓');
+  const gap=c.whr*h-w; $('whgap').textContent=gap>0?'허리 '+gap.toFixed(1)+'cm 여유':'허리 '+(-gap).toFixed(1)+'cm 넘음';
+  window.__whLast=j; try{ localStorage.setItem('waist_hip',JSON.stringify({s,w,h})); }catch(e){} }
+try{ const v=JSON.parse(localStorage.getItem('waist_hip')||'null'); if(v){ $('whw').value=v.w; $('whh').value=v.h; if(v.s==='f') $('whsx').querySelector('[data-v=f]').click(); } }catch(e){}
+['whw','whh'].forEach(id=>$(id).addEventListener('input',run));
+run();
+window.__wh={ratio,judge,CUT};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>분유량 계산기 — 아기 개월수·몸무게로 하루 분유량과 1회 수유량</title>
+<meta name="description" content="분유량 계산기에 아기 개월수와 몸무게를 넣으면 하루 분유량과 1회 수유량, 하루 수유 횟수를 참고표로 보여 줘요. 보건복지부 임신육아종합포털 아이사랑과 대한소아청소년과학회 안내를 바탕으로 했어요.">
+<meta name="keywords" content="분유량, 분유양, 분유량 계산기, 개월수별 분유량, 신생아 분유량, 분유 수유량, 1회 수유량, 하루 분유량, 아기 분유 양">
+<link rel="canonical" href="https://dailyfreetoolbox.com/baby-formula">
+<meta property="og:type" content="website">
+<meta property="og:title" content="분유량 계산기 — 아기 개월수·몸무게로 하루 분유량과 1회 수유량">
+<meta property="og:description" content="분유량 계산기에 아기 개월수와 몸무게를 넣으면 하루 분유량과 1회 수유량, 하루 수유 횟수를 참고표로 보여 줘요. 보건복지부 임신육아종합포털 아이사랑과 대한소아청소년과학회 안내를 바탕으로 했어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/baby-formula">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-baby-formula.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "분유량 계산기", "url": "https://dailyfreetoolbox.com/baby-formula", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "분유량 계산기에 아기 개월수와 몸무게를 넣으면 하루 분유량과 1회 수유량, 하루 수유 횟수를 참고표로 보여 줘요. 보건복지부 임신육아종합포털 아이사랑과 대한소아청소년과학회 안내를 바탕으로 했어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e58aa6; --accent-deep:#b9536f; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.on td{background:#f1f6ff;font-weight:700}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{font-size:34px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}
+.res small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+
+.bfres{font-size:30px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "신생아 분유량은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아이사랑 표로 신생아는 하루 8~12회, 1회 50~100mL예요. 대한소아청소년과학회는 첫 2~3일은 30~60mL로 시작해 3~4시간마다 60~90mL로 늘린다고 안내해요."}}, {"@type": "Question", "name": "계산값보다 더 먹으려고 해요.", "acceptedAnswer": {"@type": "Answer", "text": "아기마다 먹는 양이 달라요. 다만 3~6개월은 하루 960mL를 넘기지 않도록 안내해요. 자주 토하거나 몸무게가 너무 빨리 늘면 소아청소년과에 물어보세요."}}, {"@type": "Question", "name": "분유 통에 적힌 양과 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "제품마다 농도와 타는 법이 달라요. 분유 통에 적힌 제품별 안내를 먼저 따르고, 이 계산기는 대략적인 하루 양을 가늠하는 데만 쓰세요."}}, {"@type": "Question", "name": "이유식을 시작하면 분유는 얼마나 줄이나요?", "acceptedAnswer": {"@type": "Answer", "text": "아이사랑 표로 7~8개월은 하루 700~800mL, 9~11개월은 600~800mL, 돌이 지나면 400~600mL쯤이에요. 이유식 양에 따라 달라져요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e58aa6"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>분유량 계산기</nav>
+  <h1><img class="h1ic" src="/icons/baby-formula.webp" width="32" height="32" alt="">분유량 계산기 · 개월수·체중별 하루 분유 양</h1>
+  <p class="sub">아기 몸무게 1kg당 필요한 양으로 하루 분유량을 어림하고, 하루 횟수로 나눠 1회 양을 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">이 값은 평균에 따른 <b>참고용 가이드</b>예요. 아기마다 먹는 양이 다르고, <b>분유 통에 적힌 제품별 타는 법과 양을 먼저 따르세요.</b> 이른둥이(조산아)·저체중아이거나 몸무게가 잘 늘지 않으면 소아청소년과 의사와 상담하세요.</div>
+  <div class="card"><h2>아기 정보</h2>
+    <div class="grid2">
+      <div class="field"><label for="bfm">개월수</label><select id="bfm"><option value="0">생후 1개월 전 (신생아)</option><option value="1" selected>1개월</option><option value="2">2개월</option><option value="3">3개월</option><option value="4">4개월</option><option value="5">5개월</option><option value="6">6개월</option><option value="7">7개월</option><option value="8">8개월</option><option value="9">9개월</option><option value="10">10개월</option><option value="11">11개월</option><option value="12">12개월 이상</option></select></div>
+      <div class="field"><label for="bfw">몸무게</label><div class="unit"><input type="number" id="bfw" value="4.5" min="1" max="20" step="0.1"><span>kg</span></div></div>
+      <div class="field"><label for="bfn">하루 수유 횟수</label><div class="unit"><input type="number" id="bfn" value="6" min="1" max="14"><span>회</span></div></div>
+      <div class="field"><label for="bfb">생일로 개월수 찾기 (선택)</label><input type="date" id="bfb"></div>
+    </div>
+    <div class="bfres" id="bfres">-</div>
+    <div class="kv"><div><b id="bfday">-</b><small>하루 분유량</small></div><div><b id="bfone">-</b><small>1회 수유량</small></div><div><b id="bfgap">-</b><small>수유 간격 (깨어 있는 시간 포함 어림)</small></div></div>
+    <p class="note" id="bfhow"></p>
+  </div>
+  <div class="card"><h2>개월수별 수유 참고표 (아이사랑)</h2>
+    <div class="tblw"><table class="tbl"><thead><tr><th>개월수</th><th class="r">하루 횟수</th><th class="r">간격</th><th class="r">1회 양</th><th class="r">하루 양</th></tr></thead><tbody id="bftbl"></tbody></table></div>
+    <p class="note">출처: 보건복지부 임신육아종합포털 아이사랑 「월령별 성장 및 돌보기」 · 확인일 2026-12-25. 5개월부터는 이유식과 함께 먹는 양이에요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a href="/height-predict"><img class="sic" src="/icons/height-predict.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아이 예상키 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/sleep-calc"><img class="sic" src="/icons/sleep-calc.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>수면 계산기</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/pet-age"><img class="sic" src="/icons/pet-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>강아지·고양이 나이</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>하루 분유량은 몸무게로 어림해요</h2>
+<p>보건복지부 임신육아종합포털 아이사랑은 분유를 먹는 아기에게 <b>3개월까지 몸무게 1kg당 하루 150~180mL</b>가 필요하고, 이른둥이처럼 일부 아기는 1kg당 200mL까지 필요할 수 있다고 안내해요. <b>3~6개월</b>에는 1kg당 약 120mL로, 7kg인 아기라면 하루 840mL쯤이고, 더 먹으려 해도 하루 960mL는 넘기지 않도록 해요. <b>6~12개월</b>은 1kg당 약 90~100mL예요. 이 계산기는 이 값에 몸무게를 곱하고, 하루 횟수로 나눠 1회 양을 보여 줘요. (확인일 2026-12-25 · 출처: 보건복지부 임신육아종합포털 아이사랑 「월령별 성장 및 돌보기 · 수유」)</p>
+<h2>신생아는 조금씩 자주 먹어요</h2>
+<p>대한소아청소년과학회는 젖병 수유를 할 때 태어나 첫 2~3일은 한 번에 30~60mL로 시작해 점점 늘려 <b>3~4시간마다 60~90mL</b>를 먹이고, 생후 1개월이 지나면 <b>적어도 4시간 간격으로 120mL</b>쯤 먹는다고 안내해요. 생후 6개월까지는 1회 180~240mL를 하루 4~5회 먹게 되고, 몸무게로 따지면 평균 1kg당 160mL쯤이에요. 평균보다 적게 먹어도 잘 자라고 있다면 억지로 늘리지 않아도 돼요. (확인일 2026-12-25 · 출처: 대한소아청소년과학회 「젖병 수유의 기본 원칙」)</p>
+<h2>충분히 먹고 있는지 보는 법</h2>
+<p>정해진 양보다 아기가 보내는 신호가 더 중요해요. 배고파하면 먹이고, 고개를 돌리거나 젖꼭지를 밀어내면 그만 먹이세요. 몸무게가 꾸준히 늘고 기저귀가 충분히 젖는다면 대체로 잘 먹고 있는 거예요. 조제한 분유는 바로 먹이고, 먹다 남은 분유는 다시 먹이지 마세요. 토를 자주 하거나 몸무게가 늘지 않으면 소아청소년과에서 상담하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>신생아 분유량은 얼마인가요?</summary><p>아이사랑 표로 신생아는 하루 8~12회, 1회 50~100mL예요. 대한소아청소년과학회는 첫 2~3일은 30~60mL로 시작해 3~4시간마다 60~90mL로 늘린다고 안내해요.</p></details><details><summary>계산값보다 더 먹으려고 해요.</summary><p>아기마다 먹는 양이 달라요. 다만 3~6개월은 하루 960mL를 넘기지 않도록 안내해요. 자주 토하거나 몸무게가 너무 빨리 늘면 소아청소년과에 물어보세요.</p></details><details><summary>분유 통에 적힌 양과 달라요.</summary><p>제품마다 농도와 타는 법이 달라요. 분유 통에 적힌 제품별 안내를 먼저 따르고, 이 계산기는 대략적인 하루 양을 가늠하는 데만 쓰세요.</p></details><details><summary>이유식을 시작하면 분유는 얼마나 줄이나요?</summary><p>아이사랑 표로 7~8개월은 하루 700~800mL, 9~11개월은 600~800mL, 돌이 지나면 400~600mL쯤이에요. 이유식 양에 따라 달라져요.</p></details></section>
+  <footer>출처: 보건복지부 임신육아종합포털 아이사랑, 대한소아청소년과학회 · 확인일 2026-12-25 · 참고용 가이드이며 제품 안내와 의사 상담이 먼저예요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+function chips(id,cb){ const w=$(id); w.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cb&&cb(b.dataset.v); }); return ()=>w.querySelector('button.on').dataset.v; }
+
+const TBL=[['신생아',[0,0],'8~12회','2~3시간','50~100mL','-'],['1~4개월',[1,4],'4~10회','2~4시간','100~200mL','-'],['5~6개월',[5,6],'4~6회','-','160~200mL','800~1,000mL'],['7~8개월',[7,8],'3~5회','-','160~240mL','700~800mL'],['9~11개월',[9,11],'2~3회','-','-','600~800mL'],['12~24개월',[12,12],'2회','-','-','400~600mL']];
+const DEFN=[8,6,6,5,5,5,5,4,4,3,3,3,2];
+function perKg(m){ if(m<3) return [150,180]; if(m<6) return [120,120]; if(m<12) return [90,100]; return null; }
+function daily(m,kg){ const p=perKg(m); if(!p) return {lo:400,hi:600,cap:false,note:'12개월 이상은 우유·분유를 하루 400~600mL쯤 먹고 밥이 주식이 돼요.'};
+  let lo=kg*p[0], hi=kg*p[1], cap=false; if(m>=3&&m<6&&hi>960){ hi=960; lo=Math.min(lo,960); cap=true; }
+  return {lo,hi,cap,note:p[0]===p[1]?`몸무게 ${kg}kg × ${p[0]}mL`:`몸무게 ${kg}kg × ${p[0]}~${p[1]}mL`}; }
+const rng=(a,b)=>Math.round(a)===Math.round(b)?fmt(a)+'mL':fmt(a)+'~'+fmt(b)+'mL';
+let userN=false;
+function run(){ const m=+$('bfm').value, kg=+$('bfw').value; if(!userN) $('bfn').value=DEFN[m]; const n=Math.max(1,+$('bfn').value||1);
+  if(!(kg>0)){ $('bfres').textContent='-'; return; }
+  const d=daily(m,kg); $('bfday').textContent=rng(d.lo,d.hi); $('bfone').textContent=rng(d.lo/n,d.hi/n); $('bfgap').textContent='약 '+(Math.round(24/n*10)/10)+'시간';
+  $('bfres').textContent=`1회 ${rng(d.lo/n,d.hi/n)} × 하루 ${n}회`;
+  let h=d.note+(d.cap?' · 3~6개월은 더 먹으려 해도 하루 960mL를 넘기지 않도록 안내해요.':'');
+  if(m>=6&&m<12) h+=' · 이유식을 함께 먹는 시기라 이유식 양에 따라 달라져요.';
+  if(m===0) h+=' · 대한소아청소년과학회는 태어나 첫 2~3일은 1회 30~60mL로 시작해 3~4시간마다 60~90mL로 늘린다고 안내해요.';
+  $('bfhow').textContent=h;
+  $('bftbl').innerHTML=TBL.map(r=>`<tr class="${m>=r[1][0]&&m<=r[1][1]?'on':''}"><td>${r[0]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td></tr>`).join('');
+  window.__bfLast={...d,n}; }
+$('bfb').addEventListener('input',()=>{ const v=$('bfb').value; if(!v) return; const b=new Date(v+'T00:00'), t=new Date(); let mo=(t.getFullYear()-b.getFullYear())*12+(t.getMonth()-b.getMonth()); if(t.getDate()<b.getDate()) mo--; if(mo<0){ toast('생일이 오늘보다 뒤예요'); return; } $('bfm').value=Math.min(12,mo); userN=false; run(); });
+$('bfm').addEventListener('input',()=>{ userN=false; run(); });
+$('bfn').addEventListener('input',()=>{ userN=true; run(); });
+$('bfw').addEventListener('input',run);
+run();
+window.__bf={perKg,daily};
+</script>
+
+</body>
+</html>

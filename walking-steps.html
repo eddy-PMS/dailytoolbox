@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>걸음 수 환산기 — 만보 걷기 칼로리·거리 km·걸린 시간 계산</title>
+<meta name="description" content="걸음 수 환산기에 걸음 수와 키·몸무게를 넣으면 걸은 거리(km)와 걸린 시간, 소모 칼로리를 한 번에 알려 줘요. 만보 칼로리가 궁금할 때 쓰고, 거리를 넣으면 몇 걸음인지 거꾸로도 계산해요.">
+<meta name="keywords" content="만보 칼로리, 걸음수 칼로리, 걸음 수 환산, 만보 거리, 만보 몇 km, 걸음 수 거리 계산, 보폭 계산, 걷기 칼로리, 1만보 칼로리">
+<link rel="canonical" href="https://dailyfreetoolbox.com/walking-steps">
+<meta property="og:type" content="website">
+<meta property="og:title" content="걸음 수 환산기 — 만보 걷기 칼로리·거리 km·걸린 시간 계산">
+<meta property="og:description" content="걸음 수 환산기에 걸음 수와 키·몸무게를 넣으면 걸은 거리(km)와 걸린 시간, 소모 칼로리를 한 번에 알려 줘요. 만보 칼로리가 궁금할 때 쓰고, 거리를 넣으면 몇 걸음인지 거꾸로도 계산해요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/walking-steps">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-walking-steps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "걸음 수 환산기", "url": "https://dailyfreetoolbox.com/walking-steps", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "걸음 수 환산기에 걸음 수와 키·몸무게를 넣으면 걸은 거리(km)와 걸린 시간, 소모 칼로리를 한 번에 알려 줘요. 만보 칼로리가 궁금할 때 쓰고, 거리를 넣으면 몇 걸음인지 거꾸로도 계산해요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#1f9d6b; --accent-deep:#147550; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.on td{background:#f1f6ff;font-weight:700}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{font-size:34px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}
+.res small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+
+.tabsw{display:flex;gap:6px;margin-bottom:12px}
+.tabsw button{flex:1;padding:10px;border:1px solid #d8dde6;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.tabsw button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만보 걷기는 몇 분 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "보폭 70cm로 보통 속도(시속 약 5km)라면 약 7km, 1시간 25분 정도예요. 빠르게 걸으면 1시간 10분쯤으로 줄어요."}}, {"@type": "Question", "name": "내 보폭은 어떻게 재나요?", "acceptedAnswer": {"@type": "Answer", "text": "평소처럼 10걸음을 걷고 출발점에서 도착점까지 거리를 잰 뒤 10으로 나누세요. 그 값을 ‘내 보폭’ 칸에 넣으면 돼요."}}, {"@type": "Question", "name": "휴대폰 앱 칼로리와 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "앱마다 보폭과 칼로리 계산 방식이 달라요. 이 계산기는 MET 방식으로 어림한 값이라 앱과 10~20% 차이가 날 수 있어요."}}, {"@type": "Question", "name": "계산한 칼로리에 기초대사량도 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "MET 방식은 걷는 동안 쉬어도 쓰는 열량까지 포함한 값이에요. 걷기 때문에 더 쓴 열량만 보려면 조금 낮춰 보면 돼요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#1f9d6b"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>걸음 수 환산기</nav>
+  <h1><img class="h1ic" src="/icons/walking-steps.webp" width="32" height="32" alt="">걸음 수 환산기 · 만보 칼로리·거리·시간</h1>
+  <p class="sub">키로 보폭을 어림하고, 걷는 속도에 맞춰 거리·시간·칼로리를 계산해요. 내 보폭을 알면 직접 넣어도 돼요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card"><h2>걸음 수 → 거리·시간·칼로리</h2>
+    <div class="disc">거리와 칼로리는 키·속도로 어림한 <b>참고용</b> 값이에요. 보폭과 걷는 자세에 따라 달라요. 심장·관절 질환이 있으면 걷기 양을 의사와 먼저 정하세요.</div>
+    <div class="tabsw" id="wsm"><button data-v="s" class="on">걸음 수로</button><button data-v="d">거리로</button></div>
+    <div class="grid2">
+      <div class="field" id="wsS"><label for="wsn">걸음 수</label><div class="unit"><input type="number" id="wsn" value="10000" min="0" max="200000" step="100"><span>걸음</span></div></div>
+      <div class="field hide" id="wsD"><label for="wsk">거리</label><div class="unit"><input type="number" id="wsk" value="5" min="0" max="200" step="0.1"><span>km</span></div></div>
+      <div class="field"><label for="wsp">걷는 속도</label><select id="wsp"></select></div>
+      <div class="field"><label for="wsh">키</label><div class="unit"><input type="number" id="wsh" value="170" min="100" max="230"><span>cm</span></div></div>
+      <div class="field"><label for="wsw">몸무게</label><div class="unit"><input type="number" id="wsw" value="65" min="20" max="250" step="0.1"><span>kg</span></div></div>
+      <div class="field"><label for="wsx">성별 (보폭 어림용)</label><select id="wsx"><option value="m">남자</option><option value="f">여자</option></select></div>
+      <div class="field"><label for="wsst">내 보폭 (비우면 키로 어림)</label><div class="unit"><input type="number" id="wsst" placeholder="예: 70" min="30" max="150"><span>cm</span></div></div>
+    </div>
+    <div class="res" id="wsres">-</div>
+    <div class="kv"><div><b id="wsdist">-</b><small>거리</small></div><div><b id="wstime">-</b><small>걸린 시간</small></div><div><b id="wskcal">-</b><small>소모 칼로리</small></div><div><b id="wsstr">-</b><small>보폭</small></div></div>
+    <p class="note" id="wseq"></p>
+  </div>
+  <div class="card"><h2>걸음 수별 한눈에 보기</h2>
+    <div class="tblw"><table class="tbl"><thead><tr><th>걸음 수</th><th class="r">거리</th><th class="r">시간</th><th class="r">칼로리</th></tr></thead><tbody id="wstbl"></tbody></table></div>
+    <p class="note">위에서 넣은 키·몸무게·속도로 계산해요. 보폭과 칼로리는 어림값이라 실제와 10~20% 다를 수 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/calorie-burn"><img class="sic" src="/icons/calorie-burn.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>운동 칼로리 계산기</span></a><a href="/pace"><img class="sic" src="/icons/pace.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>러닝 페이스 계산기</span></a><a href="/interval-timer"><img class="sic" src="/icons/interval-timer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>인터벌 타이머</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>만보 걸으면 몇 km, 몇 칼로리인가요</h2>
+<p>키 170cm인 남자의 보폭을 약 70.6cm로 어림하면 1만 보는 약 7.1km예요. 보통 속도(시속 약 5km)로 걸으면 1시간 25분쯤 걸리고, 몸무게 65kg이면 약 350kcal를 써요. 걸음 수가 같아도 키가 크면 거리가 늘고, 몸무게가 무겁거나 빨리 걸으면 칼로리가 늘어요. 위 표에서 3천 보부터 2만 보까지 내 몸에 맞춘 값을 볼 수 있어요.</p>
+<h2>어떻게 계산하나요</h2>
+<p>보폭은 키에 남자 0.415, 여자 0.413을 곱해 어림해요. 이 값은 흔히 쓰는 근사치라서 사람마다 꽤 달라요. 10걸음을 걸은 거리를 재서 10으로 나누면 내 보폭이 나오니, 그 값을 ‘내 보폭’에 넣으면 더 정확해요. 칼로리는 <b>MET × 몸무게(kg) × 걸은 시간(시간)</b>으로 계산하고, 걷기 속도별 MET 값(2.8~5.5)은 2024 신체활동 목록(Adult Compendium of Physical Activities)에서 가져왔어요. (확인일 2026-12-25 · 출처: 2024 Adult Compendium of Physical Activities)</p>
+<h2>운동 칼로리 계산기와 무엇이 다른가요</h2>
+<p><a href="/calorie-burn">운동 칼로리 계산기</a>는 운동 종류와 <b>시간</b>으로 칼로리를 구해요. 이 걸음 수 환산기는 만보기·휴대폰에 찍힌 <b>걸음 수</b>를 거리와 시간, 칼로리로 바꿔 줘요. 반대로 ‘5km를 걸으면 몇 걸음일까’처럼 거리로 걸음 수를 구할 수도 있어요. 계산값은 참고용이고, 걸음 수 목표는 건강 상태에 맞게 무리하지 않는 선에서 정하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>만보 걷기는 몇 분 걸리나요?</summary><p>보폭 70cm로 보통 속도(시속 약 5km)라면 약 7km, 1시간 25분 정도예요. 빠르게 걸으면 1시간 10분쯤으로 줄어요.</p></details><details><summary>내 보폭은 어떻게 재나요?</summary><p>평소처럼 10걸음을 걷고 출발점에서 도착점까지 거리를 잰 뒤 10으로 나누세요. 그 값을 ‘내 보폭’ 칸에 넣으면 돼요.</p></details><details><summary>휴대폰 앱 칼로리와 왜 다른가요?</summary><p>앱마다 보폭과 칼로리 계산 방식이 달라요. 이 계산기는 MET 방식으로 어림한 값이라 앱과 10~20% 차이가 날 수 있어요.</p></details><details><summary>계산한 칼로리에 기초대사량도 들어가나요?</summary><p>MET 방식은 걷는 동안 쉬어도 쓰는 열량까지 포함한 값이에요. 걷기 때문에 더 쓴 열량만 보려면 조금 낮춰 보면 돼요.</p></details></section>
+  <footer>MET 출처: 2024 Adult Compendium of Physical Activities · 보폭 계수는 근사치 · 확인일 2026-12-25 · 참고용 계산이에요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+function chips(id,cb){ const w=$(id); w.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cb&&cb(b.dataset.v); }); return ()=>w.querySelector('button.on').dataset.v; }
+
+const SP=[['천천히 걷기 (시속 약 3.5km)',3.5,2.8],['보통 걷기 (시속 약 5km)',5,3.8],['빠르게 걷기 (시속 약 6km)',6,4.8],['아주 빠르게 걷기 (시속 약 6.7km)',6.7,5.5]];
+$('wsp').innerHTML=SP.map((s,i)=>`<option value="${i}"${i===1?' selected':''}>${s[0]}</option>`).join('');
+let mode='s';
+function stride(h,sex,own){ return own>0?own:h*(sex==='f'?0.413:0.415); }
+function calc(steps,strideCm,kmh,met,kg){ const km=steps*strideCm/100000, hr=km/kmh; return {km,min:hr*60,kcal:met*kg*hr}; }
+const tm=m=>{ m=Math.round(m); return m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분':m+'분'; };
+function run(){ const h=+$('wsh').value, kg=+$('wsw').value, sx=$('wsx').value, own=+$('wsst').value, sp=SP[+$('wsp').value];
+  const st=stride(h,sx,own); if(!(st>0&&kg>0)) return;
+  let steps; if(mode==='s') steps=Math.max(0,+$('wsn').value||0); else steps=Math.round((+$('wsk').value||0)*100000/st);
+  const r=calc(steps,st,sp[1],sp[2],kg);
+  $('wsres').innerHTML=mode==='s'?fmt(r.kcal)+'<small>kcal</small>':fmt(steps)+'<small>걸음</small>';
+  $('wsdist').textContent=r.km.toFixed(2)+' km'; $('wstime').textContent=tm(r.min); $('wskcal').textContent=fmt(r.kcal)+' kcal'; $('wsstr').textContent=st.toFixed(1)+' cm';
+  $('wseq').textContent=`거리 = ${fmt(steps)}걸음 × 보폭 ${st.toFixed(1)}cm · 칼로리 = ${sp[2]} MET × ${kg}kg × ${(r.min/60).toFixed(2)}시간`;
+  $('wstbl').innerHTML=[3000,5000,7000,8000,10000,15000,20000].map(n=>{ const x=calc(n,st,sp[1],sp[2],kg); return `<tr class="${n===steps?'on':''}"><td>${fmt(n)}걸음</td><td class="r">${x.km.toFixed(1)} km</td><td class="r">${tm(x.min)}</td><td class="r">${fmt(x.kcal)} kcal</td></tr>`; }).join('');
+  window.__wsLast={steps,stride:st,...r};
+  try{ localStorage.setItem('walking_steps',JSON.stringify({h,kg,sx,own:$('wsst').value})); }catch(e){} }
+try{ const v=JSON.parse(localStorage.getItem('walking_steps')||'null'); if(v){ $('wsh').value=v.h; $('wsw').value=v.kg; $('wsx').value=v.sx; $('wsst').value=v.own||''; } }catch(e){}
+chips('wsm',v=>{ mode=v; $('wsS').classList.toggle('hide',v!=='s'); $('wsD').classList.toggle('hide',v!=='d'); run(); });
+['wsn','wsk','wsp','wsh','wsw','wsx','wsst'].forEach(id=>$(id).addEventListener('input',run));
+run();
+window.__ws={stride,calc,SP};
+</script>
+
+</body>
+</html>

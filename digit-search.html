@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>숫자 찾기 게임 — 같은 숫자 사이에 숨은 다른 숫자 하나 찾기</title>
+<meta name="description" content="숫자 찾기 게임으로 같은 숫자들 사이에 숨은 다른 숫자 하나를 60초 안에 최대한 많이 찾아보세요. 6과 9, 3과 8처럼 닮은 숫자가 점점 많아지는 판에서 시각 탐색 속도와 집중력을 겨뤄요.">
+<meta name="keywords" content="숫자 찾기 게임, 숫자 찾기, 숨은 숫자 찾기, 다른 숫자 찾기, 틀린 숫자 찾기, 집중력 게임, 시각 탐색, 두뇌 게임, 눈 운동 게임">
+<link rel="canonical" href="https://dailyfreetoolbox.com/digit-search">
+<meta property="og:type" content="website">
+<meta property="og:title" content="숫자 찾기 게임 — 같은 숫자 사이에 숨은 다른 숫자 하나 찾기">
+<meta property="og:description" content="숫자 찾기 게임으로 같은 숫자들 사이에 숨은 다른 숫자 하나를 60초 안에 최대한 많이 찾아보세요. 6과 9, 3과 8처럼 닮은 숫자가 점점 많아지는 판에서 시각 탐색 속도와 집중력을 겨뤄요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/digit-search">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-digit-search.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "숨은 숫자 찾기", "url": "https://dailyfreetoolbox.com/digit-search", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "숫자 찾기 게임으로 같은 숫자들 사이에 숨은 다른 숫자 하나를 60초 안에 최대한 많이 찾아보세요. 6과 9, 3과 8처럼 닮은 숫자가 점점 많아지는 판에서 시각 탐색 속도와 집중력을 겨뤄요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#ad1457; --accent-deep:#880e4f; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;max-width:420px;margin:0 auto}
+.hud .t{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#f3d6e2;border-radius:3px;max-width:420px;margin:6px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:100%;transition:width .1s linear}
+.board{display:grid;gap:3px;width:100%;max-width:420px;margin:10px auto 0;aspect-ratio:1/1;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.board button{border:0;border-radius:6px;background:#fbeff4;color:#37474f;font-weight:700;font-family:inherit;padding:0;cursor:pointer;min-width:0;min-height:0;line-height:1;font-variant-numeric:tabular-nums}
+.board button.hit{background:#66bb6a;color:#fff}
+.board button.miss{background:#ef5350;color:#fff}
+.board.shake{animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ovl{text-align:center;padding:30px 10px;font-size:17px;max-width:420px;margin:10px auto 0;background:#fdf3f7;border-radius:12px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "틀리게 누르면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "남은 시간에서 3초가 빠지고 판이 흔들려요. 아무 데나 빠르게 누르는 것보다 정확히 찾는 편이 유리해요."}}, {"@type": "Question", "name": "판은 얼마나 커지나요?", "acceptedAnswer": {"@type": "Answer", "text": "4×4에서 시작해 두 개를 찾을 때마다 한 줄씩 커져서 12개째부터는 10×10 판이 나와요."}}, {"@type": "Question", "name": "어떤 숫자 짝이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "1과 7, 6과 9, 3과 8, 5와 6, 0과 8 같은 닮은 짝 12가지가 무작위로 나오고, 어느 쪽이 숨은 숫자가 될지도 무작위예요."}}, {"@type": "Question", "name": "기록은 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "최고 기록만 이 기기 브라우저에 저장돼요. 다른 사람과 겨루는 순위표는 없어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#ad1457"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>숨은 숫자 찾기</nav>
+  <h1><img class="h1ic" src="/icons/digit-search.webp" width="32" height="32" alt="">숨은 숫자 찾기 · 다른 숫자 하나 찾기 게임</h1>
+  <p class="sub">판 가득한 같은 숫자 사이에 하나만 다른 숫자가 있어요. 찾아서 누르세요!</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="hud"><span>찾은 수 <span id="sc">0</span></span><span class="t" id="tm">60.0초</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="ovl" id="ovl">60초 동안 다른 숫자를 최대한 많이 찾아요.<br>틀리게 누르면 3초가 줄어요.<div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">시작</button></div></div>
+    <div class="board hide" id="bd"></div>
+    <div class="kv hide" id="res"></div>
+    <p class="note">찾을수록 판이 커지고(4×4 → 10×10) 닮은 숫자가 나와요. 최고 기록은 이 기기에만 저장돼요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/periph"><img class="sic" src="/icons/periph.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주변시 숫자 읽기</span></a><a href="/visual-memory"><img class="sic" src="/icons/visual-memory.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칸 기억하기</span></a><a href="/stroop"><img class="sic" src="/icons/stroop.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>스트룹 테스트</span></a><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a href="/aim-test"><img class="sic" src="/icons/aim-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>에임 테스트</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>하나만 다른 숫자를 찾아요</h2>
+<p>숨은 숫자 찾기는 같은 숫자가 가득한 판에서 모양이 다른 숫자 하나를 찾아 누르는 게임이에요. 60초 동안 몇 개를 찾는지 겨루고, 틀리게 누르면 3초가 줄어요. 처음에는 4×4 판으로 쉽게 시작하지만 두 개를 찾을 때마다 판이 한 줄씩 커져 10×10까지 늘어나요.</p>
+<h2>닮은 숫자일수록 어려워요</h2>
+<p>6과 9, 3과 8, 1과 7, 5와 6처럼 모양이 비슷한 짝이 무작위로 나와요. 이런 짝은 한눈에 튀어 보이지 않아서 판을 줄줄이 훑어야 찾을 수 있어요. 색으로 찾는 <a href="/color-find">틀린 색 찾기</a>와 달리 글자 모양을 구별하는 힘이 필요해요.</p>
+<h2>잘 찾는 요령</h2>
+<p>한 칸씩 읽기보다 판 전체를 넓게 보며 ‘다르게 생긴 곳’이 튀어나오기를 기다리는 편이 빠를 때가 많아요. 그래도 안 보이면 줄 단위로 왼쪽에서 오른쪽으로 훑어 보세요. 찾은 수, 한 판 평균 시간, 틀린 터치 수가 결과로 나오니 다음 판에서 비교해 보세요. 시야를 넓히는 연습은 <a href="/periph">주변시 숫자 읽기</a>도 좋아요. 재미로 즐기는 게임이며 집중력을 진단하는 검사가 아니에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>틀리게 누르면 어떻게 되나요?</summary><p>남은 시간에서 3초가 빠지고 판이 흔들려요. 아무 데나 빠르게 누르는 것보다 정확히 찾는 편이 유리해요.</p></details><details><summary>판은 얼마나 커지나요?</summary><p>4×4에서 시작해 두 개를 찾을 때마다 한 줄씩 커져서 12개째부터는 10×10 판이 나와요.</p></details><details><summary>어떤 숫자 짝이 나오나요?</summary><p>1과 7, 6과 9, 3과 8, 5와 6, 0과 8 같은 닮은 짝 12가지가 무작위로 나오고, 어느 쪽이 숨은 숫자가 될지도 무작위예요.</p></details><details><summary>기록은 어디에 남나요?</summary><p>최고 기록만 이 기기 브라우저에 저장돼요. 다른 사람과 겨루는 순위표는 없어요.</p></details></section>
+  <footer>재미로 즐기는 시각 탐색 게임이에요. 최고 기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PAIRS=[['1','7'],['6','9'],['3','8'],['5','6'],['0','8'],['2','5'],['8','9'],['6','8'],['1','4'],['3','9'],['5','3'],['7','2']];
+const TIME=60000, PEN=3000, KEY='dtb-digit-search';
+let G={on:false,score:0,size:4,ans:-1,left:TIME,last:0,t0:0,times:[],miss:0}; let raf=0;
+function sizeFor(score){ return Math.min(10,4+Math.floor(score/2)); }
+function makeBoard(size){ const pr=PAIRS[Math.floor(Math.random()*PAIRS.length)]; const flip=Math.random()<.5; const base=flip?pr[1]:pr[0], odd=flip?pr[0]:pr[1]; const ans=Math.floor(Math.random()*size*size); return {size,base,odd,ans}; }
+function render(b){ const bd=$('bd'); bd.style.gridTemplateColumns=`repeat(${b.size},1fr)`; const w=Math.min(bd.clientWidth||340,420); const fs=Math.max(12,Math.floor(w/b.size*0.55));
+  bd.innerHTML=Array.from({length:b.size*b.size},(_,i)=>`<button type="button" data-i="${i}" style="font-size:${fs}px">${i===b.ans?b.odd:b.base}</button>`).join(''); }
+function newBoard(){ const b=makeBoard(sizeFor(G.score)); G.size=b.size; G.ans=b.ans; G.cur=b; G.t0=performance.now(); render(b); }
+function loop(){ if(!G.on) return; const now=performance.now(); G.left-=now-G.last; G.last=now; if(G.left<=0){ G.left=0; show(); end(); return; } show(); raf=requestAnimationFrame(loop); }
+function show(){ $('tm').textContent=(G.left/1000).toFixed(1)+'초'; $('bar').style.width=(G.left/TIME*100)+'%'; $('sc').textContent=G.score; }
+function start(){ G={on:true,score:0,size:4,ans:-1,left:TIME,last:performance.now(),t0:0,times:[],miss:0}; $('ovl').classList.add('hide'); $('res').classList.add('hide'); $('bd').classList.remove('hide'); newBoard(); show(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); }
+function tap(i){ if(!G.on) return; const btn=$('bd').children[i];
+  if(i===G.ans){ G.score++; G.times.push(performance.now()-G.t0); btn.classList.add('hit'); show(); setTimeout(()=>{ if(G.on) newBoard(); },120); }
+  else { G.miss++; G.left-=PEN; btn.classList.add('miss'); const bd=$('bd'); bd.classList.remove('shake'); void bd.offsetWidth; bd.classList.add('shake'); setTimeout(()=>btn.classList.remove('miss'),250); show(); } }
+function end(){ G.on=false; cancelAnimationFrame(raf); const avg=G.times.length?G.times.reduce((a,b)=>a+b,0)/G.times.length/1000:0; let best=0; try{ best=+localStorage.getItem(KEY)||0; }catch(e){}
+  const nb=G.score>best; if(nb){ try{ localStorage.setItem(KEY,String(G.score)); }catch(e){} }
+  $('bd').children[G.ans]&&$('bd').children[G.ans].classList.add('hit');
+  $('res').innerHTML=`<div class="main"><small>찾은 수</small><b>${G.score}개</b></div><div><small>한 판 평균</small><b>${avg.toFixed(2)}초</b></div><div><small>틀린 터치</small><b>${G.miss}번</b></div><div><small>최고 기록</small><b>${Math.max(best,G.score)}개</b><small>${nb?'새 기록!':''}</small></div>`;
+  $('res').classList.remove('hide'); $('ovl').innerHTML=`끝! ${G.score}개를 찾았어요.<div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">다시 하기</button></div>`; $('ovl').classList.remove('hide'); $('go').onclick=start; }
+$('go').onclick=start;
+$('bd').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(b){ e.preventDefault(); tap(+b.dataset.i); } });
+window.__ds={G:()=>G,tap,makeBoard,sizeFor,setLeft:ms=>{G.left=ms;}};
+</script>
+
+</body>
+</html>

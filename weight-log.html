@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>체중 기록 그래프 — 날짜별 몸무게 기록과 변화 그래프·목표까지</title>
+<meta name="description" content="체중 기록 그래프에 날짜별 몸무게를 적으면 변화 그래프와 7일 평균, 목표 체중까지 남은 양을 바로 보여 줘요. 몸무게 기록은 이 기기에만 저장되고 그래프 이미지와 CSV 파일로 내려받을 수 있어요.">
+<meta name="keywords" content="몸무게 기록, 체중 기록, 체중 기록 그래프, 몸무게 그래프, 다이어트 기록, 체중 변화 그래프, 몸무게 기록장, 체중계 기록, 목표 체중">
+<link rel="canonical" href="https://dailyfreetoolbox.com/weight-log">
+<meta property="og:type" content="website">
+<meta property="og:title" content="체중 기록 그래프 — 날짜별 몸무게 기록과 변화 그래프·목표까지">
+<meta property="og:description" content="체중 기록 그래프에 날짜별 몸무게를 적으면 변화 그래프와 7일 평균, 목표 체중까지 남은 양을 바로 보여 줘요. 몸무게 기록은 이 기기에만 저장되고 그래프 이미지와 CSV 파일로 내려받을 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/weight-log">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-weight-log.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "체중 기록 그래프", "url": "https://dailyfreetoolbox.com/weight-log", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "체중 기록 그래프에 날짜별 몸무게를 적으면 변화 그래프와 7일 평균, 목표 체중까지 남은 양을 바로 보여 줘요. 몸무게 기록은 이 기기에만 저장되고 그래프 이미지와 CSV 파일로 내려받을 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#3a7bd5; --accent-deep:#2a5ea8; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.on td{background:#f1f6ff;font-weight:700}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{font-size:34px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}
+.res small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+
+.wladd{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+@media (max-width:520px){.wladd{grid-template-columns:1fr 1fr}.wladd .btn{grid-column:1/-1}}
+#wlcv{width:100%;height:auto;display:block;border:1px solid #e3e7ee;border-radius:10px;background:#fff;margin-top:10px}
+.rng{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rng button{padding:6px 12px;border:1px solid #d8dde6;border-radius:16px;background:#fff;cursor:pointer;font-family:inherit;font-size:13px}
+.rng button.on{background:var(--accent);border-color:var(--accent);color:#fff}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기록은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기 브라우저에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. CSV로 내려받아 보관할 수 있어요."}}, {"@type": "Question", "name": "같은 날 두 번 재면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 날짜를 다시 기록하면 새 값으로 바뀌어요. 하루에 한 번, 같은 때에 잰 값만 넣는 것이 좋아요."}}, {"@type": "Question", "name": "7일 평균은 왜 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "몸무게는 수분 때문에 하루하루 오르내려요. 7일 평균을 보면 실제로 늘고 있는지 줄고 있는지 더 잘 보여요."}}, {"@type": "Question", "name": "지난 날짜도 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 날짜 칸에서 지난 날짜를 고르고 기록하면 그 날짜 자리에 들어가요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#3a7bd5"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>체중 기록 그래프</nav>
+  <h1><img class="h1ic" src="/icons/weight-log.webp" width="32" height="32" alt="">체중 기록 그래프 · 몸무게 변화 기록장</h1>
+  <p class="sub">매일 같은 때에 잰 몸무게를 넣으세요. 그래프에 점이 찍히고, 들쭉날쭉한 날씨 같은 변화는 7일 평균선으로 부드럽게 보여 줘요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card"><h2>몸무게 적기</h2>
+    <div class="wladd">
+      <div class="field"><label for="wld">날짜</label><input type="date" id="wld"></div>
+      <div class="field"><label for="wlw">몸무게</label><div class="unit"><input type="number" id="wlw" min="1" max="400" step="0.1" placeholder="예: 68.4"><span>kg</span></div></div>
+      <button class="btn" id="wladd">기록</button>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="field"><label for="wlg">목표 체중 (선택)</label><div class="unit"><input type="number" id="wlg" min="1" max="400" step="0.1" placeholder="예: 63"><span>kg</span></div></div>
+      <div class="field"><label for="wlh">키 (선택, BMI 보기)</label><div class="unit"><input type="number" id="wlh" min="50" max="250" step="0.1" placeholder="예: 170"><span>cm</span></div></div>
+    </div>
+    <div class="kv"><div><b id="wlnow">-</b><small>지금</small></div><div><b id="wlchg">-</b><small>처음보다</small></div><div><b id="wlwk">-</b><small>7일 평균</small></div><div><b id="wlleft">-</b><small>목표까지</small></div><div><b id="wlbmi">-</b><small>BMI</small></div></div>
+  </div>
+  <div class="card"><h2>변화 그래프</h2>
+    <div class="rng" id="wlrng"><button data-v="30" class="on">30일</button><button data-v="90">90일</button><button data-v="365">1년</button><button data-v="0">전체</button></div>
+    <canvas id="wlcv" width="900" height="420" aria-label="몸무게 변화 그래프"></canvas>
+    <div class="btn-row"><button class="btn-ghost" id="wlpng">그래프 이미지 저장</button><button class="btn-ghost" id="wlcsv">CSV 내려받기</button><button class="btn-ghost" id="wlclr">기록 모두 지우기</button></div>
+  </div>
+  <div class="card"><h2>기록 목록</h2>
+    <div class="tblw"><table class="tbl"><thead><tr><th>날짜</th><th class="r">몸무게</th><th class="r">전날보다</th><th></th></tr></thead><tbody id="wllist"></tbody></table></div>
+    <p class="note">같은 날짜를 다시 기록하면 새 값으로 바뀌어요. 기록은 이 기기 브라우저에만 저장되니, 가끔 CSV로 내려받아 두세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/calorie-burn"><img class="sic" src="/icons/calorie-burn.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>운동 칼로리 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a href="/baby-age"><img class="sic" src="/icons/baby-age.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>아기 개월수·백일·돌</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>몸무게는 매일 같은 때에 재요</h2>
+<p>몸무게는 먹고 마신 양, 화장실, 몸속 수분에 따라 하루에도 1kg 넘게 오르내릴 수 있어요. 그래서 <b>아침에 일어나 화장실에 다녀온 뒤, 먹기 전</b>처럼 매일 같은 때에 같은 체중계로 재는 것이 좋아요. 이 기록장은 날마다 찍은 점과 함께 <b>7일 평균선</b>을 그려 줘서, 하루하루 흔들림보다 실제 흐름을 보기 쉬워요.</p>
+<h2>그래프 보는 법과 저장</h2>
+<p>파란 점은 그날 잰 몸무게, 주황 선은 그날까지 7일 동안의 평균이에요. 목표 체중을 넣으면 초록 점선이 그려지고, 지금 몸무게에서 얼마나 남았는지 알려 줘요. 30일·90일·1년·전체로 기간을 바꿔 볼 수 있어요. ‘그래프 이미지 저장’은 PNG 그림으로, ‘CSV 내려받기’는 엑셀에서 열 수 있는 파일로 저장해요. 기록은 이 기기 브라우저에만 남으니, 브라우저 데이터를 지우기 전에 CSV로 받아 두세요.</p>
+<h2>건강하게 살 빼기와 함께 쓰기</h2>
+<p>키를 넣으면 지금 몸무게로 BMI를 계산해 보여 줘요. 비만도 판정은 <a href="/bmi">BMI 계산기</a>에서, 하루에 쓰는 열량은 <a href="/bmr">기초대사량 계산기</a>에서 확인할 수 있어요. 짧은 기간에 몸무게가 많이 줄거나 늘면 건강에 문제가 있을 수 있으니, 이유 없이 몸무게가 크게 바뀌면 병원에서 상담을 받아 보세요. 이 도구는 기록장이며 건강 상태를 판단하지 않아요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>기록은 어디에 저장되나요?</summary><p>이 기기 브라우저에만 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않아요. CSV로 내려받아 보관할 수 있어요.</p></details><details><summary>같은 날 두 번 재면 어떻게 되나요?</summary><p>같은 날짜를 다시 기록하면 새 값으로 바뀌어요. 하루에 한 번, 같은 때에 잰 값만 넣는 것이 좋아요.</p></details><details><summary>7일 평균은 왜 보나요?</summary><p>몸무게는 수분 때문에 하루하루 오르내려요. 7일 평균을 보면 실제로 늘고 있는지 줄고 있는지 더 잘 보여요.</p></details><details><summary>지난 날짜도 넣을 수 있나요?</summary><p>네, 날짜 칸에서 지난 날짜를 고르고 기록하면 그 날짜 자리에 들어가요.</p></details></section>
+  <footer>몸무게 기록 도구 · 기록은 이 기기 브라우저에만 저장 · 건강 상태 판단이나 진료를 대신하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+function chips(id,cb){ const w=$(id); w.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cb&&cb(b.dataset.v); }); return ()=>w.querySelector('button.on').dataset.v; }
+
+const KEY='weight_log';
+let L={rows:[],goal:'',h:''};
+try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v) L=Object.assign(L,v); }catch(e){}
+$('wld').value=todayStr(); $('wlg').value=L.goal; $('wlh').value=L.h;
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(L)); }catch(e){} }
+function addRow(d,w){ if(!d||!(w>0)) return false; const i=L.rows.findIndex(r=>r.d===d); if(i>=0) L.rows[i].w=w; else L.rows.push({d,w}); L.rows.sort((a,b)=>a.d<b.d?-1:1); save(); return true; }
+const dnum=s=>Math.round(new Date(s+'T00:00').getTime()/86400000);
+function avg7(rows,idx){ const t=dnum(rows[idx].d); const a=rows.filter(r=>{ const n=dnum(r.d); return n<=t&&n>t-7; }); return a.reduce((s,r)=>s+r.w,0)/a.length; }
+function stats(){ const R=L.rows; if(!R.length) return null; const now=R[R.length-1].w; return {now,first:R[0].w,chg:now-R[0].w,wk:avg7(R,R.length-1),min:Math.min(...R.map(r=>r.w)),max:Math.max(...R.map(r=>r.w))}; }
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+let range=30;
+function chart(){ const cv=$('wlcv'), c=cv.getContext('2d'), W=cv.width, Hh=cv.height; c.fillStyle='#fff'; c.fillRect(0,0,W,Hh);
+  let R=L.rows; if(range&&R.length){ const end=dnum(R[R.length-1].d); R=R.filter(r=>dnum(r.d)>end-range); }
+  c.fillStyle='#333'; c.font='bold 22px sans-serif'; c.fillText('몸무게 변화',20,34);
+  if(!R.length){ c.fillStyle='#999'; c.font='20px sans-serif'; c.fillText('기록을 넣으면 그래프가 그려져요',W/2-150,Hh/2); return; }
+  const g=+L.goal||null; let lo=Math.min(...R.map(r=>r.w)), hi=Math.max(...R.map(r=>r.w)); if(g){ lo=Math.min(lo,g); hi=Math.max(hi,g); } const padv=Math.max(0.5,(hi-lo)*0.15); lo-=padv; hi+=padv;
+  const x0=70,x1=W-20,y0=60,y1=Hh-50, d0=dnum(R[0].d), d1=Math.max(d0+1,dnum(R[R.length-1].d));
+  const X=d=>x0+(dnum(d)-d0)/(d1-d0)*(x1-x0), Y=w=>y1-(w-lo)/(hi-lo)*(y1-y0);
+  c.strokeStyle='#eef0f3'; c.lineWidth=1; c.fillStyle='#888'; c.font='16px sans-serif';
+  for(let i=0;i<=4;i++){ const v=lo+(hi-lo)*i/4, y=Y(v); c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); c.fillText(f1(v),10,y+5); }
+  c.fillText(R[0].d.slice(5).replace('-','/'),x0-10,Hh-18); c.fillText(R[R.length-1].d.slice(5).replace('-','/'),x1-50,Hh-18);
+  if(g){ c.strokeStyle='#2e9d5b'; c.setLineDash([8,6]); c.lineWidth=2; c.beginPath(); c.moveTo(x0,Y(g)); c.lineTo(x1,Y(g)); c.stroke(); c.setLineDash([]); c.fillStyle='#2e9d5b'; c.fillText('목표 '+f1(g),x1-110,Y(g)-8); }
+  const all=L.rows; c.strokeStyle='rgba(58,123,213,.35)'; c.lineWidth=2; c.beginPath(); R.forEach((r,i)=>{ const x=X(r.d),y=Y(r.w); i?c.lineTo(x,y):c.moveTo(x,y); }); c.stroke();
+  c.strokeStyle='#e0663a'; c.lineWidth=3; c.beginPath(); R.forEach((r,i)=>{ const a=avg7(all,all.indexOf(r)); const x=X(r.d),y=Y(a); i?c.lineTo(x,y):c.moveTo(x,y); }); c.stroke();
+  c.fillStyle='#3a7bd5'; R.forEach(r=>{ c.beginPath(); c.arc(X(r.d),Y(r.w),R.length>60?3:5,0,7); c.fill(); });
+  c.font='15px sans-serif'; c.fillStyle='#3a7bd5'; c.fillText('● 몸무게',W-300,34); c.fillStyle='#e0663a'; c.fillText('━ 7일 평균',W-200,34); c.fillStyle='#aaa'; c.fillText('dailyfreetoolbox.com',W/2-75,Hh-18); }
+function draw(){ const s=stats(); const h=+L.h, g=+L.goal;
+  $('wlnow').textContent=s?f1(s.now)+'kg':'-'; $('wlchg').textContent=s?(s.chg>0?'+':'')+f1(s.chg)+'kg':'-'; $('wlwk').textContent=s?f1(s.wk)+'kg':'-';
+  $('wlleft').textContent=s&&g?(Math.abs(s.now-g)<0.05?'도착! 🎉':(s.now>g?f1(s.now-g)+'kg 빼기':f1(g-s.now)+'kg 늘리기')):'-';
+  $('wlbmi').textContent=s&&h?f1(s.now/((h/100)**2)):'-';
+  const R=L.rows; $('wllist').innerHTML=R.slice().reverse().map((r,k)=>{ const i=R.length-1-k, p=i>0?r.w-R[i-1].w:null; return `<tr><td>${r.d}</td><td class="r"><b>${f1(r.w)}</b>kg</td><td class="r">${p===null?'-':(p>0?'+':'')+f1(p)}</td><td><button class="btn-ghost" data-d="${r.d}" style="padding:4px 8px">지우기</button></td></tr>`; }).join('')||'<tr><td colspan="4">아직 기록이 없어요.</td></tr>';
+  chart(); window.__wlLast=s; }
+$('wladd').onclick=()=>{ if(addRow($('wld').value,+$('wlw').value)){ toast('기록했어요'); $('wlw').value=''; draw(); } else toast('날짜와 몸무게를 넣어 주세요'); };
+$('wlw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('wladd').click(); });
+$('wlg').addEventListener('input',()=>{ L.goal=$('wlg').value; save(); draw(); });
+$('wlh').addEventListener('input',()=>{ L.h=$('wlh').value; save(); draw(); });
+$('wllist').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; L.rows=L.rows.filter(r=>r.d!==b.dataset.d); save(); draw(); });
+chips('wlrng',v=>{ range=+v; chart(); });
+$('wlclr').onclick=()=>{ if(!L.rows.length||!confirm('기록을 모두 지울까요? 되돌릴 수 없어요.')) return; L.rows=[]; save(); draw(); };
+function dl(name,url){ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+$('wlpng').onclick=()=>{ if(!L.rows.length) return toast('기록이 없어요'); dl('weight-'+todayStr()+'.png',$('wlcv').toDataURL('image/png')); };
+function csv(){ return '\ufeff날짜,몸무게(kg)\n'+L.rows.map(r=>r.d+','+r.w).join('\n'); }
+$('wlcsv').onclick=()=>{ if(!L.rows.length) return toast('기록이 없어요'); dl('weight-'+todayStr()+'.csv',URL.createObjectURL(new Blob([csv()],{type:'text/csv'}))); };
+draw();
+window.__wl={addRow,stats,avg7,csv,data:()=>L,draw};
+</script>
+
+</body>
+</html>

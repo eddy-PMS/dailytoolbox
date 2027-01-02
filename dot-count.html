@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>점 개수 어림 테스트 — 잠깐 보인 점이 몇 개인지 맞히기</title>
+<meta name="description" content="점 개수 어림 테스트로 잠깐 보였다 사라지는 점이 몇 개인지 한눈에 어림해 맞혀 보세요. 10판의 평균 오차와 내가 많게·적게 보는 버릇까지 알려 주는 수 감각 훈련 게임이에요.">
+<meta name="keywords" content="점 개수, 점 개수 맞추기, 개수 어림, 어림 테스트, 수 감각, 수 감각 테스트, 눈대중 테스트, 두뇌 게임, 순간 판단">
+<link rel="canonical" href="https://dailyfreetoolbox.com/dot-count">
+<meta property="og:type" content="website">
+<meta property="og:title" content="점 개수 어림 테스트 — 잠깐 보인 점이 몇 개인지 맞히기">
+<meta property="og:description" content="점 개수 어림 테스트로 잠깐 보였다 사라지는 점이 몇 개인지 한눈에 어림해 맞혀 보세요. 10판의 평균 오차와 내가 많게·적게 보는 버릇까지 알려 주는 수 감각 훈련 게임이에요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/dot-count">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-dot-count.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "점 개수 어림 테스트", "url": "https://dailyfreetoolbox.com/dot-count", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "점 개수 어림 테스트로 잠깐 보였다 사라지는 점이 몇 개인지 한눈에 어림해 맞혀 보세요. 10판의 평균 오차와 내가 많게·적게 보는 버릇까지 알려 주는 수 감각 훈련 게임이에요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#00838f; --accent-deep:#006064; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.stage{position:relative;width:100%;max-width:380px;margin:10px auto 0;aspect-ratio:1/1;background:#fafcfd;border:1px solid #dfe7ea;border-radius:14px;overflow:hidden}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:20px;font-weight:700;color:#455a64;text-align:center;padding:12px}
+.ga{display:flex;gap:8px;max-width:380px;margin:10px auto 0}
+.ga input{flex:1;min-width:0;font-size:20px;text-align:center}
+.prog{text-align:center;font-size:14px;color:#607d8b;margin-top:6px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "점은 어떻게 배치되나요?", "acceptedAnswer": {"@type": "Answer", "text": "판마다 정해진 범위 안에서 개수를 무작위로 정하고, 점끼리 겹치지 않게 아무 곳에나 흩어 놓아요. 같은 판이 다시 나올 일은 거의 없어요."}}, {"@type": "Question", "name": "정답을 보여 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 답을 내면 같은 점을 다른 색으로 다시 보여 주니, 실제 개수와 내 느낌을 비교해 볼 수 있어요."}}, {"@type": "Question", "name": "평균 오차가 몇 %면 잘한 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "난이도와 보이는 시간에 따라 크게 달라서 정해진 기준은 없어요. 같은 설정에서 내 최고 기록을 줄여 가는 식으로 즐겨 보세요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 점 상자가 화면 폭에 맞춰 줄어들고, 숫자 자판으로 답을 넣을 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#00838f"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#두뇌·감각 훈련">두뇌·감각 훈련</a><span>›</span>점 개수 어림 테스트</nav>
+  <h1><img class="h1ic" src="/icons/dot-count.webp" width="32" height="32" alt="">점 개수 어림 테스트 · 한눈에 몇 개?</h1>
+  <p class="sub">점이 잠깐 보였다 사라져요. 세지 말고 느낌으로 몇 개인지 적어 보세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="lv">난이도</label><select id="lv"><option value="0">쉬움 (5~20개)</option><option value="1" selected>보통 (15~60개)</option><option value="2">어려움 (40~150개)</option></select></div>
+      <div class="field"><label for="ms">보이는 시간</label><select id="ms"><option value="500">0.5초</option><option value="1000" selected>1초</option><option value="2000">2초</option></select></div>
+    </div>
+    <div class="stage"><canvas id="cv" width="760" height="760"></canvas><div class="ov" id="ov">시작을 누르면<br>점이 잠깐 보여요</div></div>
+    <div class="prog" id="prog">10판 중 0판</div>
+    <div class="ga"><input type="number" id="g" min="0" max="999" inputmode="numeric" placeholder="몇 개?" disabled><button class="btn" id="ok" type="button" disabled>확인</button></div>
+    <div class="msg" id="msg" style="text-align:center"></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn" id="go" type="button">시작</button></div>
+    <div class="kv hide" id="res"></div>
+    <p class="note">최고 기록(평균 오차가 가장 작은 판)은 이 기기에만 저장돼요. 재미로 보는 훈련 게임이며 능력을 진단하는 검사가 아니에요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">두뇌·감각 훈련 도구 더 보기</div><div class="chips"><a href="/periph"><img class="sic" src="/icons/periph.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주변시 숫자 읽기</span></a><a href="/mot"><img class="sic" src="/icons/mot.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>점 추적 (MOT)</span></a><a href="/visual-memory"><img class="sic" src="/icons/visual-memory.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칸 기억하기</span></a><a href="/time-sense"><img class="sic" src="/icons/time-sense.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>시간 감각 테스트</span></a><a href="/reaction"><img class="sic" src="/icons/reaction.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>반응속도 테스트</span></a><a href="/cps-test"><img class="sic" src="/icons/cps-test.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>CPS 테스트</span></a><a class="more" href="/#두뇌·감각 훈련">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>세지 말고 어림해요</h2>
+<p>점 개수 어림 테스트는 화면에 잠깐 나타난 점 무리를 보고 몇 개인지 짐작해 맞히는 게임이에요. 0.5~2초는 하나씩 세기엔 너무 짧아서, 전체 모양과 빽빽한 정도로 수를 어림하게 돼요. 적은 수는 한눈에 정확히 알아보지만, 수가 많아질수록 누구나 오차가 커져요.</p>
+<h2>결과 보는 법</h2>
+<p>한 번에 10판을 하고, 판마다 (내 답 − 정답) ÷ 정답으로 오차를 구해요. 평균 오차는 이 오차의 크기를 평균 낸 값이라 작을수록 잘한 거예요. ‘버릇’은 부호까지 넣어 평균 낸 값으로, 늘 많게 말하는지 적게 말하는지 보여 줘요. 같은 난이도와 보이는 시간끼리 최고 기록을 따로 저장해요.</p>
+<h2>이렇게 연습해 보세요</h2>
+<p>처음에는 쉬움·2초로 감을 잡고, 익숙해지면 보이는 시간을 줄이거나 어려움으로 올려 보세요. 화면을 네 칸으로 나눠 한 칸의 개수를 어림하고 4를 곱하는 식의 요령도 도움이 돼요. 시야 넓히기 훈련은 <a href="/periph">주변시 숫자 읽기</a>, 여러 대상을 동시에 따라가는 훈련은 <a href="/mot">점 추적</a>도 해 보세요. 이 게임은 재미와 연습용이에요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>점은 어떻게 배치되나요?</summary><p>판마다 정해진 범위 안에서 개수를 무작위로 정하고, 점끼리 겹치지 않게 아무 곳에나 흩어 놓아요. 같은 판이 다시 나올 일은 거의 없어요.</p></details><details><summary>정답을 보여 주나요?</summary><p>네. 답을 내면 같은 점을 다른 색으로 다시 보여 주니, 실제 개수와 내 느낌을 비교해 볼 수 있어요.</p></details><details><summary>평균 오차가 몇 %면 잘한 건가요?</summary><p>난이도와 보이는 시간에 따라 크게 달라서 정해진 기준은 없어요. 같은 설정에서 내 최고 기록을 줄여 가는 식으로 즐겨 보세요.</p></details><details><summary>휴대폰에서도 되나요?</summary><p>네. 점 상자가 화면 폭에 맞춰 줄어들고, 숫자 자판으로 답을 넣을 수 있어요.</p></details></section>
+  <footer>재미로 보는 수 감각 게임이에요. 최고 기록은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), cx=cv.getContext('2d');
+const RANGE=[[5,20],[15,60],[40,150]];
+const ROUNDS=10, KEY='dtb-dot-count';
+let st={round:0,n:0,dots:[],res:[],phase:'idle'};
+function ri(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function place(n){ const W=760, r=n>90?9:n>40?12:15, gap=r*2+6; const pts=[]; let guard=0;
+  while(pts.length<n&&guard<200000){ guard++; const x=r+8+Math.random()*(W-2*r-16), y=r+8+Math.random()*(W-2*r-16); if(pts.every(p=>(p.x-x)**2+(p.y-y)**2>=gap*gap)) pts.push({x,y,r}); }
+  return pts; }
+function draw(pts,color){ cx.clearRect(0,0,760,760); cx.fillStyle=color||'#263238'; pts.forEach(p=>{ cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2); cx.fill(); }); }
+function err(g,n){ return (g-n)/n; }
+function best(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+function next(){ const [a,b]=RANGE[+$('lv').value]; st.n=ri(a,b); st.dots=place(st.n); st.phase='show';
+  $('ov').innerHTML='준비…'; $('ov').classList.remove('hide'); draw([]); $('g').value=''; $('g').disabled=true; $('ok').disabled=true; $('msg').textContent='';
+  setTimeout(()=>{ $('ov').classList.add('hide'); draw(st.dots); setTimeout(()=>{ draw([]); $('ov').innerHTML='몇 개였을까요?'; $('ov').classList.remove('hide'); st.phase='guess'; $('g').disabled=false; $('ok').disabled=false; $('g').focus({preventScroll:true}); }, +$('ms').value); }, 700); }
+function submit(){ if(st.phase!=='guess') return; const g=parseInt($('g').value,10); if(!(g>=0)){ $('msg').textContent='숫자를 넣어 주세요.'; return; }
+  st.phase='reveal'; const e=err(g,st.n); st.res.push({n:st.n,g,e}); st.round++;
+  $('ov').classList.add('hide'); draw(st.dots,'#00838f');
+  const p=Math.round(e*100); $('msg').innerHTML=`정답 <b>${st.n}개</b> · 내 답 ${g}개 · ${g===st.n?'<b>딱 맞혔어요! 🎯</b>':(p>0?'+':'')+p+'%'}`;
+  $('prog').textContent=`10판 중 ${st.round}판`; $('g').disabled=true; $('ok').disabled=true;
+  if(st.round>=ROUNDS){ setTimeout(finish,900); } else { $('go').textContent='다음'; $('go').classList.remove('hide'); } }
+function summary(res){ const avg=res.reduce((a,r)=>a+Math.abs(r.e),0)/res.length; const bias=res.reduce((a,r)=>a+r.e,0)/res.length; const exact=res.filter(r=>r.g===r.n).length; return {avg,bias,exact}; }
+function finish(){ const s=summary(st.res); st.phase='idle'; const lv=$('lv').value+'-'+$('ms').value; const b=best(); const nb=b[lv]==null||s.avg<b[lv];
+  if(nb){ b[lv]=s.avg; try{ localStorage.setItem(KEY,JSON.stringify(b)); }catch(e){} }
+  $('res').innerHTML=`<div class="main"><small>평균 오차</small><b>${(s.avg*100).toFixed(1)}%</b></div><div><small>딱 맞힌 판</small><b>${s.exact} / ${ROUNDS}</b></div><div><small>버릇</small><b style="font-size:17px">${Math.abs(s.bias)<0.05?'고르게 봐요':s.bias>0?'많게 보는 편':'적게 보는 편'}</b><small>평균 ${(s.bias>0?'+':'')+(s.bias*100).toFixed(0)}%</small></div><div><small>이 설정 최고</small><b>${(Math.min(s.avg,b[lv])*100).toFixed(1)}%</b><small>${nb?'새 기록!':''}</small></div>`;
+  $('res').classList.remove('hide'); $('go').textContent='다시 하기'; $('go').classList.remove('hide'); $('ov').innerHTML='끝! 결과를 확인하세요'; $('ov').classList.remove('hide'); }
+$('go').onclick=()=>{ if(st.phase==='idle'||st.round>=ROUNDS){ st={round:0,n:0,dots:[],res:[],phase:'idle'}; $('res').classList.add('hide'); $('prog').textContent='10판 중 0판'; } $('go').classList.add('hide'); next(); };
+$('ok').onclick=submit; $('g').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
+window.__dc={st:()=>st,place,err,summary};
+</script>
+
+</body>
+</html>

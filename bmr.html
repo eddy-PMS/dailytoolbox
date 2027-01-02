@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>기초대사량 계산기 — 성별·나이·키·몸무게로 BMR과 하루 소모 열량</title>
+<meta name="description" content="기초대사량 계산기에 성별·나이·키·몸무게를 넣으면 기초대사량(BMR)과 활동량별 하루 소모 열량을 바로 보여 줘요. 미플린-세인트 지어 공식으로 계산 과정까지 숫자로 풀어 주고, 몸무게가 바뀌면 기초대사량이 얼마나 달라지는지도 알려 드려요.">
+<meta name="keywords" content="기초대사량, 기초대사량 계산기, 기초대사량 계산, BMR 계산기, 기초대사량 공식, 하루 소모 칼로리, 활동대사량, 유지 칼로리, TDEE">
+<link rel="canonical" href="https://dailyfreetoolbox.com/bmr">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기초대사량 계산기 — 성별·나이·키·몸무게로 BMR과 하루 소모 열량">
+<meta property="og:description" content="기초대사량 계산기에 성별·나이·키·몸무게를 넣으면 기초대사량(BMR)과 활동량별 하루 소모 열량을 바로 보여 줘요. 미플린-세인트 지어 공식으로 계산 과정까지 숫자로 풀어 주고, 몸무게가 바뀌면 기초대사량이 얼마나 달라지는지도 알려 드려요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/bmr">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-bmr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "기초대사량 계산기", "url": "https://dailyfreetoolbox.com/bmr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "기초대사량 계산기에 성별·나이·키·몸무게를 넣으면 기초대사량(BMR)과 활동량별 하루 소모 열량을 바로 보여 줘요. 미플린-세인트 지어 공식으로 계산 과정까지 숫자로 풀어 주고, 몸무게가 바뀌면 기초대사량이 얼마나 달라지는지도 알려 드려요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e0663a; --accent-deep:#b54a22; }
+.hide{display:none!important}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:10px}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+.tst.on{opacity:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.kv small{color:var(--ink-soft)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chipset button{padding:8px 12px;min-height:40px;border:1px solid #d8dde6;border-radius:20px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chipset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.big2{font-size:20px;font-weight:700;margin-top:12px;line-height:1.5;word-break:keep-all}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid #eef0f3;padding:7px 6px;text-align:left;word-break:keep-all}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.on td{background:#f1f6ff;font-weight:700}
+.gauge{height:16px;border-radius:8px;background:#eef1f5;overflow:hidden;margin-top:10px}
+.gauge i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{font-size:34px;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums;margin-top:10px;word-break:keep-all}
+.res small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+
+.step{font-size:14px;line-height:1.8;background:#fbf6f3;border-radius:10px;padding:10px 12px;margin-top:10px;font-variant-numeric:tabular-nums;word-break:keep-all}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기초대사량 평균은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "사람마다 키·몸무게·나이가 달라 한 숫자로 말하기 어려워요. 위 계산기에 내 값을 넣으면 공식으로 어림한 기초대사량을 볼 수 있어요."}}, {"@type": "Question", "name": "칼로리·단백질 계산기와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 기초대사량 자체와 계산 과정, 활동량별 하루 소모 열량에 집중해요. 다이어트·벌크업 목표별 열량과 탄단지는 칼로리·단백질 계산기에서 볼 수 있어요."}}, {"@type": "Question", "name": "인바디 기초대사량과 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "인바디 같은 체성분 검사는 근육량(제지방량)을 넣어 계산해서 공식 값과 다를 수 있어요. 둘 다 어림값이니 같은 방법으로 꾸준히 비교하세요."}}, {"@type": "Question", "name": "기초대사량을 높이려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근력 운동으로 근육량을 늘리고, 단백질을 고르게 먹고, 너무 적게 먹는 다이어트를 피하는 것이 도움이 될 수 있어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e0663a"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#가족·건강">가족·건강</a><span>›</span>기초대사량 계산기</nav>
+  <h1><img class="h1ic" src="/icons/bmr.webp" width="32" height="32" alt="">기초대사량 계산기 · 하루 소모 열량까지</h1>
+  <p class="sub">가만히 누워만 있어도 몸이 하루에 쓰는 열량을 계산해요. 활동량을 고르면 하루에 실제로 쓰는 열량도 함께 나와요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="disc">계산값은 공식으로 어림한 <b>참고용</b>이에요. 실제 기초대사량은 근육량·건강 상태에 따라 다르고, 병원 체성분 검사나 의사·영양사 상담이 더 정확해요.</div>
+  <div class="card"><h2>내 기초대사량</h2>
+    <div class="chipset" id="bsx"><button data-v="m" class="on">남자</button><button data-v="f">여자</button></div>
+    <div class="grid2">
+      <div class="field"><label for="bage">나이 (만)</label><div class="unit"><input type="number" id="bage" value="30" min="15" max="100"><span>세</span></div></div>
+      <div class="field"><label for="bh">키</label><div class="unit"><input type="number" id="bh" value="170" min="100" max="230" step="0.1"><span>cm</span></div></div>
+      <div class="field"><label for="bw">몸무게</label><div class="unit"><input type="number" id="bw" value="65" min="25" max="300" step="0.1"><span>kg</span></div></div>
+      <div class="field"><label for="bact">평소 활동량</label><select id="bact"></select></div>
+    </div>
+    <div class="res" id="bres">-</div>
+    <div class="kv"><div><b id="btd">-</b><small>하루 소모 열량 (선택한 활동량)</small></div><div><b id="bhr">-</b><small>한 시간에 쓰는 기초대사량</small></div><div><b id="bm5">-</b><small>5kg 빼면 기초대사량</small></div></div>
+    <div class="step" id="bstep"></div>
+  </div>
+  <div class="card"><h2>활동량별 하루 소모 열량</h2>
+    <div class="tblw"><table class="tbl"><thead><tr><th>활동량</th><th class="r">곱하는 수</th><th class="r">하루 열량</th></tr></thead><tbody id="btbl"></tbody></table></div>
+    <p class="note">활동 계수는 흔히 쓰는 어림값이에요. 살 빼기·근육 늘리기 목표별 열량과 탄단지는 <a href="/macros">칼로리·단백질 계산기</a>에서 볼 수 있어요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">가족·건강 도구 더 보기</div><div class="chips"><a href="/macros"><img class="sic" src="/icons/macros.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>칼로리·단백질 계산기</span></a><a href="/bmi"><img class="sic" src="/icons/bmi.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BMI 계산기</span></a><a href="/body-fat"><img class="sic" src="/icons/body-fat.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>체지방률 계산기</span></a><a href="/calorie-burn"><img class="sic" src="/icons/calorie-burn.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>운동 칼로리 계산기</span></a><a href="/pregnancy"><img class="sic" src="/icons/pregnancy.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>출산예정일·임신 주수</span></a><a href="/ovulation"><img class="sic" src="/icons/ovulation.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>배란일·가임기</span></a><a class="more" href="/#가족·건강">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>기초대사량 계산 공식</h2>
+<p>이 계산기는 1990년 미국 임상영양학회지(American Journal of Clinical Nutrition)에 실린 <b>미플린-세인트 지어(Mifflin-St Jeor) 공식</b>을 써요. 남자는 <b>10 × 몸무게(kg) + 6.25 × 키(cm) − 5 × 나이 + 5</b>, 여자는 같은 식에서 마지막을 <b>− 161</b>로 바꿔 계산해요. 예를 들어 30세 남자, 175cm, 70kg이면 700 + 1,093.75 − 150 + 5 = 약 1,649kcal예요. 몸무게가 1kg 늘면 10kcal, 나이가 한 살 늘면 5kcal씩 바뀌어요. (확인일 2026-12-25 · 출처: Mifflin MD 외, Am J Clin Nutr 1990;51(2):241-7)</p>
+<h2>기초대사량과 하루 소모 열량은 어떻게 다른가요</h2>
+<p>기초대사량은 숨 쉬고 체온을 지키는 데 드는, 하루 종일 누워 있어도 쓰는 열량이에요. 실제로는 걷고 일하고 운동하니 하루에 쓰는 열량은 이보다 많아요. 그래서 기초대사량에 활동 계수(1.2~1.9)를 곱해 하루 소모 열량을 어림해요. 활동 계수는 연구마다 조금씩 다른 어림값이라, 몇 주 동안 몸무게 변화를 보면서 내 몸에 맞게 고쳐 쓰는 것이 좋아요.</p>
+<h2>기초대사량을 볼 때 알아 둘 점</h2>
+<p>공식은 키·몸무게·나이만 보기 때문에 근육이 많은 사람은 실제보다 낮게, 지방이 많은 사람은 높게 나올 수 있어요. 기초대사량보다 훨씬 적게 먹는 다이어트는 근육이 빠지고 오래가기 어려우니 피하세요. 갑상선 질환이 있거나, 임신·수유 중이거나, 식사 조절이 필요한 병이 있다면 의사나 영양사와 먼저 상의하세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>기초대사량 평균은 얼마인가요?</summary><p>사람마다 키·몸무게·나이가 달라 한 숫자로 말하기 어려워요. 위 계산기에 내 값을 넣으면 공식으로 어림한 기초대사량을 볼 수 있어요.</p></details><details><summary>칼로리·단백질 계산기와 무엇이 다른가요?</summary><p>이 페이지는 기초대사량 자체와 계산 과정, 활동량별 하루 소모 열량에 집중해요. 다이어트·벌크업 목표별 열량과 탄단지는 칼로리·단백질 계산기에서 볼 수 있어요.</p></details><details><summary>인바디 기초대사량과 왜 다른가요?</summary><p>인바디 같은 체성분 검사는 근육량(제지방량)을 넣어 계산해서 공식 값과 다를 수 있어요. 둘 다 어림값이니 같은 방법으로 꾸준히 비교하세요.</p></details><details><summary>기초대사량을 높이려면 어떻게 하나요?</summary><p>근력 운동으로 근육량을 늘리고, 단백질을 고르게 먹고, 너무 적게 먹는 다이어트를 피하는 것이 도움이 될 수 있어요.</p></details></section>
+  <footer>공식 출처: Mifflin MD 외, Am J Clin Nutr 1990 · 확인일 2026-12-25 · 참고용 계산이며 진료·영양 상담을 대신하지 않아요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){let e=$('tst'); if(!e){e=document.createElement('div');e.id='tst';e.className='tst';e.setAttribute('role','status');document.body.appendChild(e);} e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+let actx=null;
+function beep(f,dur,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain(); o.frequency.value=f||880; o.type='sine'; const d=dur||0.15; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.25,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.05);}catch(e){} }
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+function chips(id,cb){ const w=$(id); w.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cb&&cb(b.dataset.v); }); return ()=>w.querySelector('button.on').dataset.v; }
+
+const ACT=[['거의 안 움직임 (앉아서 일함)',1.2],['가벼운 활동 (주 1~3일 운동)',1.375],['보통 활동 (주 3~5일 운동)',1.55],['많은 활동 (주 6~7일 운동)',1.725],['아주 많은 활동 (몸 쓰는 일·하루 2번 운동)',1.9]];
+$('bact').innerHTML=ACT.map((a,i)=>`<option value="${i}"${i===1?' selected':''}>${a[0]}</option>`).join('');
+function bmr(sex,age,h,w){ return 10*w+6.25*h-5*age+(sex==='m'?5:-161); }
+const sex=chips('bsx',run);
+function run(){ const s=sex(), a=+$('bage').value, h=+$('bh').value, w=+$('bw').value, ai=+$('bact').value;
+  if(!(a>0&&h>0&&w>0)){ $('bres').textContent='-'; return; }
+  const b=bmr(s,a,h,w); $('bres').innerHTML=fmt(b)+'<small>kcal / 하루</small>';
+  $('btd').textContent=fmt(b*ACT[ai][1])+' kcal'; $('bhr').textContent=(b/24).toFixed(1)+' kcal'; $('bm5').textContent=fmt(bmr(s,a,h,Math.max(1,w-5)))+' kcal';
+  $('bstep').innerHTML=`계산: 10 × ${w}kg + 6.25 × ${h}cm − 5 × ${a}세 ${s==='m'?'+ 5':'− 161'}<br>= ${(10*w).toLocaleString('ko-KR')} +${(6.25*h).toLocaleString('ko-KR')} − ${5*a} ${s==='m'?'+ 5':'− 161'} = <b>${(Math.round(b*100)/100).toLocaleString('ko-KR')} kcal</b>`;
+  $('btbl').innerHTML=ACT.map((x,i)=>`<tr class="${i===ai?'on':''}"><td>${x[0]}</td><td class="r">× ${x[1]}</td><td class="r">${fmt(b*x[1])} kcal</td></tr>`).join('');
+  try{ localStorage.setItem('bmr_in',JSON.stringify({s,a,h,w,ai})); }catch(e){}
+  window.__bmrLast={bmr:b,tdee:b*ACT[ai][1]}; }
+try{ const v=JSON.parse(localStorage.getItem('bmr_in')||'null'); if(v){ $('bage').value=v.a; $('bh').value=v.h; $('bw').value=v.w; $('bact').value=v.ai; if(v.s==='f') $('bsx').querySelector('[data-v=f]').click(); } }catch(e){}
+['bage','bh','bw','bact'].forEach(id=>$(id).addEventListener('input',run));
+run();
+window.__bmr={bmr,ACT};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>라디안 변환 — 도를 라디안으로, 라디안을 도로, π 분수와 단위원</title>
+<meta name="description" content="라디안 변환기로 도(°)를 라디안으로, 라디안을 도로 바로 바꿔 보세요. π/3 같은 분수 꼴 라디안 변환과 그레이드·도분초, 주요 각도의 삼각비 표와 단위원 그림까지 한 곳에 있어요.">
+<meta name="keywords" content="라디안, 라디안 변환, 라디안 도 변환, 도 라디안 변환, 호도법, 라디안 계산기, 1라디안, 라디안 각도, 단위원, 육십분법 호도법">
+<link rel="canonical" href="https://dailyfreetoolbox.com/degree-radian">
+<meta property="og:type" content="website">
+<meta property="og:title" content="라디안 변환 — 도를 라디안으로, 라디안을 도로, π 분수와 단위원">
+<meta property="og:description" content="라디안 변환기로 도(°)를 라디안으로, 라디안을 도로 바로 바꿔 보세요. π/3 같은 분수 꼴 라디안 변환과 그레이드·도분초, 주요 각도의 삼각비 표와 단위원 그림까지 한 곳에 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/degree-radian">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-degree-radian.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "각도 라디안 변환", "url": "https://dailyfreetoolbox.com/degree-radian", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "라디안 변환기로 도(°)를 라디안으로, 라디안을 도로 바로 바꿔 보세요. π/3 같은 분수 꼴 라디안 변환과 그레이드·도분초, 주요 각도의 삼각비 표와 단위원 그림까지 한 곳에 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#d84315; --accent-deep:#bf360c; }
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid #e3e7ee;border-radius:10px;padding:10px;text-align:center;background:#fff;min-width:0}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;word-break:break-all}
+.kv small{color:var(--ink-soft)}
+.kv div.main{border-color:var(--accent);background:#f7f9ff}
+.kv div.main b{color:var(--accent-deep);font-size:24px}
+.msg{min-height:22px;font-size:15px;margin-top:8px}
+.ex{background:#f6f8fb;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px;line-height:1.7;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{width:100%;font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.tw th,.tw td{padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f4}
+.tabs{flex-wrap:wrap}
+.tabs .tab{min-width:70px;padding:8px 6px}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-top:10px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qb button{padding:6px 10px;border:1px solid #dfe3ea;border-radius:16px;background:#fff;font-family:inherit;font-size:13px;cursor:pointer}
+.err{color:#c0392b}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-top:6px}
+.chk label{display:flex;align-items:center;gap:4px;cursor:pointer}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+
+.big{font-size:30px;font-weight:700;text-align:center;margin:8px 0;word-break:break-all}
+.uc{display:flex;justify-content:center;margin-top:8px}
+.uc svg{width:100%;max-width:300px;height:auto}
+.tw td.ex2{font-family:'Times New Roman',serif;font-size:15px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1라디안은 몇 도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "180/π 도, 약 57.2958° 예요. 도분초로는 약 57° 17′ 44.8″ 예요."}}, {"@type": "Question", "name": "π 는 어떻게 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "π 글자 대신 pi 라고 써도 돼요. 2pi/3, -π/4, π 처럼 넣고 단위를 라디안으로 고르면 돼요."}}, {"@type": "Question", "name": "왜 라디안을 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "라디안을 쓰면 호의 길이(= 반지름 × 각)나 부채꼴 넓이 공식이 간단해지고, 미적분에서 삼각함수를 다룰 때 식이 깔끔해져요. 그래서 수학·물리·프로그래밍에서는 라디안이 기본이에요."}}, {"@type": "Question", "name": "계산기에서 sin 30 이 이상하게 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "계산기가 라디안(RAD) 모드라서 30을 30라디안으로 읽었기 때문이에요. DEG 모드로 바꾸거나, 30° 를 π/6 라디안으로 바꿔 넣으면 0.5 가 나와요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#d84315"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#공부·어학">공부·어학</a><span>›</span>각도 라디안 변환</nav>
+  <h1><img class="h1ic" src="/icons/degree-radian.webp" width="32" height="32" alt="">각도 라디안 변환기 · 도 ↔ 라디안</h1>
+  <p class="sub">각도나 라디안 어느 쪽을 넣어도 돼요. π/6, 2pi/3 처럼 적어도 알아들어요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="row3">
+      <div class="field"><label for="v">값</label><input id="v" value="60" autocomplete="off" inputmode="text" placeholder="예: 45, π/3, 1.2"></div>
+      <div class="field"><label for="u">단위</label><select id="u"><option value="deg">도 (°)</option><option value="rad">라디안 (rad)</option><option value="grad">그레이드 (gon)</option><option value="turn">바퀴 (회전)</option></select></div>
+    </div>
+    <div class="qb" id="qb"><button data-v="30" data-u="deg">30°</button><button data-v="45" data-u="deg">45°</button><button data-v="90" data-u="deg">90°</button><button data-v="180" data-u="deg">180°</button><button data-v="1" data-u="rad">1 rad</button><button data-v="π/6" data-u="rad">π/6</button><button data-v="3π/4" data-u="rad">3π/4</button><button data-v="2π" data-u="rad">2π</button></div>
+    <div class="big" id="main"></div>
+    <div class="kv" id="res"></div>
+    <div class="msg" id="msg"></div>
+    <div class="uc" id="uc"></div>
+    <div class="ex" id="how"></div>
+  </div>
+  <div class="card">
+    <h2>주요 각도 표</h2>
+    <div class="tw"><table><thead><tr><th>도</th><th>라디안</th><th>소수</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="note">삼각함수 값을 직접 계산하려면 <a href="/sci-calc">공학용 계산기</a>(DEG/RAD 바꾸기)를 쓰세요.</p>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">공부·어학 도구 더 보기</div><div class="chips"><a href="/times-table"><img class="sic" src="/icons/times-table.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>구구단 연습</span></a><a href="/math-worksheet"><img class="sic" src="/icons/math-worksheet.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>연산 문제지</span></a><a href="/periodic-table"><img class="sic" src="/icons/periodic-table.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주기율표</span></a><a href="/study-plan"><img class="sic" src="/icons/study-plan.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>공부 계획표</span></a><a href="/gpa"><img class="sic" src="/icons/gpa.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>학점 계산기</span></a><a href="/school-grade"><img class="sic" src="/icons/school-grade.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>내신 등급 계산기</span></a><a class="more" href="/#공부·어학">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>라디안이란</h2>
+<p>라디안은 각을 ‘호의 길이 ÷ 반지름’으로 재는 단위예요. 반지름과 같은 길이의 호가 만드는 각이 1라디안이고, 약 57.2958°예요. 원 한 바퀴의 호 길이는 2πr 이라 360° = 2π 라디안, 180° = π 라디안이 돼요. 고등학교 수학에서는 이렇게 각을 재는 방법을 호도법, 도(°)로 재는 방법을 육십분법이라고 불러요.</p>
+<h2>도 ↔ 라디안 바꾸는 공식</h2>
+<p>라디안 = 도 × π / 180, 도 = 라디안 × 180 / π 예요. 예를 들어 60° 는 60 × π / 180 = π/3 라디안(약 1.0472)이고, 3π/4 라디안은 3/4 × 180 = 135° 예요. 이 변환기는 결과가 깔끔한 분수로 떨어지면 π/3 처럼 분수 꼴로, 아니면 소수로 보여 줘요. 계산 과정도 함께 나와서 숙제 풀이를 확인할 때 좋아요.</p>
+<h2>그레이드와 도분초</h2>
+<p>그레이드(gon)는 직각을 100으로 나눈 단위라 한 바퀴가 400 그레이드예요. 측량에서 가끔 써요. 도분초는 1° = 60′(분), 1′ = 60″(초)로 나눈 표기로 위도·경도에 많이 써요. 단위원 그림의 빨간 점 좌표는 (cos θ, sin θ) 라서, 각이 바뀔 때 삼각비가 어떻게 변하는지 눈으로 볼 수 있어요. 직각삼각형의 변 길이를 구하려면 <a href="/triangle">삼각형 계산기</a>를 쓰세요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>1라디안은 몇 도인가요?</summary><p>180/π 도, 약 57.2958° 예요. 도분초로는 약 57° 17′ 44.8″ 예요.</p></details><details><summary>π 는 어떻게 입력하나요?</summary><p>π 글자 대신 pi 라고 써도 돼요. 2pi/3, -π/4, π 처럼 넣고 단위를 라디안으로 고르면 돼요.</p></details><details><summary>왜 라디안을 쓰나요?</summary><p>라디안을 쓰면 호의 길이(= 반지름 × 각)나 부채꼴 넓이 공식이 간단해지고, 미적분에서 삼각함수를 다룰 때 식이 깔끔해져요. 그래서 수학·물리·프로그래밍에서는 라디안이 기본이에요.</p></details><details><summary>계산기에서 sin 30 이 이상하게 나와요.</summary><p>계산기가 라디안(RAD) 모드라서 30을 30라디안으로 읽었기 때문이에요. DEG 모드로 바꾸거나, 30° 를 π/6 라디안으로 바꿔 넣으면 0.5 가 나와요.</p></details></section>
+  <footer>π 분수 꼴은 분모 360 이하로 정확히 나누어떨어질 때만 보여 줘요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PI=Math.PI;
+function parseVal(s,u){ s=String(s).trim().replace(/\s+/g,'').replace(/pi/gi,'π').replace(/[−–]/g,'-').replace(/×|\*/g,'');
+  if(!s) return null;
+  let m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)π(?:\/((?:\d+\.?\d*|\.\d+)))?$/);
+  if(m){ let c=m[1]; c=c===''||c==='+'?1:c==='-'?-1:parseFloat(c); const d=m[2]?parseFloat(m[2]):1; if(!d) return null; return {v:c*PI/d,pi:true}; }
+  m=s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/((?:\d+\.?\d*|\.\d+)))?$/);
+  if(m){ const d=m[2]?parseFloat(m[2]):1; if(!d) return null; return {v:parseFloat(m[1])/d,pi:false}; }
+  m=s.match(/^([+-]?\d+)°(?:(\d+)['′])?(?:(\d+(?:\.\d+)?)["″])?$/);
+  if(m&&u==='deg'){ const sg=m[1].startsWith('-')?-1:1; return {v:sg*(Math.abs(+m[1])+(+(m[2]||0))/60+(+(m[3]||0))/3600),pi:false}; }
+  return null; }
+function toDeg(x,u){ return u==='deg'?x:u==='rad'?x*180/PI:u==='grad'?x*0.9:x*360; }
+function frac(x,maxD=360){ // x ≈ p/q ?
+  for(let q=1;q<=maxD;q++){ const p=Math.round(x*q); if(Math.abs(x-p/q)<1e-9) return [p,q]; } return null; }
+function piStr(deg){ const f=frac(deg/180); if(!f) return null; const [p,q]=f; if(p===0) return '0';
+  const num=(p===1?'':p===-1?'−':String(p).replace('-','−'))+'π'; return q===1?num:num+'/'+q; }
+function dms(deg){ const sg=deg<0?'−':''; let a=Math.abs(deg); let d=Math.floor(a), mm=(a-d)*60, m=Math.floor(mm+1e-9), s=(mm-m)*60; s=Math.round(s*10)/10; if(s>=60){s=0;m++;} if(m>=60){m=0;d++;} return `${sg}${d}° ${m}′ ${s}″`; }
+const fm=(x,n=6)=>(+x.toFixed(n)).toLocaleString('ko-KR',{maximumFractionDigits:n});
+function conv(deg){ return {deg,rad:deg*PI/180,pi:piStr(deg),grad:deg/0.9,turn:deg/360,dms:dms(deg)}; }
+function circle(deg){ const r=110,cx=140,cy=140,a=deg*PI/180, x=cx+r*Math.cos(a), y=cy-r*Math.sin(a);
+  const nd=((deg%360)+360)%360, large=nd>180?1:0, ar=34, ax=cx+ar*Math.cos(a), ay=cy-ar*Math.sin(a);
+  const arc=nd===0?'':`<path d="M${cx+ar} ${cy} A${ar} ${ar} 0 ${large} 0 ${ax.toFixed(2)} ${ay.toFixed(2)}" fill="none" stroke="#d84315" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 280 280" role="img" aria-label="단위원 위 ${fm(deg,2)}도"><line x1="10" y1="140" x2="270" y2="140" stroke="#bbb"/><line x1="140" y1="10" x2="140" y2="270" stroke="#bbb"/><circle cx="140" cy="140" r="110" fill="none" stroke="#888" stroke-width="1.5"/>${arc}<line x1="${cx}" y1="${cy}" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#bf360c" stroke-width="3"/><line x1="${x.toFixed(2)}" y1="${y.toFixed(2)}" x2="${x.toFixed(2)}" y2="${cy}" stroke="#1565c0" stroke-dasharray="4 3"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="5" fill="#bf360c"/><text x="${(x+(Math.cos(a)>=0?8:-8)).toFixed(1)}" y="${(y+(Math.sin(a)>=0?-8:16)).toFixed(1)}" font-size="12" text-anchor="${Math.cos(a)>=0?'start':'end'}" fill="#333">(${fm(Math.cos(a),3)}, ${fm(Math.sin(a),3)})</text><text x="262" y="134" font-size="11" fill="#888">x</text><text x="146" y="20" font-size="11" fill="#888">y</text></svg>`; }
+function run(){ const u=$('u').value, p=parseVal($('v').value,u);
+  if(!p||!isFinite(p.v)){ $('main').textContent='—'; $('res').innerHTML=''; $('uc').innerHTML=''; $('how').innerHTML=''; $('msg').innerHTML='<span class="err">숫자나 π/3 같은 꼴로 넣어 주세요.</span>'; return; }
+  $('msg').textContent=''; if(p.pi&&u!=='rad') $('msg').textContent='π 가 든 값은 보통 라디안이에요. 단위를 라디안으로 바꿔 볼까요?';
+  const c=conv(toDeg(p.v,u));
+  $('main').textContent=u==='deg'?(c.pi?c.pi+' rad':fm(c.rad)+' rad'):fm(c.deg)+'°';
+  $('res').innerHTML=`<div class="main"><small>도</small><b>${fm(c.deg)}°</b></div><div class="main"><small>라디안</small><b>${fm(c.rad)}</b></div><div><small>π 로 나타내면</small><b>${c.pi?c.pi:fm(c.deg/180,6)+'π'}</b></div><div><small>도·분·초</small><b>${c.dms}</b></div><div><small>그레이드</small><b>${fm(c.grad)}</b></div><div><small>바퀴</small><b>${fm(c.turn)}</b></div>`;
+  $('uc').innerHTML=circle(c.deg);
+  $('how').innerHTML=u==='deg'?`라디안 = 도 × π / 180 = ${fm(c.deg)} × π / 180 = ${c.pi||fm(c.deg/180)+'π'} ≈ ${fm(c.rad)}`:`도 = 라디안 × 180 / π = ${fm(c.rad)} × 180 / π ≈ ${fm(c.deg)}°`; }
+const T=[[0,'0','1','0'],[30,'1/2','√3/2','√3/3'],[45,'√2/2','√2/2','1'],[60,'√3/2','1/2','√3'],[90,'1','0','없음'],[120,'√3/2','−1/2','−√3'],[135,'√2/2','−√2/2','−1'],[150,'1/2','−√3/2','−√3/3'],[180,'0','−1','0'],[270,'−1','0','없음'],[360,'0','1','0']];
+$('tb').innerHTML=T.map(r=>`<tr><td>${r[0]}°</td><td class="ex2">${piStr(r[0])}</td><td>${fm(r[0]*PI/180,4)}</td><td class="ex2">${r[1]}</td><td class="ex2">${r[2]}</td><td class="ex2">${r[3]}</td></tr>`).join('');
+$('v').oninput=run; $('u').onchange=run;
+$('qb').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; $('v').value=b.dataset.v; $('u').value=b.dataset.u; run(); };
+run();
+window.__dr={parseVal,toDeg,conv,piStr};
+</script>
+
+</body>
+</html>

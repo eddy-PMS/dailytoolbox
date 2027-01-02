@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="naver-site-verification" content="852adc0d7cb49c870de02857b2624318467fe862" />
+<title>오늘 뭐 먹지 — 점심 메뉴 추천·저녁 메뉴 추천, 메뉴 90가지 랜덤 고르기</title>
+<meta name="description" content="점심 메뉴 추천이 필요할 때 오늘 뭐 먹지를 누르면 한식·중식·일식·양식·분식·아시안 메뉴 90여 가지 중에서 하나를 골라 줘요. 점심·저녁·배달로 나눠 고를 수 있고, 싫은 메뉴는 빼고 내 단골 메뉴를 더할 수 있어요.">
+<meta name="keywords" content="오늘 뭐 먹지, 점심메뉴추천, 점심 메뉴 추천, 저녁 메뉴 추천, 배달 메뉴 추천, 메뉴 고르기, 랜덤 메뉴, 메뉴 룰렛, 점심 뭐 먹지">
+<link rel="canonical" href="https://dailyfreetoolbox.com/menu-pick">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘 뭐 먹지 — 점심 메뉴 추천·저녁 메뉴 추천, 메뉴 90가지 랜덤 고르기">
+<meta property="og:description" content="점심 메뉴 추천이 필요할 때 오늘 뭐 먹지를 누르면 한식·중식·일식·양식·분식·아시안 메뉴 90여 가지 중에서 하나를 골라 줘요. 점심·저녁·배달로 나눠 고를 수 있고, 싫은 메뉴는 빼고 내 단골 메뉴를 더할 수 있어요.">
+<meta property="og:url" content="https://dailyfreetoolbox.com/menu-pick">
+<meta property="og:image" content="https://dailyfreetoolbox.com/og/og-menu-pick.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "오늘 뭐 먹지", "url": "https://dailyfreetoolbox.com/menu-pick", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "점심 메뉴 추천이 필요할 때 오늘 뭐 먹지를 누르면 한식·중식·일식·양식·분식·아시안 메뉴 90여 가지 중에서 하나를 골라 줘요. 점심·저녁·배달로 나눠 고를 수 있고, 싫은 메뉴는 빼고 내 단골 메뉴를 더할 수 있어요."}
+</script>
+<script src="/common.js"></script>
+<link rel="stylesheet" href="/tool.css">
+<style>:root { --accent:#e8590c; --accent-deep:#b3440a; }
+.hide{display:none!important}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);margin:10px 0}
+.ck input{width:18px;height:18px}
+.cg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink-soft);min-height:40px}
+.cg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.disc{background:#fff8e6;border:1px solid #f0d78c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;margin-bottom:12px;word-break:keep-all}
+.center{justify-content:center}
+.copied{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;z-index:99;pointer-events:none}
+
+.pickbox{text-align:center;background:#fff4e6;border-radius:14px;padding:22px 12px;margin:12px 0}
+.pk{font-size:34px;font-weight:900;color:var(--accent-deep);min-height:46px;word-break:keep-all}
+.pk.spin{color:#adb5bd}
+.pkc{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.ml{display:flex;flex-wrap:wrap;gap:6px}
+.ml button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.ml button.x{text-decoration:line-through;color:#adb5bd;background:#f8f9fa}
+.ml button.mine{border-color:var(--accent)}
+.ml .cat{width:100%;font-size:13px;font-weight:700;color:var(--ink-soft);margin:8px 0 0}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow input{flex:1}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "내가 추가한 메뉴는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 추가한 메뉴와 빼 둔 메뉴, 최근에 나온 메뉴는 이 기기 브라우저에 저장돼서 다음에 열어도 그대로예요."}}, {"@type": "Question", "name": "같은 메뉴가 자꾸 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "「최근에 나온 메뉴 5개는 빼고 고르기」를 켜 두면 최근 다섯 번 나온 메뉴는 건너뛰어요. 고를 메뉴가 다섯 개보다 적을 때만 다시 나올 수 있어요."}}, {"@type": "Question", "name": "배달 메뉴는 어떻게 골랐나요?", "acceptedAnswer": {"@type": "Answer", "text": "배달 앱에서 흔히 주문하는 치킨·피자·족발·마라탕·떡볶이 같은 메뉴에 배달 표시를 해 두었어요. 동네에 따라 없는 메뉴가 있으면 목록에서 눌러 빼 주세요."}}, {"@type": "Question", "name": "메뉴는 정말 무작위로 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "조건에 맞는 메뉴 가운데 브라우저의 난수 기능으로 하나를 골라요. 특정 메뉴가 더 잘 나오도록 정해 둔 것은 없어요."}}]}</script>
+</head>
+<body>
+
+<nav id="site-nav" data-accent="#e8590c"></nav>
+<script src="/nav.js"></script>
+
+<main>
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/#테스트·재미">테스트·재미</a><span>›</span>오늘 뭐 먹지</nav>
+  <h1><img class="h1ic" src="/icons/menu-pick.webp" width="32" height="32" alt="">오늘 뭐 먹지 · 점심 메뉴 추천</h1>
+  <p class="sub">메뉴 90여 가지가 미리 들어 있어요. 점심·저녁·배달과 음식 종류만 고르고 「메뉴 골라 줘」를 누르세요.</p>
+  <div class="ad-slot" data-ad="top"></div>
+
+<div class="card">
+    <div class="tabs" id="meal"><button type="button" class="tab active" data-m="all">전체</button><button type="button" class="tab" data-m="L">☀️ 점심</button><button type="button" class="tab" data-m="D">🌙 저녁</button><button type="button" class="tab" data-m="B">🛵 배달</button></div>
+    <div class="cg" id="cats"></div>
+    <div class="pickbox"><div class="pk" id="pk">오늘 뭐 먹지?</div><div class="pkc" id="pkc">조건을 고르고 아래 버튼을 눌러 보세요</div></div>
+    <div class="btn-row center"><button type="button" class="btn" id="go">🎲 메뉴 골라 줘</button></div>
+    <label class="ck"><input type="checkbox" id="norep" checked> 최근에 나온 메뉴 5개는 빼고 고르기</label>
+    <div class="status" id="hist"></div>
+  </div>
+  <div class="card">
+    <h2 id="lt">메뉴 목록</h2>
+    <p class="note" style="margin-top:0">메뉴를 누르면 이번 뽑기에서 빠져요(줄 그어짐). 다시 누르면 돌아와요.</p>
+    <div class="ml" id="ml"></div>
+    <div class="addrow"><input type="text" id="mine" maxlength="20" placeholder="내 메뉴 추가 (예: 회사 앞 국숫집)"><button type="button" class="btn-ghost" id="add">추가</button></div>
+    <div class="btn-row"><button type="button" class="btn-ghost" id="reset">빼 둔 메뉴 되돌리기</button><button type="button" class="btn-ghost" id="clrMine">내 메뉴 지우기</button></div>
+  </div>
+  <div class="ad-slot" data-ad="below-result"></div>
+<div class="sibs"><div class="lb">테스트·재미 도구 더 보기</div><div class="chips"><a href="/random-pick"><img class="sic" src="/icons/random-pick.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>랜덤 뽑기·제비뽑기</span></a><a href="/roulette"><img class="sic" src="/icons/roulette.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>돌림판 룰렛</span></a><a href="/ladder"><img class="sic" src="/icons/ladder.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>사다리타기</span></a><a href="/dice"><img class="sic" src="/icons/dice.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>주사위·동전 던지기</span></a><a href="/team"><img class="sic" src="/icons/team.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>팀 나누기</span></a><a href="/kakao-analyzer"><img class="sic" src="/icons/kakao-analyzer.webp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>카카오톡 대화 분석기</span></a><a class="more" href="/#테스트·재미">전체 보기 →</a></div></div>
+<section class="seo">
+<h2>점심 메뉴 추천, 이렇게 써요</h2>
+<p>위에서 점심·저녁·배달 중 하나를 고르고, 먹고 싶은 음식 종류(한식·중식·일식·양식·분식·아시안)만 켜 둔 뒤 「메뉴 골라 줘」를 누르면 조건에 맞는 메뉴가 하나 나와요. 「최근에 나온 메뉴 5개는 빼고 고르기」를 켜 두면 어제 나온 메뉴가 또 나오는 일이 줄어요. 함께 먹는 사람이 싫어하는 메뉴는 아래 목록에서 눌러 빼 두면 돼요.</p>
+<h2>메뉴 90여 가지가 미리 들어 있어요</h2>
+<p>김치찌개·제육볶음·국밥 같은 든든한 한식부터 짜장면·마라탕, 초밥·돈가스, 파스타·햄버거, 쌀국수·팟타이, 떡볶이·김밥까지 자주 먹는 메뉴를 종류별로 정리해 두었어요. 메뉴마다 점심에 어울리는지, 저녁 모임에 좋은지, 배달로 시키기 좋은지 표시해 두어서 「배달」만 고르면 배달 앱에서 흔히 시키는 메뉴만 남아요. 회사 앞 단골집처럼 나만의 메뉴도 「내 메뉴 추가」로 넣을 수 있어요.</p>
+<h2>항목을 직접 넣어 뽑고 싶다면</h2>
+<p>메뉴가 아니라 이름·순서처럼 아무 항목이나 넣어서 뽑고 싶다면 <a href="/random-pick">랜덤 뽑기</a>나 <a href="/roulette">돌림판</a>이 더 편해요. 여럿이 메뉴를 정할 때는 이 페이지에서 후보를 몇 개 뽑은 뒤 <a href="/ladder">사다리타기</a>로 마지막을 정해도 재미있어요.</p>
+</section>
+<div class="ad-slot" data-ad="in-content"></div>
+<section class="seo faq"><h2>자주 묻는 질문</h2><details><summary>내가 추가한 메뉴는 저장되나요?</summary><p>네. 추가한 메뉴와 빼 둔 메뉴, 최근에 나온 메뉴는 이 기기 브라우저에 저장돼서 다음에 열어도 그대로예요.</p></details><details><summary>같은 메뉴가 자꾸 나와요.</summary><p>「최근에 나온 메뉴 5개는 빼고 고르기」를 켜 두면 최근 다섯 번 나온 메뉴는 건너뛰어요. 고를 메뉴가 다섯 개보다 적을 때만 다시 나올 수 있어요.</p></details><details><summary>배달 메뉴는 어떻게 골랐나요?</summary><p>배달 앱에서 흔히 주문하는 치킨·피자·족발·마라탕·떡볶이 같은 메뉴에 배달 표시를 해 두었어요. 동네에 따라 없는 메뉴가 있으면 목록에서 눌러 빼 주세요.</p></details><details><summary>메뉴는 정말 무작위로 나오나요?</summary><p>조건에 맞는 메뉴 가운데 브라우저의 난수 기능으로 하나를 골라요. 특정 메뉴가 더 잘 나오도록 정해 둔 것은 없어요.</p></details></section>
+  <footer>메뉴 목록과 설정은 이 기기에만 저장돼요.<br><span class="version-tag">v1.0 · 2026-12-25</span></footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; };
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){ const d=document.createElement('div'); d.className='copied'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1400); }
+function copyText(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('「'+t+'」 복사했어요')).catch(()=>prompt('아래 글을 복사하세요',t)); }
+const M=[["김치찌개", "한식", "LD"], ["된장찌개", "한식", "LD"], ["순두부찌개", "한식", "LD"], ["부대찌개", "한식", "LDB"], ["제육볶음", "한식", "LDB"], ["비빔밥", "한식", "L"], ["불고기", "한식", "LD"], ["김치볶음밥", "한식", "LB"], ["물냉면", "한식", "L"], ["비빔냉면", "한식", "L"], ["칼국수", "한식", "L"], ["돼지국밥", "한식", "LD"], ["순대국", "한식", "LD"], ["감자탕", "한식", "DB"], ["삼겹살", "한식", "D"], ["닭갈비", "한식", "D"], ["보쌈", "한식", "DB"], ["족발", "한식", "DB"], ["갈비탕", "한식", "L"], ["설렁탕", "한식", "L"], ["육개장", "한식", "L"], ["닭볶음탕", "한식", "DB"], ["찜닭", "한식", "DB"], ["쌈밥", "한식", "L"], ["곱창", "한식", "DB"], ["생선구이", "한식", "L"], ["낙지볶음", "한식", "LD"], ["콩나물국밥", "한식", "L"], ["삼계탕", "한식", "L"], ["아귀찜", "한식", "DB"], ["해물파전", "한식", "D"], ["오삼불고기", "한식", "LD"], ["갈비찜", "한식", "D"], ["청국장", "한식", "L"], ["뚝배기불고기", "한식", "L"], ["떡볶이", "분식", "LB"], ["김밥", "분식", "LB"], ["라면", "분식", "L"], ["순대", "분식", "B"], ["쫄면", "분식", "L"], ["라볶이", "분식", "LB"], ["만두", "분식", "LB"], ["튀김", "분식", "B"], ["잔치국수", "분식", "L"], ["비빔국수", "분식", "L"], ["어묵탕", "분식", "D"], ["참치마요 덮밥", "분식", "L"], ["짜장면", "중식", "LB"], ["짬뽕", "중식", "LB"], ["탕수육", "중식", "DB"], ["볶음밥", "중식", "LB"], ["마라탕", "중식", "LDB"], ["마라샹궈", "중식", "DB"], ["깐풍기", "중식", "DB"], ["양장피", "중식", "D"], ["울면", "중식", "L"], ["꿔바로우", "중식", "DB"], ["마파두부밥", "중식", "L"], ["유산슬밥", "중식", "L"], ["양꼬치", "중식", "D"], ["초밥", "일식", "LDB"], ["돈가스", "일식", "LB"], ["라멘", "일식", "L"], ["우동", "일식", "L"], ["규동", "일식", "L"], ["회덮밥", "일식", "L"], ["가츠동", "일식", "L"], ["오코노미야키", "일식", "D"], ["사케동", "일식", "L"], ["메밀소바", "일식", "L"], ["텐동", "일식", "L"], ["모둠회", "일식", "DB"], ["꼬치구이", "일식", "D"], ["파스타", "양식", "LD"], ["피자", "양식", "DB"], ["햄버거", "양식", "LB"], ["스테이크", "양식", "D"], ["리조또", "양식", "LD"], ["샐러드", "양식", "LB"], ["샌드위치", "양식", "LB"], ["치킨", "양식", "DB"], ["오므라이스", "양식", "L"], ["브런치", "양식", "L"], ["감바스", "양식", "D"], ["함박스테이크", "양식", "L"], ["쌀국수", "아시안", "LB"], ["팟타이", "아시안", "LD"], ["분짜", "아시안", "L"], ["카레", "아시안", "LB"], ["나시고랭", "아시안", "L"], ["반미", "아시안", "L"], ["똠얌꿍", "아시안", "D"], ["인도 커리와 난", "아시안", "D"], ["타코", "아시안", "LD"], ["부리또", "아시안", "LB"], ["월남쌈", "아시안", "D"], ["포케", "아시안", "LB"]];
+
+const CATS=['한식','중식','일식','양식','분식','아시안','내 메뉴'];
+const ML={L:'점심',D:'저녁',B:'배달'};
+let S={meal:'all',cats:CATS.slice(),ex:[],mine:[],hist:[]}, spinning=false;
+try{ Object.assign(S,JSON.parse(localStorage.getItem('menu-v1')||'{}')); }catch(e){}
+function save(){ localStorage.setItem('menu-v1',JSON.stringify(S)); }
+function allMenus(){ return M.concat(S.mine.map(n=>[n,'내 메뉴','LDB'])); }
+function inFilter(m){ return S.cats.includes(m[1])&&(S.meal==='all'||m[2].includes(S.meal)); }
+function pool(){ return allMenus().filter(m=>inFilter(m)&&!S.ex.includes(m[0])); }
+function pick(norep){ let p=pool(); if(norep){ const q=p.filter(m=>!S.hist.includes(m[0])); if(q.length) p=q; } return p.length?p[rnd(p.length)]:null; }
+function render(){
+  document.querySelectorAll('#meal .tab').forEach(b=>b.classList.toggle('active',b.dataset.m===S.meal));
+  $('cats').innerHTML=CATS.filter(c=>c!=='내 메뉴'||S.mine.length).map(c=>`<button type="button" class="${S.cats.includes(c)?'on':''}" data-c="${c}">${c}</button>`).join('');
+  const list=allMenus().filter(inFilter);
+  $('lt').textContent=`메뉴 목록 · ${S.meal==='all'?'전체':ML[S.meal]} ${pool().length}가지`;
+  $('ml').innerHTML=CATS.map(c=>{ const it=list.filter(m=>m[1]===c); return it.length?`<div class="cat">${c}</div>`+it.map(m=>`<button type="button" class="${S.ex.includes(m[0])?'x':''}${c==='내 메뉴'?' mine':''}" data-n="${esc(m[0])}">${esc(m[0])}</button>`).join(''):''; }).join('')||'<div class="empty" style="width:100%">조건에 맞는 메뉴가 없어요. 음식 종류를 더 골라 보세요.</div>';
+  $('hist').textContent=S.hist.length?'최근에 나온 메뉴: '+S.hist.join(' · '):''; }
+document.querySelectorAll('#meal .tab').forEach(b=>b.onclick=()=>{ S.meal=b.dataset.m; save(); render(); });
+$('cats').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const c=b.dataset.c; S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):S.cats.concat(c); save(); render(); };
+$('ml').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const n=b.dataset.n; S.ex=S.ex.includes(n)?S.ex.filter(x=>x!==n):S.ex.concat(n); save(); render(); };
+function addMine(){ const v=$('mine').value.trim(); if(!v) return; if(!S.mine.includes(v)&&!M.some(m=>m[0]===v)) S.mine.push(v); if(!S.cats.includes('내 메뉴')) S.cats.push('내 메뉴'); $('mine').value=''; save(); render(); }
+$('add').onclick=addMine; $('mine').onkeydown=e=>{ if(e.key==='Enter') addMine(); };
+$('reset').onclick=()=>{ S.ex=[]; save(); render(); };
+$('clrMine').onclick=()=>{ if(!S.mine.length||!confirm('내가 추가한 메뉴를 모두 지울까요?')) return; S.ex=S.ex.filter(x=>!S.mine.includes(x)); S.mine=[]; save(); render(); };
+function finish(m){ $('pk').classList.remove('spin'); if(!m){ $('pk').textContent='고를 메뉴가 없어요'; $('pkc').textContent='음식 종류를 더 고르거나 빼 둔 메뉴를 되돌려 주세요'; return; }
+  $('pk').textContent=m[0]; $('pkc').textContent=m[1]+' · '+m[2].split('').map(k=>ML[k]).join('·')+'에 좋아요';
+  S.hist=[m[0]].concat(S.hist.filter(x=>x!==m[0])).slice(0,5); save(); render(); }
+$('go').onclick=()=>{ if(spinning) return; const p=pool(); if(!p.length){ finish(null); return; }
+  spinning=true; $('pk').classList.add('spin'); let k=0; const t=setInterval(()=>{ $('pk').textContent=p[rnd(p.length)][0]; if(++k>=14){ clearInterval(t); spinning=false; finish(pick($('norep').checked)); } },60); };
+render();
+window.__menu={M,pool,pick,finish,state:()=>S,set:o=>{ Object.assign(S,o); save(); render(); }};
+</script>
+
+</body>
+</html>
